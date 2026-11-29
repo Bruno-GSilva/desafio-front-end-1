@@ -18,6 +18,31 @@ test('Todd McFarlane no Thunder sexta 19h', () => {
   const t = l.find(s => /Todd McFarlane/.test(s.titulo));
   assert.deepEqual([t.palco, t.dia, t.ini, t.fim], ['thunder', '04', '19:00', '20:00']);
 });
-test('só Thunder e Omelete', () => {
-  assert.deepEqual([...new Set(l.map(s => s.palco))].sort(), ['omelete', 'thunder']);
+test('todas as seções da programação, sem a Spoiler Night (02/12)', () => {
+  assert.deepEqual([...new Set(l.map(s => s.palco))].sort(),
+    ['blast', 'chiaroscuro', 'creators', 'fa', 'magic', 'omelete', 'omni', 'rpg', 'thunder', 'universe', 'valley']);
+  assert.ok(l.every(s => ['03', '04', '05', '06'].includes(s.dia)));
+  assert.ok(l.length > 400, String(l.length));
+});
+test('ids do Thunder e do Omelete continuam os mesmos (estrelas salvas não se perdem)', () => {
+  const antigo = JSON.parse(readFileSync('/tmp/palcos_antigo.json', 'utf8'));
+  const novos = new Set(l.map(s => s.id));
+  const sumiram = antigo.filter(s => !novos.has(s.id)).map(s => s.id);
+  assert.deepEqual(sumiram, []);
+});
+test('Fotos & Autógrafos traz convidado, tipo e preço', () => {
+  const s = l.find(s => s.palco === 'fa' && s.dia === '03' && /Elijah Wood \| Sessão de Autógrafo/.test(s.titulo));
+  assert.equal(s.ini, '13:00');
+  assert.equal(s.preco, 'R$ 440,00');
+  assert.equal(s.convidado, 'Elijah Wood');
+  assert.doesNotMatch(s.descricao, /COMPRAR AGORA|Regras e condições/);
+});
+test('Artists\' Valley traz a mesa', () => {
+  const s = l.find(s => s.palco === 'valley' && s.dia === '03' && s.titulo === 'Rafael Albuquerque');
+  assert.equal(s.mesa, '1');
+  assert.equal(l.find(s => s.palco === 'valley' && /Chico Barney/.test(s.titulo)).mesa, '5');
+});
+test('RPG traz a mesa e o mestre', () => {
+  const s = l.find(s => s.palco === 'rpg' && s.dia === '03' && /D&D Marvel/.test(s.titulo));
+  assert.equal(s.mesa, '2');
 });

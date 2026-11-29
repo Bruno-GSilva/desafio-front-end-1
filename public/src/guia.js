@@ -1,3 +1,4 @@
+import { infoPalco } from './sessoes.js';
 // Ajuda para se achar: instruções em texto, o que está perto e o que está acontecendo agora.
 import { emSP, minutos } from './tempo.js';
 
@@ -52,7 +53,7 @@ export function instrucoes(de, para, mapa, pontos) {
 const MARVEL = /marvel|vingador|avenger|doutor destino|doomsday|x-men|homem-aranha|spider|deadpool|wolverine|steve rogers/i;
 export function marvel(ativacoes, palcos) {
   return {
-    paineis: palcos.filter(p => p.dia === '03' && MARVEL.test(p.titulo + ' ' + p.descricao)),
+    paineis: palcos.filter(p => p.dia === '03' && MARVEL.test(p.titulo + ' ' + p.descricao)).sort((a, b) => a.ini.localeCompare(b.ini)),
     ativacoes: ativacoes.filter(a => a.dias.includes('03') && MARVEL.test(a.titulo + ' ' + a.descricao)),
     lugares: [{ id: 'pino-14', nome: 'Arena Vingadores: Doutor Destino' }, { id: 'pino-78', nome: 'Marvel Store' }],
   };
@@ -63,7 +64,7 @@ const DESTAQUES = [{ nome: 'Jensen Ackles', busca: /Jensen Ackles/i, sub: 'Paine
 export function destaquesDoDia(dia, palcos) {
   const out = [];
   for (const d of DESTAQUES) for (const p of palcos) if (p.dia === dia && d.busca.test(p.titulo + ' ' + p.descricao))
-    out.push({ nome: d.nome, sub: d.sub, dia, ini: p.ini, fim: p.fim, ponto: 'palco_' + p.palco, sessao: p.id, palco: p.palco });
+    out.push({ nome: d.nome, sub: d.sub, dia, ini: p.ini, fim: p.fim, ponto: infoPalco(p.palco).ponto, sessao: p.id, palco: p.palco });
   return out;
 }
 
@@ -122,13 +123,14 @@ function parecidas(a, b) {
   return d[a.length][b.length] <= 2;
 }
 export function espelhos(palcos) {
-  const thunder = palcos.filter((p) => p.palco === 'thunder' && !/^em breve/i.test(p.titulo));
+  const outros = palcos.filter((p) => (p.palco === 'thunder' || p.palco === 'blast') && !/^em breve/i.test(p.titulo))
+    .sort((a, b) => (a.palco === 'thunder' ? 0 : 1) - (b.palco === 'thunder' ? 0 : 1));
   const m = new Map();
   for (const o of palcos) {
     if (o.palco !== 'omelete') continue;
     const f = fichas(o.titulo);
     if (f.length < 2) continue;
-    const t = thunder.find((t) => t.dia === o.dia && (() => { const g = fichas(t.titulo); return f.every((w) => g.some((x) => parecidas(w, x))); })());
+    const t = outros.find((t) => t.dia === o.dia && (() => { const g = fichas(t.titulo); return f.every((w) => g.some((x) => parecidas(w, x))); })());
     if (t) m.set(o.id, t);
   }
   return m;

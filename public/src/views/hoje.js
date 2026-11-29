@@ -1,3 +1,4 @@
+import { infoPalco, filaPadrao } from '../sessoes.js';
 import { planejarDia } from '../roteiro.js';
 import { DIAS_BRUNO, NOME_DIA, emSP, minutos } from '../tempo.js';
 import { esc, local, tituloCurto } from '../util.js';
@@ -11,7 +12,7 @@ export function baixarLembrete(ev) {
   const a = document.createElement('a'); a.href = url; a.download = 'ccxp26-lembrete.ics'; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
 }
-const nomePalco = p => p.palco === 'thunder' ? 'Palco Thunder' : 'Palco Omelete';
+const nomePalco = p => infoPalco(p.palco).nome;
 
 export const ICONE_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
@@ -83,7 +84,7 @@ export function render(root, ctx) {
           ${i.foraDoHorario ? '<div class="onde">Provavelmente não cabe hoje</div>' : ''}</button>
         <button type="button" class="check" data-feito="${esc(a.slug)}" aria-pressed="false" aria-label="Marcar ${esc(a.marca)} como feito">${ICONE_CHECK}</button></li>`;
     }
-    const p = i.ref, palco = p.palco === 'thunder' ? 'Palco Thunder' : 'Palco Omelete';
+    const p = i.ref, palco = infoPalco(p.palco).nome;
     if (i.tipo === 'painel') return `<li class="parada painel"><span class="n">★</span>
         <button type="button" class="abrir" data-palco="${p.id}"><div class="hora">Fila às ${i.ini}, painel às ${p.ini}</div>
         <div class="t">${esc(p.titulo)}</div><div class="onde">${palco}, termina por volta das ${p.fim}</div>
@@ -128,14 +129,14 @@ export function render(root, ctx) {
   });
   root.querySelectorAll('[data-estrela]').forEach(b => b.onclick = () => {
     const id = b.dataset.estrela, p = dados.palcos.find(x => x.id === id), est = store.get().estrelas;
-    store.setEstrela(id, est[id] ? null : { modo: 'garantir', filaMin: p?.palco === 'thunder' ? 120 : 60 });
+    store.setEstrela(id, est[id] ? null : { modo: 'garantir', filaMin: filaPadrao(p?.palco) });
     const y = scrollY; render(root, ctx); scrollTo(0, y);
   });
   root.querySelectorAll('[data-ponto]').forEach(b => b.onclick = () => { ctx.irParaPonto = b.dataset.ponto; location.hash = '#mapa'; });
   const pm = root.querySelector('[data-pref-marvel]'); if (pm) pm.onchange = () => { store.setPref('marvel', pm.checked || null); const y = scrollY; render(root, ctx); scrollTo(0, y); };
   root.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => { ctx.pertoTipo = b.dataset.perto; location.hash = '#mapa'; });
   root.querySelectorAll('[data-ag-ir]').forEach(b => b.onclick = () => { const i = agoraL[+b.dataset.agIr];
-    if (i.tipo === 'ativacao') ctx.irPara = i.ref.slug; else ctx.irParaPonto = 'palco_' + i.ref.palco; location.hash = '#mapa'; });
+    if (i.tipo === 'ativacao') ctx.irPara = i.ref.slug; else ctx.irParaPonto = infoPalco(i.ref.palco).ponto; location.hash = '#mapa'; });
   root.querySelectorAll('[data-lembrar]').forEach(b => b.onclick = () => { const i = agoraL[+b.dataset.lembrar];
     baixarLembrete(i.tipo === 'painel' ? { titulo: i.ref.titulo, dia: i.ref.dia, ini: i.ref.ini, fim: i.ref.fim, local: nomePalco(i.ref) }
       : { titulo: `${i.ref.marca}: ${tituloCurto(i.ref)}`, dia: i.ref.dias[0], ini: i.ref.janela.ini, fim: i.ref.janela.fim, local: local(i.ref, dados.mapa) }); });

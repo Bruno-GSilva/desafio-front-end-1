@@ -76,7 +76,7 @@ h2{font-size:20px;font-weight:800;margin:22px 0 4px;letter-spacing:-.01em}
 
 /* caça: lista enxuta, check à esquerda */
 .busca{position:sticky;top:57px;z-index:10;background:var(--fundo);padding:6px 0 4px}
-#busca{width:100%;min-height:46px;border:2px solid var(--tinta);border-radius:12px;padding:0 14px;background:var(--fundo);font-size:16px}
+#busca,#busca-sessao{width:100%;min-height:46px;border:2px solid var(--tinta);border-radius:12px;padding:0 14px;background:var(--fundo);font-size:16px}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0 4px;scrollbar-width:none}
 .chip{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid var(--linha);background:var(--fundo);font-size:14px;font-weight:700;color:var(--cinza)}
 .chip[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:var(--fundo)}
@@ -275,3 +275,11 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 #placar{white-space:nowrap;font-size:13.5px}
 .sessao .d.espelho{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible;background:#fff6cc;border-left:3px solid var(--placa);padding:6px 8px;border-radius:6px;color:var(--tinta)}
 button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text-decoration:underline;color:var(--tinta);cursor:pointer;min-height:32px}
+.busca{top:var(--topo,57px)}
+.palcos-chips{margin:-6px 0 6px}
+.palcos-chips .chip:disabled{opacity:.35}
+.cab-palco{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:6px 0 2px}
+.cab-palco h2{margin:0;font-size:20px}
+.dica-palco{font-size:14px;line-height:1.45;background:var(--suave);border-radius:10px;padding:10px 12px;margin:8px 0 4px}
+.sessao .extra{font-size:14px;font-weight:700;margin-top:2px}
+.sessao .onde-s{font-size:13px;color:var(--cinza);font-weight:700;margin-bottom:1px}

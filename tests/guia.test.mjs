@@ -76,5 +76,7 @@ test('espelhos liga sessão do Omelete ao painel do Thunder com o mesmo tema no 
   assert.equal(m.get(id('omelete', '04', '19:00'))?.ini, '20:00'); // Fellowship Forever
   assert.equal(m.get(id('omelete', '05', '15:35')), undefined); // Choque de Cultura é só do Omelete
   assert.equal(m.get(id('omelete', '03', '14:30')), undefined);
+  assert.equal(m.get(id('omelete', '05', '18:25'))?.id, 'blast-05-1700'); // Hadestown, o texto fala do Blast
+  assert.equal(m.get(id('omelete', '06', '17:30'))?.palco, 'blast'); // O Diabo Veste Prada
   for (const [k] of m) assert.ok(k.startsWith('omelete'));
 });
