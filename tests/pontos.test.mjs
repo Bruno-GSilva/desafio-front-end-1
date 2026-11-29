@@ -1,0 +1,27 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { listarPontos, maisProximo, buscarPontos } from '../public/src/pontos.js';
+
+const mapa = JSON.parse(readFileSync(new URL('../public/data/mapa.json', import.meta.url), 'utf8'));
+const ativacoes = JSON.parse(readFileSync(new URL('../public/data/ativacoes.json', import.meta.url), 'utf8'));
+const pontos = listarPontos(mapa, ativacoes);
+
+test('todos os 88 números e os palcos viram pontos', () => {
+  for (let n = 1; n <= 88; n++) assert.ok(pontos.some(p => p.id === 'pino-' + n), n);
+  assert.ok(pontos.some(p => p.id === 'palco_thunder' && p.nome === 'Palco Thunder'));
+  assert.ok(pontos.some(p => p.tipo === 'servico' && /^Banheiro/.test(p.nome)));
+});
+test('estande com ativação mostra a marca no nome', () => {
+  const p = pontos.find(p => p.id === 'pino-35');
+  assert.match(p.nome, /35/); assert.match(p.nome, /KFC/);
+});
+test('maisProximo encaixa no ponto existente', () => {
+  const kfc = pontos.find(p => p.id === 'pino-35');
+  assert.equal(maisProximo(pontos, { x: kfc.x + 0.002, y: kfc.y - 0.002 }).id, 'pino-35');
+});
+test('busca ignora acento e caixa', () => {
+  assert.ok(buscarPontos(pontos, 'kfc').some(p => p.id === 'pino-35'));
+  assert.ok(buscarPontos(pontos, 'agua').some(p => p.tipo === 'servico'));
+  assert.ok(buscarPontos(pontos, 'thunder')[0].id === 'palco_thunder');
+});

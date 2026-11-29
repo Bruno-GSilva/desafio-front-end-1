@@ -1,6 +1,7 @@
 import { esc, NOME_ICONE, tituloCurto, local } from '../util.js';
 import { abrirDetalhe } from './detalhe.js';
 import { roteiroDoDia, seletorDia, origemAtual } from './hoje.js';
+import { listarPontos, maisProximo, buscarPontos } from '../pontos.js';
 
 // Pavilhão em 3D: a ilustração oficial é a textura do chão, então tudo fica alinhado por construção.
 // Modo "Rota": a rota do dia desenhada pelos corredores, com as paradas numeradas na mesma ordem da aba Hoje.
@@ -8,7 +9,7 @@ import { roteiroDoDia, seletorDia, origemAtual } from './hoje.js';
 const W = 48;
 let H = 15.1;
 let st = null;
-window.__mapaFrames = 0; window.__mapaRota = 0;
+window.__mapaFrames = 0; window.__mapaRota = 0; window.__mapaIr = 0;
 
 const COR = { pend: 0x1d1f24, quero: 0x0b7a53, feito: 0xc8202f, nada: 0x9aa0a8 };
 const PLACA = 0xffd400;
@@ -88,6 +89,16 @@ function criar(ctx) {
     haste.userData = cab.userData = { estande: e };
     tudo.add(g); marcadores.push({ g, mat, e, alvos: [haste, cab] });
   }
+  // estandes sem ativação: número e nome, para achar qualquer estande
+  for (const [n, lista] of Object.entries(mapa.pinos)) {
+    if (porEstande.has(n) || +n <= 5) continue;
+    const nome = (mapa.nomes?.[n]?.nome || '').replace(/ by .*/, '');
+    const curto = nome.length > 16 ? nome.slice(0, 15) + '…' : nome;
+    const e = { k: n, x: lista[0].x, y: lista[0].y, lista: [], nome };
+    const g = new THREE.Group(); const p = mundo(e); g.position.set(p.x, TOPO, p.z);
+    const lab = etiqueta(`${n} ${curto}`, { fundo: 'rgba(255,255,255,.92)', cor: '#1d1f24', escala: .7 }); lab.position.y = .5; g.add(lab);
+    tudo.add(g); marcadores.push({ g, mat: null, e, alvos: [] });
+  }
   // áreas e palcos (sempre visíveis)
   for (const k of AREAS) {
     const ic = mapa.icones[k]; if (!ic) continue;
@@ -103,7 +114,8 @@ function criar(ctx) {
   const ent = etiqueta('Entrada', { fundo: '#ffd400', cor: '#1d1f24' }); const pe = mundo(mapa.pinos['2'][0]); ent.position.set(pe.x, TOPO + 1, pe.z); scene.add(ent);
 
   const rota = new THREE.Group(); scene.add(rota);
-  st = { wrap, canvas, renderer, scene, cam, ctl, marcadores, tudo, rota, servicos, chao: [ilha, fundo], marcando: false, raf: 0, sujo: true, anim: null, modo: 'rota', paradas: [], sel: -1, chaveRota: '' };
+  st = { wrap, canvas, renderer, scene, cam, ctl, marcadores, tudo, rota, servicos, chao: [ilha, fundo], pontos: listarPontos(mapa, ctx.dados.ativacoes), ir: { de: null, para: null, tocando: null }, irGrupo: new THREE.Group(), raf: 0, sujo: true, anim: null, modo: 'rota', paradas: [], sel: -1, chaveRota: '' };
+  scene.add(st.irGrupo);
   ctl.addEventListener('change', () => (st.sujo = true));
   new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); st.sujo = true; }).observe(canvas);
 
@@ -111,17 +123,15 @@ function criar(ctx) {
   canvas.addEventListener('pointerdown', e => { ini = [e.clientX, e.clientY]; st.anim = null; });
   canvas.addEventListener('pointerup', e => {
     if (!ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 8) return;
-    if (st.marcando) {
-      const r = canvas.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
-      ray.setFromCamera(v2, cam);
-      const hit = ray.intersectObjects(st.chao)[0]; if (!hit) return;
-      const x = hit.point.x / W + .5, y = hit.point.z / H + .5;
-      if (x < 0 || x > 1 || y < 0 || y > 1) return;
-      st.ctx.store.setPosicao({ x, y, t: Date.now(), nome: 'do ponto que você marcou no mapa' });
-      st.marcando = false; st.chaveRota = ''; st.sel = -1;
-      st.ctx.toast('Rota refeita a partir daqui.');
-      render(st.root, st.ctx);
-      return;
+    if (st.modo === 'ir' && st.ir.tocando) {
+      let melhor = null, d = 60;
+      for (const q of st.pontos) { const sp = projetar(mundo(q), .4); const dd = Math.hypot(sp.x - e.clientX, sp.y - e.clientY); if (dd < d) { d = dd; melhor = q; } }
+      if (!melhor) {
+        const r = canvas.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+        ray.setFromCamera(v2, cam); const hit = ray.intersectObjects(st.chao)[0]; if (!hit) return;
+        melhor = maisProximo(st.pontos, { x: hit.point.x / W + .5, y: hit.point.z / H + .5 });
+      }
+      definir(st.ir.tocando, melhor); return;
     }
     if (st.modo === 'rota') {
       let melhor = -1, d = 40;
@@ -196,10 +206,23 @@ function projetar(pos, dy = 1) {
   const r = st.canvas.getBoundingClientRect();
   return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height };
 }
+window.__mapaProjetarPonto = id => { const q = st?.pontos.find(q => q.id === id); return q ? projetar(mundo(q), .4) : null; };
+window.__mapaPontoVisivel = () => { const r = st.canvas.getBoundingClientRect(); const c = st.pontos.filter(q => q.tipo === 'estande').map(q => ({ q, s: projetar(mundo(q), .4) })).filter(o => o.s.x > r.left + 60 && o.s.x < r.right - 60 && o.s.y > r.top + 140 && o.s.y < r.bottom - 160); return c.length ? { id: c[0].q.id, nome: c[0].q.nome, x: c[0].s.x, y: c[0].s.y } : null; };
 window.__mapaProjetar = estande => { const m = st?.marcadores.find(m => m.e.k === String(estande)); return m ? projetar(m.g.position, 1) : null; };
 
 function abrirEstande(e, ctx) {
   if (e.lista.length === 1) return abrirDetalhe(e.lista[0].slug, ctx);
+  if (!e.lista.length) {
+    const s = document.getElementById('sheet');
+    s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true"><button type="button" class="fechar" aria-label="Fechar">×</button>
+      <div class="marca">Estande ${esc(e.k)}</div><h2>${esc(e.nome)}</h2><p class="sub">Sem ativação cadastrada no site da CCXP.</p>
+      <button type="button" class="comochegar">Como chegar</button></article>`;
+    s.hidden = false;
+    s.querySelector('.fechar').onclick = () => { s.hidden = true; };
+    s.onclick = ev => { if (ev.target === s) s.hidden = true; };
+    s.querySelector('.comochegar').onclick = () => { s.hidden = true; st.modo = 'ir'; st.ir.para = st.pontos.find(q => q.id === 'pino-' + e.k); render(st.root, ctx); };
+    return;
+  }
   const s = document.getElementById('sheet');
   const nome = /^\d+$/.test(e.k) ? `Estande ${e.k}` : NOME_ICONE[e.k] || e.k;
   const stt = ctx.store.get().status;
@@ -211,6 +234,56 @@ function abrirEstande(e, ctx) {
   s.querySelector('.fechar').onclick = () => { s.hidden = true; };
   s.onclick = ev => { if (ev.target === s) s.hidden = true; };
   s.querySelectorAll('[data-slug]').forEach(b => b.onclick = () => abrirDetalhe(b.dataset.slug, ctx));
+}
+
+// ---- Trajeto: de um ponto do mapa até outro ----
+function definir(campo, ponto) {
+  st.ir[campo] = ponto; st.ir.tocando = null;
+  if (campo === 'de') st.ctx.store.setPosicao({ x: ponto.x, y: ponto.y, t: Date.now(), nome: `de ${ponto.nome}` });
+  document.getElementById('sheet').hidden = true;
+  desenharIr(true); painelIr();
+}
+
+function escolher(campo) {
+  const s = document.getElementById('sheet');
+  s.innerHTML = `<article class="detalhe escolher" role="dialog" aria-modal="true" aria-labelledby="esc-t"><button type="button" class="fechar" aria-label="Fechar">×</button>
+    <h2 id="esc-t">${campo === 'de' ? 'Onde você está?' : 'Para onde vai?'}</h2>
+    <input id="busca-ponto" type="search" placeholder="Estande, marca, palco, banheiro…" autocomplete="off" aria-label="Buscar lugar">
+    <button type="button" class="tocar" data-tocar>Tocar no mapa</button><div class="pontos"></div></article>`;
+  s.hidden = false;
+  const lista = s.querySelector('.pontos'), inp = s.querySelector('#busca-ponto');
+  const desenhar = () => { lista.innerHTML = buscarPontos(st.pontos, inp.value).slice(0, 60).map(q => `<button type="button" class="ponto" data-id="${q.id}">${esc(q.nome)}</button>`).join('') || '<p class="vazio">Nada com esse nome.</p>';
+    lista.querySelectorAll('.ponto').forEach(b => b.onclick = () => definir(campo, st.pontos.find(q => q.id === b.dataset.id))); };
+  inp.oninput = desenhar; desenhar();
+  s.querySelector('.fechar').onclick = () => { s.hidden = true; };
+  s.onclick = ev => { if (ev.target === s) s.hidden = true; };
+  s.querySelector('[data-tocar]').onclick = () => { s.hidden = true; st.ir.tocando = campo; painelIr(); };
+  setTimeout(() => inp.focus(), 50);
+}
+
+function painelIr() {
+  const info = st.wrap.querySelector('.mapa-info'); info.hidden = false;
+  const { de, para, tocando } = st.ir;
+  info.innerHTML = tocando ? `<div class="t">Toque no mapa ${tocando === 'de' ? 'onde você está' : 'para onde vai'}. O app escolhe o ponto mais perto.</div><div class="nav2"><button type="button" data-cancelar>Cancelar</button></div>`
+    : `<div class="trajeto"><button type="button" class="campo" data-campo="de"><span>De</span>${esc(de ? de.nome : 'Escolher')}</button>
+       <button type="button" class="campo" data-campo="para"><span>Para</span>${esc(para ? para.nome : 'Escolher')}</button></div>`;
+  info.querySelector('[data-cancelar]')?.addEventListener('click', () => { st.ir.tocando = null; painelIr(); });
+  info.querySelectorAll('[data-campo]').forEach(b => b.onclick = () => escolher(b.dataset.campo));
+}
+
+function desenharIr(voar) {
+  st.irGrupo.clear(); window.__mapaIr = 0;
+  const { de, para } = st.ir;
+  if (de) { const s = etiqueta('Você', { fundo: '#1f6fb2' }); const p = mundo(de); s.position.set(p.x, TOPO + 1, p.z); st.irGrupo.add(s); }
+  if (de && para) {
+    const pts = caminho(de, para, st.ctx.dados.mapa);
+    st.irGrupo.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); st.irGrupo.add(fita(pts, .3, PLACA, TOPO + .03));
+    const c = etiqueta('Chegada', { fundo: '#ffd400', cor: '#1d1f24', escala: 1.1 }); const p = mundo(para); c.position.set(p.x, TOPO + 1.2, p.z); st.irGrupo.add(c);
+    window.__mapaIr = pts.length;
+    if (voar) { const a = mundo(de), b = mundo(para), meio = a.clone().add(b).multiplyScalar(.5), d = Math.max(6, a.distanceTo(b) * (st.cam.aspect < 1 ? 1.25 / st.cam.aspect * .6 : 1.1));
+      st.anim = { p0: st.cam.position.clone(), t0: st.ctl.target.clone(), P: new THREE.Vector3(meio.x, d * .9, meio.z + d * .75), T: meio, s: performance.now() }; }
+  }
+  st.sujo = true;
 }
 
 function vista(tipo, ja = false, alvo = null) {
@@ -237,14 +310,17 @@ function selecionar(i, voar = true) {
 function atualizar(ctx) {
   const stt = ctx.store.get().status;
   for (const m of st.marcadores) {
+    if (!m.mat) continue;
     const ss = m.e.lista.map(a => stt[a.slug]);
     const fechado = ss.every(s => s === 'feito' || s === 'pular');
+    if (!m.mat) continue;
     m.mat.color.setHex(fechado ? (ss.includes('feito') ? COR.feito : COR.nada) : ss.includes('quero') ? COR.quero : COR.pend);
     m.g.scale.setScalar(fechado ? .6 : 1);
   }
   montarRota(ctx);
-  st.tudo.visible = st.modo === 'tudo'; st.rota.visible = st.modo === 'rota';
+  st.tudo.visible = st.modo === 'tudo'; st.rota.visible = st.modo === 'rota'; st.irGrupo.visible = st.modo === 'ir';
   const info = st.wrap.querySelector('.mapa-info');
+  if (st.modo === 'ir') { painelIr(); st.sujo = true; return; }
   if (st.modo !== 'rota') info.hidden = true;
   else if (st.sel < 0) {
     if (st.paradas.length) selecionar(0, false);
@@ -270,23 +346,25 @@ export function render(root, ctx) {
   if (!window.THREE || !THREE.OrbitControls) { root.innerHTML = '<section data-view="mapa"><p class="vazio">O mapa 3D não abriu neste aparelho. A aba Caça mostra o local de cada ativação.</p></section>'; return; }
   try { if (!st) criar(ctx); } catch (e) { root.innerHTML = '<section data-view="mapa"><p class="vazio">Este celular não conseguiu abrir o 3D. Use a aba Caça.</p></section>'; return; }
   st.ctx = ctx; st.root = root;
-  if (ctx.marcarAqui) { st.marcando = true; st.modo = 'rota'; ctx.marcarAqui = false; }
+  if (!st.ir.de) { const o = origemAtual(ctx); st.ir.de = o ? maisProximo(st.pontos, o) : st.pontos.find(q => q.id === 'pino-2'); }
+  let abrirEscolha = null;
+  if (ctx.marcarAqui) { st.modo = 'ir'; ctx.marcarAqui = false; abrirEscolha = 'de'; }
+  if (ctx.irPara) { const a = ctx.dados.porSlug[ctx.irPara]; ctx.irPara = null; if (a?.x !== undefined) { st.modo = 'ir'; st.ir.para = maisProximo(st.pontos, a); } }
   root.innerHTML = '<section data-view="mapa"></section>';
   root.firstChild.appendChild(st.wrap);
   st.wrap.querySelector('.mapa-ctl')?.remove();
   st.wrap.insertAdjacentHTML('beforeend', `<div class="mapa-ctl">
-      <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-m="rota" aria-pressed="${st.modo === 'rota'}">Rota</button><button type="button" data-m="tudo" aria-pressed="${st.modo === 'tudo'}">Tudo</button></div>
-      <div class="dir"><button type="button" class="solo" data-t="aqui" aria-pressed="${st.marcando}">Estou aqui</button><button type="button" class="solo" data-t="serv" aria-pressed="${st.servicos.visible}">Serviços</button><button type="button" class="solo" data-t="topo">Topo</button></div>
+      <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-m="rota" aria-pressed="${st.modo === 'rota'}">Rota</button><button type="button" data-m="ir" aria-pressed="${st.modo === 'ir'}">Trajeto</button><button type="button" data-m="tudo" aria-pressed="${st.modo === 'tudo'}">Tudo</button></div>
+      <div class="dir"><button type="button" class="solo" data-t="serv" aria-pressed="${st.servicos.visible}">Serviços</button><button type="button" class="solo" data-t="topo">Topo</button></div>
       ${st.modo === 'rota' ? seletorDia(ctx.dia).replace('class="seg"', 'class="seg dias"') : ''}</div>`);
   if (!st.wrap.querySelector('.mapa-info')) st.wrap.insertAdjacentHTML('beforeend', '<div class="mapa-info" hidden></div>');
   st.wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.sel = -1; render(root, ctx); });
   st.wrap.querySelectorAll('.dias [data-dia]').forEach(b => b.onclick = () => { ctx.dia = b.dataset.dia; render(root, ctx); vista('3d'); });
   st.wrap.querySelector('[data-t=serv]').onclick = ev => { st.servicos.visible = !st.servicos.visible; ev.currentTarget.setAttribute('aria-pressed', st.servicos.visible); st.sujo = true; };
-  st.wrap.querySelector('[data-t=aqui]').onclick = () => { st.marcando = !st.marcando; if (st.marcando) st.modo = 'rota'; render(root, ctx); };
   st.wrap.querySelector('[data-t=topo]').onclick = () => { st.topo = !st.topo; vista(st.topo ? 'topo' : '3d'); };
   if (!st.iniciado) { const w = st.canvas.clientWidth, h = st.canvas.clientHeight; if (w && h) { st.renderer.setSize(w, h, false); st.cam.aspect = w / h; st.cam.updateProjectionMatrix(); } vista('3d', true); st.iniciado = true; }
   ctx.redesenharMapa = () => atualizar(ctx);
-  if (st.marcando) { atualizar(ctx); const info = st.wrap.querySelector('.mapa-info'); info.hidden = false; info.innerHTML = '<div class="t">Toque no mapa onde você está agora.</div><div class="nav2"><button type="button" data-cancelar>Cancelar</button></div>'; info.querySelector('[data-cancelar]').onclick = () => { st.marcando = false; render(root, ctx); }; st.sujo = true; if (!st.raf) st.raf = requestAnimationFrame(loop); return; }
+  if (st.modo === 'ir') { atualizar(ctx); desenharIr(true); if (abrirEscolha) escolher(abrirEscolha); if (!st.raf) st.raf = requestAnimationFrame(loop); return; }
   if (ctx.foco) {
     const a = ctx.dados.porSlug[ctx.foco]; ctx.foco = null;
     st.chaveRota = ''; montarRota(ctx);

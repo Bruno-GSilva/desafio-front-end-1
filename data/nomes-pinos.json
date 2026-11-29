@@ -1,0 +1,354 @@
+{
+"1": {
+"nome": "Entrada de convidados",
+"cat": "acesso"
+},
+"2": {
+"nome": "Entrada e saída do público geral",
+"cat": "acesso"
+},
+"3": {
+"nome": "Entrada preferencial",
+"cat": "acesso"
+},
+"4": {
+"nome": "Estacionamento",
+"cat": "acesso"
+},
+"5": {
+"nome": "Transfer do metrô",
+"cat": "acesso"
+},
+"6": {
+"nome": "Arena de Combates Medievais",
+"cat": "area"
+},
+"7": {
+"nome": "Camarins Cosplay / CosHelp",
+"cat": "area"
+},
+"8": {
+"nome": "Camarote Omelete",
+"cat": "area"
+},
+"9": {
+"nome": "Dimensão RPG",
+"cat": "area"
+},
+"10": {
+"nome": "Épico Matrimônio",
+"cat": "area"
+},
+"11": {
+"nome": "Excalibur by Cruzeiro do Sul",
+"cat": "area"
+},
+"12": {
+"nome": "Palco Magic",
+"cat": "area"
+},
+"13": {
+"nome": "Palco Universe by Cruzeiro do Sul",
+"cat": "area"
+},
+"14": {
+"nome": "Arena Vingadores: Doutor Destino",
+"cat": "exp"
+},
+"15": {
+"nome": "Batman, a Exposição",
+"cat": "exp"
+},
+"16": {
+"nome": "The Lord of the Rings",
+"cat": "exp"
+},
+"17": {
+"nome": "One Piece Grand Showcase",
+"cat": "exp"
+},
+"18": {
+"nome": "3 Corações e Harry Potter",
+"cat": "marca"
+},
+"19": {
+"nome": "ADV Tattoo",
+"cat": "marca"
+},
+"20": {
+"nome": "Albany",
+"cat": "marca"
+},
+"21": {
+"nome": "BB | Visa",
+"cat": "marca"
+},
+"22": {
+"nome": "Capcom",
+"cat": "marca"
+},
+"23": {
+"nome": "CCG",
+"cat": "marca"
+},
+"24": {
+"nome": "Ciberland",
+"cat": "marca"
+},
+"25": {
+"nome": "Cup Noodles",
+"cat": "marca"
+},
+"26": {
+"nome": "Dan Da Dan",
+"cat": "marca"
+},
+"27": {
+"nome": "Epic Patties Gotham City",
+"cat": "marca"
+},
+"28": {
+"nome": "Fanta",
+"cat": "marca"
+},
+"29": {
+"nome": "Funko",
+"cat": "marca"
+},
+"30": {
+"nome": "Honda e Kuromi",
+"cat": "marca"
+},
+"31": {
+"nome": "Instituto Ayrton Senna",
+"cat": "marca"
+},
+"32": {
+"nome": "Iron Studios",
+"cat": "marca"
+},
+"33": {
+"nome": "JBL",
+"cat": "marca"
+},
+"34": {
+"nome": "Jeep",
+"cat": "marca"
+},
+"35": {
+"nome": "KFC",
+"cat": "marca"
+},
+"36": {
+"nome": "LEGO",
+"cat": "marca"
+},
+"37": {
+"nome": "Mentos",
+"cat": "marca"
+},
+"38": {
+"nome": "Nintendo",
+"cat": "marca"
+},
+"39": {
+"nome": "Pokémon GO",
+"cat": "marca"
+},
+"40": {
+"nome": "Prefeitura de São Paulo",
+"cat": "marca"
+},
+"41": {
+"nome": "Pringles",
+"cat": "marca"
+},
+"42": {
+"nome": "Rádio Disney | Rádio TMC",
+"cat": "marca"
+},
+"43": {
+"nome": "Red Bull",
+"cat": "marca"
+},
+"44": {
+"nome": "Redragon",
+"cat": "marca"
+},
+"45": {
+"nome": "Sato Company",
+"cat": "marca"
+},
+"46": {
+"nome": "Seara",
+"cat": "marca"
+},
+"47": {
+"nome": "Sebrae",
+"cat": "marca"
+},
+"48": {
+"nome": "SESI - Custo Brasil",
+"cat": "marca"
+},
+"49": {
+"nome": "SOS Mata Atlântica",
+"cat": "marca"
+},
+"50": {
+"nome": "SP Invisível",
+"cat": "marca"
+},
+"51": {
+"nome": "TuzzyCards",
+"cat": "marca"
+},
+"52": {
+"nome": "Zona de Descanso T-Zombi (Audible)",
+"cat": "marca"
+},
+"53": {
+"nome": "Amazon Prime",
+"cat": "estudio"
+},
+"54": {
+"nome": "Chiaroscuro Studios",
+"cat": "estudio"
+},
+"55": {
+"nome": "Crunchyroll",
+"cat": "estudio"
+},
+"56": {
+"nome": "Free Fire",
+"cat": "estudio"
+},
+"57": {
+"nome": "Harry Potter e a Pedra Filosofal | HBO Max",
+"cat": "estudio"
+},
+"58": {
+"nome": "Paramount+",
+"cat": "estudio"
+},
+"59": {
+"nome": "Pokémon - Qual é o seu favorito? Experience",
+"cat": "estudio"
+},
+"60": {
+"nome": "Warner Bros Pictures",
+"cat": "estudio"
+},
+"61": {
+"nome": "Aleph",
+"cat": "loja"
+},
+"62": {
+"nome": "Big Head",
+"cat": "loja"
+},
+"63": {
+"nome": "Blokees",
+"cat": "loja"
+},
+"64": {
+"nome": "Dark Lab",
+"cat": "loja"
+},
+"65": {
+"nome": "Epoch | Sylvanian Families",
+"cat": "loja"
+},
+"66": {
+"nome": "Fandom Box",
+"cat": "loja"
+},
+"67": {
+"nome": "Geekiosque",
+"cat": "loja"
+},
+"68": {
+"nome": "Grok Games",
+"cat": "loja"
+},
+"69": {
+"nome": "Hasbro",
+"cat": "loja"
+},
+"70": {
+"nome": "Heineken 0.0",
+"cat": "loja"
+},
+"71": {
+"nome": "Hello Kitty and Friends",
+"cat": "loja"
+},
+"72": {
+"nome": "Jambô Editora",
+"cat": "loja"
+},
+"73": {
+"nome": "JBC - Mangá é nossa língua!",
+"cat": "loja"
+},
+"74": {
+"nome": "Krispy Kreme",
+"cat": "loja"
+},
+"75": {
+"nome": "Loja Batman",
+"cat": "loja"
+},
+"76": {
+"nome": "Loja Harry Potter",
+"cat": "loja"
+},
+"77": {
+"nome": "Loja Senhor dos Anéis",
+"cat": "loja"
+},
+"78": {
+"nome": "Marvel Store",
+"cat": "loja"
+},
+"79": {
+"nome": "Mundo dos Colecionáveis",
+"cat": "loja"
+},
+"80": {
+"nome": "Panini",
+"cat": "loja"
+},
+"81": {
+"nome": "Piovesan Colecionáveis",
+"cat": "loja"
+},
+"82": {
+"nome": "Piticas",
+"cat": "loja"
+},
+"83": {
+"nome": "Rovani Pops",
+"cat": "loja"
+},
+"84": {
+"nome": "Shein",
+"cat": "loja"
+},
+"85": {
+"nome": "Shopee",
+"cat": "loja"
+},
+"86": {
+"nome": "The Blind Box",
+"cat": "loja"
+},
+"87": {
+"nome": "Topps",
+"cat": "loja"
+},
+"88": {
+"nome": "Zona Criativa",
+"cat": "loja"
+}
+}

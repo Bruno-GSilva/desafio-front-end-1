@@ -176,3 +176,15 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .tut-acoes [data-tut=pular]{border:0;background:none;color:var(--cinza);padding:0 4px;text-decoration:underline;text-underline-offset:3px}
 .tut-acoes .principal{background:var(--tinta);color:var(--placa)}
 @media (prefers-reduced-motion:reduce){.tutorial .foco{transition:none}}
+
+/* trajeto De → Para */
+.trajeto{display:grid;gap:6px;width:100%}
+.campo{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;text-align:left;min-height:46px;border:1.5px solid var(--linha);border-radius:10px;background:var(--fundo);padding:4px 10px;font-weight:700;font-size:15px;line-height:1.2}
+.campo span{font-size:12.5px;color:var(--cinza);font-weight:700}
+.campo[data-campo=de] span{color:var(--agua)}
+.escolher #busca-ponto{width:100%;min-height:46px;border:2px solid var(--tinta);border-radius:12px;padding:0 14px;font-size:16px;margin:4px 0 8px}
+.escolher .tocar{min-height:44px;width:100%;border:1.5px dashed var(--tinta);border-radius:10px;background:var(--suave);font-weight:700;margin-bottom:6px}
+.escolher .pontos{display:grid}
+.ponto{text-align:left;min-height:46px;border:0;border-bottom:1px solid var(--linha);background:none;padding:8px 2px;font-size:15.5px}
+.comochegar{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--tinta);color:var(--placa);font-weight:800}
+.detalhe .lado{display:flex;gap:14px;align-items:center;margin-top:6px}

@@ -18,7 +18,7 @@ export function abrirDetalhe(slug, ctx) {
       <div class="bloco"><h3>Brinde</h3>${a.brinde ? `<p class="gift">${esc(a.brinde)}</p><p class="fonte">No site: “${esc(a.brinde_fonte)}”</p>` : '<p>O site não informa brinde.</p>'}</div>
       <div class="acoes" role="group" aria-label="Status">
         ${[['feito', 'Feito'], ['quero', 'Quero'], ['pular', 'Pular']].map(([k, n]) => `<button type="button" data-st="${k}" aria-pressed="${st === k}">${n}</button>`).join('')}</div>
-      <div class="bloco"><h3>Onde</h3><p>${esc(local(a, ctx.dados.mapa))}</p>${a.x !== undefined ? '<button type="button" class="vermapa">Ver no mapa</button>' : ''}</div>
+      <div class="bloco"><h3>Onde</h3><p>${esc(local(a, ctx.dados.mapa))}</p>${a.x !== undefined ? '<div class="lado"><button type="button" class="comochegar">Como chegar</button><button type="button" class="vermapa">Ver no mapa</button></div>' : ''}</div>
       <div class="bloco"><h3>Quando</h3><p>${dias}${a.janela ? `, das ${a.janela.ini} às ${a.janela.fim}` : ''}</p></div>
       <div class="bloco"><h3>Agendamento</h3><p>${ag}${a.senha ? '. Distribuição de senhas em horários fixos.' : ''}</p></div>
       <div class="bloco"><h3>O que é</h3><p>${md(a.descricao)}</p></div>
@@ -36,6 +36,7 @@ export function abrirDetalhe(slug, ctx) {
     });
     const nota = s.querySelector('#nota'); let h; nota.oninput = () => { clearTimeout(h); h = setTimeout(() => ctx.store.setNota(slug, nota.value.trim()), 300); };
     const vm = s.querySelector('.vermapa'); if (vm) vm.onclick = () => { fecharDetalhe(); ctx.irMapa(slug); };
+    const cc = s.querySelector('.comochegar'); if (cc) cc.onclick = () => { fecharDetalhe(); ctx.irPara = slug; if (location.hash === '#mapa') ctx.rerender(); else location.hash = '#mapa'; };
   };
   s.hidden = false; desenhar();
   s.onclick = e => { if (e.target === s) fecharDetalhe(); };
