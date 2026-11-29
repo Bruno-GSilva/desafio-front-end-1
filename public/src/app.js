@@ -7,6 +7,7 @@ import * as mapa3d from './views/mapa3d.js';
 import { abrirDetalhe } from './views/detalhe.js';
 import { esc } from './util.js';
 import { iniciarTutorial, tutorialVisto } from './tutorial.js';
+import { listarPontos } from './pontos.js';
 
 const app = document.getElementById('app');
 const VIEWS = { hoje, caca, mapa: mapa3d, palcos };
@@ -24,6 +25,7 @@ async function iniciar() {
   try {
     const [ativacoes, palcosL, mapa] = await Promise.all([ler('data/ativacoes.json'), ler('data/palcos.json'), ler('data/mapa.json')]);
     dados = { ativacoes, palcos: palcosL, mapa, porSlug: Object.fromEntries(ativacoes.map(a => [a.slug, a])) };
+    dados.pontos = listarPontos(mapa, ativacoes);
   } catch (e) {
     app.innerHTML = `<p class="vazio">Não consegui abrir os dados. Conecte-se à internet uma vez para o app guardar tudo no celular.</p>`;
     return;

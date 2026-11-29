@@ -2,6 +2,7 @@ import { esc, NOME_ICONE, tituloCurto, local } from '../util.js';
 import { abrirDetalhe } from './detalhe.js';
 import { roteiroDoDia, seletorDia, origemAtual } from './hoje.js';
 import { listarPontos, maisProximo, buscarPontos } from '../pontos.js';
+import { instrucoes, pertoDe, brindePerto } from '../guia.js';
 
 // Pavilhão em 3D: a ilustração oficial é a textura do chão, então tudo fica alinhado por construção.
 // Modo "Rota": a rota do dia desenhada pelos corredores, com as paradas numeradas na mesma ordem da aba Hoje.
@@ -58,7 +59,7 @@ function criar(ctx) {
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xb9d8e6);
   const cam = new THREE.PerspectiveCamera(50, 1, .1, 300);
   const ctl = new THREE.OrbitControls(cam, canvas);
-  Object.assign(ctl, { enableDamping: true, maxPolarAngle: 1.25, minDistance: 3, maxDistance: 60, screenSpacePanning: false });
+  Object.assign(ctl, { enableDamping: true, maxPolarAngle: 1.25, minDistance: 3, maxDistance: 90, screenSpacePanning: false });
   scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 1.0));
 
   const tex = new THREE.TextureLoader().load('data/mapa.jpg', () => (st.sujo = true));
@@ -207,7 +208,7 @@ function projetar(pos, dy = 1) {
   return { x: r.left + (v.x + 1) / 2 * r.width, y: r.top + (1 - v.y) / 2 * r.height };
 }
 window.__mapaProjetarPonto = id => { const q = st?.pontos.find(q => q.id === id); return q ? projetar(mundo(q), .4) : null; };
-window.__mapaPontoVisivel = () => { const r = st.canvas.getBoundingClientRect(); const c = st.pontos.filter(q => q.tipo === 'estande').map(q => ({ q, s: projetar(mundo(q), .4) })).filter(o => o.s.x > r.left + 60 && o.s.x < r.right - 60 && o.s.y > r.top + 140 && o.s.y < r.bottom - 160); return c.length ? { id: c[0].q.id, nome: c[0].q.nome, x: c[0].s.x, y: c[0].s.y } : null; };
+window.__mapaPontoVisivel = () => { const r = st.canvas.getBoundingClientRect(), base = st.wrap.querySelector('.mapa-info:not([hidden])')?.getBoundingClientRect().top ?? r.bottom; const cx = (r.left + r.right) / 2, cy = (r.top + 120 + base) / 2; const c = st.pontos.filter(q => q.tipo === 'estande').map(q => ({ q, s: projetar(mundo(q), .4) })).filter(o => o.s.x > r.left + 20 && o.s.x < r.right - 20 && o.s.y > r.top + 120 && o.s.y < base - 20).sort((a, b) => Math.hypot(a.s.x - cx, a.s.y - cy) - Math.hypot(b.s.x - cx, b.s.y - cy)); return c.length ? { id: c[0].q.id, nome: c[0].q.nome, x: c[0].s.x, y: c[0].s.y } : null; };
 window.__mapaProjetar = estande => { const m = st?.marcadores.find(m => m.e.k === String(estande)); return m ? projetar(m.g.position, 1) : null; };
 
 function abrirEstande(e, ctx) {
@@ -266,9 +267,33 @@ function painelIr() {
   const { de, para, tocando } = st.ir;
   info.innerHTML = tocando ? `<div class="t">Toque no mapa ${tocando === 'de' ? 'onde você está' : 'para onde vai'}. O app escolhe o ponto mais perto.</div><div class="nav2"><button type="button" data-cancelar>Cancelar</button></div>`
     : `<div class="trajeto"><button type="button" class="campo" data-campo="de"><span>De</span>${esc(de ? de.nome : 'Escolher')}</button>
-       <button type="button" class="campo" data-campo="para"><span>Para</span>${esc(para ? para.nome : 'Escolher')}</button></div>`;
+       <button type="button" class="campo" data-campo="para"><span>Para</span>${esc(para ? para.nome : 'Escolher')}</button>
+       <div class="perto mini" role="group" aria-label="Achar perto"><button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button>${de && para ? '<button type="button" class="forte" data-passos>Passo a passo</button>' : ''}</div></div>`;
   info.querySelector('[data-cancelar]')?.addEventListener('click', () => { st.ir.tocando = null; painelIr(); });
   info.querySelectorAll('[data-campo]').forEach(b => b.onclick = () => escolher(b.dataset.campo));
+  info.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => acharPerto(b.dataset.perto));
+  info.querySelector('[data-passos]')?.addEventListener('click', passoAPasso);
+}
+
+function acharPerto(tipo) {
+  const de = st.ir.de; if (!de) return escolher('de');
+  if (tipo === 'brinde') {
+    const r = brindePerto(de, st.ctx.dados.ativacoes, st.ctx.store.get(), st.ctx.dia, st.pontos);
+    if (!r) { st.ctx.toast('Nenhuma ativação com brinde pendente neste dia.'); return; }
+    st.ctx.toast(`Brinde: ${r.ativacao.brinde}`); st.ir.para = r.ponto;
+  } else st.ir.para = pertoDe(de, tipo, st.pontos);
+  desenharIr(true); painelIr();
+}
+
+function passoAPasso() {
+  const { de, para } = st.ir, s = document.getElementById('sheet');
+  const passos = instrucoes(de, para, st.ctx.dados.mapa, st.pontos);
+  s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true" aria-labelledby="pp-t"><button type="button" class="fechar" aria-label="Fechar">×</button>
+    <h2 id="pp-t">Passo a passo</h2><ol class="passos">${passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
+    <p class="aviso">As placas de rua do pavilhão (Rua 1 a 4, Epic Street e Ruas A a O) seguem o mapa oficial.</p></article>`;
+  s.hidden = false;
+  s.querySelector('.fechar').onclick = () => { s.hidden = true; };
+  s.onclick = ev => { if (ev.target === s) s.hidden = true; };
 }
 
 function desenharIr(voar) {
@@ -280,9 +305,12 @@ function desenharIr(voar) {
     st.irGrupo.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); st.irGrupo.add(fita(pts, .3, PLACA, TOPO + .03));
     const c = etiqueta('Chegada', { fundo: '#ffd400', cor: '#1d1f24', escala: 1.1 }); const p = mundo(para); c.position.set(p.x, TOPO + 1.2, p.z); st.irGrupo.add(c);
     window.__mapaIr = pts.length;
-    if (voar) { const a = mundo(de), b = mundo(para), meio = a.clone().add(b).multiplyScalar(.5), d = Math.max(6, a.distanceTo(b) * (st.cam.aspect < 1 ? 1.25 / st.cam.aspect * .6 : 1.1));
-      st.anim = { p0: st.cam.position.clone(), t0: st.ctl.target.clone(), P: new THREE.Vector3(meio.x, d * .9, meio.z + d * .75), T: meio, s: performance.now() }; }
-  }
+    if (voar) {
+      const a = mundo(de), b = mundo(para), meio = a.clone().add(b).multiplyScalar(.5), t = Math.tan(25 * Math.PI / 180);
+      const h = Math.max(7, Math.abs(a.x - b.x) / (2 * t * st.cam.aspect) * 1.25, Math.abs(a.z - b.z) / (2 * t) * 1.6);
+      const alvo = meio.clone(); alvo.z += h * .12; // o painel de baixo cobre parte da tela
+      st.anim = { p0: st.cam.position.clone(), t0: st.ctl.target.clone(), P: new THREE.Vector3(alvo.x, h, alvo.z + h * .3), T: alvo, s: performance.now() };
+    }  }
   st.sujo = true;
 }
 
@@ -349,6 +377,8 @@ export function render(root, ctx) {
   if (!st.ir.de) { const o = origemAtual(ctx); st.ir.de = o ? maisProximo(st.pontos, o) : st.pontos.find(q => q.id === 'pino-2'); }
   let abrirEscolha = null;
   if (ctx.marcarAqui) { st.modo = 'ir'; ctx.marcarAqui = false; abrirEscolha = 'de'; }
+  if (ctx.irParaPonto) { st.modo = 'ir'; st.ir.para = st.pontos.find(q => q.id === ctx.irParaPonto) || st.ir.para; ctx.irParaPonto = null; }
+  if (ctx.pertoTipo) { st.modo = 'ir'; const t = ctx.pertoTipo; ctx.pertoTipo = null; setTimeout(() => acharPerto(t), 0); }
   if (ctx.irPara) { const a = ctx.dados.porSlug[ctx.irPara]; ctx.irPara = null; if (a?.x !== undefined) { st.modo = 'ir'; st.ir.para = maisProximo(st.pontos, a); } }
   root.innerHTML = '<section data-view="mapa"></section>';
   root.firstChild.appendChild(st.wrap);

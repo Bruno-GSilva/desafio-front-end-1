@@ -91,7 +91,20 @@ def tutorial(p):
     ok(not erros, f'tutorial sem erros {erros[:2]}')
     b.close()
 
+def agora(p):
+    import datetime
+    b = p.chromium.launch(proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
+    c = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo'); c.add_init_script("localStorage.setItem('cacador-tutorial','1')")
+    pg = c.new_page()
+    pg.clock.install(time=datetime.datetime(2026, 12, 5, 16, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=-3))))
+    pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')
+    ok(pg.locator('.agora-bloco', has_text='Guilda Quadrinhos').count() == 1, 'Acontecendo agora mostra a missão da Guilda em andamento')
+    ok(pg.locator('.agora-bloco [data-lembrar]').count() >= 1, 'Acontecendo agora oferece Lembrar')
+    if SHOTS: pg.screenshot(path=f'{SHOTS}/agora.png')
+    b.close()
+
 with sync_playwright() as p:
+    agora(p)
     tutorial(p)
     fluxo_basico(p)
     offline(p)

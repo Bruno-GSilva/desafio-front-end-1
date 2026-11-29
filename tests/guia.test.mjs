@@ -1,0 +1,46 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { listarPontos } from '../public/src/pontos.js';
+import { instrucoes, pertoDe, acontecendoAgora, ics } from '../public/src/guia.js';
+
+const ler = p => JSON.parse(readFileSync(new URL('../public/data/' + p, import.meta.url), 'utf8'));
+const mapa = ler('mapa.json'), ativacoes = ler('ativacoes.json'), palcos = ler('palcos.json');
+const pontos = listarPontos(mapa, ativacoes);
+const P = id => pontos.find(p => p.id === id);
+
+test('instruções citam corredores e terminam no destino', () => {
+  const passos = instrucoes(P('pino-35'), P('palco_thunder'), mapa, pontos);
+  assert.ok(passos.length >= 2);
+  assert.match(passos.join(' '), /Rua|Epic Street/);
+  assert.match(passos.at(-1), /Palco Thunder/);
+});
+test('instruções para o mesmo ponto', () => {
+  assert.match(instrucoes(P('pino-35'), P('pino-35'), mapa, pontos)[0], /já está/i);
+});
+test('perto de mim acha o serviço mais próximo', () => {
+  const b = pertoDe(P('pino-35'), 'banheiro', pontos);
+  assert.match(b.nome, /^Banheiro/);
+  const outros = pontos.filter(p => p.id.startsWith('banheiro'));
+  const d = q => Math.hypot(q.x - P('pino-35').x, (q.y - P('pino-35').y) * .32);
+  assert.ok(outros.every(o => d(o) >= d(b)));
+});
+test('acontecendo agora: janela da Guilda em andamento e painel com estrela em breve', () => {
+  const agora = new Date('2026-12-05T16:30:00-03:00');
+  const estado = { status: {}, estrelas: { [palcos.find(p => p.dia === '05' && p.ini >= '16:40' && p.ini <= '17:00')?.id || 'x']: { modo: 'garantir', filaMin: 60 } } };
+  const l = acontecendoAgora({ agora, ativacoes, palcos, estado });
+  assert.ok(l.some(i => i.tipo === 'ativacao' && /Guilda Quadrinhos/.test(i.ref.titulo) && i.estado === 'agora'));
+  for (const i of l) assert.ok(i.minutos <= 30);
+});
+test('acontecendo agora ignora outro dia e o que já foi feito', () => {
+  const agora = new Date('2026-12-05T16:30:00-03:00');
+  const g = ativacoes.find(a => /05\/12 \| 16:00/.test(a.titulo));
+  const l = acontecendoAgora({ agora, ativacoes, palcos, estado: { status: { [g.slug]: 'feito' }, estrelas: {} } });
+  assert.ok(!l.some(i => i.ref.slug === g.slug));
+  assert.equal(acontecendoAgora({ agora: new Date('2026-11-29T16:30:00-03:00'), ativacoes, palcos, estado: { status: {}, estrelas: {} } }).length, 0);
+});
+test('ics tem alarme 10 min antes no fuso de SP', () => {
+  const t = ics({ titulo: 'Teste', dia: '05', ini: '16:00', fim: '17:00', local: 'Estande 1' });
+  assert.match(t, /BEGIN:VCALENDAR/); assert.match(t, /DTSTART;TZID=America\/Sao_Paulo:20261205T160000/);
+  assert.match(t, /TRIGGER:-PT10M/);
+});

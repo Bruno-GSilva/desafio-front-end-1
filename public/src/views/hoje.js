@@ -1,9 +1,17 @@
 import { planejarDia } from '../roteiro.js';
 import { DIAS_BRUNO, NOME_DIA, emSP, minutos } from '../tempo.js';
 import { esc, local, tituloCurto } from '../util.js';
+import { acontecendoAgora, ics } from '../guia.js';
 
 export const seletorDia = (dia, attr = 'data-dia') => `<div class="seg" role="group" aria-label="Dia">${DIAS_BRUNO.map(d =>
   `<button type="button" ${attr}="${d}" aria-pressed="${d === dia}">${NOME_DIA[d]}</button>`).join('')}</div>`;
+
+export function baixarLembrete(ev) {
+  const url = URL.createObjectURL(new Blob([ics(ev)], { type: 'text/calendar' }));
+  const a = document.createElement('a'); a.href = url; a.download = 'ccxp26-lembrete.ics'; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+const nomePalco = p => p.palco === 'thunder' ? 'Palco Thunder' : 'Palco Omelete';
 
 export const ICONE_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
@@ -34,6 +42,7 @@ export function render(root, ctx) {
   const antesDoEvento = agoraSP.data < '2026-12-03';
   const agendar = dados.ativacoes.filter(a => a.agendamento !== 'nao' && a.dias.some(d => DIAS_BRUNO.includes(d)) && estado.status[a.slug] !== 'feito');
   const prox = itens.find(i => i.tipo === 'ativacao');
+  const agoraL = acontecendoAgora({ agora: new Date(), ativacoes: dados.ativacoes, palcos: dados.palcos, estado });
   let n = 0;
 
   const parada = i => {
@@ -60,7 +69,13 @@ export function render(root, ctx) {
   };
 
   root.innerHTML = `<section data-view="hoje">
+    ${agoraL.length ? `<div class="agora-bloco"><h3>Acontecendo agora</h3>${agoraL.map((i, k) => {
+      const nome = i.tipo === 'painel' ? `${i.ref.titulo} (${nomePalco(i.ref)})` : `${i.ref.marca}: ${tituloCurto(i.ref)}`;
+      return `<div class="ag"><div class="quando">${i.estado === 'agora' ? `Agora, termina em ${i.minutos} min` : `Começa em ${i.minutos} min`}</div>
+        <div class="t">${esc(nome)}</div><div class="bts"><button type="button" data-ag-ir="${k}">Como chegar</button><button type="button" data-lembrar="${k}">Lembrar</button></div></div>`; }).join('')}</div>` : ''}
     ${seletorDia(ctx.dia)}
+    <div class="perto" role="group" aria-label="Achar perto de você"><span>Achar perto:</span>
+      <button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>
     ${antesDoEvento && agendar.length ? `<div class="antes"><h3>Agende antes de ir</h3><p>Estas pedem horário marcado no app oficial da CCXP.</p>
       <ul>${agendar.map(a => `<li><a href="#" data-slug="${esc(a.slug)}">${esc(a.marca)}: ${esc(tituloCurto(a))}</a>${a.agendamento === 'misto' ? ' (ou fila no local)' : ''}</li>`).join('')}</ul></div>` : ''}
     ${prox ? `<div class="proxima"><div class="rot">${agoraSP.dia === ctx.dia ? 'Próxima parada' : `Primeira parada, ${NOME_DIA[ctx.dia]}`}</div>
@@ -85,6 +100,12 @@ export function render(root, ctx) {
     ctx.toast(a.brinde ? `Feito. Brinde: ${a.brinde}` : 'Feito.');
     const y = scrollY; render(root, ctx); scrollTo(0, y);
   });
+  root.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => { ctx.pertoTipo = b.dataset.perto; location.hash = '#mapa'; });
+  root.querySelectorAll('[data-ag-ir]').forEach(b => b.onclick = () => { const i = agoraL[+b.dataset.agIr];
+    if (i.tipo === 'ativacao') ctx.irPara = i.ref.slug; else ctx.irParaPonto = 'palco_' + i.ref.palco; location.hash = '#mapa'; });
+  root.querySelectorAll('[data-lembrar]').forEach(b => b.onclick = () => { const i = agoraL[+b.dataset.lembrar];
+    baixarLembrete(i.tipo === 'painel' ? { titulo: i.ref.titulo, dia: i.ref.dia, ini: i.ref.ini, fim: i.ref.fim, local: nomePalco(i.ref) }
+      : { titulo: `${i.ref.marca}: ${tituloCurto(i.ref)}`, dia: i.ref.dias[0], ini: i.ref.janela.ini, fim: i.ref.janela.fim, local: local(i.ref, dados.mapa) }); });
   const aq = root.querySelector('[data-aqui]'); if (aq) aq.onclick = e => { e.preventDefault(); ctx.marcarAqui = true; location.hash = '#mapa'; };
   const vr = root.querySelector('[data-rota]'); if (vr) vr.onclick = () => ctx.irMapa(prox.ref.slug);
   ligarBackup(root, ctx);

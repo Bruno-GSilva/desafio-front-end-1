@@ -188,3 +188,22 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .ponto{text-align:left;min-height:46px;border:0;border-bottom:1px solid var(--linha);background:none;padding:8px 2px;font-size:15.5px}
 .comochegar{min-height:44px;padding:0 16px;border-radius:10px;border:0;background:var(--tinta);color:var(--placa);font-weight:800}
 .detalhe .lado{display:flex;gap:14px;align-items:center;margin-top:6px}
+
+/* acontecendo agora e atalhos de "perto" */
+.agora-bloco{border:2px solid var(--tinta);border-radius:14px;padding:10px 12px;margin:0 0 12px}
+.agora-bloco h3{margin:0 0 4px;font-size:15px}
+.agora-bloco .ag{padding:8px 0;border-top:1px solid var(--linha)}
+.agora-bloco .ag:first-of-type{border-top:0}
+.agora-bloco .quando{font-size:13.5px;font-weight:800;color:var(--feito)}
+.agora-bloco .t{font-weight:700;line-height:1.25}
+.agora-bloco .bts{display:flex;gap:8px;margin-top:6px}
+.agora-bloco .bts button{min-height:40px;padding:0 12px;border-radius:9px;border:1.5px solid var(--tinta);background:var(--fundo);font-weight:700;font-size:14px}
+.perto{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 14px}
+.perto span{font-size:14px;color:var(--cinza);font-weight:700;margin-right:2px}
+.perto button{min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--linha);background:var(--fundo);font-weight:700;font-size:14px}
+.perto.mini{margin:2px 0 0}
+.perto.mini button{min-height:36px;padding:0 10px;font-size:13.5px}
+.perto .forte{background:var(--tinta);color:var(--placa);border-color:var(--tinta)}
+.passos{margin:4px 0 0;padding-left:22px;font-size:17px}
+.passos li{margin:8px 0;line-height:1.35}
+.passos li::marker{font-weight:800}
