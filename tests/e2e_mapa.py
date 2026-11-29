@@ -1,6 +1,6 @@
 def rodar(p, URL, ok):
     import os
-    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'])
+    import os; b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
     pg = b.new_page(viewport={'width': 390, 'height': 844}); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.goto(URL + '#mapa'); pg.wait_for_selector('[data-view=mapa] canvas'); pg.wait_for_timeout(2500)
