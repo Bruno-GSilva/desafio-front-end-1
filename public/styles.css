@@ -219,3 +219,7 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .logo img{display:block;width:auto;height:auto;max-width:70%;max-height:60px;object-fit:contain}
 .logo.mini{flex:none;width:64px;height:44px;margin:0;padding:5px;border-radius:9px}
 .logo.mini img{max-width:100%;max-height:32px}
+.ondeestou{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--linha);border-radius:12px;padding:6px 6px 6px 12px;margin:4px 0 8px}
+.ondeestou span{font-weight:700;font-size:15px;line-height:1.25}
+.ondeestou button{flex:none;min-height:40px;padding:0 14px;border-radius:9px;border:0;background:var(--agua);color:#fff;font-weight:800}
+.mapa-ctl .onde{background:var(--agua);color:#fff;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

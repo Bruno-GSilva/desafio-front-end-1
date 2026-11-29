@@ -338,6 +338,7 @@ function definir(campo, ponto) {
   st.ir[campo] = ponto; st.ir.tocando = null;
   if (campo === 'de') st.ctx.store.setPosicao({ x: ponto.x, y: ponto.y, t: Date.now(), nome: `de ${ponto.nome}` });
   document.getElementById('sheet').hidden = true;
+  if (st.modo !== 'ir') { st.ctx.toast('Posição marcada. A rota sai daí.'); render(st.root, st.ctx); return; }
   desenharIr(true); painelIr();
 }
 
@@ -482,7 +483,7 @@ export function render(root, ctx) {
   st.ctx = ctx; st.root = root;
   if (!st.ir.de) { const o = origemAtual(ctx); st.ir.de = o ? maisProximo(st.pontos, o) : st.pontos.find(q => q.id === 'pino-2'); }
   let abrirEscolha = null;
-  if (ctx.marcarAqui) { st.modo = 'ir'; ctx.marcarAqui = false; abrirEscolha = 'de'; }
+  if (ctx.marcarAqui) { ctx.marcarAqui = false; abrirEscolha = 'de'; }
   if (ctx.irParaPonto) { st.modo = 'ir'; st.ir.para = st.pontos.find(q => q.id === ctx.irParaPonto) || st.ir.para; ctx.irParaPonto = null; }
   if (ctx.pertoTipo) { st.modo = 'ir'; const t = ctx.pertoTipo; ctx.pertoTipo = null; setTimeout(() => acharPerto(t), 0); }
   if (ctx.irPara) { const a = ctx.dados.porSlug[ctx.irPara]; ctx.irPara = null; if (a?.x !== undefined) { st.modo = 'ir'; st.ir.para = maisProximo(st.pontos, a); } }
@@ -491,12 +492,14 @@ export function render(root, ctx) {
   st.wrap.querySelector('.mapa-ctl')?.remove();
   st.wrap.insertAdjacentHTML('beforeend', `<div class="mapa-ctl">
       <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-m="rota" aria-pressed="${st.modo === 'rota'}">Rota</button><button type="button" data-m="ir" aria-pressed="${st.modo === 'ir'}">Trajeto</button><button type="button" data-m="tudo" aria-pressed="${st.modo === 'tudo'}">Tudo</button></div>
+      <button type="button" class="solo onde" data-t="onde" aria-label="Marcar onde estou">${esc(origemAtual(ctx) ? 'Estou: ' + (origemAtual(ctx).nome || '').replace(/^(de perto de|de|do) /, '').replace(/^Estande /, '') : 'Onde estou?')}</button>
       <div class="dir"><button type="button" class="solo" data-t="serv" aria-pressed="${st.servicos.visible}">Serviços</button><button type="button" class="solo" data-t="topo">Topo</button></div>
       ${st.modo === 'rota' ? seletorDia(ctx.dia).replace('class="seg"', 'class="seg dias"') : ''}</div>`);
   if (!st.wrap.querySelector('.mapa-info')) st.wrap.insertAdjacentHTML('beforeend', '<div class="mapa-info" hidden></div>');
   st.wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.sel = -1; render(root, ctx); });
   st.wrap.querySelectorAll('.dias [data-dia]').forEach(b => b.onclick = () => { ctx.dia = b.dataset.dia; render(root, ctx); vista('3d'); });
   st.wrap.querySelector('[data-t=serv]').onclick = ev => { st.servicos.visible = !st.servicos.visible; ev.currentTarget.setAttribute('aria-pressed', st.servicos.visible); st.sujo = true; };
+  st.wrap.querySelector('[data-t=onde]').onclick = () => escolher('de');
   st.wrap.querySelector('[data-t=topo]').onclick = () => { st.topo = !st.topo; vista(st.topo ? 'topo' : '3d'); };
   if (!st.iniciado) { const w = st.canvas.clientWidth, h = st.canvas.clientHeight; if (w && h) { st.renderer.setSize(w, h, false); st.cam.aspect = w / h; st.cam.updateProjectionMatrix(); } vista('3d', true); st.iniciado = true; }
   ctx.redesenharMapa = () => atualizar(ctx);
@@ -510,5 +513,6 @@ export function render(root, ctx) {
     else atualizar(ctx);
   } else atualizar(ctx);
   st.sujo = true;
+  if (abrirEscolha) escolher(abrirEscolha);
   if (!st.raf) st.raf = requestAnimationFrame(loop);
 }

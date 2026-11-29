@@ -26,6 +26,7 @@ def fluxo_basico(p):
     ok(pg.locator('.parada .t').first.inner_text() != primeiro, 'check rápido no roteiro marca feito e avança')
     ok('1 de' in pg.locator('#placar').inner_text(), 'placar conta o feito')
     ok(pg.evaluate("document.fonts.check('16px Overpass')"), 'fonte Overpass carregada')
+    ok(pg.locator('.ondeestou [data-aqui]').count() == 1, 'Hoje tem o atalho Onde estou visível')
     if SHOTS: pg.screenshot(path=f'{SHOTS}/hoje.png', full_page=True)
     pg.click('nav a[href="#caca"]'); pg.wait_for_selector('[data-view=caca]')
     pg.fill('#busca', 'KFC'); pg.wait_for_timeout(200)

@@ -86,7 +86,8 @@ export function render(root, ctx) {
         ${prox.ref.x !== undefined ? '<button type="button" data-rota>Ver rota</button>' : ''}</div></div>`
       : `<p class="vazio">Nada pendente para ${NOME_DIA[ctx.dia]}. Veja outras ativações na aba Caça.</p>`}
     <h2>Rota de ${NOME_DIA[ctx.dia]}</h2>
-    <p class="sub">Saindo ${origemAtual(ctx) ? esc(origemAtual(ctx).nome || 'do ponto marcado no mapa') : 'da entrada'}, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma e a rota recomeça de lá. <a href="#mapa" data-aqui>Marcar onde estou</a></p>
+    <div class="ondeestou"><span>Você está ${origemAtual(ctx) ? esc((origemAtual(ctx).nome || '').replace(/^(de|do|de perto de) /, '')) || 'no ponto marcado' : 'na entrada'}</span><button type="button" data-aqui>Mudar</button></div>
+    <p class="sub">A rota sai daí, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma e a rota recomeça de lá.</p>
     <ol class="rota">${itens.map(parada).join('')}</ol>
     ${rodapeBackup(store)}
   </section>`;
