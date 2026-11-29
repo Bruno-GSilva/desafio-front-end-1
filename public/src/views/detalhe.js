@@ -40,7 +40,7 @@ export function abrirDetalhe(slug, ctx) {
   s.hidden = false; desenhar();
   s.onclick = e => { if (e.target === s) fecharDetalhe(); };
   s.querySelector('.fechar').focus();
-  ctx.redesenhar = () => { if (location.hash === '#caca' || location.hash === '#hoje' || location.hash === '') { const y = scrollY; ctx.rerender(); scrollTo(0, y); } };
+  ctx.redesenhar = () => { if (location.hash === '#mapa') return ctx.redesenharMapa?.(); if (location.hash === '#caca' || location.hash === '#hoje' || location.hash === '') { const y = scrollY; ctx.rerender(); scrollTo(0, y); } };
 }
 
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !sheet().hidden) fecharDetalhe(); });

@@ -2,7 +2,7 @@
 import sys, subprocess, time, os
 from playwright.sync_api import sync_playwright
 
-URL = sys.argv[1] if len(sys.argv) > 1 else None
+URL = next((a for a in sys.argv[1:] if a.startswith('http')), None)
 srv = None
 if not URL:
     srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '-d', 'public'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -49,6 +49,6 @@ def fluxo_basico(p):
 
 with sync_playwright() as p:
     fluxo_basico(p)
-    if 'mapa' in sys.argv or os.environ.get('E2E_MAPA'): __import__('e2e_mapa').rodar(p, URL, ok)
+    if 'mapa' in sys.argv or os.environ.get('E2E_MAPA'): __import__('sys').path.insert(0, __import__('os').path.dirname(__file__)) or __import__('e2e_mapa').rodar(p, URL, ok)
 if srv: srv.terminate()
 print('FALHAS:', len(falhas)); sys.exit(1 if falhas else 0)
