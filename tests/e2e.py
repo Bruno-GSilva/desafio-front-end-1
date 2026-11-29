@@ -1,0 +1,54 @@
+"""Teste de ponta a ponta. Uso: python3 tests/e2e.py [url]  (padrão: serve public/ em :8765)"""
+import sys, subprocess, time, os
+from playwright.sync_api import sync_playwright
+
+URL = sys.argv[1] if len(sys.argv) > 1 else None
+srv = None
+if not URL:
+    srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8765', '-d', 'public'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    time.sleep(1); URL = 'http://localhost:8765/'
+SHOTS = os.environ.get('SHOTS')
+falhas = []
+def ok(c, msg):
+    if not c: falhas.append(msg); print('FALHOU:', msg)
+    else: print('ok:', msg)
+
+def fluxo_basico(p):
+    b = p.chromium.launch(); ctx = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo')
+    pg = ctx.new_page(); erros = []
+    pg.on('pageerror', lambda e: erros.append(str(e)))
+    pg.on('console', lambda m: m.type == 'error' and erros.append(m.text))
+    pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')
+    ok(pg.locator('[data-dia="03"][aria-pressed=true]').count() == 1, 'Hoje abre na quinta')
+    if SHOTS: pg.screenshot(path=f'{SHOTS}/hoje.png', full_page=True)
+    pg.click('nav a[href="#caca"]'); pg.wait_for_selector('[data-view=caca]')
+    pg.fill('#busca', 'KFC'); pg.wait_for_timeout(200)
+    ok(pg.locator('.cartao').count() == 1, 'busca KFC acha 1 cartão')
+    if SHOTS: pg.fill('#busca', ''); pg.wait_for_timeout(100); pg.screenshot(path=f'{SHOTS}/caca.png'); pg.fill('#busca', 'KFC'); pg.wait_for_timeout(100)
+    pg.locator('.cartao').first.click(); pg.wait_for_selector('.detalhe')
+    if SHOTS: pg.screenshot(path=f'{SHOTS}/detalhe.png')
+    pg.click('button[data-st=feito]')
+    ok(pg.locator('button[data-st=feito][aria-pressed=true]').count() == 1, 'marca Feito')
+    pg.reload(); pg.wait_for_selector('[data-view]')
+    pg.goto(URL + '#caca'); pg.wait_for_selector('[data-view=caca]'); pg.fill('#busca', 'KFC'); pg.wait_for_timeout(200)
+    ok(pg.locator('.cartao.feito').count() == 1, 'Feito continua após recarregar')
+    pg.click('nav a[href="#palcos"]'); pg.wait_for_selector('[data-view=palcos]')
+    pg.click('[data-dia="04"]'); pg.click('[data-palco=thunder]')
+    linha = pg.locator('.sessao', has_text='Todd McFarlane'); linha.locator('button.estrela').click()
+    linha.locator('button[data-modo=garantir]').click()
+    if SHOTS: pg.screenshot(path=f'{SHOTS}/palcos.png')
+    pg.click('nav a[href="#hoje"]'); pg.click('[data-dia="04"]')
+    ok(pg.locator('.item.painel', has_text='Todd McFarlane').count() == 1, 'Hoje mostra o bloco do painel garantido')
+    larg = pg.evaluate('document.documentElement.scrollWidth')
+    pg.set_viewport_size({'width': 360, 'height': 780}); pg.wait_for_timeout(200)
+    for aba in ['#hoje', '#caca', '#palcos']:
+        pg.goto(URL + aba); pg.wait_for_timeout(300)
+        ok(pg.evaluate('document.documentElement.scrollWidth') <= 360, f'sem rolagem lateral em 360px ({aba})')
+    ok(not erros, f'sem erros no console {erros[:3]}')
+    b.close()
+
+with sync_playwright() as p:
+    fluxo_basico(p)
+    if 'mapa' in sys.argv or os.environ.get('E2E_MAPA'): __import__('e2e_mapa').rodar(p, URL, ok)
+if srv: srv.terminate()
+print('FALHAS:', len(falhas)); sys.exit(1 if falhas else 0)

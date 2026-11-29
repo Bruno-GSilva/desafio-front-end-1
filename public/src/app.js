@@ -1,0 +1,65 @@
+import { criarStore } from './store.js';
+import { diaPadrao } from './tempo.js';
+import * as hoje from './views/hoje.js';
+import * as caca from './views/caca.js';
+import * as palcos from './views/palcos.js';
+import * as mapa3d from './views/mapa3d.js';
+import { abrirDetalhe } from './views/detalhe.js';
+import { esc } from './util.js';
+
+const app = document.getElementById('app');
+const VIEWS = { hoje, caca, mapa: mapa3d, palcos };
+const store = criarStore();
+
+const ler = async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };
+
+function toast(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.hidden = false;
+  clearTimeout(toast.h); toast.h = setTimeout(() => { t.hidden = true; }, 3500);
+}
+
+async function iniciar() {
+  let dados;
+  try {
+    const [ativacoes, palcosL, mapa] = await Promise.all([ler('data/ativacoes.json'), ler('data/palcos.json'), ler('data/mapa.json')]);
+    dados = { ativacoes, palcos: palcosL, mapa, porSlug: Object.fromEntries(ativacoes.map(a => [a.slug, a])) };
+  } catch (e) {
+    app.innerHTML = `<p class="vazio">Não consegui abrir os dados. Conecte-se à internet uma vez para o app guardar tudo no celular.</p>`;
+    return;
+  }
+  const ctx = {
+    dados, store, toast, dia: diaPadrao(new Date()), filtros: {}, foco: null,
+    abrirDetalhe: slug => abrirDetalhe(slug, ctx),
+    rerender: () => render(),
+    irMapa: alvo => { ctx.foco = alvo; location.hash = '#mapa'; if (atual === 'mapa') render(); },
+  };
+  let atual = null;
+  function render() {
+    const nome = (location.hash.slice(1) || 'hoje');
+    const v = VIEWS[nome] ? nome : 'hoje';
+    if (atual === 'mapa' && v !== 'mapa') mapa3d.pausar();
+    atual = v;
+    document.querySelectorAll('.abas a').forEach(a => { if (a.getAttribute('href') === '#' + v) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    VIEWS[v].render(app, ctx);
+    placar();
+  }
+  function placar() {
+    const st = store.get().status;
+    const feitas = Object.entries(st).filter(([, s]) => s === 'feito');
+    const brindes = feitas.filter(([k]) => dados.porSlug[k]?.brinde).length;
+    document.getElementById('placar').textContent = `${feitas.length} feitas · ${brindes} com brinde`;
+  }
+  ctx.placar = placar;
+  window.addEventListener('hashchange', render);
+  render();
+
+  if (!store.persistente) toast('O progresso não está sendo salvo neste navegador. Use “copiar backup”.');
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+    navigator.serviceWorker.addEventListener('message', e => {
+      if (e.data?.tipo === 'dados-atualizados') { toast('Dados atualizados. Recarregando…'); setTimeout(() => location.reload(), 1200); }
+    });
+  }
+}
+
+iniciar().catch(e => { app.innerHTML = `<p class="vazio">Erro ao abrir: ${esc(e.message)}</p>`; });
