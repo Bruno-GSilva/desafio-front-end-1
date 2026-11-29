@@ -1,31 +1,50 @@
-import { esc, NOME_ICONE, tituloCurto } from '../util.js';
+import { esc, NOME_ICONE, tituloCurto, local } from '../util.js';
 import { abrirDetalhe } from './detalhe.js';
+import { roteiroDoDia, seletorDia } from './hoje.js';
 
 // Pavilhão em 3D: a ilustração oficial é a textura do chão, então tudo fica alinhado por construção.
-const W = 48;               // largura do mundo
-let H = 15.1;               // altura (definida pela proporção do mapa)
-let st = null;              // estado da cena (criado uma vez e reaproveitado)
-window.__mapaFrames = 0;
+// Modo "Rota": a rota do dia desenhada pelos corredores, com as paradas numeradas na mesma ordem da aba Hoje.
+// Modo "Tudo": todos os estandes com ativação.
+const W = 48;
+let H = 15.1;
+let st = null;
+window.__mapaFrames = 0; window.__mapaRota = 0;
 
-const COR = { pend: 0xe3a62b, quero: 0x3f6b3a, feito: 0xb3261e, nada: 0x9a8a72 };
-const PALCOS = ['palco_thunder', 'palco_omelete', 'palco_blast', 'palco_omni', 'guilda', 'magic_market', 'artists_valley', 'ccxp_store', 'ccxplay', 'cosplay_universe', 'fotos_autografos', 'fotos_creators', 'lounge_creators'];
-const SERV = { banheiro: 'WC', hidratacao: 'Água', alimentacao: 'Comida', posto_medico: 'Médico', guarda_volumes: 'Guarda-vol.', informacoes: 'Info', bilheteria: 'Credenciais', espaco_familia: 'Família', descompressao: 'Descompressão', acolhimento: 'Acolhimento', achados_perdidos: 'Achados' };
-const CURTO = { palco_thunder: 'Thunder', palco_omelete: 'Omelete', palco_blast: 'Blast!', palco_omni: 'Omni', guilda: 'Guilda', magic_market: 'Magic Market', artists_valley: "Artists' Valley", ccxp_store: 'CCXP Store', ccxplay: 'CCXPlay', cosplay_universe: 'Cosplay', fotos_autografos: 'Fotos & Autóg.', fotos_creators: 'F&A Creators', lounge_creators: 'Lounge' };
+const COR = { pend: 0x1d1f24, quero: 0x0b7a53, feito: 0xc8202f, nada: 0x9aa0a8 };
+const PLACA = 0xffd400;
+const SERV = { banheiro: 'WC', hidratacao: 'Água', alimentacao: 'Comida', posto_medico: 'Médico', guarda_volumes: 'Guarda-volumes', informacoes: 'Informações', bilheteria: 'Credenciais', espaco_familia: 'Família', descompressao: 'Descompressão', acolhimento: 'Acolhimento', achados_perdidos: 'Achados' };
+const CURTO = { palco_thunder: 'Thunder', palco_omelete: 'Omelete', palco_blast: 'Blast!', palco_omni: 'Omni', guilda: 'Guilda', magic_market: 'Magic Market', artists_valley: "Artists' Valley", ccxp_store: 'CCXP Store', ccxplay: 'CCXPlay', cosplay_universe: 'Cosplay', fotos_autografos: 'Fotos e autógrafos', fotos_creators: 'Fotos Creators', lounge_creators: 'Lounge' };
+const AREAS = Object.keys(CURTO);
+const TOPO = 0.36;
 
 const mundo = p => new THREE.Vector3((p.x - 0.5) * W, 0, (p.y - 0.5) * H);
 
-function etiqueta(texto, { fundo = '#2b1d14', cor = '#fbf4e2', alto = 64, escala = 1 } = {}) {
-  const c = document.createElement('canvas'), g = c.getContext('2d');
-  g.font = `700 ${alto * 0.62}px Atkinson, sans-serif`;
-  const w = Math.ceil(g.measureText(texto).width + alto * 0.6);
-  c.width = w; c.height = alto;
-  g.fillStyle = fundo; const r = alto / 2;
-  g.beginPath(); g.moveTo(r, 0); g.arcTo(w, 0, w, alto, r); g.arcTo(w, alto, 0, alto, r); g.arcTo(0, alto, 0, 0, r); g.arcTo(0, 0, w, 0, r); g.fill();
-  g.fillStyle = cor; g.font = `700 ${alto * 0.62}px Atkinson, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texto, w / 2, alto * 0.54);
-  const t = new THREE.CanvasTexture(c); t.anisotropy = 4;
+function textura(desenhar, w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h; desenhar(c.getContext('2d'), w, h);
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
+}
+const FONTE = a => `800 ${a}px Overpass, system-ui, sans-serif`;
+const retangulo = (g, w, h, r) => { g.beginPath(); g.moveTo(r, 0); g.arcTo(w, 0, w, h, r); g.arcTo(w, h, 0, h, r); g.arcTo(0, h, 0, 0, r); g.arcTo(0, 0, w, 0, r); g.closePath(); };
+
+function etiqueta(texto, { fundo = '#1d1f24', cor = '#ffffff', escala = 1 } = {}) {
+  const alto = 64, g0 = document.createElement('canvas').getContext('2d'); g0.font = FONTE(alto * .56);
+  const w = Math.ceil(g0.measureText(texto).width + alto * .6);
+  const t = textura((g, w, h) => {
+    g.fillStyle = fundo; retangulo(g, w, h, 12); g.fill();
+    g.fillStyle = cor; g.font = FONTE(h * .56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texto, w / 2, h * .56);
+  }, w, alto);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
-  s.scale.set(0.42 * escala * w / alto, 0.42 * escala, 1); s.renderOrder = 5;
-  return s;
+  s.scale.set(.42 * escala * w / alto, .42 * escala, 1); s.renderOrder = 5; return s;
+}
+
+function numero(n, { destaque = false } = {}) {
+  const t = textura((g, w, h) => {
+    g.fillStyle = '#1d1f24'; g.beginPath(); g.arc(w / 2, h / 2, w / 2, 0, 7); g.fill();
+    g.fillStyle = destaque ? '#ffd400' : '#ffffff'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 9, 0, 7); g.fill();
+    g.fillStyle = '#1d1f24'; g.font = FONTE(String(n).length > 1 ? 54 : 62); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, w / 2, h / 2 + 4);
+  }, 128, 128);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
+  const k = destaque ? 1.1 : .78; s.scale.set(k, k, 1); s.renderOrder = 6; return s;
 }
 
 function criar(ctx) {
@@ -34,78 +53,122 @@ function criar(ctx) {
   const wrap = document.createElement('div'); wrap.className = 'mapa-wrap';
   const canvas = document.createElement('canvas'); wrap.appendChild(canvas);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xa9cfe0);
-  const cam = new THREE.PerspectiveCamera(50, 1, 0.1, 300);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xb9d8e6);
+  const cam = new THREE.PerspectiveCamera(50, 1, .1, 300);
   const ctl = new THREE.OrbitControls(cam, canvas);
   Object.assign(ctl, { enableDamping: true, maxPolarAngle: 1.25, minDistance: 3, maxDistance: 60, screenSpacePanning: false });
-  scene.add(new THREE.HemisphereLight(0xfff6e0, 0x6b5443, 0.9));
-  const sol = new THREE.DirectionalLight(0xffffff, 0.55); sol.position.set(-10, 30, 18); scene.add(sol);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x8a8f96, 1.0));
 
   const tex = new THREE.TextureLoader().load('data/mapa.jpg', () => (st.sujo = true));
   tex.anisotropy = renderer.capabilities.getMaxAnisotropy(); tex.encoding = THREE.sRGBEncoding;
-  renderer.outputEncoding = THREE.sRGBEncoding;
-  // fundo: a ilustração inteira, um pouco apagada (água, montanhas)
-  const fundo = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, color: 0xc9c2b4 }));
-  fundo.rotation.x = -Math.PI / 2; fundo.position.y = -0.02; scene.add(fundo);
-  // ilha: contorno extrudado com a ilustração no topo (UV = coordenadas normalizadas)
+  const fundo = new THREE.Mesh(new THREE.PlaneGeometry(W, H), new THREE.MeshBasicMaterial({ map: tex, color: 0xb8bcc2 }));
+  fundo.rotation.x = -Math.PI / 2; fundo.position.y = -.02; scene.add(fundo);
   const shape = new THREE.Shape(mapa.contorno.map(([x, y]) => new THREE.Vector2(x, 1 - y)));
-  const ilhaGeo = new THREE.ExtrudeGeometry(shape, { depth: 0.012, bevelEnabled: false });
-  const ilha = new THREE.Mesh(ilhaGeo, [new THREE.MeshBasicMaterial({ map: tex }), new THREE.MeshLambertMaterial({ color: 0x8a5a36 })]);
+  const ilha = new THREE.Mesh(new THREE.ExtrudeGeometry(shape, { depth: .012, bevelEnabled: false }),
+    [new THREE.MeshBasicMaterial({ map: tex }), new THREE.MeshLambertMaterial({ color: 0x7c6a58 })]);
   ilha.rotation.x = -Math.PI / 2; ilha.scale.set(W, H, 30); ilha.position.set(-W / 2, 0, H / 2); scene.add(ilha);
-  const TOPO = 0.36;
 
-  // estandes: um marcador por estande, com as ativações dele
+  // estandes (modo Tudo)
   const porEstande = new Map();
   for (const a of ctx.dados.ativacoes) if (a.x !== undefined) {
     const k = String(a.estande); if (!porEstande.has(k)) porEstande.set(k, { k, x: a.x, y: a.y, lista: [] });
     porEstande.get(k).lista.push(a);
   }
+  const tudo = new THREE.Group(); scene.add(tudo);
+  const geoPino = new THREE.CylinderGeometry(.12, .04, .8, 10); geoPino.translate(0, .4, 0);
+  const geoCabeca = new THREE.SphereGeometry(.22, 14, 10);
   const marcadores = [];
-  const geoPino = new THREE.CylinderGeometry(0.16, 0.05, 0.9, 12); geoPino.translate(0, 0.45, 0);
-  const geoCabeca = new THREE.SphereGeometry(0.26, 16, 12);
   for (const e of porEstande.values()) {
     const g = new THREE.Group(); const p = mundo(e); g.position.set(p.x, TOPO, p.z);
     const mat = new THREE.MeshLambertMaterial({ color: COR.pend });
-    const haste = new THREE.Mesh(geoPino, mat), cab = new THREE.Mesh(geoCabeca, mat); cab.position.y = 1.0;
-    g.add(haste, cab);
-    const n = /^\d+$/.test(e.k) ? e.k : CURTO[e.k] || e.k;
-    const lab = etiqueta(e.lista.length > 1 ? `${n} · ${e.lista.length}` : n, { escala: 0.9 }); lab.position.y = 1.55; g.add(lab);
-    g.userData = { estande: e }; haste.userData = cab.userData = { estande: e };
-    scene.add(g); marcadores.push({ g, mat, lab, e, alvos: [haste, cab] });
+    const haste = new THREE.Mesh(geoPino, mat), cab = new THREE.Mesh(geoCabeca, mat); cab.position.y = .9; g.add(haste, cab);
+    const nome = /^\d+$/.test(e.k) ? e.k : CURTO[e.k] || e.k;
+    const lab = etiqueta(e.lista.length > 1 ? `${nome} (${e.lista.length})` : nome, { escala: .85 }); lab.position.y = 1.45; g.add(lab);
+    haste.userData = cab.userData = { estande: e };
+    tudo.add(g); marcadores.push({ g, mat, e, alvos: [haste, cab] });
   }
-  // palcos e áreas: etiquetas grandes
-  const areas = [];
-  for (const k of PALCOS) { const ic = mapa.icones[k]; if (!ic || porEstande.has(k)) continue;
-    const s = etiqueta(CURTO[k], { fundo: k.startsWith('palco_thunder') || k === 'palco_omelete' ? '#b3261e' : '#3f6b3a', escala: k === 'palco_thunder' || k === 'palco_omelete' ? 1.5 : 1 });
-    const p = mundo(ic); s.position.set(p.x, TOPO + 1.2, p.z); scene.add(s); areas.push(s); }
+  // áreas e palcos (sempre visíveis)
+  for (const k of AREAS) {
+    const ic = mapa.icones[k]; if (!ic) continue;
+    const grande = k === 'palco_thunder' || k === 'palco_omelete';
+    const s = etiqueta(CURTO[k], { fundo: grande ? '#c8202f' : 'rgba(29,31,36,.82)', escala: grande ? 1.35 : .85 });
+    const p = mundo(ic); s.position.set(p.x, TOPO + (grande ? 1.6 : 1.1), p.z); scene.add(s);
+  }
   // serviços (opcional)
   const servicos = new THREE.Group(); servicos.visible = false; scene.add(servicos);
   for (const [k, nome] of Object.entries(SERV)) for (const ic of [].concat(mapa.icones[k] || [])) {
-    const s = etiqueta(nome, { fundo: '#2f7fb8', escala: 0.7 }); const p = mundo(ic); s.position.set(p.x, TOPO + 0.5, p.z); servicos.add(s); }
+    const s = etiqueta(nome, { fundo: '#1f6fb2', escala: .7 }); const p = mundo(ic); s.position.set(p.x, TOPO + .5, p.z); servicos.add(s);
+  }
+  const ent = etiqueta('Entrada', { fundo: '#ffd400', cor: '#1d1f24' }); const pe = mundo(mapa.pinos['2'][0]); ent.position.set(pe.x, TOPO + 1, pe.z); scene.add(ent);
 
-  st = { wrap, canvas, renderer, scene, cam, ctl, marcadores, servicos, raf: 0, sujo: true, anim: null, soPend: false };
+  const rota = new THREE.Group(); scene.add(rota);
+  st = { wrap, canvas, renderer, scene, cam, ctl, marcadores, tudo, rota, servicos, raf: 0, sujo: true, anim: null, modo: 'rota', paradas: [], sel: -1, chaveRota: '' };
   ctl.addEventListener('change', () => (st.sujo = true));
-  const ro = new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); st.sujo = true; });
-  ro.observe(canvas);
+  new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); st.sujo = true; }).observe(canvas);
 
-  // toque: distingue toque de arrasto
   const ray = new THREE.Raycaster(), v2 = new THREE.Vector2(); let ini = null;
   canvas.addEventListener('pointerdown', e => { ini = [e.clientX, e.clientY]; st.anim = null; });
   canvas.addEventListener('pointerup', e => {
     if (!ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 8) return;
+    if (st.modo === 'rota') {
+      let melhor = -1, d = 40;
+      st.paradas.forEach((p, i) => { const s = projetar(p.pos, 1.3); const dd = Math.hypot(s.x - e.clientX, s.y - e.clientY); if (dd < d) { d = dd; melhor = i; } });
+      if (melhor >= 0) selecionar(melhor, false);
+      return;
+    }
     const r = canvas.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
     ray.setFromCamera(v2, cam);
-    const alvos = st.marcadores.filter(m => m.g.visible).flatMap(m => m.alvos);
-    let hit = ray.intersectObjects(alvos)[0]?.object.userData.estande;
-    if (!hit) { // tolerância: o marcador mais perto do toque na tela
+    let hit = ray.intersectObjects(st.marcadores.filter(m => m.g.visible).flatMap(m => m.alvos))[0]?.object.userData.estande;
+    if (!hit) {
       let melhor = null, d = 34;
       for (const m of st.marcadores) { if (!m.g.visible) continue; const s = projetar(m.g.position, 1); const dd = Math.hypot(s.x - e.clientX, s.y - e.clientY); if (dd < d) { d = dd; melhor = m.e; } }
       hit = melhor;
     }
     if (hit) abrirEstande(hit, st.ctx);
   });
-  vista('3d', true);
+}
+
+// Caminho pelos corredores: sai para o corredor horizontal mais próximo, cruza por uma rua com letra e entra no destino.
+function caminho(a, b, mapa) {
+  const yh = p => mapa.ruasH.reduce((m, r) => Math.abs(r.y - p.y) < Math.abs(m - p.y) ? r.y : m, mapa.ruasH[0].y);
+  const ya = yh(a), yb = yh(b);
+  if (ya === yb) return [a, { x: a.x, y: ya }, { x: b.x, y: ya }, b];
+  const xm = (a.x + b.x) / 2;
+  const xv = mapa.ruasV.reduce((m, r) => Math.abs(r.x - xm) < Math.abs(m - xm) ? r.x : m, mapa.ruasV[0].x);
+  return [a, { x: a.x, y: ya }, { x: xv, y: ya }, { x: xv, y: yb }, { x: b.x, y: yb }, b];
+}
+
+function fita(pontos, largura, cor, y) {
+  const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: cor });
+  const junta = new THREE.CylinderGeometry(largura / 2, largura / 2, .01, 16);
+  for (let i = 0; i < pontos.length - 1; i++) {
+    const a = mundo(pontos[i]), b = mundo(pontos[i + 1]), L = a.distanceTo(b); if (L < .01) continue;
+    const m = new THREE.Mesh(new THREE.BoxGeometry(L, .01, largura), mat);
+    m.position.set((a.x + b.x) / 2, y, (a.z + b.z) / 2); m.rotation.y = -Math.atan2(b.z - a.z, b.x - a.x); g.add(m);
+    const j = new THREE.Mesh(junta, mat); j.position.set(b.x, y, b.z); g.add(j);
+  }
+  return g;
+}
+
+function montarRota(ctx) {
+  const chave = ctx.dia + JSON.stringify(ctx.store.get().status) + JSON.stringify(ctx.store.get().estrelas);
+  if (chave === st.chaveRota) return; st.chaveRota = chave;
+  const itens = roteiroDoDia(ctx);
+  st.rota.clear(); st.paradas = [];
+  let n = 0;
+  for (const i of itens) if (i.tipo === 'ativacao') { n++; if (i.ref.x !== undefined) st.paradas.push({ n, a: i.ref, pos: mundo(i.ref) }); }
+  const mapa = ctx.dados.mapa;
+  let pts = [mapa.pinos['2'][0]];
+  for (const p of st.paradas) pts = pts.concat(caminho(pts[pts.length - 1], p.a, mapa).slice(1));
+  if (st.paradas.length) { st.rota.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); st.rota.add(fita(pts, .3, PLACA, TOPO + .03)); }
+  st.paradas.forEach((p, k) => {
+    const s = numero(p.n, { destaque: k === 0 }); s.position.set(p.pos.x, TOPO + 1.3, p.pos.z); st.rota.add(s);
+    const haste = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.1, 6), new THREE.MeshBasicMaterial({ color: 0x1d1f24 }));
+    haste.position.set(p.pos.x, TOPO + .55, p.pos.z); st.rota.add(haste);
+  });
+  window.__mapaRota = st.paradas.length;
+  st.sel = -1; st.sujo = true;
 }
 
 function projetar(pos, dy = 1) {
@@ -122,8 +185,8 @@ function abrirEstande(e, ctx) {
   const stt = ctx.store.get().status;
   s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true"><button type="button" class="fechar" aria-label="Fechar">×</button>
     <div class="marca">${esc(e.lista[0].marca)}</div><h2>${esc(nome)}: ${e.lista.length} ativações</h2>
-    <div class="lista">${e.lista.map(a => `<button type="button" class="cartao${stt[a.slug] ? ' ' + stt[a.slug] : ''}" data-slug="${esc(a.slug)}"><div class="t">${esc(tituloCurto(a))}</div>
-      <span class="brinde${a.brinde ? '' : ' sem'}">${a.brinde ? '🎁 ' + esc(a.brinde) : 'Brinde não informado'}</span></button>`).join('')}</div></article>`;
+    <div>${e.lista.map(a => `<div class="cartao${stt[a.slug] ? ' ' + stt[a.slug] : ''}"><span></span><button type="button" class="abrir" data-slug="${esc(a.slug)}"><div class="t">${esc(tituloCurto(a))}</div>
+      <div class="gift${a.brinde ? '' : ' sem'}">${a.brinde ? 'Brinde: ' + esc(a.brinde) : 'Brinde não informado'}</div></button></div>`).join('')}</div></article>`;
   s.hidden = false;
   s.querySelector('.fechar').onclick = () => { s.hidden = true; };
   s.onclick = ev => { if (ev.target === s) s.hidden = true; };
@@ -131,29 +194,46 @@ function abrirEstande(e, ctx) {
 }
 
 function vista(tipo, ja = false, alvo = null) {
-  const T = alvo ? alvo.clone() : new THREE.Vector3(0, 0, st.cam.aspect < 1 && tipo !== 'topo' ? -1.5 : 0);
-  const P = alvo ? new THREE.Vector3(alvo.x + 1.5, 9, alvo.z + 7)
-    : (() => { const retrato = st.cam.aspect < 1; return tipo === 'topo' ? new THREE.Vector3(0, retrato ? 40 : 46, 0.01) : retrato ? new THREE.Vector3(0, 13, 12) : new THREE.Vector3(0, 21, 19); })();
+  const retrato = st.cam.aspect < 1;
+  const T = alvo ? alvo.clone() : new THREE.Vector3(0, 0, retrato && tipo !== 'topo' ? -1.5 : 0);
+  const P = alvo ? new THREE.Vector3(alvo.x + 1.2, 8, alvo.z + 6.5)
+    : tipo === 'topo' ? new THREE.Vector3(0, retrato ? 40 : 46, .01) : retrato ? new THREE.Vector3(0, 13, 12) : new THREE.Vector3(0, 21, 19);
   if (ja || matchMedia('(prefers-reduced-motion: reduce)').matches) { st.cam.position.copy(P); st.ctl.target.copy(T); st.sujo = true; return; }
   st.anim = { p0: st.cam.position.clone(), t0: st.ctl.target.clone(), P, T, s: performance.now() };
 }
 
-function atualizarCores(ctx) {
+function selecionar(i, voar = true) {
+  st.sel = i; const p = st.paradas[i], info = st.wrap.querySelector('.mapa-info');
+  if (!p) { info.hidden = true; return; }
+  info.hidden = false;
+  info.innerHTML = `<span class="n">${p.n}</span><div><div class="t">${esc(p.a.marca)}: ${esc(tituloCurto(p.a))}</div><div class="onde">${esc(local(p.a, st.ctx.dados.mapa))}</div></div>
+    <div class="nav2"><button type="button" data-ir="-1" aria-label="Parada anterior" ${i === 0 ? 'disabled' : ''}>‹</button><button type="button" data-abrir>Abrir</button><button type="button" data-ir="1" aria-label="Próxima parada" ${i === st.paradas.length - 1 ? 'disabled' : ''}>›</button></div>`;
+  info.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => selecionar(Math.max(0, Math.min(st.paradas.length - 1, i + +b.dataset.ir))));
+  info.querySelector('[data-abrir]').onclick = () => abrirDetalhe(p.a.slug, st.ctx);
+  if (voar) vista('3d', false, p.pos);
+}
+
+function atualizar(ctx) {
   const stt = ctx.store.get().status;
   for (const m of st.marcadores) {
     const ss = m.e.lista.map(a => stt[a.slug]);
-    const todasFeitas = ss.every(s => s === 'feito' || s === 'pular');
-    const cor = todasFeitas ? (ss.some(s => s === 'feito') ? COR.feito : COR.nada) : ss.includes('quero') ? COR.quero : COR.pend;
-    m.mat.color.setHex(cor);
-    m.g.scale.setScalar(todasFeitas ? 0.6 : 1);
-    m.g.visible = !(st.soPend && todasFeitas);
+    const fechado = ss.every(s => s === 'feito' || s === 'pular');
+    m.mat.color.setHex(fechado ? (ss.includes('feito') ? COR.feito : COR.nada) : ss.includes('quero') ? COR.quero : COR.pend);
+    m.g.scale.setScalar(fechado ? .6 : 1);
+  }
+  montarRota(ctx);
+  st.tudo.visible = st.modo === 'tudo'; st.rota.visible = st.modo === 'rota';
+  const info = st.wrap.querySelector('.mapa-info');
+  if (st.modo !== 'rota') info.hidden = true;
+  else if (st.sel < 0) {
+    if (st.paradas.length) selecionar(0, false);
+    else { info.hidden = false; info.innerHTML = '<div class="onde">Nenhuma parada pendente neste dia.</div>'; }
   }
   st.sujo = true;
 }
 
 function loop(t) {
-  st.raf = requestAnimationFrame(loop);
-  window.__mapaFrames++;
+  st.raf = requestAnimationFrame(loop); window.__mapaFrames++;
   if (st.anim) {
     const k = Math.min(1, (t - st.anim.s) / 700), e = 1 - (1 - k) ** 3;
     st.cam.position.lerpVectors(st.anim.p0, st.anim.P, e); st.ctl.target.lerpVectors(st.anim.t0, st.anim.T, e);
@@ -166,27 +246,31 @@ function loop(t) {
 export function pausar() { if (st?.raf) { cancelAnimationFrame(st.raf); st.raf = 0; } }
 
 export function render(root, ctx) {
-  if (!window.THREE || !THREE.OrbitControls) { root.innerHTML = '<section data-view="mapa"><p class="vazio">O mapa 3D não carregou neste aparelho. A lista na aba Caça mostra o local de cada ativação.</p></section>'; return; }
+  if (!window.THREE || !THREE.OrbitControls) { root.innerHTML = '<section data-view="mapa"><p class="vazio">O mapa 3D não abriu neste aparelho. A aba Caça mostra o local de cada ativação.</p></section>'; return; }
   try { if (!st) criar(ctx); } catch (e) { root.innerHTML = '<section data-view="mapa"><p class="vazio">Este celular não conseguiu abrir o 3D. Use a aba Caça.</p></section>'; return; }
   st.ctx = ctx;
   root.innerHTML = '<section data-view="mapa"></section>';
-  const sec = root.firstChild; sec.appendChild(st.wrap);
-  if (!st.wrap.querySelector('.mapa-ctl')) {
-    st.wrap.insertAdjacentHTML('beforeend', `<div class="mapa-ctl">
-      <button type="button" data-v="topo">Topo</button><button type="button" data-v="3d">3D</button>
-      <button type="button" data-t="pend" aria-pressed="false">Só pendentes</button><button type="button" data-t="serv" aria-pressed="false">Serviços</button></div>
-      <div class="mapa-legenda"><span><i style="background:#e3a62b"></i>A fazer</span><span><i style="background:#3f6b3a"></i>Quero</span><span><i style="background:#b3261e"></i>Feito</span><span><i style="background:#b3261e;border-radius:50%"></i>Thunder/Omelete</span></div>`);
-    st.wrap.querySelectorAll('[data-v]').forEach(b => b.onclick = () => vista(b.dataset.v));
-    st.wrap.querySelector('[data-t=pend]').onclick = ev => { st.soPend = !st.soPend; ev.currentTarget.setAttribute('aria-pressed', st.soPend); atualizarCores(st.ctx); };
-    st.wrap.querySelector('[data-t=serv]').onclick = ev => { st.servicos.visible = !st.servicos.visible; ev.currentTarget.setAttribute('aria-pressed', st.servicos.visible); st.sujo = true; };
-  }
+  root.firstChild.appendChild(st.wrap);
+  st.wrap.querySelector('.mapa-ctl')?.remove();
+  st.wrap.insertAdjacentHTML('beforeend', `<div class="mapa-ctl">
+      <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-m="rota" aria-pressed="${st.modo === 'rota'}">Rota</button><button type="button" data-m="tudo" aria-pressed="${st.modo === 'tudo'}">Tudo</button></div>
+      <div class="dir"><button type="button" class="solo" data-t="serv" aria-pressed="${st.servicos.visible}">Serviços</button><button type="button" class="solo" data-t="topo">Topo</button></div>
+      ${st.modo === 'rota' ? seletorDia(ctx.dia).replace('class="seg"', 'class="seg dias"') : ''}</div>`);
+  if (!st.wrap.querySelector('.mapa-info')) st.wrap.insertAdjacentHTML('beforeend', '<div class="mapa-info" hidden></div>');
+  st.wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.sel = -1; render(root, ctx); });
+  st.wrap.querySelectorAll('.dias [data-dia]').forEach(b => b.onclick = () => { ctx.dia = b.dataset.dia; render(root, ctx); vista('3d'); });
+  st.wrap.querySelector('[data-t=serv]').onclick = ev => { st.servicos.visible = !st.servicos.visible; ev.currentTarget.setAttribute('aria-pressed', st.servicos.visible); st.sujo = true; };
+  st.wrap.querySelector('[data-t=topo]').onclick = () => { st.topo = !st.topo; vista(st.topo ? 'topo' : '3d'); };
   if (!st.iniciado) { const w = st.canvas.clientWidth, h = st.canvas.clientHeight; if (w && h) { st.renderer.setSize(w, h, false); st.cam.aspect = w / h; st.cam.updateProjectionMatrix(); } vista('3d', true); st.iniciado = true; }
-  atualizarCores(ctx);
-  ctx.redesenharMapa = () => atualizarCores(ctx);
+  ctx.redesenharMapa = () => atualizar(ctx);
   if (ctx.foco) {
     const a = ctx.dados.porSlug[ctx.foco]; ctx.foco = null;
-    if (a?.x !== undefined) vista('3d', false, mundo(a));
-  }
+    st.chaveRota = ''; montarRota(ctx);
+    const i = st.paradas.findIndex(p => p.a.slug === a?.slug);
+    if (i >= 0) { st.modo = 'rota'; atualizar(ctx); selecionar(i); }
+    else if (a?.x !== undefined) { st.modo = 'tudo'; render(root, ctx); vista('3d', false, mundo(a)); return; }
+    else atualizar(ctx);
+  } else atualizar(ctx);
   st.sujo = true;
   if (!st.raf) st.raf = requestAnimationFrame(loop);
 }

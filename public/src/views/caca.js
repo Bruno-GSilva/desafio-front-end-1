@@ -1,6 +1,6 @@
 import { esc, local, tituloCurto } from '../util.js';
 import { DIAS_BRUNO, NOME_DIA } from '../tempo.js';
-import { rodapeBackup, ligarBackup } from './hoje.js';
+import { rodapeBackup, ligarBackup, ICONE_CHECK } from './hoje.js';
 
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const FILTROS = [
@@ -15,7 +15,7 @@ const FILTROS = [
 export function render(root, ctx) {
   const f = ctx.filtros;
   root.innerHTML = `<section data-view="caca">
-    <div class="busca"><input id="busca" type="search" placeholder="Marca, brinde ou atividade" value="${esc(ctx.busca || '')}" aria-label="Buscar ativações" autocomplete="off">
+    <div class="busca"><input id="busca" type="search" placeholder="Buscar marca, brinde ou atividade" value="${esc(ctx.busca || '')}" aria-label="Buscar ativações" autocomplete="off">
     <div class="chips" role="group" aria-label="Filtros">${FILTROS.map(([k, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!f[k]}">${n}</button>`).join('')}</div></div>
     <div class="lista" id="lista"></div>
     ${rodapeBackup(ctx.store)}</section>`;
@@ -27,15 +27,22 @@ export function render(root, ctx) {
     const peso = a => (st[a.slug] === 'feito' || st[a.slug] === 'pular' ? 2 : 0) + (a.brinde ? 0 : 1);
     l.sort((a, b) => peso(a) - peso(b) || a.marca.localeCompare(b.marca));
     const dias = a => a.dias.length === 4 ? 'Todos os dias' : a.dias.length ? a.dias.map(d => NOME_DIA[d]).join(', ') : 'Fora dos dias do evento';
-    root.querySelector('#lista').innerHTML = l.length ? l.map(a => {
+    root.querySelector('#lista').innerHTML = (l.length ? `<p class="conta">${l.length} ${l.length === 1 ? 'ativação' : 'ativações'}</p>` : '') + (l.length ? l.map(a => {
       const s = st[a.slug];
-      return `<button type="button" class="cartao${s ? ' ' + s : ''}" data-slug="${esc(a.slug)}">
-        ${s === 'feito' ? '<span class="selo feito">FEITO</span>' : s === 'quero' ? '<span class="selo quero">QUERO</span>' : ''}
-        <div class="marca">${esc(a.marca)}</div><div class="t">${esc(tituloCurto(a))}</div>
-        <div class="m">${esc(local(a, ctx.dados.mapa))} · ${dias(a)}${a.janela ? ` · ${a.janela.ini}–${a.janela.fim}` : ''}${a.agendamento !== 'nao' ? ' · agendamento' : ''}</div>
-        <span class="brinde${a.brinde ? '' : ' sem'}">${a.brinde ? '🎁 ' + esc(a.brinde) : 'Brinde não informado'}</span></button>`;
-    }).join('') : '<p class="vazio">Nenhuma ativação com esses filtros. Tire um filtro ou mude a busca.</p>';
-    root.querySelectorAll('.cartao').forEach(c => c.onclick = () => ctx.abrirDetalhe(c.dataset.slug));
+      return `<div class="cartao${s ? ' ' + s : ''}">
+        <button type="button" class="check" data-feito="${esc(a.slug)}" aria-pressed="${s === 'feito'}" aria-label="${s === 'feito' ? 'Desmarcar' : 'Marcar'} ${esc(a.marca)} como feito">${ICONE_CHECK}</button>
+        <button type="button" class="abrir" data-slug="${esc(a.slug)}">
+          <div class="marca">${esc(a.marca)}</div><div class="t">${esc(tituloCurto(a))}</div>
+          <div class="onde">${esc(local(a, ctx.dados.mapa))}. ${dias(a)}${a.janela ? `, ${a.janela.ini} às ${a.janela.fim}` : ''}.</div>
+          <div class="gift${a.brinde ? '' : ' sem'}">${a.brinde ? 'Brinde: ' + esc(a.brinde) : 'Brinde não informado'}</div>
+          ${s === 'quero' ? '<span class="tag quero">Quero fazer</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button></div>`;
+    }).join('') : '<p class="vazio">Nenhuma ativação com esses filtros. Tire um filtro ou mude a busca.</p>');
+    root.querySelectorAll('.cartao .abrir').forEach(c => c.onclick = () => ctx.abrirDetalhe(c.dataset.slug));
+    root.querySelectorAll('.cartao .check').forEach(c => c.onclick = () => {
+      const slug = c.dataset.feito, agora = ctx.store.get().status[slug] === 'feito' ? null : 'feito';
+      ctx.store.setStatus(slug, agora); ctx.placar(); desenhar();
+      if (agora) { const a = ctx.dados.porSlug[slug]; ctx.toast(a.brinde ? `Feito. Brinde: ${a.brinde}` : 'Feito.'); }
+    });
   };
   root.querySelector('#busca').oninput = e => { ctx.busca = e.target.value; desenhar(); };
   root.querySelectorAll('.chip').forEach(c => c.onclick = () => { f[c.dataset.f] = !f[c.dataset.f]; c.setAttribute('aria-pressed', !!f[c.dataset.f]); desenhar(); });

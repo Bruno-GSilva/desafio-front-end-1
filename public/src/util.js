@@ -16,17 +16,22 @@ export const NOME_ICONE = {
 const MEZANINO = new Set([31, 49, 50]);
 const ESQUERDA = new Set([6, 9, 10, 11, 12]);
 
-// "Estande 35 · Rua 2 com Rua D" a partir da posição no mapa.
+// "Estande 35, Rua 2 com Rua D" a partir da posição no mapa.
 export function local(a, mapa) {
   if (a.estande === null || a.estande === undefined) return 'Local não informado no mapa oficial';
   if (typeof a.estande === 'string') return NOME_ICONE[a.estande] || a.estande;
   const n = a.estande;
-  if (MEZANINO.has(n)) return `Estande ${n} · Mezanino (acesso pelo Portão 4)`;
-  if (ESQUERDA.has(n)) return `Estande ${n} · Área do castelo, à esquerda`;
+  if (MEZANINO.has(n)) return `Estande ${n}, mezanino (suba pelo Portão 4)`;
+  if (ESQUERDA.has(n)) return `Estande ${n}, área do castelo (lado esquerdo)`;
   if (a.x === undefined) return `Estande ${n}`;
   const h = mapa.ruasH.reduce((m, r) => Math.abs(r.y - a.y) < Math.abs(m.y - a.y) ? r : m);
   const v = mapa.ruasV.reduce((m, r) => Math.abs(r.x - a.x) < Math.abs(m.x - a.x) ? r : m);
-  return `Estande ${n} · ${h.nome} com Rua ${v.nome}`;
+  return `Estande ${n}, ${h.nome} com Rua ${v.nome}`;
 }
 
-export const tituloCurto = a => a.titulo.replace(/^\d\d\/\d\d \| \d\d:\d\d às \d\d:\d\d \| /, '');
+export const tituloCurto = a => {
+  let t = a.titulo.replace(/^\d\d\/\d\d \| \d\d:\d\d às \d\d:\d\d \| /, '');
+  const m = a.marca.toLowerCase();
+  if (t.toLowerCase().startsWith(m + ' - ')) t = t.slice(m.length + 3);
+  return t;
+};
