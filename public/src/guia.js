@@ -11,25 +11,60 @@ function referencia(p, pontos, ignorar) {
   return r && dist(r, p) < 0.06 ? r.nome : null;
 }
 
-// Mesmo caminho do mapa: corredor horizontal mais próximo, rua com letra para trocar de corredor.
+// Caminho pelos corredores (o mesmo desenhado no mapa): sai para o corredor horizontal mais próximo,
+// troca de corredor por uma rua com letra e entra no destino.
+export function caminho(a, b, mapa) {
+  const ya = perto(mapa.ruasH, a.y, 'y').y, yb = perto(mapa.ruasH, b.y, 'y').y;
+  if (ya === yb) return [a, { x: a.x, y: ya }, { x: b.x, y: ya }, b];
+  const xv = perto(mapa.ruasV, (a.x + b.x) / 2, 'x').x;
+  return [a, { x: a.x, y: ya }, { x: xv, y: ya }, { x: xv, y: yb }, { x: b.x, y: yb }, b];
+}
+
+const MEZANINO = new Set(['pino-31', 'pino-49', 'pino-50']);
+const lado = (d1, d2) => (d1.x * d2.y - d1.y * d2.x) > 0 ? 'direita' : 'esquerda'; // y cresce para baixo
+const dir = (p, q) => ({ x: q.x - p.x, y: q.y - p.y });
+
+// Instruções em texto, com esquerda/direita em relação a quem está andando.
 export function instrucoes(de, para, mapa, pontos) {
   if (de.id === para.id || dist(de, para) < 0.004) return ['Você já está no destino.'];
-  const ha = perto(mapa.ruasH, de.y, 'y'), hb = perto(mapa.ruasH, para.y, 'y');
+  let pts = caminho(de, para, mapa).filter((p, i, a) => i === 0 || i === a.length - 1 || dist(p, a[i - 1]) > 0.008);
+  pts = pts.filter((p, i, a) => i === 0 || i === a.length - 1 || Math.abs(dir(a[i - 1], p).x * dir(p, a[i + 1]).y - dir(a[i - 1], p).y * dir(p, a[i + 1]).x) > 1e-7); // tira pontos em linha reta
+  const nomeH = y => perto(mapa.ruasH, y, 'y').nome, nomeV = x => perto(mapa.ruasV, x, 'x').nome;
   const ign = [de.id, para.id];
-  const passos = [`Comece em ${de.nome}, na ${ha.nome}.`];
-  if (ha.nome === hb.nome) {
-    const v = perto(mapa.ruasV, para.x, 'x'), ref = referencia({ x: para.x, y: ha.y }, pontos, ign);
-    passos.push(`Siga pela ${ha.nome} até a altura da Rua ${v.nome}${ref ? `, perto de ${ref}` : ''}.`);
-  } else {
-    const v = perto(mapa.ruasV, (de.x + para.x) / 2, 'x');
-    const ref1 = referencia({ x: v.x, y: ha.y }, pontos, ign);
-    passos.push(`Siga pela ${ha.nome} até a Rua ${v.nome}${ref1 ? ` (perto de ${ref1})` : ''}.`);
-    passos.push(`Entre na Rua ${v.nome} e vá até a ${hb.nome}.`);
-    const v2 = perto(mapa.ruasV, para.x, 'x');
-    if (v2.nome !== v.nome) passos.push(`Na ${hb.nome}, siga até a altura da Rua ${v2.nome}.`);
+  const primeira = pts.length > 2 && Math.abs(pts[1].x - pts[2].x) < 1e-6 && Math.abs(pts[1].y - pts[2].y) > 1e-6 ? `Rua ${nomeV(pts[1].x)}` : nomeH(pts[1]?.y ?? de.y);
+  const passos = [`Comece em ${de.nome} e vá para a ${primeira}.`];
+  for (let i = 1; i < pts.length - 3; i++) {
+    const a = pts[i], b = pts[i + 1], c = pts[i + 2];
+    const naH = Math.abs(a.y - b.y) < 1e-6, rua = naH ? nomeH(a.y) : `Rua ${nomeV(a.x)}`;
+    const prox = Math.abs(b.y - c.y) < 1e-6 ? nomeH(b.y) : `Rua ${nomeV(b.x)}`;
+    const ref = referencia(b, pontos, ign);
+    passos.push(`Siga pela ${rua} e vire à ${lado(dir(a, b), dir(b, c))} na ${prox}${ref ? ` (perto de ${ref})` : ''}.`);
   }
+  const u = pts[pts.length - 2], fim = pts[pts.length - 1], antes = pts[pts.length - 3] || de;
+  const ultimo = Math.abs(antes.y - u.y) < 1e-6 ? nomeH(u.y) : `Rua ${nomeV(u.x)}`;
+  passos.push(`Siga pela ${ultimo} até a altura da Rua ${nomeV(fim.x)}. O destino fica à sua ${lado(dir(antes, u), dir(u, fim))}.`);
+  if (MEZANINO.has(para.id)) passos.push('Ele fica no mezanino: suba pelo Portão 4.');
   passos.push(`Chegou: ${para.nome}.`);
   return passos;
+}
+
+// Marvel Day (quinta, 3/12): painéis da Marvel, ativações ligadas aos filmes e os lugares da Marvel no mapa.
+const MARVEL = /marvel|vingador|avenger|doutor destino|doomsday|x-men|homem-aranha|spider|deadpool|wolverine|steve rogers/i;
+export function marvel(ativacoes, palcos) {
+  return {
+    paineis: palcos.filter(p => p.dia === '03' && MARVEL.test(p.titulo + ' ' + p.descricao)),
+    ativacoes: ativacoes.filter(a => a.dias.includes('03') && MARVEL.test(a.titulo + ' ' + a.descricao)),
+    lugares: [{ id: 'pino-14', nome: 'Arena Vingadores: Doutor Destino' }, { id: 'pino-78', nome: 'Marvel Store' }],
+  };
+}
+
+// Destaques de convidados: aparecem no pino do palco no dia.
+const DESTAQUES = [{ nome: 'Jensen Ackles', busca: /Jensen Ackles/i, sub: 'Painel da Amazon Prime: Vought, a Origem' }];
+export function destaquesDoDia(dia, palcos) {
+  const out = [];
+  for (const d of DESTAQUES) for (const p of palcos) if (p.dia === dia && d.busca.test(p.titulo + ' ' + p.descricao))
+    out.push({ nome: d.nome, sub: d.sub, dia, ini: p.ini, fim: p.fim, ponto: 'palco_' + p.palco, sessao: p.id, palco: p.palco });
+  return out;
 }
 
 export function pertoDe(origem, tipo, pontos) {

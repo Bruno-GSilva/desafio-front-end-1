@@ -8,7 +8,7 @@ const ativacoes = JSON.parse(readFileSync(new URL('../public/data/ativacoes.json
 const pontos = listarPontos(mapa, ativacoes);
 
 test('todos os 88 números e os palcos viram pontos', () => {
-  for (let n = 1; n <= 88; n++) assert.ok(pontos.some(p => p.id === 'pino-' + n), n);
+  for (let n = 1; n <= 88; n++) if (n !== 4 && n !== 5) assert.ok(pontos.some(p => p.id === 'pino-' + n), n);
   assert.ok(pontos.some(p => p.id === 'palco_thunder' && p.nome === 'Palco Thunder'));
   assert.ok(pontos.some(p => p.tipo === 'servico' && /^Banheiro/.test(p.nome)));
 });
@@ -24,4 +24,13 @@ test('busca ignora acento e caixa', () => {
   assert.ok(buscarPontos(pontos, 'kfc').some(p => p.id === 'pino-35'));
   assert.ok(buscarPontos(pontos, 'agua').some(p => p.tipo === 'servico'));
   assert.ok(buscarPontos(pontos, 'thunder')[0].id === 'palco_thunder');
+});
+test('lista começa pelos estandes e não repete nomes', () => {
+  const l = buscarPontos(pontos, '');
+  assert.equal(l[0].tipo, 'estande');
+  const nomes = l.map(p => p.nome);
+  assert.equal(new Set(nomes).size, nomes.length, 'nomes repetidos: ' + nomes.filter((n, i) => nomes.indexOf(n) !== i).slice(0, 3));
+});
+test('estacionamento e metrô ficam fora (estão fora do pavilhão)', () => {
+  assert.ok(!pontos.some(p => /Estacionamento|Transfer do metrô/.test(p.nome)));
 });

@@ -5,7 +5,7 @@ const EMPATE = 0.05;     // distância (fração do mapa) em que 'quero' passa n
 
 const dist = (a, b) => (a && b && a.x !== undefined && b.x !== undefined) ? Math.hypot(a.x - b.x, (a.y - b.y) * 0.32) : Infinity;
 
-export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null }) {
+export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null, prioridade = null }) {
   const [abre, fecha] = HORARIOS[dia].map(minutos);
   let inicio = abre;
   if (agora) { const sp = emSP(agora); if (sp.dia === dia) inicio = Math.max(abre, minutos(sp.hora)); }
@@ -30,9 +30,11 @@ export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa
   const entrada = mapa.pinos?.['2']?.[0];
   let pos = origem || entrada;
   const proxima = () => {
+    const prio = prioridade ? livres.filter(a => prioridade.has(a.slug)) : [];
+    const base = prio.length ? prio : livres;
     let best = Infinity;
-    for (const a of livres) best = Math.min(best, dist(pos, a));
-    const cands = livres.filter(a => dist(pos, a) <= best + EMPATE || (best === Infinity));
+    for (const a of base) best = Math.min(best, dist(pos, a));
+    const cands = base.filter(a => dist(pos, a) <= best + EMPATE || (best === Infinity));
     const escolha = cands.find(a => st[a.slug] === 'quero') || cands.reduce((m, a) => dist(pos, a) < dist(pos, m) ? a : m, cands[0]);
     livres.splice(livres.indexOf(escolha), 1);
     if (escolha.x !== undefined) pos = escolha;

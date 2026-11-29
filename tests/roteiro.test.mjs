@@ -64,3 +64,7 @@ test('parte da origem quando informada', () => {
   const r2 = plano({ ativacoes, origem: { x: .11, y: .21 } });
   assert.equal(slugs(r2)[0], 'perto-origem');
 });
+test('prioridade coloca as escolhidas primeiro', () => {
+  const r = plano({ ativacoes: [at('perto', { x: .79, y: .88 }), at('longe', { x: .1, y: .1 })], prioridade: new Set(['longe']) });
+  assert.deepEqual(slugs(r), ['longe', 'perto']);
+});

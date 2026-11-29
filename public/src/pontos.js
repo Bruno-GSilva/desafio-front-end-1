@@ -13,6 +13,7 @@ export function listarPontos(mapa, ativacoes) {
   for (const a of ativacoes) if (typeof a.estande === 'number') (marcas[a.estande] ??= new Set()).add(a.marca);
   const out = [];
   for (const [n, lista] of Object.entries(mapa.pinos)) {
+    if (n === '4' || n === '5') continue; // estacionamento e metrô ficam fora do pavilhão
     const info = mapa.nomes?.[n] || { nome: '', cat: '' };
     const extra = marcas[n] ? [...marcas[n]].filter(m => !norm(info.nome).includes(norm(m).slice(0, 5))) : [];
     const nome = info.cat === 'acesso' ? info.nome : `Estande ${n}, ${info.nome}${extra.length ? ' (' + extra.join(', ') + ')' : ''}`;
@@ -25,6 +26,15 @@ export function listarPontos(mapa, ativacoes) {
     const nome = `${NOME_ICONE[k]}, perto do ${perto.id.replace('pino-', 'estande ').replace(/-\d+$/, '')}`;
     out.push({ id: `${k}-${i}`, nome, tipo: 'servico', x: p.x, y: p.y, busca: norm(nome + ' ' + (PALAVRAS[k] || '')) });
   });
+  // nomes repetidos (entradas com vários portões, serviços vizinhos): diferencia pelo estande mais perto
+  const contagem = {};
+  for (const p of out) contagem[p.nome] = (contagem[p.nome] || 0) + 1;
+  for (const p of out) if (contagem[p.nome] > 1 && p.tipo === 'acesso') {
+    const perto = estandes.reduce((m, e) => dist(e, p) < dist(m, p) ? e : m, estandes[0]);
+    p.nome = `${p.nome}, perto do ${perto.id.replace('pino-', 'estande ').replace(/-\d+$/, '')}`; p.busca = norm(p.nome);
+  }
+  const vistos = {};
+  for (const p of out) { vistos[p.nome] = (vistos[p.nome] || 0) + 1; if (vistos[p.nome] > 1) { p.nome += ` (${vistos[p.nome]})`; p.busca = norm(p.nome); } }
   return out;
 }
 
@@ -32,7 +42,8 @@ export const maisProximo = (pontos, p) => pontos.reduce((m, q) => dist(q, p) < d
 
 export function buscarPontos(pontos, q) {
   const t = norm(q.trim());
-  if (!t) return pontos;
+  const num = p => +(p.id.match(/^pino-(\d+)/)?.[1] || 999);
+  if (!t) { const o = { estande: 0, area: 1, servico: 2, acesso: 3 }; return [...pontos].sort((a, b) => o[a.tipo] - o[b.tipo] || num(a) - num(b) || a.nome.localeCompare(b.nome)); }
   const ordem = { area: 0, estande: 1, acesso: 2, servico: 3 };
   return pontos.filter(p => p.busca.includes(t))
     .sort((a, b) => (b.busca.startsWith(t) - a.busca.startsWith(t)) || ordem[a.tipo] - ordem[b.tipo] || a.nome.localeCompare(b.nome));

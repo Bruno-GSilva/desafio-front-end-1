@@ -44,3 +44,23 @@ test('ics tem alarme 10 min antes no fuso de SP', () => {
   assert.match(t, /BEGIN:VCALENDAR/); assert.match(t, /DTSTART;TZID=America\/Sao_Paulo:20261205T160000/);
   assert.match(t, /TRIGGER:-PT10M/);
 });
+test('passo a passo diz esquerda/direita', () => {
+  const t = instrucoes(P('pino-2'), P('palco_thunder'), mapa, pontos).join(' ');
+  assert.match(t, /esquerda|direita/);
+});
+test('mezanino avisa para subir pelo Portão 4', () => {
+  const t = instrucoes(P('pino-2'), P('pino-49'), mapa, pontos).join(' ');
+  assert.match(t, /Portão 4/);
+});
+import { marvel, destaquesDoDia } from '../public/src/guia.js';
+test('Marvel Day: painéis e ativações da Marvel na quinta', () => {
+  const m = marvel(ativacoes, palcos);
+  assert.ok(m.paineis.length >= 3 && m.paineis.every(p => p.dia === '03'));
+  assert.ok(m.ativacoes.some(a => a.marca === 'KFC') && m.ativacoes.some(a => a.marca === 'JEEP'));
+  assert.deepEqual(m.lugares.map(l => l.id).sort(), ['pino-14', 'pino-78']);
+});
+test('destaque do Jensen no sábado no Palco Thunder', () => {
+  const d = destaquesDoDia('05', palcos);
+  assert.equal(d.length, 1); assert.equal(d[0].ponto, 'palco_thunder'); assert.equal(d[0].ini, '18:45');
+  assert.equal(destaquesDoDia('03', palcos).length, 0);
+});
