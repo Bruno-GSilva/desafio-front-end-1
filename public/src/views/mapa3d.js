@@ -21,6 +21,20 @@ const TOPO = 0.36;
 
 const mundo = p => new THREE.Vector3((p.x - 0.5) * W, 0, (p.y - 0.5) * H);
 
+// Etiquetas com tamanho estável na tela: nunca passam de "maxH" (altura no mundo) nem de "f" (fração da tela).
+const ESCALAVEIS = new Set();
+function escalavel(s, f, maxH, ratio = 1) { s.userData.esc = { f, maxH, ratio }; ESCALAVEIS.add(s); return s; }
+const _v = new THREE.Vector3();
+function ajustarEscalas(cam) {
+  const k = 2 * Math.tan(cam.fov * Math.PI / 360);
+  for (const s of ESCALAVEIS) {
+    if (!s.parent) { ESCALAVEIS.delete(s); continue; }
+    const { f, maxH, ratio } = s.userData.esc;
+    const h = Math.min(maxH, f * cam.position.distanceTo(s.getWorldPosition(_v)) * k);
+    s.scale.set(h * ratio, h, 1);
+  }
+}
+
 function textura(desenhar, w, h) {
   const c = document.createElement('canvas'); c.width = w; c.height = h; desenhar(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.anisotropy = 4; return t;
@@ -36,7 +50,7 @@ function etiqueta(texto, { fundo = '#1d1f24', cor = '#ffffff', escala = 1 } = {}
     g.fillStyle = cor; g.font = FONTE(h * .56); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(texto, w / 2, h * .56);
   }, w, alto);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
-  s.scale.set(.42 * escala * w / alto, .42 * escala, 1); s.renderOrder = 5; return s;
+  s.renderOrder = 5; return escalavel(s, .03 * escala, .42 * escala, w / alto);
 }
 
 function numero(n, { destaque = false } = {}) {
@@ -46,7 +60,52 @@ function numero(n, { destaque = false } = {}) {
     g.fillStyle = '#1d1f24'; g.font = FONTE(String(n).length > 1 ? 54 : 62); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, w / 2, h / 2 + 4);
   }, 128, 128);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
-  s.scale.set(.78, .78, 1); s.renderOrder = 6; return s;
+  s.renderOrder = 6; return escalavel(s, .05, .78);
+}
+
+// Ícones desenhados no canvas (sem depender de emoji do aparelho)
+const COR_SERV = { banheiro: '#1f6fb2', hidratacao: '#1597c9', alimentacao: '#d9541e', posto_medico: '#c8202f', guarda_volumes: '#6b4fb3', informacoes: '#1d1f24', bilheteria: '#1d1f24', espaco_familia: '#0b7a53', descompressao: '#0b7a53', acolhimento: '#0b7a53', achados_perdidos: '#666b73' };
+function desenharIcone(g, tipo, w) {
+  const c = w / 2; g.strokeStyle = g.fillStyle = '#fff'; g.lineWidth = w * .07; g.lineCap = g.lineJoin = 'round';
+  const txt = (t, k = .36) => { g.font = FONTE(w * k); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(t, c, c + w * .03); };
+  if (tipo === 'banheiro') txt('WC', .34);
+  else if (tipo === 'hidratacao') { g.beginPath(); g.moveTo(c, w * .2); g.bezierCurveTo(c + w * .26, w * .5, c + w * .2, w * .78, c, w * .78); g.bezierCurveTo(c - w * .2, w * .78, c - w * .26, w * .5, c, w * .2); g.fill(); }
+  else if (tipo === 'alimentacao') { g.beginPath(); g.moveTo(c - w * .14, w * .22); g.lineTo(c - w * .14, w * .78); g.moveTo(c - w * .24, w * .22); g.lineTo(c - w * .24, w * .4); g.quadraticCurveTo(c - w * .14, w * .5, c - w * .04, w * .4); g.lineTo(c - w * .04, w * .22); g.moveTo(c + w * .16, w * .78); g.lineTo(c + w * .16, w * .22); g.quadraticCurveTo(c + w * .3, w * .3, c + w * .26, w * .5); g.lineTo(c + w * .16, w * .5); g.stroke(); }
+  else if (tipo === 'posto_medico') { g.fillRect(c - w * .08, w * .24, w * .16, w * .52); g.fillRect(c - w * .26, c - w * .08, w * .52, w * .16); }
+  else if (tipo === 'guarda_volumes') { g.strokeRect(c - w * .2, c - w * .04, w * .4, w * .3); g.beginPath(); g.arc(c, c - w * .06, w * .13, Math.PI, 0); g.stroke(); }
+  else if (tipo === 'informacoes') txt('i', .5);
+  else if (tipo === 'bilheteria') txt('$', .44);
+  else txt({ espaco_familia: 'F', descompressao: 'D', acolhimento: 'A', achados_perdidos: '?' }[tipo] || '•', .42);
+}
+function iconeSprite(tipo, escala = .75) {
+  const t = textura((g, w, h) => {
+    g.fillStyle = '#fff'; g.beginPath(); g.arc(w / 2, h / 2, w / 2, 0, 7); g.fill();
+    g.fillStyle = COR_SERV[tipo] || '#1d1f24'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 7, 0, 7); g.fill();
+    desenharIcone(g, tipo, w);
+  }, 128, 128);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.renderOrder = 6; return escalavel(s, .042, escala);
+}
+// Bonequinho "você está aqui": cabeça, corpo e um anel no chão.
+function boneco() {
+  const g = new THREE.Group(), azul = new THREE.MeshLambertMaterial({ color: 0x1f6fb2 }), branco = new THREE.MeshBasicMaterial({ color: 0xffffff, side: THREE.BackSide });
+  const anel = new THREE.Mesh(new THREE.RingGeometry(.2, .3, 28), new THREE.MeshBasicMaterial({ color: 0x1f6fb2, transparent: true, opacity: .45, side: THREE.DoubleSide }));
+  anel.rotation.x = -Math.PI / 2; anel.position.y = .02; g.add(anel);
+  const corpo = new THREE.Mesh(new THREE.CylinderGeometry(.09, .12, .26, 16), azul); corpo.position.y = .2; g.add(corpo);
+  const ombro = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 10), azul); ombro.scale.y = .6; ombro.position.y = .33; g.add(ombro);
+  const cabeca = new THREE.Mesh(new THREE.SphereGeometry(.085, 18, 14), azul); cabeca.position.y = .46; g.add(cabeca);
+  const contorno = new THREE.Mesh(new THREE.SphereGeometry(.1, 18, 14), branco); contorno.position.y = .46; contorno.scale.setScalar(1.0); contorno.renderOrder = -1; g.add(contorno);
+  cabeca.renderOrder = 1;
+  g.scale.setScalar(1.35);
+  return g;
+}
+const GEO = {};
+function pino3d(cor, altura = .9, raio = .2) {
+  GEO.haste ??= new THREE.CylinderGeometry(.05, .05, 1, 8);
+  GEO.base ??= new THREE.CylinderGeometry(1, 1, .04, 20);
+  const g = new THREE.Group(), mat = new THREE.MeshLambertMaterial({ color: cor });
+  const h = new THREE.Mesh(GEO.haste, new THREE.MeshLambertMaterial({ color: 0x1d1f24 })); h.scale.y = altura; h.position.y = altura / 2; g.add(h);
+  const b = new THREE.Mesh(GEO.base, mat); b.scale.set(raio * 1.2, 1, raio * 1.2); b.position.y = .03; g.add(b);
+  return g;
 }
 
 function criar(ctx) {
@@ -105,14 +164,18 @@ function criar(ctx) {
     const ic = mapa.icones[k]; if (!ic) continue;
     const grande = k === 'palco_thunder' || k === 'palco_omelete';
     const s = etiqueta(CURTO[k], { fundo: grande ? '#c8202f' : 'rgba(29,31,36,.82)', escala: grande ? 1.35 : .85 });
-    const p = mundo(ic); s.position.set(p.x, TOPO + (grande ? 1.6 : 1.1), p.z); scene.add(s);
+    const p = mundo(ic); s.position.set(p.x, TOPO + (grande ? 2.3 : 1.5), p.z); scene.add(s);
+    const tot = new THREE.Mesh(new THREE.CylinderGeometry(grande ? .16 : .1, grande ? .22 : .14, grande ? 1.9 : 1.2, 12), new THREE.MeshLambertMaterial({ color: grande ? 0xc8202f : 0x1d1f24 }));
+    tot.position.set(p.x, TOPO + (grande ? .95 : .6), p.z); scene.add(tot);
   }
-  // serviços (opcional)
-  const servicos = new THREE.Group(); servicos.visible = false; scene.add(servicos);
-  for (const [k, nome] of Object.entries(SERV)) for (const ic of [].concat(mapa.icones[k] || [])) {
-    const s = etiqueta(nome, { fundo: '#1f6fb2', escala: .7 }); const p = mundo(ic); s.position.set(p.x, TOPO + .5, p.z); servicos.add(s);
+  // serviços: pino 3D com ícone
+  const servicos = new THREE.Group(); servicos.visible = true; scene.add(servicos);
+  for (const k of Object.keys(SERV)) for (const ic of [].concat(mapa.icones[k] || [])) {
+    const p = mundo(ic), g = pino3d(new THREE.Color(COR_SERV[k] || '#1d1f24'), .75, .22); g.position.set(p.x, TOPO, p.z);
+    const s = iconeSprite(k, .62); s.position.y = 1.0; g.add(s); servicos.add(g);
   }
-  const ent = etiqueta('Entrada', { fundo: '#ffd400', cor: '#1d1f24' }); const pe = mundo(mapa.pinos['2'][0]); ent.position.set(pe.x, TOPO + 1, pe.z); scene.add(ent);
+  const pe = mundo(mapa.pinos['2'][0]), pEnt = pino3d(0xffd400, 1.1, .3); pEnt.position.set(pe.x, TOPO, pe.z); scene.add(pEnt);
+  const ent = etiqueta('Entrada', { fundo: '#ffd400', cor: '#1d1f24' }); ent.position.set(pe.x, TOPO + 1.4, pe.z); scene.add(ent);
 
   const rota = new THREE.Group(); scene.add(rota);
   st = { wrap, canvas, renderer, scene, cam, ctl, marcadores, tudo, rota, servicos, chao: [ilha, fundo], pontos: listarPontos(mapa, ctx.dados.ativacoes), ir: { de: null, para: null, tocando: null }, irGrupo: new THREE.Group(), raf: 0, sujo: true, anim: null, modo: 'rota', paradas: [], sel: -1, chaveRota: '' };
@@ -187,9 +250,7 @@ function montarRota(ctx) {
   window.__mapaOrigem = origem ? [origem.x, origem.y] : null;
   if (origem) {
     const pv = mundo(origem);
-    const disco = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .04, 24), new THREE.MeshBasicMaterial({ color: 0x1f6fb2 }));
-    disco.position.set(pv.x, TOPO + .05, pv.z); st.rota.add(disco);
-    const voce = etiqueta('Você', { fundo: '#1f6fb2' }); voce.position.set(pv.x, TOPO + .9, pv.z); st.rota.add(voce);
+    const b = boneco(); b.position.set(pv.x, TOPO, pv.z); st.rota.add(b);
   }
   for (const p of st.paradas) pts = pts.concat(caminho(pts[pts.length - 1], p.a, mapa).slice(1));
   if (st.paradas.length) { st.rota.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); st.rota.add(fita(pts, .3, PLACA, TOPO + .03)); }
@@ -299,17 +360,19 @@ function passoAPasso() {
 function desenharIr(voar) {
   st.irGrupo.clear(); window.__mapaIr = 0;
   const { de, para } = st.ir;
-  if (de) { const s = etiqueta('Você', { fundo: '#1f6fb2' }); const p = mundo(de); s.position.set(p.x, TOPO + 1, p.z); st.irGrupo.add(s); }
+  if (de) { const p = mundo(de), b = boneco(); b.position.set(p.x, TOPO, p.z); st.irGrupo.add(b); }
   if (de && para) {
     const pts = caminho(de, para, st.ctx.dados.mapa);
     st.irGrupo.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); st.irGrupo.add(fita(pts, .3, PLACA, TOPO + .03));
-    const c = etiqueta('Chegada', { fundo: '#ffd400', cor: '#1d1f24', escala: 1.1 }); const p = mundo(para); c.position.set(p.x, TOPO + 1.2, p.z); st.irGrupo.add(c);
+    const p = mundo(para), g = pino3d(0x1d1f24, 1.1, .18); g.position.set(p.x, TOPO, p.z);
+    const cab = new THREE.Mesh(new THREE.SphereGeometry(.2, 18, 14), new THREE.MeshLambertMaterial({ color: 0xffd400 })); cab.position.y = 1.15; g.add(cab); st.irGrupo.add(g);
+    const c = etiqueta('Chegada', { fundo: '#ffd400', cor: '#1d1f24', escala: 1.1 }); c.position.set(p.x, TOPO + 1.6, p.z); st.irGrupo.add(c);
     window.__mapaIr = pts.length;
     if (voar) {
       const a = mundo(de), b = mundo(para), meio = a.clone().add(b).multiplyScalar(.5), t = Math.tan(25 * Math.PI / 180);
       const h = Math.max(7, Math.abs(a.x - b.x) / (2 * t * st.cam.aspect) * 1.25, Math.abs(a.z - b.z) / (2 * t) * 1.6);
       const alvo = meio.clone(); alvo.z += h * .12; // o painel de baixo cobre parte da tela
-      st.anim = { p0: st.cam.position.clone(), t0: st.ctl.target.clone(), P: new THREE.Vector3(alvo.x, h, alvo.z + h * .3), T: alvo, s: performance.now() };
+      st.anim = { p0: st.cam.position.clone(), t0: st.ctl.target.clone(), P: new THREE.Vector3(alvo.x, h * .78, alvo.z + h * .62), T: alvo, s: performance.now() };
     }  }
   st.sujo = true;
 }
@@ -326,7 +389,7 @@ function vista(tipo, ja = false, alvo = null) {
 function selecionar(i, voar = true) {
   st.sel = i; const p = st.paradas[i], info = st.wrap.querySelector('.mapa-info');
   if (!p) { info.hidden = true; return; }
-  st.paradas.forEach(q => q.sprite.scale.setScalar(q === p ? 1.15 : .78)); st.sujo = true;
+  st.paradas.forEach(q => { q.sprite.userData.esc.f = q === p ? .07 : .05; q.sprite.userData.esc.maxH = q === p ? 1.15 : .78; }); st.sujo = true;
   info.hidden = false;
   info.innerHTML = `<span class="n">${p.n}</span><div><div class="t">${esc(p.a.marca)}: ${esc(tituloCurto(p.a))}</div><div class="onde">${esc(local(p.a, st.ctx.dados.mapa))}</div></div>
     <div class="nav2"><button type="button" data-ir="-1" aria-label="Parada anterior" ${i === 0 ? 'disabled' : ''}>‹</button><button type="button" data-abrir>Abrir</button><button type="button" data-ir="1" aria-label="Próxima parada" ${i === st.paradas.length - 1 ? 'disabled' : ''}>›</button></div>`;
@@ -365,7 +428,7 @@ function loop(t) {
     if (k >= 1) st.anim = null; st.sujo = true;
   }
   st.ctl.update();
-  if (st.sujo) { st.renderer.render(st.scene, st.cam); st.sujo = false; }
+  if (st.sujo) { ajustarEscalas(st.cam); st.renderer.render(st.scene, st.cam); st.sujo = false; }
 }
 
 export function pausar() { if (st?.raf) { cancelAnimationFrame(st.raf); st.raf = 0; } }
