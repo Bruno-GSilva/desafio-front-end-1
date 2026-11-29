@@ -187,7 +187,7 @@ function criar(ctx) {
   canvas.addEventListener('pointerdown', e => { ini = [e.clientX, e.clientY]; st.anim = null; });
   canvas.addEventListener('pointerup', e => {
     if (!ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 8) return;
-    if (st.modo === 'ir' && st.ir.tocando) {
+    if (st.modo === 'ir') {
       let melhor = null, d = 60;
       for (const q of st.pontos) { const sp = projetar(mundo(q), .4); const dd = Math.hypot(sp.x - e.clientX, sp.y - e.clientY); if (dd < d) { d = dd; melhor = q; } }
       if (!melhor) {
@@ -195,7 +195,7 @@ function criar(ctx) {
         ray.setFromCamera(v2, cam); const hit = ray.intersectObjects(st.chao)[0]; if (!hit) return;
         melhor = maisProximo(st.pontos, { x: hit.point.x / W + .5, y: hit.point.z / H + .5 });
       }
-      definir(st.ir.tocando, melhor); return;
+      definir(st.ir.tocando || 'para', melhor); return;
     }
     if (st.modo === 'rota') {
       let melhor = -1, d = 40;
@@ -329,11 +329,16 @@ function painelIr() {
   info.innerHTML = tocando ? `<div class="t">Toque no mapa ${tocando === 'de' ? 'onde você está' : 'para onde vai'}. O app escolhe o ponto mais perto.</div><div class="nav2"><button type="button" data-cancelar>Cancelar</button></div>`
     : `<div class="trajeto"><button type="button" class="campo" data-campo="de"><span>De</span>${esc(de ? de.nome : 'Escolher')}</button>
        <button type="button" class="campo" data-campo="para"><span>Para</span>${esc(para ? para.nome : 'Escolher')}</button>
-       <div class="perto mini" role="group" aria-label="Achar perto"><button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button>${de && para ? '<button type="button" class="forte" data-passos>Passo a passo</button>' : ''}</div></div>`;
+       <div class="perto mini" role="group" aria-label="Achar perto"><button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>
+       ${de && para ? `<div class="acoes-ir"><button type="button" class="forte" data-passos>Passo a passo</button><button type="button" data-cheguei>Cheguei</button><button type="button" data-inverter aria-label="Inverter De e Para" title="Inverter">⇅</button><button type="button" data-limpar>Limpar</button></div>`
+         : '<div class="dica">Toque no mapa onde quer ir, ou use os atalhos acima.</div>'}</div>`;
   info.querySelector('[data-cancelar]')?.addEventListener('click', () => { st.ir.tocando = null; painelIr(); });
   info.querySelectorAll('[data-campo]').forEach(b => b.onclick = () => escolher(b.dataset.campo));
   info.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => acharPerto(b.dataset.perto));
   info.querySelector('[data-passos]')?.addEventListener('click', passoAPasso);
+  info.querySelector('[data-cheguei]')?.addEventListener('click', () => { const p = st.ir.para; st.ir.para = null; definir('de', p); st.ctx.toast('Pronto. Escolha o próximo destino.'); });
+  info.querySelector('[data-inverter]')?.addEventListener('click', () => { const { de, para } = st.ir; st.ir.para = de; definir('de', para); });
+  info.querySelector('[data-limpar]')?.addEventListener('click', () => { st.ir.para = null; desenharIr(false); painelIr(); });
 }
 
 function acharPerto(tipo) {

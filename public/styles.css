@@ -207,3 +207,7 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .passos{margin:4px 0 0;padding-left:22px;font-size:17px}
 .passos li{margin:8px 0;line-height:1.35}
 .passos li::marker{font-weight:800}
+.acoes-ir{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.acoes-ir button{min-height:40px;min-width:44px;padding:0 11px;border-radius:999px;border:1.5px solid var(--tinta);background:var(--fundo);font-weight:700;font-size:14px}
+.acoes-ir .forte{background:var(--tinta);color:var(--placa)}
+.mapa-info .dica{font-size:13.5px;color:var(--cinza);margin-top:4px}
