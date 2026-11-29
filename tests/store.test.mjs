@@ -1,0 +1,29 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { criarStore } from '../public/src/store.js';
+
+const memoria = () => { const m = new Map(); return { getItem: k => m.get(k) ?? null, setItem: (k, v) => m.set(k, String(v)) }; };
+
+test('persiste entre instâncias', () => {
+  const s = memoria(); const a = criarStore(s);
+  a.setStatus('kfc', 'feito'); a.setNota('kfc', 'fila 20 min');
+  const b = criarStore(s);
+  assert.equal(b.get().status.kfc, 'feito'); assert.equal(b.get().notas.kfc, 'fila 20 min'); assert.equal(b.persistente, true);
+});
+test('store sem storage', () => {
+  const ruim = { getItem() { throw new Error('bloqueado'); }, setItem() { throw new Error('bloqueado'); } };
+  const s = criarStore(ruim);
+  assert.equal(s.persistente, false);
+  s.setStatus('x', 'quero'); assert.equal(s.get().status.x, 'quero');
+});
+test('backup ida e volta', () => {
+  const a = criarStore(memoria()); a.setStatus('x', 'feito'); a.setEstrela('t1', { modo: 'garantir', filaMin: 90 });
+  const b = criarStore(memoria());
+  assert.equal(b.importar(a.exportar()), true);
+  assert.deepEqual(b.get(), a.get());
+  assert.equal(b.importar('lixo%%'), false);
+});
+test('status null remove', () => {
+  const a = criarStore(memoria()); a.setStatus('x', 'feito'); a.setStatus('x', null);
+  assert.equal('x' in a.get().status, false);
+});

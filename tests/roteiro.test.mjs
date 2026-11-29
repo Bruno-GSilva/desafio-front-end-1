@@ -1,0 +1,59 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { planejarDia } from '../public/src/roteiro.js';
+import { diaPadrao } from '../public/src/tempo.js';
+
+const mapa = { pinos: { '2': [{ x: .8, y: .9 }] } };
+const at = (slug, extra = {}) => ({ slug, dias: ['03', '04', '05', '06'], janela: null, x: .5, y: .5, ...extra });
+const vazio = { status: {}, estrelas: {} };
+const plano = (o) => planejarDia({ dia: '04', agora: null, ativacoes: [], palcos: [], estado: vazio, mapa, ...o });
+const slugs = it => it.filter(i => i.tipo === 'ativacao').map(i => i.ref.slug);
+
+test('filtra dia e domingo', () => {
+  const r = plano({ ativacoes: [at('a'), at('dom', { dias: ['06'] }), at('sex', { dias: ['04'] })] });
+  assert.deepEqual(slugs(r).sort(), ['a', 'sex']);
+});
+test('garantir bloqueia fila+painel', () => {
+  const palcos = [{ id: 'thunder-04-1400', palco: 'thunder', dia: '04', ini: '14:00', fim: '15:00', titulo: 'X' }];
+  const estado = { status: {}, estrelas: { 'thunder-04-1400': { modo: 'garantir', filaMin: 120 } } };
+  const r = plano({ palcos, estado });
+  const p = r.find(i => i.tipo === 'painel');
+  assert.deepEqual([p.ini, p.fim, p.bloqueia], ['12:00', '15:00', true]);
+});
+test('se-der vira lembrete', () => {
+  const palcos = [{ id: 'o1', palco: 'omelete', dia: '04', ini: '16:00', fim: '17:00', titulo: 'Y' }];
+  const r = plano({ palcos, estado: { status: {}, estrelas: { o1: { modo: 'se-der', filaMin: 60 } } } });
+  const l = r.find(i => i.ref.id === 'o1');
+  assert.equal(l.tipo, 'lembrete'); assert.equal(l.bloqueia, false);
+});
+test('ignora passado', () => {
+  const agora = new Date('2026-12-04T16:30:00-03:00');
+  const r = plano({ agora, ativacoes: [at('fica', { janela: { ini: '16:00', fim: '17:00' } }), at('sai', { janela: { ini: '15:00', fim: '16:00' } })] });
+  assert.deepEqual(slugs(r), ['fica']);
+});
+test('livres não começam antes de agora', () => {
+  const agora = new Date('2026-12-04T16:30:00-03:00');
+  const r = plano({ agora, ativacoes: [at('a')] });
+  assert.ok(r[0].ini >= '16:30');
+});
+test('feito e pular somem', () => {
+  const r = plano({ ativacoes: [at('a'), at('b'), at('c')], estado: { status: { a: 'feito', b: 'pular' }, estrelas: {} } });
+  assert.deepEqual(slugs(r), ['c']);
+});
+test('livres não invadem bloco garantido', () => {
+  const palcos = [{ id: 't', palco: 'thunder', dia: '04', ini: '14:00', fim: '15:00', titulo: 'X' }];
+  const estado = { status: {}, estrelas: { t: { modo: 'garantir', filaMin: 120 } } };
+  const ativacoes = Array.from({ length: 6 }, (_, k) => at('a' + k));
+  const r = plano({ palcos, estado, ativacoes });
+  for (const i of r.filter(i => i.tipo === 'ativacao')) assert.ok(i.fim <= '12:00' || i.ini >= '15:00', i.ini);
+});
+test('sem local vai pro fim', () => {
+  const r = plano({ ativacoes: [at('semlocal', { x: undefined, y: undefined }), at('perto', { x: .79, y: .88 })] });
+  assert.deepEqual(slugs(r), ['perto', 'semlocal']);
+});
+test('diaPadrao', () => {
+  assert.equal(diaPadrao(new Date('2026-11-29T10:00:00-03:00')), '03');
+  assert.equal(diaPadrao(new Date('2026-12-04T10:00:00-03:00')), '04');
+  assert.equal(diaPadrao(new Date('2026-12-06T10:00:00-03:00')), '05');
+  assert.equal(diaPadrao(new Date('2026-12-20T10:00:00-03:00')), '05');
+});
