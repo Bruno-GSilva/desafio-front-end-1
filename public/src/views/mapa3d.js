@@ -44,7 +44,7 @@ function numero(n, { destaque = false } = {}) {
     g.fillStyle = '#1d1f24'; g.font = FONTE(String(n).length > 1 ? 54 : 62); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, w / 2, h / 2 + 4);
   }, 128, 128);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
-  const k = destaque ? 1.1 : .78; s.scale.set(k, k, 1); s.renderOrder = 6; return s;
+  s.scale.set(.78, .78, 1); s.renderOrder = 6; return s;
 }
 
 function criar(ctx) {
@@ -163,7 +163,7 @@ function montarRota(ctx) {
   for (const p of st.paradas) pts = pts.concat(caminho(pts[pts.length - 1], p.a, mapa).slice(1));
   if (st.paradas.length) { st.rota.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); st.rota.add(fita(pts, .3, PLACA, TOPO + .03)); }
   st.paradas.forEach((p, k) => {
-    const s = numero(p.n, { destaque: k === 0 }); s.position.set(p.pos.x, TOPO + 1.3, p.pos.z); st.rota.add(s);
+    const s = numero(p.n, { destaque: k === 0 }); s.position.set(p.pos.x, TOPO + 1.3, p.pos.z); st.rota.add(s); p.sprite = s;
     const haste = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.1, 6), new THREE.MeshBasicMaterial({ color: 0x1d1f24 }));
     haste.position.set(p.pos.x, TOPO + .55, p.pos.z); st.rota.add(haste);
   });
@@ -205,6 +205,7 @@ function vista(tipo, ja = false, alvo = null) {
 function selecionar(i, voar = true) {
   st.sel = i; const p = st.paradas[i], info = st.wrap.querySelector('.mapa-info');
   if (!p) { info.hidden = true; return; }
+  st.paradas.forEach(q => q.sprite.scale.setScalar(q === p ? 1.15 : .78)); st.sujo = true;
   info.hidden = false;
   info.innerHTML = `<span class="n">${p.n}</span><div><div class="t">${esc(p.a.marca)}: ${esc(tituloCurto(p.a))}</div><div class="onde">${esc(local(p.a, st.ctx.dados.mapa))}</div></div>
     <div class="nav2"><button type="button" data-ir="-1" aria-label="Parada anterior" ${i === 0 ? 'disabled' : ''}>‹</button><button type="button" data-abrir>Abrir</button><button type="button" data-ir="1" aria-label="Próxima parada" ${i === st.paradas.length - 1 ? 'disabled' : ''}>›</button></div>`;
