@@ -35,3 +35,14 @@ test('preferências salvas', () => {
   const s = memoria(); const a = criarStore(s); a.setPref('marvel', true);
   assert.equal(criarStore(s).get().prefs.marvel, true);
 });
+test('resetar limpa só a parte pedida e salva', () => {
+  const s = memoria(), a = criarStore(s);
+  a.setStatus('x', 'feito'); a.setNota('x', 'fila longa'); a.setEstrela('p', { modo: 'garantir' }); a.setPref('marvel', true); a.setPosicao({ x: 1, y: 1 });
+  a.resetar('progresso');
+  assert.deepEqual([a.get().status, a.get().notas], [{}, {}]);
+  assert.ok(a.get().estrelas.p && a.get().prefs.marvel && a.get().posicao);
+  a.resetar('estrelas');
+  assert.deepEqual(a.get().estrelas, {});
+  a.resetar('tudo');
+  assert.deepEqual(criarStore(s).get(), { status: {}, notas: {}, estrelas: {}, prefs: {} });
+});

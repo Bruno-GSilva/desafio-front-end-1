@@ -291,3 +291,14 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 .destaque.recolhe[open] summary{margin-bottom:4px}
 @media (prefers-reduced-motion:reduce){.destaque.recolhe summary::after{transition:none}}
 .destaque.recolhe summary h3{white-space:nowrap}
+.lado-d .ajuda + .ajuda{margin-left:6px;display:grid;place-items:center}
+.ajustes h2{margin:4px 0 8px}
+.ajustes .bloco p{margin:0 0 8px}
+.ajustes .lado{display:flex;gap:8px;flex-wrap:wrap}
+.ajustes .lado button,.ajustes .bkarea button{min-height:44px;padding:0 14px;border-radius:10px;border:1.5px solid var(--linha);background:var(--fundo);font-weight:700}
+.ajustes .bkarea textarea{width:100%;min-height:80px;margin:8px 0;border:1.5px solid var(--linha);border-radius:10px;padding:8px;font-size:14px}
+.linha-aj{display:block;width:100%;text-align:left;min-height:48px;padding:10px 12px;margin:0 0 8px;border-radius:12px;border:1.5px solid var(--linha);background:var(--fundo);font-weight:700;font-size:15px;color:var(--tinta)}
+.linha-aj small{display:block;font-weight:400;font-size:13.5px;color:var(--cinza);margin-top:2px}
+.linha-aj.perigo b{color:#b3261e}
+.linha-aj.armado{background:#b3261e;border-color:#b3261e}
+.linha-aj.armado b,.linha-aj.armado small{color:#fff}

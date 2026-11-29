@@ -1,3 +1,4 @@
+import { abrirAjustes } from './views/ajustes.js';
 import { criarStore } from './store.js';
 import { diaPadrao } from './tempo.js';
 import * as hoje from './views/hoje.js';
@@ -78,7 +79,7 @@ async function iniciar() {
   window.addEventListener('popstate', () => { if (voltando) { voltando = false; return; } if (empilhada) { empilhada = false; folha.hidden = true; } });
   render();
   if (!tutorialVisto()) iniciarTutorial();
-  document.addEventListener('click', e => { if (e.target.closest('[data-tutorial]')) { e.preventDefault(); iniciarTutorial(); } });
+  document.addEventListener('click', e => { if (e.target.closest('[data-tutorial]')) { e.preventDefault(); iniciarTutorial(); } else if (e.target.closest('[data-ajustes]')) { e.preventDefault(); abrirAjustes(ctx); } });
 
   if (!store.persistente) toast('O progresso não está sendo salvo neste navegador. Use “copiar backup”.');
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

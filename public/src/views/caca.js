@@ -1,6 +1,6 @@
 import { esc, local, tituloCurto } from '../util.js';
 import { DIAS_BRUNO, NOME_DIA } from '../tempo.js';
-import { rodapeBackup, ligarBackup, ICONE_CHECK } from './hoje.js';
+import { ICONE_CHECK } from './hoje.js';
 
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const FILTROS = [
@@ -18,7 +18,7 @@ export function render(root, ctx) {
     <div class="busca"><input id="busca" type="search" placeholder="Buscar marca, brinde ou atividade" value="${esc(ctx.busca || '')}" aria-label="Buscar ativações" autocomplete="off">
     <div class="chips" role="group" aria-label="Filtros">${FILTROS.map(([k, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!f[k]}">${n}</button>`).join('')}</div></div>
     <div class="lista" id="lista"></div>
-    ${rodapeBackup(ctx.store)}</section>`;
+    </section>`;
   const desenhar = () => {
     const st = ctx.store.get().status, q = norm(ctx.busca || '');
     let l = ctx.dados.ativacoes.filter(a => a.dias.some(d => DIAS_BRUNO.includes(d)));
@@ -48,5 +48,4 @@ export function render(root, ctx) {
   root.querySelectorAll('.chip').forEach(c => c.onclick = () => { f[c.dataset.f] = !f[c.dataset.f]; c.setAttribute('aria-pressed', !!f[c.dataset.f]); desenhar(); });
   ctx.redesenharLista = desenhar;
   desenhar();
-  ligarBackup(root, ctx);
 }

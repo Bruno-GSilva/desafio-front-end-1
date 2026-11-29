@@ -116,7 +116,6 @@ export function render(root, ctx) {
     <div class="ondeestou"><span>Você está ${origemAtual(ctx) ? esc((origemAtual(ctx).nome || '').replace(/^(de|do|de perto de) /, '')) || 'no ponto marcado' : 'na entrada'}</span><button type="button" data-aqui>Mudar</button></div>
     <p class="sub">A rota sai daí, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma e a rota recomeça de lá.</p>
     <ol class="rota">${itens.map(parada).join('')}</ol>
-    ${rodapeBackup(store)}
   </section>`;
 
   root.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => { ctx.dia = b.dataset.dia; render(root, ctx); });
@@ -144,25 +143,5 @@ export function render(root, ctx) {
       : { titulo: `${i.ref.marca}: ${tituloCurto(i.ref)}`, dia: i.ref.dias[0], ini: i.ref.janela.ini, fim: i.ref.janela.fim, local: local(i.ref, dados.mapa) }); });
   const aq = root.querySelector('[data-aqui]'); if (aq) aq.onclick = e => { e.preventDefault(); ctx.marcarAqui = true; location.hash = '#mapa'; };
   const vr = root.querySelector('[data-rota]'); if (vr) vr.onclick = () => ctx.irMapa(prox.ref.slug);
-  ligarBackup(root, ctx);
 }
 
-export const rodapeBackup = store => `<div class="backup">
-  <div>App de fã, não oficial. Os dados vêm do site da CCXP e podem mudar durante o evento; na dúvida, confira com a equipe do estande.</div>
-  <div style="margin-top:8px">O progresso fica salvo só neste celular${store.persistente ? '' : ', e agora não está salvando'}. Guarde um backup se for trocar de aparelho.</div>
-  <button type="button" data-tutorial>Ver tutorial</button><button type="button" data-bk="copiar">Copiar backup</button><button type="button" data-bk="colar">Restaurar backup</button>
-  <div class="bkarea" hidden><textarea aria-label="Código de backup"></textarea><button type="button" data-bk="aplicar">Restaurar</button></div></div>`;
-
-export function ligarBackup(root, ctx) {
-  const area = root.querySelector('.bkarea'); if (!area) return;
-  root.querySelector('[data-bk=copiar]').onclick = async () => {
-    const cod = ctx.store.exportar();
-    try { await navigator.clipboard.writeText(cod); ctx.toast('Backup copiado. Guarde nas suas notas.'); }
-    catch { area.hidden = false; area.querySelector('textarea').value = cod; ctx.toast('Copie o código abaixo.'); }
-  };
-  root.querySelector('[data-bk=colar]').onclick = () => { area.hidden = false; area.querySelector('textarea').value = ''; area.querySelector('textarea').focus(); };
-  root.querySelector('[data-bk=aplicar]').onclick = () => {
-    if (ctx.store.importar(area.querySelector('textarea').value)) { ctx.toast('Progresso restaurado.'); ctx.rerender(); }
-    else ctx.toast('Esse código não é um backup válido.');
-  };
-}
