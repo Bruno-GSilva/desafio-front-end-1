@@ -1,5 +1,5 @@
 // Gerado por scripts/build_sw.mjs — não editar à mão.
-const VERSAO = '8c07654a0b';
+const VERSAO = '28c2f228dd';
 const PRECACHE = ["./","./data/ativacoes.json","./data/mapa.jpg","./data/mapa.json","./data/palcos.json","./fonts/overpass.woff2","./icons/192.png","./icons/512.png","./index.html","./manifest.webmanifest","./src/app.js","./src/roteiro.js","./src/store.js","./src/tempo.js","./src/util.js","./src/views/caca.js","./src/views/detalhe.js","./src/views/hoje.js","./src/views/mapa3d.js","./src/views/palcos.js","./styles.css","./vendor/OrbitControls.js","./vendor/three.min.js"];
 const CACHE = 'cacador-' + VERSAO;
 

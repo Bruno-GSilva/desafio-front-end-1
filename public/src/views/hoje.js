@@ -84,7 +84,8 @@ export function render(root, ctx) {
 }
 
 export const rodapeBackup = store => `<div class="backup">
-  <div>O progresso fica salvo só neste celular${store.persistente ? '' : ', e agora não está salvando'}. Guarde um backup se for trocar de aparelho.</div>
+  <div>App de fã, não oficial. Os dados vêm do site da CCXP e podem mudar durante o evento; na dúvida, confira com a equipe do estande.</div>
+  <div style="margin-top:8px">O progresso fica salvo só neste celular${store.persistente ? '' : ', e agora não está salvando'}. Guarde um backup se for trocar de aparelho.</div>
   <button type="button" data-bk="copiar">Copiar backup</button><button type="button" data-bk="colar">Restaurar backup</button>
   <div class="bkarea" hidden><textarea aria-label="Código de backup"></textarea><button type="button" data-bk="aplicar">Restaurar</button></div></div>`;
 
