@@ -1,0 +1,506 @@
+[
+ {
+  "id": "omelete-03-1330",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "13:30",
+  "titulo": "Artists' Valley apresenta Brian Michael Bendis",
+  "descricao": "Um dos maiores nomes dos quadrinhos contemporâneos, Brian Michael Bendis sobe ao Palco Omelete by BB Visa para uma entrevista especial na CCXP26! Criador de Miles Morales e responsável por histórias marcantes da Marvel  o roteirista revisita sua trajetória, compartilha bastidores de suas obras mais icônicas e fala sobre o futuro de suas criações.",
+  "fim": "14:00"
+ },
+ {
+  "id": "omelete-03-1400",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Os Brasileiros na Marvel Comics",
+  "descricao": "O talento brasileiro conquistou seu espaço no universo da Marvel Comics.  O RB Silva sobe ao Palco Omelete by BB Visa para uma conversa especial sobre criatividade, quadrinhos e a força dos artistas brasileiros no mercado internacional.",
+  "fim": "14:30"
+ },
+ {
+  "id": "omelete-03-1430",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "14:30",
+  "titulo": "O DESTINO DA MARVEL com PeeWee",
+  "descricao": "Qual será o futuro do Universo Cinematográfico da Marvel? Leo e Miguel, do PeeWee, recebem convidados especiais para revisitar os grandes momentos do MCU, discutir seus desafios e imaginar os próximos capítulos dessa história. Entre previsões, escolhas difíceis e muita diversão, os participantes vão decidir quais heróis merecem novos filmes, quem deve se aposentar e quais serão os próximos grandes vilões da Marvel!",
+  "fim": "16:00"
+ },
+ {
+  "id": "omelete-03-1615",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "16:15",
+  "titulo": "De Quinta Podcast",
+  "descricao": "Um dos maiores podcasts de cultura pop do Brasil, o De Quinta reúne um grupo especial de convidados para celebrarem o Marvel Day e disputarem com os apresentadores, Thiago Romariz e Guilherme Jacobs, o posto de maior conhecedor do MCU. O desafio é simples: montar a melhor equipe para desafiar o Doutor Destino. O vencedor, você escolhe!",
+  "fim": "17:45"
+ },
+ {
+  "id": "omelete-03-1745",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "17:45",
+  "titulo": "O Julgamento de Steve Rogers com Guilda CCXP, Miguel Lokia e Good nerd",
+  "descricao": "Steve Rogers, o Capitão América, está no banco dos réus! A Guilda CCXP, programa que conecta a CCXP às comunidades de fãs, recebe Miguel Lokia para um julgamento especial de um dos maiores heróis da Marvel. Entre decisões controversas, dilemas morais e momentos icônicos do MCU, os participantes vão debater se o Capitão América é realmente o herói que todos acreditam. E a plateia terá voz nesse veredito!",
+  "fim": "18:45"
+ },
+ {
+  "id": "omelete-04-1300",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "13:00",
+  "titulo": "O2 Play apresenta: Paula e Hortência",
+  "descricao": "Duas lendas do basquete brasileiro ganham destaque no Palco Omelete by BB Visa da CCXP26! Magic Paula e Hortência se juntam a Tainá Müller, Juliana Didone e Joca Guerra Peixe para uma conversa especial sobre Paula e Hortência, produção que celebra a trajetória de duas das maiores atletas da história do esporte nacional. Um encontro sobre rivalidade, conquistas, representatividade feminina e os bastidores dessa história inspiradora.",
+  "fim": "13:15"
+ },
+ {
+  "id": "omelete-04-1315",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "13:15",
+  "titulo": "Canal Brasil apresenta: Amora",
+  "descricao": "O Canal Brasil chega à CCXP para um bate-papo especial sobre Amora, sua nova série original. Com a presença da diretora Juliana Rojas e das atrizes Thainá Duarte e Bruna Linzmeyer, o painel promete revelar detalhes dos bastidores, curiosidades da produção e os desafios de dar vida a essa história. Uma oportunidade para conhecer mais sobre a série e mergulhar no universo de Amora antes de sua estreia!",
+  "fim": "13:50"
+ },
+ {
+  "id": "omelete-04-1350",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "13:50",
+  "titulo": "Gaveta apresenta MCU - METAL Cinematic Universe",
+  "descricao": "Gaveta sobe ao Palco Omelete da CCXP26 para uma entrevista especial sobre seu mais novo projeto musical: a banda MCU – Metal Cinematic Universe! Conhecido por sua criatividade e humor, ele vai compartilhar os bastidores da formação da banda, suas inspirações e a proposta de unir música, metal e cultura pop. Um bate-papo sobre essa nova fase de sua carreira e o que os fãs podem esperar do projeto!",
+  "fim": "14:50"
+ },
+ {
+  "id": "omelete-04-1450",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "14:50",
+  "titulo": "Audible apresenta T-Zombie e Irmão do Jorel",
+  "descricao": "",
+  "fim": "15:20"
+ },
+ {
+  "id": "omelete-04-1520",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "15:20",
+  "titulo": "Miraculous - O Show Oficial da LadyBug",
+  "descricao": "Os heróis de Paris saem das telas e sobem ao Palco Omelete by BB Visa.",
+  "fim": "15:45"
+ },
+ {
+  "id": "omelete-04-1545",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "15:45",
+  "titulo": "Especial Dublagem - 30 anos de Sailor Moon no Brasil",
+  "descricao": "O poder da Lua vai tomar conta do Palco Omelete by BB Visa na CCXP26! Para celebrar os 30 anos de Sailor Moon no Brasil, Priscilla Concepcion, Denise Reis, Agatha Paulinia, César Marchetti e Fernanda Bullara se reúnem para um painel especial sobre a trajetória do anime e sua marcante dublagem brasileira. Entre histórias de bastidores, personagens inesquecíveis e muita nostalgia, os convidados vão relembrar o legado dessa série que conquistou gerações de fãs!",
+  "fim": "17:00"
+ },
+ {
+  "id": "omelete-04-1700",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "17:00",
+  "titulo": "Artists' Valley apresenta Marcatti",
+  "descricao": "",
+  "fim": "17:15"
+ },
+ {
+  "id": "omelete-04-1715",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "17:15",
+  "titulo": "Fellowship Forever: As Vozes do Condado",
+  "descricao": "",
+  "fim": "18:05"
+ },
+ {
+  "id": "omelete-04-1805",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "18:05",
+  "titulo": "O Senhor dos Anéis — Tribunal da Terra-Média",
+  "descricao": "A Terra-Média vai virar palco de um julgamento épico! Leo e Miguel, do PeeWee, recebem Jovem Nerd, Azaghal, Gaveta e Hessel para celebrar a trilogia de Peter Jackson e colocar seus conhecimentos à prova. Em uma disputa entre duplas, os convidados vão defender suas escolhas sobre os melhores personagens, batalhas e momentos da saga. E quem ajuda a dar o veredito final é a plateia!",
+  "fim": "19:00"
+ },
+ {
+  "id": "omelete-04-1900",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "19:00",
+  "titulo": "CCXP Studios apresenta: FELLOWSHIP FOREVER",
+  "descricao": "",
+  "fim": "20:00"
+ },
+ {
+  "id": "omelete-05-1300",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "13:00",
+  "titulo": "Maria Clara e JP",
+  "descricao": "",
+  "fim": "13:10"
+ },
+ {
+  "id": "omelete-05-1310",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "13:10",
+  "titulo": "Com vocês... Bento e Totó",
+  "descricao": "A diversão está garantida no Palco Omelete by BB Visa da CCXP26 com a chegada de Bento e Totó! Os personagens que conquistaram o público infantil com suas músicas, histórias e aventuras chegam para um encontro especial com os fãs. Um painel cheio de alegria, nostalgia e curiosidades sobre o universo da dupla, celebrando o sucesso de um dos fenômenos do entretenimento infantil brasileiro!",
+  "fim": "14:00"
+ },
+ {
+  "id": "omelete-05-1400",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "14:00",
+  "titulo": "Todd Macfarlane by CCXP",
+  "descricao": "",
+  "fim": "14:45"
+ },
+ {
+  "id": "omelete-05-1445",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "14:45",
+  "titulo": "Artists' Valley apresenta: Inio Asano",
+  "descricao": "",
+  "fim": "15:35"
+ },
+ {
+  "id": "omelete-05-1535",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "15:35",
+  "titulo": "Choque de Cultura: 10 anos na estrada",
+  "descricao": "Dez anos depois, os motoristas mais icônicos da cultura pop brasileira estão de volta! O elenco de Choque de Cultura se reúne no Palco Omelete by BB Visa para celebrar uma década de humor, histórias absurdas e opiniões que ninguém pediu. Prepare-se para muitas risadas, nostalgia e revelações sobre esse retorno tão aguardado. Porque, quando o assunto é cultura, eles continuam sendo os maiores especialistas do Brasil!",
+  "fim": "17:00"
+ },
+ {
+  "id": "omelete-05-1700",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "17:00",
+  "titulo": "Alok’s Free Fire Pop-Up Show",
+  "descricao": "",
+  "fim": "18:30"
+ },
+ {
+  "id": "omelete-05-1840",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "18:40",
+  "titulo": "Estamos no Hype de: Road House e Vought Rising",
+  "descricao": "",
+  "fim": "19:00"
+ },
+ {
+  "id": "omelete-05-1900",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "19:00",
+  "titulo": "Amazon Prime apresenta: Road House 2",
+  "descricao": "",
+  "fim": "19:20"
+ },
+ {
+  "id": "omelete-05-1920",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "19:20",
+  "titulo": "Amazon Prime apresenta: Vought Rising",
+  "descricao": "",
+  "fim": "20:30"
+ },
+ {
+  "id": "omelete-05-2030",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "20:30",
+  "titulo": "Estamos no Hype de: A Corte do Rei",
+  "descricao": "",
+  "fim": "20:45"
+ },
+ {
+  "id": "omelete-05-2045",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "20:45",
+  "titulo": "A Corte do Rei",
+  "descricao": "O Paramount+ traz as estrelas lendárias Sylvester Stallone e Samuel L. Jackson ao Thunder Stage da CCXP para um painel exclusivo sobre Tulsa King e Frisco King!",
+  "fim": "21:45"
+ },
+ {
+  "id": "omelete-06-1215",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "12:15",
+  "titulo": "Estamos no Hype de: Christopher Loyd",
+  "descricao": "",
+  "fim": "12:30"
+ },
+ {
+  "id": "omelete-06-1230",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "12:30",
+  "titulo": "Cristopher Lloyd by CCXP",
+  "descricao": "Uma verdadeira lenda de Hollywood chega ao Palco Omelete by BB Visa da CCXP26! Christopher Lloyd, eternizado como o inesquecível Doc Brown da trilogia De Volta para o Futuro, participa de uma entrevista especial para relembrar os momentos mais marcantes de sua carreira. Entre histórias de bastidores, personagens icônicos e muita nostalgia, o ator celebra seu legado no cinema e na cultura pop em um encontro imperdível com os fãs!",
+  "fim": "13:00"
+ },
+ {
+  "id": "omelete-06-1300",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "13:00",
+  "titulo": "Rafael Bittencourt homenageia Raul Seixas: o protogeek brasileiro",
+  "descricao": "O rock brasileiro encontra a cultura geek no Palco Omelete by BB Visa da CCXP26! Rafael Bittencourt, guitarrista e fundador do Angra, participa de uma entrevista especial para apresentar seu projeto em homenagem a Raul Seixas. O músico vai compartilhar as inspirações, os bastidores e a proposta de revisitar o legado de Raul, explorando sua conexão com a fantasia, a ficção e a cultura pop.",
+  "fim": "13:15"
+ },
+ {
+  "id": "omelete-06-1315",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "13:15",
+  "titulo": "Com vocês... Bento e Totó",
+  "descricao": "A diversão está garantida no Palco Omelete by BB Visa da CCXP26 com a chegada de Bento e Totó! Os personagens que conquistaram o público infantil com suas músicas, histórias e aventuras chegam para um encontro especial com os fãs. Um painel cheio de alegria, nostalgia e curiosidades sobre o universo da dupla, celebrando o sucesso de um dos fenômenos do entretenimento infantil brasileiro!",
+  "fim": "13:45"
+ },
+ {
+  "id": "omelete-06-1345",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "13:45",
+  "titulo": "One Piece: Grande encontro de dubladores",
+  "descricao": "",
+  "fim": "14:15"
+ },
+ {
+  "id": "omelete-06-1415",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "14:15",
+  "titulo": "Carolina de Jesus: O filme baseado no livro Quarto de Despejo",
+  "descricao": "A vida de Carolina Maria de Jesus, autora de Quarto de Despejo, chega aos cinemas! Maria Gal, Jeferson De, Raphael Logam e Caio Manhente apresentam o filme no Palco Blast!, com participação especial de Vera Eunice, filha da escritora.",
+  "fim": "15:10"
+ },
+ {
+  "id": "omelete-06-1510",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "15:10",
+  "titulo": "Crunchyroll Show feat. Emicida",
+  "descricao": "",
+  "fim": "15:55"
+ },
+ {
+  "id": "omelete-06-1555",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "15:55",
+  "titulo": "Aly Muritiba apresenta: Nova Éden",
+  "descricao": "O cineasta Aly Muritiba, de Deserto Particular e Cangaço Novo, chega ao Palco Omelete para apresentar Nova Éden, seu novo longa e um mergulho no terror folclórico brasileiro. Ao lado de Zahỳ Tentehar e Henrique dos Santos, ele conta os bastidores de uma história ambientada nos anos 1920: um padre chega a uma comunidade isolada e encontra muito mais do que hostilidade. No papo, os três falam do processo de criação, das filmagens no Paraná e de como o medo pode nascer das nossas próprias raízes. Prepare-se para conhecer um dos filmes de horror mais aguardados do cinema nacional.",
+  "fim": "17:25"
+ },
+ {
+  "id": "omelete-06-1730",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "17:30",
+  "titulo": "O Diabo Veste Prada, O Musical – Das telas aos palcos: a nova produção da Touché Entretenimento",
+  "descricao": "Miranda Priestly vai ao teatro! A Touché Entretenimento apresenta no Palco Blast! a montagem brasileira de O Diabo Veste Prada, O Musical, com a produtora Renata Borges, o diretor José Possi Neto, o figurinista Bruno Oliveira e Bruna Guerin, Maurício Xavier, Myra Ruiz e Caio Mutai.",
+  "fim": "18:00"
+ },
+ {
+  "id": "omelete-06-1800",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "18:00",
+  "titulo": "HBO Max apresenta: Harry Potter e a Pedra Filosofal",
+  "descricao": "A HBO Max traz a magia de Hogwarts pela primeira vez à CCXP! Um dos lançamentos mais aguardados do ano, a série Harry Potter e a Pedra Filosofal desembarca da plataforma 9 ¾ rumo ao Palco Omelete para oferecer aos fãs um olhar exclusivo sobre os bastidores da produção Original HBO. O painel recebe a showrunner Francesca Gardiner e os atores Nick Frost e Daniel Rigby para um encontro especial repleto de histórias inéditas, revelações e magia.",
+  "fim": "19:00"
+ },
+ {
+  "id": "thunder-03-1215",
+  "palco": "thunder",
+  "dia": "03",
+  "ini": "12:15",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "12:30"
+ },
+ {
+  "id": "thunder-03-1230",
+  "palco": "thunder",
+  "dia": "03",
+  "ini": "12:30",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "14:00"
+ },
+ {
+  "id": "thunder-03-1600",
+  "palco": "thunder",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "17:30"
+ },
+ {
+  "id": "thunder-03-1900",
+  "palco": "thunder",
+  "dia": "03",
+  "ini": "19:00",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "20:00"
+ },
+ {
+  "id": "thunder-04-1345",
+  "palco": "thunder",
+  "dia": "04",
+  "ini": "13:45",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "15:15"
+ },
+ {
+  "id": "thunder-04-1700",
+  "palco": "thunder",
+  "dia": "04",
+  "ini": "17:00",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "thunder-04-1800",
+  "palco": "thunder",
+  "dia": "04",
+  "ini": "18:00",
+  "titulo": "CCXP Studios Apresenta: Chistopher Lloyd",
+  "descricao": "Acelere o DeLorean até 88 milhas por hora para celebrar um gigante da cultura pop: Christopher Lloyd! Imortalizado como o genial Doc Brown, o Tio Chico de A Família Addams, o Juiz Doom em Roger Rabbit, entre tantos outros; o astro vencedor de três Emmys chega ao Palco Thunder para relembrar os marcos de sua trajetória e contar as curiosidades dos bastidores. Grande Scott, esse painel vai entrar para a história!",
+  "fim": "19:00"
+ },
+ {
+  "id": "thunder-04-1900",
+  "palco": "thunder",
+  "dia": "04",
+  "ini": "19:00",
+  "titulo": "CCXP Studios Apresenta: Todd McFarlane",
+  "descricao": "Das sombras de Spawn às teias do Homem-Aranha, a CCXP recebe um verdadeiro mestre: Todd McFarlane! O lendário quadrinista, empresário e cofundador da Image Comics sobe ao Palco Thunder para falar sobre sua trajetória revolucionária, o impacto de suas obras e sua própria história. Uma chance única de ficar frente a frente com esse ícone dos quadrinhos!",
+  "fim": "20:00"
+ },
+ {
+  "id": "thunder-04-2000",
+  "palco": "thunder",
+  "dia": "04",
+  "ini": "20:00",
+  "titulo": "CCXP Apresenta: FELLOWSHIP FOREVER, uma celebração de O Senhor dos Anéis",
+  "descricao": "O Palco Thunder vai virar uma extensão da Terra-média! A CCXP homenageia o legado de O Senhor dos Anéis em um momento especial dedicado à trilogia que redefiniu a fantasia nos livros e no cinema, encantando milhões de fãs pelo mundo. Celebre a irmandade da Sociedade do Anel e ouça histórias épicas com Elijah Wood, Dominic Monaghan, Billy Boyd e John Rhys-Davies!",
+  "fim": "21:00"
+ },
+ {
+  "id": "thunder-05-1245",
+  "palco": "thunder",
+  "dia": "05",
+  "ini": "12:45",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "14:15"
+ },
+ {
+  "id": "thunder-05-1545",
+  "palco": "thunder",
+  "dia": "05",
+  "ini": "15:45",
+  "titulo": "Première Exclusiva de Free Fire: Daybreak",
+  "descricao": "Assista à première mundial do Episódio 1 de Free Fire: Daybreak com o Alok na CCXP! Conheça o novo anime inspirado em Free Fire, um dos battle royales mais populares do mundo, criado em parceria com a Kadokawa. Na sequência, acompanhe um papo com o Alok, a produtora do anime e o head de distribuição da Garena no Brasil e fique por dentro de anúncios exclusivos! Pra quem já é de casa ou pra quem está conhecendo Free Fire agora: vem fazer parte desse momento com a gente!",
+  "fim": "17:15"
+ },
+ {
+  "id": "thunder-05-1730",
+  "palco": "thunder",
+  "dia": "05",
+  "ini": "17:30",
+  "titulo": "Globoplay na CCXP: você viu primeiro",
+  "descricao": "Globoplay invade o Palco Thunder com lançamentos de 2027! Em um encontro cheio de surpresas, o streaming reúne o elenco de grandes franquias e originais para revelar bastidores e cenas inéditas, além de trazer novidades. Prepare-se para uma experiência épica, cheia de spoilers e diversão no maior palco do festival!",
+  "fim": "18:45"
+ },
+ {
+  "id": "thunder-05-1845",
+  "palco": "thunder",
+  "dia": "05",
+  "ini": "18:45",
+  "titulo": "Amazon Prime apresenta: Uma jornada épica com Road House 2 e Vought Rising",
+  "descricao": "Amazon Prime apresenta: Uma jornada épica com Road House 2 e Vought Rising Prepare-se para uma apresentação repleta de adrenalina! O Amazon Prime traz dois de seus títulos mais aguardados ao Thunder Stage: o painel começa com Matador de Aluguel 2, estrelado por Jake Gyllenhaal, e termina com Vought: A Origem, a prequela de The Boys, estrelada por Aya Cash e Jensen Ackles.",
+  "fim": "20:00"
+ },
+ {
+  "id": "thunder-05-2000",
+  "palco": "thunder",
+  "dia": "05",
+  "ini": "20:00",
+  "titulo": "A Corte do Rei",
+  "descricao": "O Paramount+ traz as estrelas lendárias Sylvester Stallone e Samuel L. Jackson ao Thunder Stage da CCXP para um painel exclusivo sobre Tulsa King e Frisco King!",
+  "fim": "21:00"
+ },
+ {
+  "id": "thunder-06-1045",
+  "palco": "thunder",
+  "dia": "06",
+  "ini": "10:45",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "12:15"
+ },
+ {
+  "id": "thunder-06-1415",
+  "palco": "thunder",
+  "dia": "06",
+  "ini": "14:15",
+  "titulo": "Crunchyroll Show feat. Emicida",
+  "descricao": "Crunchyroll leva Emicida ao Palco Thunder para uma apresentação inédita na CCXP26. O combo do show contará ainda com Katanas, espiões, Tarot e uma viagem ao submundo. Uma jornada que só a Crunchyroll pode proporcionar! Portanto, façam as suas apostas, e não percam as novidades da programação de 2027 que serão reveladas. Será um show cheio de música e magia, do jeito que os fãs adoram!",
+  "fim": "15:15"
+ },
+ {
+  "id": "thunder-06-1515",
+  "palco": "thunder",
+  "dia": "06",
+  "ini": "15:15",
+  "titulo": "TVG Apresenta: Avenida Brasil 2 entra em campo",
+  "descricao": "Oi Oi Oi: é o Divino invadindo a CCXP! Prepare-se para spoilers inéditos e exclusivos de Avenida Brasil 2. O elenco da continuação da novela sobe ao Palco Thunder para revelar o que mudou em 15 anos. Afinal, quem volta nunca volta igual. E tem mais: a rainha Marta marca presença em um papo imperdível sobre sua cinebiografia nos cinemas, com gancho para a Copa do Mundo Feminina. Para fechar, o painel traz ainda uma grande novidade da FIFA 2027TM! Toca pra cá, esse encontro vai fazer história!",
+  "fim": "16:30"
+ },
+ {
+  "id": "thunder-06-1630",
+  "palco": "thunder",
+  "dia": "06",
+  "ini": "16:30",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "17:30"
+ },
+ {
+  "id": "thunder-06-1730",
+  "palco": "thunder",
+  "dia": "06",
+  "ini": "17:30",
+  "titulo": "Em breve (a anunciar)",
+  "descricao": "",
+  "fim": "18:30"
+ },
+ {
+  "id": "thunder-06-1830",
+  "palco": "thunder",
+  "dia": "06",
+  "ini": "18:30",
+  "titulo": "HBO Max apresenta: Harry Potter e a Pedra Filosofal",
+  "descricao": "A HBO Max traz a magia de Hogwarts pela primeira vez à CCXP! Um dos lançamentos mais aguardados do ano, a série Harry Potter e a Pedra Filosofal desembarca da plataforma 9 ¾ rumo ao Palco Thunder para oferecer aos fãs um olhar exclusivo sobre os bastidores da produção Original HBO. O painel recebe a showrunner Francesca Gardiner e os atores Nick Frost e Daniel Rigby para um encontro especial repleto de histórias inéditas, revelações e magia.",
+  "fim": "19:30"
+ }
+]
