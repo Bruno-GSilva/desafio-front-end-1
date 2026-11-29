@@ -32,14 +32,15 @@ export function roteiroDoDia(ctx) {
 // Quinta é Marvel Day: painéis da Marvel no Palco Omelete, ativações dos filmes e os lugares da Marvel.
 function cartaoMarvel(ctx) {
   const m = marvel(ctx.dados.ativacoes, ctx.dados.palcos), est = ctx.store.get();
-  return `<div class="destaque" data-marvel><h3>Quinta é Marvel Day</h3>
+  const n = m.paineis.length + m.ativacoes.length;
+  return `<details class="destaque recolhe" data-marvel${ctx.marvelAberto ? ' open' : ''}><summary><h3>Quinta é Marvel Day</h3><span>${n} itens</span></summary>
     <p>Dia inteiro dedicado à Marvel, com o painel de Vingadores: Doutor Destino e programação nos palcos Thunder, Blast e Omelete. Os outros estandes funcionam normalmente.</p>
     <div class="itens">
-      ${m.paineis.map(p => `<div class="it"><span>${esc(p.titulo)}<small>Palco Omelete, ${p.ini}</small></span><button type="button" data-estrela="${p.id}" aria-pressed="${!!est.estrelas[p.id]}">${est.estrelas[p.id] ? '★ Marcado' : '☆ Quero ver'}</button></div>`).join('')}
+      ${m.paineis.map(p => `<div class="it"><span>${esc(p.titulo)}<small>${esc(infoPalco(p.palco).nome)}, ${p.ini}</small></span><button type="button" data-estrela="${p.id}" aria-pressed="${!!est.estrelas[p.id]}">${est.estrelas[p.id] ? '★ Marcado' : '☆ Quero ver'}</button></div>`).join('')}
       ${m.ativacoes.map(a => `<div class="it"><span>${esc(a.marca)}: ${esc(tituloCurto(a))}<small>${esc(local(a, ctx.dados.mapa))}</small></span><button type="button" data-slug="${esc(a.slug)}">Ver</button></div>`).join('')}
       ${m.lugares.map(l => `<div class="it"><span>${esc(l.nome)}<small>Estande ${l.id.replace('pino-', '')}</small></span><button type="button" data-ponto="${l.id}">Como chegar</button></div>`).join('')}
     </div>
-    <label class="alternar"><input type="checkbox" data-pref-marvel ${est.prefs?.marvel ? 'checked' : ''}> Começar a rota de quinta pelas ativações da Marvel</label></div>`;
+    <label class="alternar"><input type="checkbox" data-pref-marvel ${est.prefs?.marvel ? 'checked' : ''}> Começar a rota de quinta pelas ativações da Marvel</label></details>`;
 }
 
 function cartaoDestaques(ctx) {
@@ -133,6 +134,7 @@ export function render(root, ctx) {
     const y = scrollY; render(root, ctx); scrollTo(0, y);
   });
   root.querySelectorAll('[data-ponto]').forEach(b => b.onclick = () => { ctx.irParaPonto = b.dataset.ponto; location.hash = '#mapa'; });
+  const dm = root.querySelector('details[data-marvel]'); if (dm) dm.ontoggle = () => { ctx.marvelAberto = dm.open; };
   const pm = root.querySelector('[data-pref-marvel]'); if (pm) pm.onchange = () => { store.setPref('marvel', pm.checked || null); const y = scrollY; render(root, ctx); scrollTo(0, y); };
   root.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => { ctx.pertoTipo = b.dataset.perto; location.hash = '#mapa'; });
   root.querySelectorAll('[data-ag-ir]').forEach(b => b.onclick = () => { const i = agoraL[+b.dataset.agIr];
