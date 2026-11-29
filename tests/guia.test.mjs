@@ -64,3 +64,17 @@ test('destaque do Jensen no sábado no Palco Thunder', () => {
   assert.equal(d.length, 1); assert.equal(d[0].ponto, 'palco_thunder'); assert.equal(d[0].ini, '18:45');
   assert.equal(destaquesDoDia('03', palcos).length, 0);
 });
+
+test('espelhos liga sessão do Omelete ao painel do Thunder com o mesmo tema no mesmo dia', async () => {
+  const { espelhos } = await import('../public/src/guia.js');
+  const palcos = JSON.parse(readFileSync(new URL('../public/data/palcos.json', import.meta.url)));
+  const m = espelhos(palcos);
+  const id = (pal, dia, ini) => palcos.find((p) => p.palco === pal && p.dia === dia && p.ini === ini).id;
+  assert.equal(m.get(id('omelete', '05', '20:45'))?.ini, '20:00'); // A Corte do Rei
+  assert.equal(m.get(id('omelete', '05', '19:20'))?.ini, '18:45'); // Vought Rising
+  assert.equal(m.get(id('omelete', '06', '12:30')), undefined); // Lloyd no Omelete é domingo; no Thunder, sexta
+  assert.equal(m.get(id('omelete', '04', '19:00'))?.ini, '20:00'); // Fellowship Forever
+  assert.equal(m.get(id('omelete', '05', '15:35')), undefined); // Choque de Cultura é só do Omelete
+  assert.equal(m.get(id('omelete', '03', '14:30')), undefined);
+  for (const [k] of m) assert.ok(k.startsWith('omelete'));
+});

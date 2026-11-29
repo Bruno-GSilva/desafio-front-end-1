@@ -105,3 +105,31 @@ export function ics({ titulo, dia, ini, fim, local }) {
     `SUMMARY:${limpo(titulo)}`, `LOCATION:${limpo('São Paulo Expo, ' + local)}`,
     'BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${limpo(titulo)}`, 'TRIGGER:-PT10M', 'END:VALARM', 'END:VEVENT', 'END:VCALENDAR'].join('\r\n');
 }
+
+// Sessões do Omelete que o site oficial lista com o mesmo tema de um painel do Thunder no mesmo dia.
+// Devolve Map(id da sessão do Omelete → sessão do Thunder).
+const VAZIAS = new Set(['apresenta', 'ccxp', 'studios', 'com', 'das', 'dos', 'estamos', 'hype', 'uma', 'the', 'feat', 'show', 'by']);
+function fichas(t) {
+  return t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length >= 3 && !VAZIAS.has(w));
+}
+function parecidas(a, b) {
+  if (a === b) return true;
+  if (Math.min(a.length, b.length) < 5 || Math.abs(a.length - b.length) > 2) return false;
+  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+  for (let j = 1; j <= b.length; j++) d[0][j] = j;
+  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++)
+    d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  return d[a.length][b.length] <= 2;
+}
+export function espelhos(palcos) {
+  const thunder = palcos.filter((p) => p.palco === 'thunder' && !/^em breve/i.test(p.titulo));
+  const m = new Map();
+  for (const o of palcos) {
+    if (o.palco !== 'omelete') continue;
+    const f = fichas(o.titulo);
+    if (f.length < 2) continue;
+    const t = thunder.find((t) => t.dia === o.dia && (() => { const g = fichas(t.titulo); return f.every((w) => g.some((x) => parecidas(w, x))); })());
+    if (t) m.set(o.id, t);
+  }
+  return m;
+}

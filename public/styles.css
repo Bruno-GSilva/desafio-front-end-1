@@ -273,3 +273,5 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
   .mapa-fab{bottom:8px;flex-direction:row-reverse}
 }
 #placar{white-space:nowrap;font-size:13.5px}
+.sessao .d.espelho{display:block;-webkit-line-clamp:unset;line-clamp:unset;overflow:visible;background:#fff6cc;border-left:3px solid var(--placa);padding:6px 8px;border-radius:6px;color:var(--tinta)}
+button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text-decoration:underline;color:var(--tinta);cursor:pointer;min-height:32px}
