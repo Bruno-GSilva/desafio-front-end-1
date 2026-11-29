@@ -1,7 +1,7 @@
 def rodar(p, URL, ok):
     import os
     import os; b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
-    c = b.new_context(viewport={'width': 390, 'height': 844}); c.add_init_script("localStorage.setItem('cacador-tutorial','1')"); pg = c.new_page(); erros = []
+    c = b.new_context(viewport={'width': 390, 'height': 844}); c.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1')"); pg = c.new_page(); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.goto(URL + '#mapa'); pg.wait_for_selector('[data-view=mapa] canvas'); pg.wait_for_timeout(2500)
     cor = pg.evaluate("""() => { const c = document.querySelector('[data-view=mapa] canvas'); const g = c.getContext('webgl2') || c.getContext('webgl');
@@ -14,7 +14,7 @@ def rodar(p, URL, ok):
     pg.click('[data-t=onde]'); pg.wait_for_selector('.escolher'); pg.fill('#busca-ponto', 'Sato'); pg.wait_for_timeout(150)
     pg.locator('.escolher .ponto').first.click(); pg.wait_for_timeout(500)
     ok(pg.evaluate("window.__mapaOrigem") is not None and pg.locator('.mapa-info [data-campo=de]').count() == 0, 'Onde estou no modo Rota marca a posição e mantém a rota')
-    ok('Sato' in pg.locator('[data-t=onde]').inner_text(), 'botão mostra onde você está')
+    ok('Sato' in (pg.locator('[data-t=onde]').get_attribute('aria-label') or ''), 'botão diz onde você está')
     pg.click('[data-m=ir]'); pg.wait_for_timeout(300)
     ok(pg.locator('.mapa-info [data-campo=de]').count() == 1 and pg.locator('.mapa-info [data-campo=para]').count() == 1, 'modo Ir mostra De e Para')
     pg.click('[data-campo=de]'); pg.wait_for_selector('.escolher'); pg.fill('#busca-ponto', 'KFC'); pg.wait_for_timeout(150)
@@ -32,12 +32,12 @@ def rodar(p, URL, ok):
     pg.click('[data-perto=banheiro]'); pg.wait_for_timeout(500)
     ok('Banheiro' in pg.locator('[data-campo=para]').inner_text(), 'Perto de você: banheiro mais próximo vira o destino')
     pg.click('[data-cheguei]'); pg.wait_for_timeout(400)
-    ok('Banheiro' in pg.locator('[data-campo=de]').inner_text() and 'Escolher' in pg.locator('[data-campo=para]').inner_text(), 'Cheguei: destino vira o novo ponto de partida')
+    ok('Banheiro' in pg.locator('[data-campo=de]').inner_text() and 'Toque no mapa ou escolha' in pg.locator('[data-campo=para]').inner_text(), 'Cheguei: destino vira o novo ponto de partida')
     alvo = pg.evaluate("window.__mapaPontoVisivel()")
     pg.mouse.click(alvo['x'] + 4, alvo['y'] + 3); pg.wait_for_timeout(500)
     ok(alvo['nome'].split(',')[0] in pg.locator('[data-campo=para]').inner_text(), 'tocar no mapa no Trajeto escolhe o destino direto')
     pg.click('[data-limpar]'); pg.wait_for_timeout(300)
-    ok('Escolher' in pg.locator('[data-campo=para]').inner_text(), 'Limpar tira o destino')
+    ok('Toque no mapa ou escolha' in pg.locator('[data-campo=para]').inner_text(), 'Limpar tira o destino')
     pg.click('[data-campo=para]'); pg.fill('#busca-ponto', 'cosplay'); pg.wait_for_timeout(150)
     ok(pg.locator('.escolher .ponto', has_text='Cosplay Universe').count() == 1, 'área de cosplay aparece na busca')
     pg.locator('.escolher .ponto', has_text='Cosplay Universe').click(); pg.wait_for_timeout(500)

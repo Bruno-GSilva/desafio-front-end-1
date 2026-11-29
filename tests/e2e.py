@@ -15,7 +15,7 @@ def ok(c, msg):
 
 def fluxo_basico(p):
     b = p.chromium.launch(proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None)); ctx = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo')
-    ctx.add_init_script("localStorage.setItem('cacador-tutorial','1')")
+    ctx.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1')")
     pg = ctx.new_page(); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.on('console', lambda m: m.type == 'error' and erros.append(m.text))
@@ -24,7 +24,7 @@ def fluxo_basico(p):
     primeiro = pg.locator('.parada .t').first.inner_text()
     pg.locator('.parada button.check').first.click(); pg.wait_for_timeout(200)
     ok(pg.locator('.parada .t').first.inner_text() != primeiro, 'check rápido no roteiro marca feito e avança')
-    ok('1 de' in pg.locator('#placar').inner_text(), 'placar conta o feito')
+    ok('1/' in pg.locator('#placar').inner_text(), 'placar conta o feito')
     ok(pg.evaluate("document.fonts.check('16px Overpass')"), 'fonte Overpass carregada')
     ok(pg.locator('.ondeestou [data-aqui]').count() == 1, 'Hoje tem o atalho Onde estou visível')
     if SHOTS: pg.screenshot(path=f'{SHOTS}/hoje.png', full_page=True)
@@ -56,7 +56,7 @@ def fluxo_basico(p):
 
 def offline(p):
     b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None)); ctx = b.new_context(viewport={'width': 390, 'height': 844})
-    ctx.add_init_script("localStorage.setItem('cacador-tutorial','1')")
+    ctx.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1')")
     pg = ctx.new_page()
     pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')
     pg.evaluate("navigator.serviceWorker.ready.then(() => true)"); pg.reload(); pg.wait_for_selector('[data-view=hoje]')
@@ -95,7 +95,7 @@ def tutorial(p):
 def agora(p):
     import datetime
     b = p.chromium.launch(proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
-    c = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo'); c.add_init_script("localStorage.setItem('cacador-tutorial','1')")
+    c = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo'); c.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1')")
     pg = c.new_page()
     pg.clock.install(time=datetime.datetime(2026, 12, 5, 16, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=-3))))
     pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')

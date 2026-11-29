@@ -5,6 +5,7 @@ import { rodapeBackup, ligarBackup, ICONE_CHECK } from './hoje.js';
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const FILTROS = [
   ['brinde', 'Tem brinde', a => !!a.brinde],
+  ['marvel', 'Marvel', a => /marvel|vingador|avenger|doutor destino|doomsday|x-men|homem-aranha|deadpool|wolverine/i.test(a.titulo + ' ' + a.descricao)],
   ['semag', 'Sem agendamento', a => a.agendamento === 'nao'],
   ['pend', 'Pendentes', (a, st) => !st[a.slug] || st[a.slug] === 'quero'],
   ['quero', 'Quero fazer', (a, st) => st[a.slug] === 'quero'],

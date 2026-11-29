@@ -1,5 +1,5 @@
 const CHAVE = 'cacador-ccxp26-v1';
-const vazio = () => ({ status: {}, notas: {}, estrelas: {} });
+const vazio = () => ({ status: {}, notas: {}, estrelas: {}, prefs: {} });
 
 export function criarStore(storage = globalThis.localStorage) {
   let estado = vazio(), persistente = true;
@@ -17,6 +17,7 @@ export function criarStore(storage = globalThis.localStorage) {
     setNota: (slug, txt) => set('notas', slug, txt),
     setEstrela: (id, cfg) => set('estrelas', id, cfg),
     setPosicao(p) { estado.posicao = p; salvar(); },
+    setPref: (k, v) => set('prefs', k, v),
     exportar: () => btoa(unescape(encodeURIComponent(JSON.stringify(estado)))),
     importar(b64) {
       try {

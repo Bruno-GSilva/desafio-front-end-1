@@ -1,20 +1,22 @@
 // Tutorial de primeira visita: percorre as abas de verdade e aponta cada controle com um recorte de luz.
 import { esc } from './util.js';
 
-const CHAVE = 'cacador-tutorial';
+const CHAVE = 'cacador-tutorial-2';
 const PASSOS = [
   { aba: 'hoje', alvo: null, titulo: 'Bem-vindo ao Caçador',
-    texto: 'Em oito passos rápidos você aprende a usar o app. Ele junta todas as ativações e brindes da CCXP26 numa rota pelo pavilhão, e funciona sem internet lá dentro.' },
+    texto: 'Em poucos passos você aprende a usar o app. Ele junta todas as ativações e brindes da CCXP26 numa rota pelo pavilhão, e funciona sem internet lá dentro. Dá para rever este tutorial no botão ? lá em cima.' },
   { aba: 'hoje', alvo: '.seg', titulo: 'Escolha o dia',
-    texto: 'Cada dia tem a própria rota. No dia do evento, o app já abre no dia certo.' },
+    texto: 'Cada dia tem a própria rota. No dia do evento, o app já abre no dia certo. Na quinta, que é o Marvel Day, aparece um quadro só da Marvel.' },
+  { aba: 'hoje', alvo: '.ondeestou', titulo: 'Diga onde você está',
+    texto: 'Toque em Mudar e escolha o estande, palco ou ponto mais perto de você. A rota passa a sair dali.' },
   { aba: 'hoje', alvo: '.proxima', titulo: 'Sua próxima parada',
-    texto: 'A placa amarela mostra para onde ir agora e qual é o brinde. Terminou? Toque em “Já fiz” e a rota recomeça a partir dali.' },
-  { aba: 'hoje', alvo: '.rota .parada .check', titulo: 'Marque o que já fez',
-    texto: 'O círculo ao lado de cada parada também marca como feita. Os horários fixos e os painéis que você escolher já entram na ordem.' },
-  { aba: 'mapa', alvo: '.mapa-ctl', titulo: 'A rota no mapa',
-    texto: 'A linha amarela segue pelos corredores, com as paradas numeradas. Use “Estou aqui” e toque no mapa para a rota sair de onde você está. “Tudo” mostra todos os estandes; “Serviços”, banheiros e água.' },
+    texto: 'A placa amarela mostra para onde ir e qual é o brinde. Terminou? Toque em “Já fiz” e a rota recomeça a partir dali.' },
+  { aba: 'mapa', alvo: '.mapa-ctl', titulo: 'Rota, Trajeto e Tudo',
+    texto: 'Rota mostra o caminho do dia pelos estandes. Trajeto leva de um ponto a outro: toque no mapa onde quer ir. Tudo mostra todos os estandes com o logo da marca.' },
+  { aba: 'mapa', alvo: '.mapa-fab', titulo: 'Botões do mapa',
+    texto: 'O azul marca onde você está. 2D mostra o mapa de cima, bom para se localizar; 3D volta à vista inclinada. O alvo centraliza o mapa em você.' },
   { aba: 'caca', alvo: '.busca', titulo: 'Procure qualquer ativação',
-    texto: 'Busque por marca ou brinde, filtre por “Tem brinde” ou “Sem agendamento” e toque num item para ver como participar.' },
+    texto: 'Busque por marca ou brinde e use os filtros “Tem brinde”, “Marvel” ou “Sem agendamento”. O círculo à esquerda marca como feita.' },
   { aba: 'palcos', alvo: '.estrela', titulo: 'Painéis que você não quer perder',
     texto: 'Dê estrela num painel do Thunder ou do Omelete. “Garantir” reserva o tempo de fila na rota; “Se der” só lembra o horário.' },
   { aba: 'hoje', alvo: null, titulo: 'Deixe pronto para o evento',

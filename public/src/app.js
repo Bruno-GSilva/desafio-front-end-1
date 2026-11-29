@@ -57,11 +57,25 @@ async function iniciar() {
     const feitas = Object.entries(st).filter(([, s]) => s === 'feito');
     const brindes = feitas.filter(([k]) => dados.porSlug[k]?.brinde).length;
     const total = dados.ativacoes.filter(a => a.dias.length).length;
-    document.getElementById('placar').innerHTML = `<b>${feitas.length} de ${total}</b> feitas, ${brindes} com brinde`;
+    document.getElementById('placar').innerHTML = `<b>${feitas.length}/${total}</b> feitas, ${brindes} brindes`;
     document.getElementById('barra').style.width = (100 * feitas.length / total).toFixed(1) + '%';
   }
   ctx.placar = placar;
+  const topo = document.querySelector('.topo');
+  if (topo) {
+    const medir = () => document.documentElement.style.setProperty('--topo', topo.getBoundingClientRect().height + 'px');
+    medir();
+    if ('ResizeObserver' in window) new ResizeObserver(medir).observe(topo);
+    addEventListener('resize', medir);
+  }
   window.addEventListener('hashchange', render);
+  // Botão "voltar" do celular fecha a folha aberta em vez de sair do app
+  const folha = document.getElementById('sheet'); let empilhada = false, voltando = false;
+  new MutationObserver(() => {
+    if (!folha.hidden && !empilhada) { history.pushState({ folha: 1 }, ''); empilhada = true; }
+    else if (folha.hidden && empilhada) { empilhada = false; if (!voltando) { voltando = true; history.back(); } }
+  }).observe(folha, { attributes: true, attributeFilter: ['hidden'] });
+  window.addEventListener('popstate', () => { if (voltando) { voltando = false; return; } if (empilhada) { empilhada = false; folha.hidden = true; } });
   render();
   if (!tutorialVisto()) iniciarTutorial();
   document.addEventListener('click', e => { if (e.target.closest('[data-tutorial]')) { e.preventDefault(); iniciarTutorial(); } });

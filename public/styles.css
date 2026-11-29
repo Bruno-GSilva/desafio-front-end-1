@@ -17,7 +17,7 @@ button{cursor:pointer}
 /* topo: nome + progresso */
 .topo{position:sticky;top:0;z-index:20;background:var(--fundo);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;border-bottom:1px solid var(--linha)}
 .topo-l{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.topo h1{margin:0;font-size:18px;font-weight:800;letter-spacing:-.01em}
+.topo h1{margin:0;white-space:nowrap;font-size:18px;font-weight:800;letter-spacing:-.01em}
 .placar{margin:0;font-size:14px;color:var(--cinza);text-align:right}
 .placar b{color:var(--tinta)}
 .barra{height:4px;background:var(--suave);border-radius:2px;margin-top:8px;overflow:hidden}
@@ -138,14 +138,8 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .backup button{min-height:44px;padding:0 12px;margin:6px 6px 0 0;border-radius:10px;border:1.5px solid var(--linha);background:var(--fundo);font-weight:700;color:var(--tinta)}
 
 /* mapa */
-.mapa-wrap{position:fixed;left:0;right:0;top:57px;bottom:calc(var(--nav) + env(safe-area-inset-bottom));background:#b9d8e6}
+.mapa-wrap{position:fixed;left:0;right:0;top:var(--topo,57px);bottom:calc(var(--nav) + env(safe-area-inset-bottom));background:#b9d8e6}
 .mapa-wrap canvas{display:block;width:100%;height:100%;touch-action:none}
-.mapa-ctl{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:flex-start}
-.mapa-ctl .seg{margin:0;flex:none;background:rgba(255,255,255,.94)}
-.mapa-ctl .seg button{min-height:38px;padding:0 10px;font-size:14px;white-space:nowrap}
-.mapa-ctl .solo{min-height:46px;padding:0 12px;border-radius:12px;border:0;background:rgba(255,255,255,.94);font-weight:700;font-size:14px}
-.mapa-ctl .solo[aria-pressed=true]{background:var(--tinta);color:var(--fundo)}
-.mapa-ctl .dir{margin-left:auto;display:flex;gap:6px}
 .mapa-info{position:absolute;left:8px;right:8px;bottom:8px;background:var(--fundo);border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;box-shadow:0 0 0 1px var(--linha)}
 .mapa-info[hidden]{display:none}
 .mapa-info .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--placa);display:grid;place-items:center;font-weight:800}
@@ -222,4 +216,60 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .ondeestou{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid var(--linha);border-radius:12px;padding:6px 6px 6px 12px;margin:4px 0 8px}
 .ondeestou span{font-weight:700;font-size:15px;line-height:1.25}
 .ondeestou button{flex:none;min-height:40px;padding:0 14px;border-radius:9px;border:0;background:var(--agua);color:#fff;font-weight:800}
-.mapa-ctl .onde{background:var(--agua);color:#fff;max-width:46vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* mapa: uma linha de controles no topo, botões redondos à direita, painel compacto embaixo */
+.mapa-ctl{position:absolute;left:8px;right:8px;top:8px;display:flex;gap:6px;align-items:center}
+.mapa-ctl .seg{margin:0;flex:none;background:rgba(255,255,255,.95);padding:3px}
+.mapa-ctl .seg button{min-height:38px;padding:0 12px;font-size:14px;white-space:nowrap}
+.mapa-ctl .ic{margin-left:auto}
+.ic,.fab{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.95);display:grid;place-items:center;padding:0;box-shadow:0 0 0 1px var(--linha)}
+.ic svg,.fab svg{width:22px;height:22px;fill:none;stroke:var(--tinta);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ic[aria-pressed=true]{background:var(--tinta)}.ic[aria-pressed=true] svg{stroke:#fff}
+.mapa-fab{position:absolute;right:8px;bottom:calc(var(--painel,150px) + 16px);display:flex;flex-direction:column;gap:8px}
+.fab{border-radius:50%;width:46px;height:46px}
+.fab.txt{font-weight:800;font-size:14px}
+.fab.onde{background:var(--agua);box-shadow:none}.fab.onde svg{stroke:#fff}
+.fab.onde.marcado{outline:3px solid var(--placa)}
+.mapa-info{flex-direction:column;align-items:stretch;gap:6px;padding:8px}
+.mapa-info .dica{font-size:14px;color:var(--cinza);padding:2px 4px}
+.mapa-info .dica.forte{color:var(--tinta);font-weight:700}
+.dias-mini{display:flex;gap:4px;background:var(--suave);border-radius:10px;padding:3px}
+.dias-mini button{flex:1;min-height:32px;border:0;background:none;border-radius:8px;font-weight:700;font-size:13px;color:var(--cinza)}
+.dias-mini button[aria-pressed=true]{background:var(--fundo);color:var(--tinta);box-shadow:0 0 0 1px var(--linha)}
+.parada-nav{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px;align-items:center}
+.parada-nav .seta{height:56px;border-radius:10px;border:1.5px solid var(--linha);background:var(--fundo);font-size:22px;font-weight:800;padding:0}
+.parada-nav .seta:disabled{opacity:.35}
+.parada-nav .cont{display:flex;gap:10px;align-items:center;text-align:left;border:0;background:none;padding:2px;min-height:56px;min-width:0}
+.parada-nav .txt{display:grid;min-width:0}
+.parada-nav .txt>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.parada-nav .t{font-weight:800;font-size:15.5px}
+.parada-nav .onde{font-size:13px;color:var(--cinza)}
+.mapa-info .n.est{flex:none;width:40px;height:40px;border-radius:9px;background:var(--placa);display:grid;place-items:center;font-weight:800}
+.trajeto{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px;align-items:stretch}
+.trajeto .campos{display:grid;gap:4px;min-width:0}
+.campo{display:grid;grid-template-columns:40px minmax(0,1fr);align-items:center;text-align:left;min-height:42px;border:1.5px solid var(--linha);border-radius:10px;background:var(--fundo);padding:2px 10px;font-weight:700;font-size:14.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.inverter{border:1.5px solid var(--linha);border-radius:10px;background:var(--fundo);font-size:20px;font-weight:800}
+.inverter:disabled{opacity:.35}
+.chips-ir{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
+.chips-ir button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--linha);background:var(--fundo);font-weight:700;font-size:14px}
+.chips-ir .forte{background:var(--tinta);color:var(--placa);border-color:var(--tinta)}
+.lista-est .cartao .t{font-size:15.5px}
+.ajuda{border:0;background:var(--suave);width:36px;height:36px;border-radius:50%;font-weight:800;font-size:17px;flex:none}
+.topo-l .lado-d{display:flex;align-items:center;gap:10px}
+/* destaques do dia (Marvel Day, convidados) */
+.destaque{border-radius:14px;padding:12px 14px;margin:0 0 12px;background:#c8202f;color:#fff}
+.destaque h3{margin:0;font-size:17px}
+.destaque p{margin:4px 0 8px;font-size:14.5px;color:#ffe4e6}
+.destaque .itens{display:grid;gap:6px}
+.destaque .it{display:flex;gap:8px;align-items:center;justify-content:space-between;background:rgba(255,255,255,.12);border-radius:10px;padding:8px 10px}
+.destaque .it span{font-size:14.5px;font-weight:700;line-height:1.25}
+.destaque .it small{display:block;font-weight:400;color:#ffe4e6}
+.destaque button{flex:none;min-height:38px;padding:0 12px;border-radius:9px;border:0;background:#fff;color:#1d1f24;font-weight:800;font-size:13.5px}
+.destaque button[aria-pressed=true]{background:var(--placa)}
+.destaque .alternar{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:700;font-size:14.5px}
+.destaque .alternar input{width:22px;height:22px;accent-color:var(--placa)}
+@media (orientation:landscape) and (max-height:520px){
+  .mapa-info{right:auto;width:min(380px,55%)}
+  .mapa-fab{bottom:8px;flex-direction:row-reverse}
+}
+#placar{white-space:nowrap;font-size:13.5px}

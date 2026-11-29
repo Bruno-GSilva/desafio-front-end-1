@@ -31,3 +31,7 @@ test('posição salva e lida', () => {
   const a = criarStore(memoria()); a.setPosicao({ x: .3, y: .4, t: 123 });
   assert.deepEqual(a.get().posicao, { x: .3, y: .4, t: 123 });
 });
+test('preferências salvas', () => {
+  const s = memoria(); const a = criarStore(s); a.setPref('marvel', true);
+  assert.equal(criarStore(s).get().prefs.marvel, true);
+});

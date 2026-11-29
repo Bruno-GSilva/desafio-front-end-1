@@ -1,7 +1,7 @@
 import { planejarDia } from '../roteiro.js';
 import { DIAS_BRUNO, NOME_DIA, emSP, minutos } from '../tempo.js';
 import { esc, local, tituloCurto } from '../util.js';
-import { acontecendoAgora, ics } from '../guia.js';
+import { acontecendoAgora, ics, marvel, destaquesDoDia } from '../guia.js';
 
 export const seletorDia = (dia, attr = 'data-dia') => `<div class="seg" role="group" aria-label="Dia">${DIAS_BRUNO.map(d =>
   `<button type="button" ${attr}="${d}" aria-pressed="${d === dia}">${NOME_DIA[d]}</button>`).join('')}</div>`;
@@ -23,7 +23,31 @@ export function origemAtual(ctx) {
 }
 
 export function roteiroDoDia(ctx) {
-  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: ctx.store.get(), mapa: ctx.dados.mapa, origem: origemAtual(ctx) });
+  const est = ctx.store.get();
+  const prioridade = ctx.dia === '03' && est.prefs?.marvel ? new Set(marvel(ctx.dados.ativacoes, ctx.dados.palcos).ativacoes.map(a => a.slug)) : null;
+  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade });
+}
+
+// Quinta é Marvel Day: painéis da Marvel no Palco Omelete, ativações dos filmes e os lugares da Marvel.
+function cartaoMarvel(ctx) {
+  const m = marvel(ctx.dados.ativacoes, ctx.dados.palcos), est = ctx.store.get();
+  return `<div class="destaque" data-marvel><h3>Quinta é Marvel Day</h3>
+    <p>Dia inteiro dedicado à Marvel, com o painel de Vingadores: Doutor Destino e programação nos palcos Thunder, Blast e Omelete. Os outros estandes funcionam normalmente.</p>
+    <div class="itens">
+      ${m.paineis.map(p => `<div class="it"><span>${esc(p.titulo)}<small>Palco Omelete, ${p.ini}</small></span><button type="button" data-estrela="${p.id}" aria-pressed="${!!est.estrelas[p.id]}">${est.estrelas[p.id] ? '★ Marcado' : '☆ Quero ver'}</button></div>`).join('')}
+      ${m.ativacoes.map(a => `<div class="it"><span>${esc(a.marca)}: ${esc(tituloCurto(a))}<small>${esc(local(a, ctx.dados.mapa))}</small></span><button type="button" data-slug="${esc(a.slug)}">Ver</button></div>`).join('')}
+      ${m.lugares.map(l => `<div class="it"><span>${esc(l.nome)}<small>Estande ${l.id.replace('pino-', '')}</small></span><button type="button" data-ponto="${l.id}">Como chegar</button></div>`).join('')}
+    </div>
+    <label class="alternar"><input type="checkbox" data-pref-marvel ${est.prefs?.marvel ? 'checked' : ''}> Começar a rota de quinta pelas ativações da Marvel</label></div>`;
+}
+
+function cartaoDestaques(ctx) {
+  const ds = destaquesDoDia(ctx.dia, ctx.dados.palcos); if (!ds.length) return '';
+  const est = ctx.store.get();
+  return ds.map(d => `<div class="destaque"><h3>${esc(d.nome)} no Palco Thunder, às ${d.ini}</h3><p>${esc(d.sub)}. Termina por volta das ${d.fim}.</p>
+    <div class="itens"><div class="it"><span>Fila do Thunder costuma pedir chegar cedo<small>Marque para o app reservar o tempo de fila na rota</small></span>
+    <button type="button" data-estrela="${d.sessao}" aria-pressed="${!!est.estrelas[d.sessao]}">${est.estrelas[d.sessao] ? '★ Marcado' : '☆ Quero ver'}</button></div>
+    <div class="it"><span>Ver no mapa</span><button type="button" data-ponto="${d.ponto}">Como chegar</button></div></div></div>`).join('');
 }
 
 function falta(item, agoraSP, dia) {
@@ -74,6 +98,7 @@ export function render(root, ctx) {
       return `<div class="ag"><div class="quando">${i.estado === 'agora' ? `Agora, termina em ${i.minutos} min` : `Começa em ${i.minutos} min`}</div>
         <div class="t">${esc(nome)}</div><div class="bts"><button type="button" data-ag-ir="${k}">Como chegar</button><button type="button" data-lembrar="${k}">Lembrar</button></div></div>`; }).join('')}</div>` : ''}
     ${seletorDia(ctx.dia)}
+    ${ctx.dia === '03' ? cartaoMarvel(ctx) : ''}${cartaoDestaques(ctx)}
     <div class="perto" role="group" aria-label="Achar perto de você"><span>Achar perto:</span>
       <button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>
     ${antesDoEvento && agendar.length ? `<div class="antes"><h3>Agende antes de ir</h3><p>Estas pedem horário marcado no app oficial da CCXP.</p>
@@ -101,6 +126,13 @@ export function render(root, ctx) {
     ctx.toast(a.brinde ? `Feito. Brinde: ${a.brinde}` : 'Feito.');
     const y = scrollY; render(root, ctx); scrollTo(0, y);
   });
+  root.querySelectorAll('[data-estrela]').forEach(b => b.onclick = () => {
+    const id = b.dataset.estrela, p = dados.palcos.find(x => x.id === id), est = store.get().estrelas;
+    store.setEstrela(id, est[id] ? null : { modo: 'garantir', filaMin: p?.palco === 'thunder' ? 120 : 60 });
+    const y = scrollY; render(root, ctx); scrollTo(0, y);
+  });
+  root.querySelectorAll('[data-ponto]').forEach(b => b.onclick = () => { ctx.irParaPonto = b.dataset.ponto; location.hash = '#mapa'; });
+  const pm = root.querySelector('[data-pref-marvel]'); if (pm) pm.onchange = () => { store.setPref('marvel', pm.checked || null); const y = scrollY; render(root, ctx); scrollTo(0, y); };
   root.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => { ctx.pertoTipo = b.dataset.perto; location.hash = '#mapa'; });
   root.querySelectorAll('[data-ag-ir]').forEach(b => b.onclick = () => { const i = agoraL[+b.dataset.agIr];
     if (i.tipo === 'ativacao') ctx.irPara = i.ref.slug; else ctx.irParaPonto = 'palco_' + i.ref.palco; location.hash = '#mapa'; });
