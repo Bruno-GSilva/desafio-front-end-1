@@ -31,7 +31,7 @@ h2{font-size:20px;font-weight:800;margin:22px 0 4px;letter-spacing:-.01em}
 
 /* abas de dia e de palco */
 .seg{display:flex;background:var(--suave);border-radius:12px;padding:4px;margin:2px 0 14px}
-.seg button{flex:1;min-height:42px;border:0;background:transparent;border-radius:9px;font-weight:700;font-size:15px;color:var(--cinza)}
+.seg button{flex:1;min-height:42px;border:0;background:transparent;border-radius:9px;font-weight:700;font-size:15px;color:var(--cinza);white-space:nowrap;padding:0 6px}
 .seg button[aria-pressed=true]{background:var(--fundo);color:var(--tinta);box-shadow:0 0 0 1px var(--linha)}
 
 /* próxima parada: a placa amarela */

@@ -4,7 +4,7 @@ import { seletorDia } from './hoje.js';
 const PADRAO_FILA = { thunder: 120, omelete: 60 };
 
 export function render(root, ctx) {
-  if (ctx.palcoAlvo) { const p = ctx.dados.palcos.find(x => x.id === ctx.palcoAlvo); if (p) { ctx.dia = ['03', '04', '05'].includes(p.dia) ? p.dia : ctx.dia; ctx.palco = p.palco; } }
+  if (ctx.palcoAlvo) { const p = ctx.dados.palcos.find(x => x.id === ctx.palcoAlvo); if (p) { ctx.dia = p.dia; ctx.palco = p.palco; } }
   ctx.palco ||= 'thunder';
   const estrelas = ctx.store.get().estrelas;
   const lista = ctx.dados.palcos.filter(p => p.dia === ctx.dia && p.palco === ctx.palco);

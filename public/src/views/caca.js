@@ -9,7 +9,6 @@ const FILTROS = [
   ['pend', 'Pendentes', (a, st) => !st[a.slug] || st[a.slug] === 'quero'],
   ['quero', 'Quero fazer', (a, st) => st[a.slug] === 'quero'],
   ['feito', 'Feitas', (a, st) => st[a.slug] === 'feito'],
-  ['domingo', 'Incluir domingo', null],
 ];
 
 export function render(root, ctx) {
@@ -21,7 +20,7 @@ export function render(root, ctx) {
     ${rodapeBackup(ctx.store)}</section>`;
   const desenhar = () => {
     const st = ctx.store.get().status, q = norm(ctx.busca || '');
-    let l = ctx.dados.ativacoes.filter(a => f.domingo || a.dias.some(d => DIAS_BRUNO.includes(d)));
+    let l = ctx.dados.ativacoes.filter(a => a.dias.some(d => DIAS_BRUNO.includes(d)));
     for (const [k, , fn] of FILTROS) if (f[k] && fn) l = l.filter(a => fn(a, st));
     if (q) l = l.filter(a => norm([a.marca, a.titulo, a.brinde || '', a.descricao, a.tipos.join(' ')].join(' ')).includes(q));
     const peso = a => (st[a.slug] === 'feito' || st[a.slug] === 'pular' ? 2 : 0) + (a.brinde ? 0 : 1);

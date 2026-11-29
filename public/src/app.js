@@ -47,7 +47,7 @@ async function iniciar() {
     const st = store.get().status;
     const feitas = Object.entries(st).filter(([, s]) => s === 'feito');
     const brindes = feitas.filter(([k]) => dados.porSlug[k]?.brinde).length;
-    const total = dados.ativacoes.filter(a => a.dias.some(d => d !== '06')).length;
+    const total = dados.ativacoes.filter(a => a.dias.length).length;
     document.getElementById('placar').innerHTML = `<b>${feitas.length} de ${total}</b> feitas, ${brindes} com brinde`;
     document.getElementById('barra').style.width = (100 * feitas.length / total).toFixed(1) + '%';
   }

@@ -54,6 +54,6 @@ test('sem local vai pro fim', () => {
 test('diaPadrao', () => {
   assert.equal(diaPadrao(new Date('2026-11-29T10:00:00-03:00')), '03');
   assert.equal(diaPadrao(new Date('2026-12-04T10:00:00-03:00')), '04');
-  assert.equal(diaPadrao(new Date('2026-12-06T10:00:00-03:00')), '05');
-  assert.equal(diaPadrao(new Date('2026-12-20T10:00:00-03:00')), '05');
+  assert.equal(diaPadrao(new Date('2026-12-06T10:00:00-03:00')), '06');
+  assert.equal(diaPadrao(new Date('2026-12-20T10:00:00-03:00')), '06');
 });
