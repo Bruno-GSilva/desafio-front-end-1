@@ -12,13 +12,88 @@ function referencia(p, pontos, ignorar) {
   return r && dist(r, p) < 0.06 ? r.nome : null;
 }
 
-// Caminho pelos corredores (o mesmo desenhado no mapa): sai para o corredor horizontal mais próximo,
-// troca de corredor por uma rua com letra e entra no destino.
+// Caminho pelas ruas de terra do mapa (grade `andar`, gerada por scripts/build_andar.py): A* em 4 direções,
+// com custo maior perto da borda dos quarteirões (fica no meio da rua) e para cada curva (evita zigue-zague).
+const grades = new WeakMap();
+function grade(mapa) {
+  if (!mapa.andar) return null;
+  let g = grades.get(mapa);
+  if (g) return g;
+  const { w, h } = mapa.andar;
+  const bits = (b64) => {
+    const bin = typeof atob === 'function' ? atob(b64) : Buffer.from(b64, 'base64').toString('binary'), o = new Uint8Array(w * h);
+    for (let i = 0; i < w * h; i++) o[i] = (bin.charCodeAt(i >> 3) >> (7 - (i & 7))) & 1;
+    return o;
+  };
+  const rua = bits(mapa.andar.b64), livre = mapa.andar.dentro ? bits(mapa.andar.dentro) : rua;
+  // distância (em células) até a beira da rua, até 4
+  const borda = new Uint8Array(w * h).fill(4), fila = [];
+  for (let i = 0; i < w * h; i++) if (!rua[i]) { borda[i] = 0; fila.push(i); }
+  for (let k = 0; k < fila.length; k++) {
+    const i = fila[k], x = i % w, d = borda[i] + 1;
+    if (d >= 4) continue;
+    for (const j of [x > 0 ? i - 1 : -1, x < w - 1 ? i + 1 : -1, i - w, i + w]) if (j >= 0 && j < w * h && borda[j] > d) { borda[j] = d; fila.push(j); }
+  }
+  g = { w, h, livre, rua, borda };
+  grades.set(mapa, g);
+  return g;
+}
+function celulaLivre(g, p) {
+  const cx = Math.max(0, Math.min(g.w - 1, Math.floor(p.x * g.w))), cy = Math.max(0, Math.min(g.h - 1, Math.floor(p.y * g.h)));
+  if (g.livre[cy * g.w + cx]) return cy * g.w + cx;
+  let melhor = -1, md = Infinity;
+  for (let r = 1; r < 40 && melhor < 0; r++)
+    for (let dy = -r; dy <= r; dy++) for (let dx = -r; dx <= r; dx++) {
+      if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
+      const x = cx + dx, y = cy + dy;
+      if (x < 0 || y < 0 || x >= g.w || y >= g.h || !g.livre[y * g.w + x]) continue;
+      const d = dx * dx + dy * dy;
+      if (d < md) { md = d; melhor = y * g.w + x; }
+    }
+  return melhor;
+}
+function aEstrela(g, ini, fim) {
+  const { w, livre, rua, borda } = g, N = w * g.h * 4, CURVA = 6, FORA = 6;
+  const custo = new Float64Array(N).fill(Infinity), veio = new Int32Array(N).fill(-1);
+  const fx = fim % w, fy = Math.floor(fim / w), heur = (i) => Math.abs(i % w - fx) + Math.abs(Math.floor(i / w) - fy);
+  const heap = []; // [f, estado]
+  const push = (f, s) => { heap.push([f, s]); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
+  const pop = () => { const t = heap[0], u = heap.pop(); if (heap.length) { heap[0] = u; let k = 0; for (;;) { const l = 2 * k + 1, r = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return t; };
+  const DX = [1, -1, 0, 0], DY = [0, 0, 1, -1];
+  for (let d = 0; d < 4; d++) { custo[ini * 4 + d] = 0; push(heur(ini), ini * 4 + d); }
+  let achou = -1;
+  while (heap.length) {
+    const [f, s] = pop(), i = s >> 2, d = s & 3;
+    if (f - heur(i) > custo[s] + 1e-6) continue;
+    if (i === fim) { achou = s; break; }
+    const x = i % w, y = (i - x) / w;
+    for (let nd = 0; nd < 4; nd++) {
+      const nx = x + DX[nd], ny = y + DY[nd];
+      if (nx < 0 || ny < 0 || nx >= w || ny >= g.h) continue;
+      const j = ny * w + nx;
+      if (!livre[j]) continue;
+      const c = custo[s] + (rua[j] ? 1 + (4 - borda[j]) * 0.8 : FORA) + (nd !== d ? CURVA : 0), ns = j * 4 + nd;
+      if (c < custo[ns]) { custo[ns] = c; veio[ns] = s; push(c + heur(j), ns); }
+    }
+  }
+  if (achou < 0) return null;
+  const cel = [];
+  for (let s = achou; s >= 0; s = veio[s]) { const i = s >> 2; if (cel[cel.length - 1] !== i) cel.push(i); }
+  return cel.reverse();
+}
+const memo = new Map();
 export function caminho(a, b, mapa) {
-  const ya = perto(mapa.ruasH, a.y, 'y').y, yb = perto(mapa.ruasH, b.y, 'y').y;
-  if (ya === yb) return [a, { x: a.x, y: ya }, { x: b.x, y: ya }, b];
-  const xv = perto(mapa.ruasV, (a.x + b.x) / 2, 'x').x;
-  return [a, { x: a.x, y: ya }, { x: xv, y: ya }, { x: xv, y: yb }, { x: b.x, y: yb }, b];
+  const g = grade(mapa);
+  if (!g) return [a, b];
+  const ca = celulaLivre(g, a), cb = celulaLivre(g, b);
+  if (ca < 0 || cb < 0) return [a, b];
+  const chave = ca + ':' + cb;
+  let cel = memo.get(chave);
+  if (!cel) { cel = aEstrela(g, ca, cb) || [ca, cb]; if (memo.size > 400) memo.clear(); memo.set(chave, cel); }
+  const pt = (i) => ({ x: (i % g.w + 0.5) / g.w, y: (Math.floor(i / g.w) + 0.5) / g.h });
+  // só os cantos: tira as células em linha reta
+  const cantos = cel.filter((c, k) => k === 0 || k === cel.length - 1 || ((cel[k - 1] % g.w === c % g.w) !== (c % g.w === cel[k + 1] % g.w)));
+  return [a, ...cantos.map(pt), b];
 }
 
 const MEZANINO = new Set(['pino-31', 'pino-49', 'pino-50']);
@@ -26,24 +101,39 @@ const lado = (d1, d2) => (d1.x * d2.y - d1.y * d2.x) > 0 ? 'direita' : 'esquerda
 const dir = (p, q) => ({ x: q.x - p.x, y: q.y - p.y });
 
 // Instruções em texto, com esquerda/direita em relação a quem está andando.
+function nomeTrecho(p, q, mapa) {
+  const h = Math.abs(p.y - q.y) < 1e-6;
+  if (h) { const r = perto(mapa.ruasH, p.y, 'y'); return { h, nome: Math.abs(r.y - p.y) < 0.03 ? r.nome : p.y > 0.76 ? 'corredor dos portões' : null }; }
+  const r = perto(mapa.ruasV, p.x, 'x'); return { h, nome: Math.abs(r.x - p.x) < 0.012 && p.y > 0.25 && p.y < 0.75 ? `Rua ${r.nome}` : null };
+}
 export function instrucoes(de, para, mapa, pontos) {
   if (de.id === para.id || dist(de, para) < 0.004) return ['Você já está no destino.'];
-  let pts = caminho(de, para, mapa).filter((p, i, a) => i === 0 || i === a.length - 1 || dist(p, a[i - 1]) > 0.008);
-  pts = pts.filter((p, i, a) => i === 0 || i === a.length - 1 || Math.abs(dir(a[i - 1], p).x * dir(p, a[i + 1]).y - dir(a[i - 1], p).y * dir(p, a[i + 1]).x) > 1e-7); // tira pontos em linha reta
-  const nomeH = y => perto(mapa.ruasH, y, 'y').nome, nomeV = x => perto(mapa.ruasV, x, 'x').nome;
-  const ign = [de.id, para.id];
-  const primeira = pts.length > 2 && Math.abs(pts[1].x - pts[2].x) < 1e-6 && Math.abs(pts[1].y - pts[2].y) > 1e-6 ? `Rua ${nomeV(pts[1].x)}` : nomeH(pts[1]?.y ?? de.y);
-  const passos = [`Comece em ${de.nome} e vá para a ${primeira}.`];
-  for (let i = 1; i < pts.length - 3; i++) {
-    const a = pts[i], b = pts[i + 1], c = pts[i + 2];
-    const naH = Math.abs(a.y - b.y) < 1e-6, rua = naH ? nomeH(a.y) : `Rua ${nomeV(a.x)}`;
-    const prox = Math.abs(b.y - c.y) < 1e-6 ? nomeH(b.y) : `Rua ${nomeV(b.x)}`;
-    const ref = referencia(b, pontos, ign);
-    passos.push(`Siga pela ${rua} e vire à ${lado(dir(a, b), dir(b, c))} na ${prox}${ref ? ` (perto de ${ref})` : ''}.`);
+  const pts = caminho(de, para, mapa);
+  // trechos da rua (sem o primeiro e o último, que entram e saem dos estandes)
+  let tr = [];
+  for (let i = 1; i < pts.length - 2; i++) {
+    const p = pts[i], q = pts[i + 1], n = nomeTrecho(p, q, mapa), len = dist(p, q);
+    tr.push({ ...n, ini: p, fim: q, len });
   }
-  const u = pts[pts.length - 2], fim = pts[pts.length - 1], antes = pts[pts.length - 3] || de;
-  const ultimo = Math.abs(antes.y - u.y) < 1e-6 ? nomeH(u.y) : `Rua ${nomeV(u.x)}`;
-  passos.push(`Siga pela ${ultimo} até a altura da Rua ${nomeV(fim.x)}. O destino fica à sua ${lado(dir(antes, u), dir(u, fim))}.`);
+  // junta trechos curtos sem nome e trechos seguidos com o mesmo nome
+  tr = tr.filter((t, i) => t.len >= 0.012 || i === 0 || i === tr.length - 1);
+  const junto = [];
+  for (const t of tr) {
+    const u = junto[junto.length - 1];
+    if (u && (u.nome && u.nome === t.nome || (!u.nome && !t.nome && (u.h === t.h || t.len < 0.03)) || (t.len < 0.02 && !t.nome))) { u.fim = t.fim; u.len += t.len; }
+    else junto.push({ ...t });
+  }
+  const ign = [de.id, para.id], via = (t) => t.nome ? `pel${t.nome.startsWith('corredor') ? 'o' : 'a'} ${t.nome}` : 'pelo corredor';
+  const na = (t) => t.nome ? `n${t.nome.startsWith('corredor') ? 'o' : 'a'} ${t.nome}` : 'no corredor';
+  const usadas = new Set();
+  const passos = [`Comece em ${de.nome} e siga ${junto.length ? via(junto[0]) : 'em frente'}.`];
+  for (let i = 1; i < junto.length; i++) {
+    const a = junto[i - 1], b = junto[i], r0 = referencia(b.ini, pontos, ign), ref = r0 && !usadas.has(r0) ? r0 : null;
+    if (ref) usadas.add(ref);
+    passos.push(`Vire à ${lado(dir(a.ini, a.fim), dir(b.ini, b.fim))} ${na(b)}${ref ? ` (perto de ${ref})` : ''}.`);
+  }
+  const ult = junto[junto.length - 1];
+  if (ult) passos.push(`O destino fica à sua ${lado(dir(ult.ini, ult.fim), dir(ult.fim, para))}.`);
   if (MEZANINO.has(para.id)) passos.push('Ele fica no mezanino: suba pelo Portão 4.');
   passos.push(`Chegou: ${para.nome}.`);
   return passos;

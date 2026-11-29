@@ -58,7 +58,7 @@ async function iniciar() {
     const feitas = Object.entries(st).filter(([, s]) => s === 'feito');
     const brindes = feitas.filter(([k]) => dados.porSlug[k]?.brinde).length;
     const total = dados.ativacoes.filter(a => a.dias.length).length;
-    document.getElementById('placar').innerHTML = `<b>${feitas.length}/${total}</b> feitas, ${brindes} brindes`;
+    document.getElementById('placar').innerHTML = `<b>${feitas.length}/${total}</b> feitas<span class="pl-b">, ${brindes} brindes</span>`;
     document.getElementById('barra').style.width = (100 * feitas.length / total).toFixed(1) + '%';
   }
   ctx.placar = placar;

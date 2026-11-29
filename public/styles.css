@@ -302,3 +302,8 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 .linha-aj.perigo b{color:#b3261e}
 .linha-aj.armado{background:#b3261e;border-color:#b3261e}
 .linha-aj.armado b,.linha-aj.armado small{color:#fff}
+@media (max-width:420px){.pl-b{display:none}}
+.topo-l h1{flex:none}
+.topo-l .lado-d{min-width:0;gap:6px}
+.lado-d .ajuda + .ajuda{margin-left:0}
+#placar{overflow:hidden;text-overflow:ellipsis;min-width:0}
