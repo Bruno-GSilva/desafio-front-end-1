@@ -16,6 +16,7 @@ export function criarStore(storage = globalThis.localStorage) {
     setStatus: (slug, st) => set('status', slug, st),
     setNota: (slug, txt) => set('notas', slug, txt),
     setEstrela: (id, cfg) => set('estrelas', id, cfg),
+    setPosicao(p) { estado.posicao = p; salvar(); },
     exportar: () => btoa(unescape(encodeURIComponent(JSON.stringify(estado)))),
     importar(b64) {
       try {

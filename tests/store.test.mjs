@@ -27,3 +27,7 @@ test('status null remove', () => {
   const a = criarStore(memoria()); a.setStatus('x', 'feito'); a.setStatus('x', null);
   assert.equal('x' in a.get().status, false);
 });
+test('posição salva e lida', () => {
+  const a = criarStore(memoria()); a.setPosicao({ x: .3, y: .4, t: 123 });
+  assert.deepEqual(a.get().posicao, { x: .3, y: .4, t: 123 });
+});

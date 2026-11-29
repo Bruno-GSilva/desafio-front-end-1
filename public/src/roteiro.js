@@ -5,7 +5,7 @@ const EMPATE = 0.05;     // distância (fração do mapa) em que 'quero' passa n
 
 const dist = (a, b) => (a && b && a.x !== undefined && b.x !== undefined) ? Math.hypot(a.x - b.x, (a.y - b.y) * 0.32) : Infinity;
 
-export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa }) {
+export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null }) {
   const [abre, fecha] = HORARIOS[dia].map(minutos);
   let inicio = abre;
   if (agora) { const sp = emSP(agora); if (sp.dia === dia) inicio = Math.max(abre, minutos(sp.hora)); }
@@ -28,7 +28,7 @@ export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa
 
   const livres = pendentes.filter(a => !a.janela);
   const entrada = mapa.pinos?.['2']?.[0];
-  let pos = entrada;
+  let pos = origem || entrada;
   const proxima = () => {
     let best = Infinity;
     for (const a of livres) best = Math.min(best, dist(pos, a));

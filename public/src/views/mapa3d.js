@@ -1,6 +1,6 @@
 import { esc, NOME_ICONE, tituloCurto, local } from '../util.js';
 import { abrirDetalhe } from './detalhe.js';
-import { roteiroDoDia, seletorDia } from './hoje.js';
+import { roteiroDoDia, seletorDia, origemAtual } from './hoje.js';
 
 // Pavilhão em 3D: a ilustração oficial é a textura do chão, então tudo fica alinhado por construção.
 // Modo "Rota": a rota do dia desenhada pelos corredores, com as paradas numeradas na mesma ordem da aba Hoje.
@@ -103,7 +103,7 @@ function criar(ctx) {
   const ent = etiqueta('Entrada', { fundo: '#ffd400', cor: '#1d1f24' }); const pe = mundo(mapa.pinos['2'][0]); ent.position.set(pe.x, TOPO + 1, pe.z); scene.add(ent);
 
   const rota = new THREE.Group(); scene.add(rota);
-  st = { wrap, canvas, renderer, scene, cam, ctl, marcadores, tudo, rota, servicos, raf: 0, sujo: true, anim: null, modo: 'rota', paradas: [], sel: -1, chaveRota: '' };
+  st = { wrap, canvas, renderer, scene, cam, ctl, marcadores, tudo, rota, servicos, chao: [ilha, fundo], marcando: false, raf: 0, sujo: true, anim: null, modo: 'rota', paradas: [], sel: -1, chaveRota: '' };
   ctl.addEventListener('change', () => (st.sujo = true));
   new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); st.sujo = true; }).observe(canvas);
 
@@ -111,6 +111,18 @@ function criar(ctx) {
   canvas.addEventListener('pointerdown', e => { ini = [e.clientX, e.clientY]; st.anim = null; });
   canvas.addEventListener('pointerup', e => {
     if (!ini || Math.hypot(e.clientX - ini[0], e.clientY - ini[1]) > 8) return;
+    if (st.marcando) {
+      const r = canvas.getBoundingClientRect(); v2.set((e.clientX - r.left) / r.width * 2 - 1, -(e.clientY - r.top) / r.height * 2 + 1);
+      ray.setFromCamera(v2, cam);
+      const hit = ray.intersectObjects(st.chao)[0]; if (!hit) return;
+      const x = hit.point.x / W + .5, y = hit.point.z / H + .5;
+      if (x < 0 || x > 1 || y < 0 || y > 1) return;
+      st.ctx.store.setPosicao({ x, y, t: Date.now(), nome: 'do ponto que você marcou no mapa' });
+      st.marcando = false; st.chaveRota = ''; st.sel = -1;
+      st.ctx.toast('Rota refeita a partir daqui.');
+      render(st.root, st.ctx);
+      return;
+    }
     if (st.modo === 'rota') {
       let melhor = -1, d = 40;
       st.paradas.forEach((p, i) => { const s = projetar(p.pos, 1.3); const dd = Math.hypot(s.x - e.clientX, s.y - e.clientY); if (dd < d) { d = dd; melhor = i; } });
@@ -152,14 +164,22 @@ function fita(pontos, largura, cor, y) {
 }
 
 function montarRota(ctx) {
-  const chave = ctx.dia + JSON.stringify(ctx.store.get().status) + JSON.stringify(ctx.store.get().estrelas);
+  const origem = origemAtual(ctx);
+  const chave = ctx.dia + JSON.stringify(ctx.store.get().status) + JSON.stringify(ctx.store.get().estrelas) + JSON.stringify(origem);
   if (chave === st.chaveRota) return; st.chaveRota = chave;
   const itens = roteiroDoDia(ctx);
   st.rota.clear(); st.paradas = [];
   let n = 0;
   for (const i of itens) if (i.tipo === 'ativacao') { n++; if (i.ref.x !== undefined) st.paradas.push({ n, a: i.ref, pos: mundo(i.ref) }); }
   const mapa = ctx.dados.mapa;
-  let pts = [mapa.pinos['2'][0]];
+  let pts = [origem ? { x: origem.x, y: origem.y } : mapa.pinos['2'][0]];
+  window.__mapaOrigem = origem ? [origem.x, origem.y] : null;
+  if (origem) {
+    const pv = mundo(origem);
+    const disco = new THREE.Mesh(new THREE.CylinderGeometry(.45, .45, .04, 24), new THREE.MeshBasicMaterial({ color: 0x1f6fb2 }));
+    disco.position.set(pv.x, TOPO + .05, pv.z); st.rota.add(disco);
+    const voce = etiqueta('Você', { fundo: '#1f6fb2' }); voce.position.set(pv.x, TOPO + .9, pv.z); st.rota.add(voce);
+  }
   for (const p of st.paradas) pts = pts.concat(caminho(pts[pts.length - 1], p.a, mapa).slice(1));
   if (st.paradas.length) { st.rota.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); st.rota.add(fita(pts, .3, PLACA, TOPO + .03)); }
   st.paradas.forEach((p, k) => {
@@ -249,21 +269,24 @@ export function pausar() { if (st?.raf) { cancelAnimationFrame(st.raf); st.raf =
 export function render(root, ctx) {
   if (!window.THREE || !THREE.OrbitControls) { root.innerHTML = '<section data-view="mapa"><p class="vazio">O mapa 3D não abriu neste aparelho. A aba Caça mostra o local de cada ativação.</p></section>'; return; }
   try { if (!st) criar(ctx); } catch (e) { root.innerHTML = '<section data-view="mapa"><p class="vazio">Este celular não conseguiu abrir o 3D. Use a aba Caça.</p></section>'; return; }
-  st.ctx = ctx;
+  st.ctx = ctx; st.root = root;
+  if (ctx.marcarAqui) { st.marcando = true; st.modo = 'rota'; ctx.marcarAqui = false; }
   root.innerHTML = '<section data-view="mapa"></section>';
   root.firstChild.appendChild(st.wrap);
   st.wrap.querySelector('.mapa-ctl')?.remove();
   st.wrap.insertAdjacentHTML('beforeend', `<div class="mapa-ctl">
       <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-m="rota" aria-pressed="${st.modo === 'rota'}">Rota</button><button type="button" data-m="tudo" aria-pressed="${st.modo === 'tudo'}">Tudo</button></div>
-      <div class="dir"><button type="button" class="solo" data-t="serv" aria-pressed="${st.servicos.visible}">Serviços</button><button type="button" class="solo" data-t="topo">Topo</button></div>
+      <div class="dir"><button type="button" class="solo" data-t="aqui" aria-pressed="${st.marcando}">Estou aqui</button><button type="button" class="solo" data-t="serv" aria-pressed="${st.servicos.visible}">Serviços</button><button type="button" class="solo" data-t="topo">Topo</button></div>
       ${st.modo === 'rota' ? seletorDia(ctx.dia).replace('class="seg"', 'class="seg dias"') : ''}</div>`);
   if (!st.wrap.querySelector('.mapa-info')) st.wrap.insertAdjacentHTML('beforeend', '<div class="mapa-info" hidden></div>');
   st.wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.sel = -1; render(root, ctx); });
   st.wrap.querySelectorAll('.dias [data-dia]').forEach(b => b.onclick = () => { ctx.dia = b.dataset.dia; render(root, ctx); vista('3d'); });
   st.wrap.querySelector('[data-t=serv]').onclick = ev => { st.servicos.visible = !st.servicos.visible; ev.currentTarget.setAttribute('aria-pressed', st.servicos.visible); st.sujo = true; };
+  st.wrap.querySelector('[data-t=aqui]').onclick = () => { st.marcando = !st.marcando; if (st.marcando) st.modo = 'rota'; render(root, ctx); };
   st.wrap.querySelector('[data-t=topo]').onclick = () => { st.topo = !st.topo; vista(st.topo ? 'topo' : '3d'); };
   if (!st.iniciado) { const w = st.canvas.clientWidth, h = st.canvas.clientHeight; if (w && h) { st.renderer.setSize(w, h, false); st.cam.aspect = w / h; st.cam.updateProjectionMatrix(); } vista('3d', true); st.iniciado = true; }
   ctx.redesenharMapa = () => atualizar(ctx);
+  if (st.marcando) { atualizar(ctx); const info = st.wrap.querySelector('.mapa-info'); info.hidden = false; info.innerHTML = '<div class="t">Toque no mapa onde você está agora.</div><div class="nav2"><button type="button" data-cancelar>Cancelar</button></div>'; info.querySelector('[data-cancelar]').onclick = () => { st.marcando = false; render(root, ctx); }; st.sujo = true; if (!st.raf) st.raf = requestAnimationFrame(loop); return; }
   if (ctx.foco) {
     const a = ctx.dados.porSlug[ctx.foco]; ctx.foco = null;
     st.chaveRota = ''; montarRota(ctx);

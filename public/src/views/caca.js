@@ -39,7 +39,7 @@ export function render(root, ctx) {
     root.querySelectorAll('.cartao .abrir').forEach(c => c.onclick = () => ctx.abrirDetalhe(c.dataset.slug));
     root.querySelectorAll('.cartao .check').forEach(c => c.onclick = () => {
       const slug = c.dataset.feito, agora = ctx.store.get().status[slug] === 'feito' ? null : 'feito';
-      ctx.store.setStatus(slug, agora); ctx.placar(); desenhar();
+      ctx.marcarFeito(slug, !!agora); desenhar();
       if (agora) { const a = ctx.dados.porSlug[slug]; ctx.toast(a.brinde ? `Feito. Brinde: ${a.brinde}` : 'Feito.'); }
     });
   };

@@ -31,7 +31,7 @@ export function abrirDetalhe(slug, ctx) {
     s.querySelector('.fechar').onclick = fecharDetalhe;
     s.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {
       const novo = ctx.store.get().status[slug] === b.dataset.st ? null : b.dataset.st;
-      ctx.store.setStatus(slug, novo); desenhar(); ctx.placar(); ctx.redesenhar?.();
+      if (novo === 'feito') ctx.marcarFeito(slug, true); else ctx.store.setStatus(slug, novo); desenhar(); ctx.placar(); ctx.redesenhar?.();
       if (novo === 'feito') ctx.toast(a.brinde ? `Feito. Brinde: ${a.brinde}` : 'Feito.');
     });
     const nota = s.querySelector('#nota'); let h; nota.oninput = () => { clearTimeout(h); h = setTimeout(() => ctx.store.setNota(slug, nota.value.trim()), 300); };

@@ -161,3 +161,18 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .abas a[aria-current=page]{color:var(--tinta)}
 .abas a[aria-current=page]::before{content:"";position:absolute;top:0;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--tinta)}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav) + 14px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--tinta);color:var(--fundo);padding:10px 16px;border-radius:12px;z-index:50;font-size:15px;max-width:calc(100% - 28px)}
+
+/* tutorial: escurece a tela e recorta uma janela de luz no controle explicado */
+.tutorial{position:fixed;inset:0;z-index:60;background:rgba(20,22,26,.62)}
+.tutorial.com-foco{background:transparent}
+.tutorial .foco{position:fixed;border-radius:14px;box-shadow:0 0 0 3px var(--placa),0 0 0 9999px rgba(20,22,26,.62);pointer-events:none;transition:left .25s,top .25s,width .25s,height .25s}
+.tutorial .balao{position:fixed;left:12px;right:12px;max-width:440px;margin:0 auto;background:var(--fundo);border-radius:16px;padding:14px 16px 12px;box-shadow:0 0 0 1px var(--linha)}
+.tutorial .passo{font-size:13px;font-weight:700;color:var(--cinza)}
+.tutorial h2{margin:2px 0 4px;font-size:20px}
+.tutorial p{margin:0;font-size:15.5px}
+.tut-acoes{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:12px}
+.tut-acoes .dir{display:flex;gap:8px}
+.tut-acoes button{min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--tinta);background:var(--fundo);font-weight:800}
+.tut-acoes [data-tut=pular]{border:0;background:none;color:var(--cinza);padding:0 4px;text-decoration:underline;text-underline-offset:3px}
+.tut-acoes .principal{background:var(--tinta);color:var(--placa)}
+@media (prefers-reduced-motion:reduce){.tutorial .foco{transition:none}}

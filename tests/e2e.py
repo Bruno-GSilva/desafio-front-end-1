@@ -15,6 +15,7 @@ def ok(c, msg):
 
 def fluxo_basico(p):
     b = p.chromium.launch(proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None)); ctx = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo')
+    ctx.add_init_script("localStorage.setItem('cacador-tutorial','1')")
     pg = ctx.new_page(); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.on('console', lambda m: m.type == 'error' and erros.append(m.text))
@@ -54,6 +55,7 @@ def fluxo_basico(p):
 
 def offline(p):
     b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None)); ctx = b.new_context(viewport={'width': 390, 'height': 844})
+    ctx.add_init_script("localStorage.setItem('cacador-tutorial','1')")
     pg = ctx.new_page()
     pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')
     pg.evaluate("navigator.serviceWorker.ready.then(() => true)"); pg.reload(); pg.wait_for_selector('[data-view=hoje]')
@@ -67,7 +69,30 @@ def offline(p):
     ok(pg.evaluate("document.fonts.check('16px Overpass')"), 'offline: fontes locais')
     b.close()
 
+def tutorial(p):
+    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
+    pg = b.new_page(viewport={'width': 390, 'height': 844}); erros = []
+    pg.on('pageerror', lambda e: erros.append(str(e)))
+    pg.goto(URL); pg.wait_for_selector('.tutorial', timeout=8000)
+    ok(pg.locator('.tutorial .balao').count() == 1, 'tutorial aparece na primeira visita')
+    if SHOTS: pg.wait_for_timeout(500); pg.screenshot(path=f'{SHOTS}/tutorial-1.png')
+    passos = 0
+    while pg.locator('.tutorial').count() and passos < 15:
+        pg.click('.tutorial [data-tut=prox]'); pg.wait_for_timeout(700); passos += 1
+        if SHOTS and passos == 4: pg.screenshot(path=f'{SHOTS}/tutorial-mapa.png')
+    ok(pg.locator('.tutorial').count() == 0 and passos >= 5, f'tutorial vai até o fim ({passos} passos)')
+    ok(pg.evaluate('location.hash') in ('#hoje', ''), 'tutorial termina na aba Hoje')
+    pg.reload(); pg.wait_for_selector('[data-view=hoje]'); pg.wait_for_timeout(800)
+    ok(pg.locator('.tutorial').count() == 0, 'tutorial não volta depois de visto')
+    pg.click('[data-tutorial]'); pg.wait_for_timeout(500)
+    ok(pg.locator('.tutorial').count() == 1, 'botão Ver tutorial reabre')
+    pg.click('.tutorial [data-tut=pular]'); pg.wait_for_timeout(300)
+    ok(pg.locator('.tutorial').count() == 0, 'Pular fecha o tutorial')
+    ok(not erros, f'tutorial sem erros {erros[:2]}')
+    b.close()
+
 with sync_playwright() as p:
+    tutorial(p)
     fluxo_basico(p)
     offline(p)
     if 'mapa' in sys.argv or os.environ.get('E2E_MAPA'): __import__('sys').path.insert(0, __import__('os').path.dirname(__file__)) or __import__('e2e_mapa').rodar(p, URL, ok)

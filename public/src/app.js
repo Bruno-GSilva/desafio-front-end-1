@@ -6,6 +6,7 @@ import * as palcos from './views/palcos.js';
 import * as mapa3d from './views/mapa3d.js';
 import { abrirDetalhe } from './views/detalhe.js';
 import { esc } from './util.js';
+import { iniciarTutorial, tutorialVisto } from './tutorial.js';
 
 const app = document.getElementById('app');
 const VIEWS = { hoje, caca, mapa: mapa3d, palcos };
@@ -31,6 +32,12 @@ async function iniciar() {
     dados, store, toast, dia: diaPadrao(new Date()), filtros: {}, foco: null,
     abrirDetalhe: slug => abrirDetalhe(slug, ctx),
     rerender: () => render(),
+    marcarFeito(slug, feito) {
+      const a = dados.porSlug[slug];
+      store.setStatus(slug, feito ? 'feito' : null);
+      if (feito && a?.x !== undefined) store.setPosicao({ x: a.x, y: a.y, t: Date.now(), nome: typeof a.estande === 'number' ? `do estande ${a.estande} (${a.marca})` : `de perto de ${a.marca}` });
+      placar();
+    },
     irMapa: alvo => { ctx.foco = alvo; location.hash = '#mapa'; if (atual === 'mapa') render(); },
   };
   let atual = null;
@@ -54,6 +61,8 @@ async function iniciar() {
   ctx.placar = placar;
   window.addEventListener('hashchange', render);
   render();
+  if (!tutorialVisto()) iniciarTutorial();
+  document.addEventListener('click', e => { if (e.target.closest('[data-tutorial]')) { e.preventDefault(); iniciarTutorial(); } });
 
   if (!store.persistente) toast('O progresso não está sendo salvo neste navegador. Use “copiar backup”.');
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {

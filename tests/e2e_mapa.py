@@ -1,7 +1,7 @@
 def rodar(p, URL, ok):
     import os
     import os; b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
-    pg = b.new_page(viewport={'width': 390, 'height': 844}); erros = []
+    c = b.new_context(viewport={'width': 390, 'height': 844}); c.add_init_script("localStorage.setItem('cacador-tutorial','1')"); pg = c.new_page(); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.goto(URL + '#mapa'); pg.wait_for_selector('[data-view=mapa] canvas'); pg.wait_for_timeout(2500)
     cor = pg.evaluate("""() => { const c = document.querySelector('[data-view=mapa] canvas'); const g = c.getContext('webgl2') || c.getContext('webgl');
@@ -11,6 +11,14 @@ def rodar(p, URL, ok):
     f1 = pg.evaluate('window.__mapaFrames'); pg.wait_for_timeout(500); f2 = pg.evaluate('window.__mapaFrames')
     ok(f2 > f1, 'mapa anima quando visível')
     ok(pg.evaluate("window.__mapaRota") >= 2, 'rota do dia desenhada no mapa')
+    pg.click('[data-t=aqui]'); pg.wait_for_timeout(200)
+    ok(pg.locator('.mapa-info', has_text='Toque no mapa').count() == 1, 'Estou aqui pede o toque')
+    pg.mouse.click(195, 420); pg.wait_for_timeout(500)
+    ok(pg.evaluate("window.__mapaOrigem") is not None, 'toque define a origem da rota')
+    if os.environ.get('SHOTS'): pg.screenshot(path=os.environ['SHOTS'] + '/mapa-aqui.png')
+    pg.goto(URL + '#hoje'); pg.wait_for_selector('[data-view=hoje]')
+    ok(pg.locator('.sub', has_text='Saindo do ponto que você marcou no mapa').count() == 1, 'Hoje mostra a rota saindo do ponto marcado')
+    pg.goto(URL + '#mapa'); pg.wait_for_timeout(800)
     pg.goto(URL + '#caca'); pg.wait_for_selector('.cartao'); pg.fill('#busca', 'KFC'); pg.wait_for_timeout(200)
     pg.locator('.cartao .abrir').first.click(); pg.click('.vermapa'); pg.wait_for_timeout(1500)
     ok(pg.evaluate("location.hash") == '#mapa', 'Ver no mapa leva ao mapa')

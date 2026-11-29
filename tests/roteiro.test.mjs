@@ -57,3 +57,10 @@ test('diaPadrao', () => {
   assert.equal(diaPadrao(new Date('2026-12-06T10:00:00-03:00')), '06');
   assert.equal(diaPadrao(new Date('2026-12-20T10:00:00-03:00')), '06');
 });
+test('parte da origem quando informada', () => {
+  const ativacoes = [at('perto-entrada', { x: .79, y: .88 }), at('perto-origem', { x: .1, y: .2 })];
+  const r1 = plano({ ativacoes });
+  assert.equal(slugs(r1)[0], 'perto-entrada');
+  const r2 = plano({ ativacoes, origem: { x: .11, y: .21 } });
+  assert.equal(slugs(r2)[0], 'perto-origem');
+});

@@ -8,8 +8,14 @@ export const seletorDia = (dia, attr = 'data-dia') => `<div class="seg" role="gr
 export const ICONE_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 // O roteiro do dia, compartilhado com o mapa (mesma ordem, mesmos números).
+// Onde a pessoa está: o último ponto marcado (check num estande ou "Estou aqui" no mapa) nas últimas 12 h.
+export function origemAtual(ctx) {
+  const p = ctx.store.get().posicao;
+  return p && Date.now() - p.t < 12 * 3600e3 ? p : null;
+}
+
 export function roteiroDoDia(ctx) {
-  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: ctx.store.get(), mapa: ctx.dados.mapa });
+  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: ctx.store.get(), mapa: ctx.dados.mapa, origem: origemAtual(ctx) });
 }
 
 function falta(item, agoraSP, dia) {
@@ -65,7 +71,7 @@ export function render(root, ctx) {
         ${prox.ref.x !== undefined ? '<button type="button" data-rota>Ver rota</button>' : ''}</div></div>`
       : `<p class="vazio">Nada pendente para ${NOME_DIA[ctx.dia]}. Veja outras ativações na aba Caça.</p>`}
     <h2>Rota de ${NOME_DIA[ctx.dia]}</h2>
-    <p class="sub">Paradas próximas em sequência, com os horários fixos já encaixados. Toque no círculo da direita quando terminar uma.</p>
+    <p class="sub">Saindo ${origemAtual(ctx) ? esc(origemAtual(ctx).nome || 'do ponto marcado no mapa') : 'da entrada'}, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma e a rota recomeça de lá. <a href="#mapa" data-aqui>Marcar onde estou</a></p>
     <ol class="rota">${itens.map(parada).join('')}</ol>
     ${rodapeBackup(store)}
   </section>`;
@@ -75,10 +81,11 @@ export function render(root, ctx) {
   root.querySelectorAll('[data-palco]').forEach(b => b.onclick = () => { ctx.palcoAlvo = b.dataset.palco; location.hash = '#palcos'; });
   root.querySelectorAll('[data-feito]').forEach(b => b.onclick = () => {
     const a = dados.porSlug[b.dataset.feito];
-    store.setStatus(a.slug, 'feito'); ctx.placar();
+    ctx.marcarFeito(a.slug, true);
     ctx.toast(a.brinde ? `Feito. Brinde: ${a.brinde}` : 'Feito.');
     const y = scrollY; render(root, ctx); scrollTo(0, y);
   });
+  const aq = root.querySelector('[data-aqui]'); if (aq) aq.onclick = e => { e.preventDefault(); ctx.marcarAqui = true; location.hash = '#mapa'; };
   const vr = root.querySelector('[data-rota]'); if (vr) vr.onclick = () => ctx.irMapa(prox.ref.slug);
   ligarBackup(root, ctx);
 }
@@ -86,7 +93,7 @@ export function render(root, ctx) {
 export const rodapeBackup = store => `<div class="backup">
   <div>App de fã, não oficial. Os dados vêm do site da CCXP e podem mudar durante o evento; na dúvida, confira com a equipe do estande.</div>
   <div style="margin-top:8px">O progresso fica salvo só neste celular${store.persistente ? '' : ', e agora não está salvando'}. Guarde um backup se for trocar de aparelho.</div>
-  <button type="button" data-bk="copiar">Copiar backup</button><button type="button" data-bk="colar">Restaurar backup</button>
+  <button type="button" data-tutorial>Ver tutorial</button><button type="button" data-bk="copiar">Copiar backup</button><button type="button" data-bk="colar">Restaurar backup</button>
   <div class="bkarea" hidden><textarea aria-label="Código de backup"></textarea><button type="button" data-bk="aplicar">Restaurar</button></div></div>`;
 
 export function ligarBackup(root, ctx) {
