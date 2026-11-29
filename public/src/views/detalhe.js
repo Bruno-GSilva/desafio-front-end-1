@@ -1,4 +1,4 @@
-import { esc, md, local } from '../util.js';
+import { esc, md, local, logoDe, blocoLogo } from '../util.js';
 import { NOME_DIA } from '../tempo.js';
 
 const sheet = () => document.getElementById('sheet');
@@ -14,6 +14,7 @@ export function abrirDetalhe(slug, ctx) {
     const ag = { nao: 'Não precisa: fila por ordem de chegada', app: 'Só com agendamento pelo app oficial da CCXP', misto: 'Agendamento pelo app ou fila no local' }[a.agendamento];
     s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true" aria-labelledby="dt">
       <button type="button" class="fechar" aria-label="Fechar">×</button>
+      ${blocoLogo(logoDe(a.estande, ctx.dados.mapa))}
       <div class="marca">${esc(a.marca)}</div><h2 id="dt">${esc(a.titulo)}</h2>
       <div class="bloco"><h3>Brinde</h3>${a.brinde ? `<p class="gift">${esc(a.brinde)}</p><p class="fonte">No site: “${esc(a.brinde_fonte)}”</p>` : '<p>O site não informa brinde.</p>'}</div>
       <div class="acoes" role="group" aria-label="Status">

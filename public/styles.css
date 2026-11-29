@@ -211,3 +211,11 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .acoes-ir button{min-height:40px;min-width:44px;padding:0 11px;border-radius:999px;border:1.5px solid var(--tinta);background:var(--fundo);font-weight:700;font-size:14px}
 .acoes-ir .forte{background:var(--tinta);color:var(--placa)}
 .mapa-info .dica{font-size:13.5px;color:var(--cinza);margin-top:4px}
+.mapa-info .n.est{border-radius:8px;width:auto;min-width:40px;padding:0 6px}
+
+/* logos das marcas */
+.logo{display:flex;align-items:center;justify-content:center;height:84px;overflow:hidden;border-radius:12px;background:var(--fundo);border:1px solid var(--linha);margin:4px 0 10px;padding:10px}
+.logo.escuro{background:var(--tinta);border-color:var(--tinta)}
+.logo img{display:block;width:auto;height:auto;max-width:70%;max-height:60px;object-fit:contain}
+.logo.mini{flex:none;width:64px;height:44px;margin:0;padding:5px;border-radius:9px}
+.logo.mini img{max-width:100%;max-height:32px}

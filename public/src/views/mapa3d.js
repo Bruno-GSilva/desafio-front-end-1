@@ -1,4 +1,4 @@
-import { esc, NOME_ICONE, tituloCurto, local } from '../util.js';
+import { esc, NOME_ICONE, tituloCurto, local, logoDe, blocoLogo } from '../util.js';
 import { abrirDetalhe } from './detalhe.js';
 import { roteiroDoDia, seletorDia, origemAtual } from './hoje.js';
 import { listarPontos, maisProximo, buscarPontos } from '../pontos.js';
@@ -51,6 +51,27 @@ function etiqueta(texto, { fundo = '#1d1f24', cor = '#ffffff', escala = 1 } = {}
   }, w, alto);
   const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true }));
   s.renderOrder = 5; return escalavel(s, .03 * escala, .42 * escala, w / alto);
+}
+
+// Cartão do estande no 3D: logo da marca com o número no canto (igual ao número do desenho).
+function cartaoEstande(n, mapa, { destaque = false, f = .055, maxH = .85 } = {}) {
+  const l = logoDe(n, mapa);
+  if (!l) return etiqueta(String(n), { fundo: destaque ? '#ffd400' : '#ffffff', cor: '#1d1f24', escala: 1.5 });
+  const W2 = 256, H2 = 128, c = document.createElement('canvas'); c.width = W2; c.height = H2;
+  const t = new THREE.CanvasTexture(c); t.anisotropy = 4;
+  const desenhar = img => {
+    const g = c.getContext('2d'); g.clearRect(0, 0, W2, H2);
+    g.fillStyle = destaque ? '#ffd400' : '#1d1f24'; retangulo(g, W2, H2, 18); g.fill();
+    g.fillStyle = l.claro ? '#1d1f24' : '#ffffff'; g.save(); g.translate(6, 6); retangulo(g, W2 - 12, H2 - 12, 13); g.fill(); g.restore();
+    if (img) { const k = Math.min((W2 - 70) / img.width, (H2 - 30) / img.height); const w = img.width * k, h = img.height * k; g.drawImage(img, 44 + (W2 - 50 - w) / 2, (H2 - h) / 2, w, h); }
+    g.fillStyle = destaque ? '#ffd400' : '#1d1f24'; g.beginPath(); g.arc(30, 30, 24, 0, 7); g.fill();
+    g.fillStyle = destaque ? '#1d1f24' : '#ffffff'; g.font = FONTE(String(n).length > 1 ? 26 : 30); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(n, 30, 32);
+    t.needsUpdate = true; if (st) st.sujo = true;
+  };
+  desenhar(null);
+  const img = new Image(); img.onload = () => desenhar(img); img.src = l.src;
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, transparent: true })); s.renderOrder = 6;
+  return escalavel(s, f, maxH, 2);
 }
 
 function numero(n, { destaque = false } = {}) {
@@ -145,7 +166,7 @@ function criar(ctx) {
     const mat = new THREE.MeshLambertMaterial({ color: COR.pend });
     const haste = new THREE.Mesh(geoPino, mat), cab = new THREE.Mesh(geoCabeca, mat); cab.position.y = .9; g.add(haste, cab);
     const nome = /^\d+$/.test(e.k) ? e.k : CURTO[e.k] || e.k;
-    const lab = etiqueta(e.lista.length > 1 ? `${nome} (${e.lista.length})` : nome, { escala: .85 }); lab.position.y = 1.45; g.add(lab);
+    const lab = /^\d+$/.test(e.k) && logoDe(e.k, mapa) ? cartaoEstande(e.k, mapa, { f: .045, maxH: .7 }) : etiqueta(e.lista.length > 1 ? `${nome} (${e.lista.length})` : nome, { escala: .85 }); lab.position.y = 1.45; g.add(lab);
     haste.userData = cab.userData = { estande: e };
     tudo.add(g); marcadores.push({ g, mat, e, alvos: [haste, cab] });
   }
@@ -156,7 +177,7 @@ function criar(ctx) {
     const curto = nome.length > 16 ? nome.slice(0, 15) + '…' : nome;
     const e = { k: n, x: lista[0].x, y: lista[0].y, lista: [], nome };
     const g = new THREE.Group(); const p = mundo(e); g.position.set(p.x, TOPO, p.z);
-    const lab = etiqueta(`${n} ${curto}`, { fundo: 'rgba(255,255,255,.92)', cor: '#1d1f24', escala: .7 }); lab.position.y = .5; g.add(lab);
+    const lab = logoDe(n, mapa) ? cartaoEstande(n, mapa, { f: .04, maxH: .6 }) : etiqueta(`${n} ${curto}`, { fundo: 'rgba(255,255,255,.92)', cor: '#1d1f24', escala: .7 }); lab.position.y = .5; g.add(lab);
     tudo.add(g); marcadores.push({ g, mat: null, e, alvos: [] });
   }
   // áreas e palcos (sempre visíveis)
@@ -244,7 +265,11 @@ function montarRota(ctx) {
   const itens = roteiroDoDia(ctx);
   st.rota.clear(); st.paradas = [];
   let n = 0;
-  for (const i of itens) if (i.tipo === 'ativacao') { n++; if (i.ref.x !== undefined) st.paradas.push({ n, a: i.ref, pos: mundo(i.ref) }); }
+  const porK = new Map();
+  for (const i of itens) if (i.tipo === 'ativacao') { n++; const a = i.ref; if (a.x === undefined) continue;
+    const k = String(a.estande);
+    if (!porK.has(k)) { const g = { k, a, itens: [], pos: mundo(a) }; porK.set(k, g); st.paradas.push(g); }
+    porK.get(k).itens.push({ n, a }); }
   const mapa = ctx.dados.mapa;
   let pts = [origem ? { x: origem.x, y: origem.y } : mapa.pinos['2'][0]];
   window.__mapaOrigem = origem ? [origem.x, origem.y] : null;
@@ -255,7 +280,7 @@ function montarRota(ctx) {
   for (const p of st.paradas) pts = pts.concat(caminho(pts[pts.length - 1], p.a, mapa).slice(1));
   if (st.paradas.length) { st.rota.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); st.rota.add(fita(pts, .3, PLACA, TOPO + .03)); }
   st.paradas.forEach((p, k) => {
-    const s = numero(p.n, { destaque: k === 0 }); s.position.set(p.pos.x, TOPO + 1.3, p.pos.z); st.rota.add(s); p.sprite = s;
+    const s = /^\d+$/.test(p.k) ? cartaoEstande(p.k, mapa, { destaque: k === 0 }) : etiqueta(CURTO[p.k] || p.k, { fundo: k === 0 ? '#ffd400' : '#ffffff', cor: '#1d1f24', escala: 1.5 }); s.position.set(p.pos.x, TOPO + 1.3, p.pos.z); st.rota.add(s); p.sprite = s;
     const haste = new THREE.Mesh(new THREE.CylinderGeometry(.05, .05, 1.1, 6), new THREE.MeshBasicMaterial({ color: 0x1d1f24 }));
     haste.position.set(p.pos.x, TOPO + .55, p.pos.z); st.rota.add(haste);
   });
@@ -272,12 +297,18 @@ window.__mapaProjetarPonto = id => { const q = st?.pontos.find(q => q.id === id)
 window.__mapaPontoVisivel = () => { const r = st.canvas.getBoundingClientRect(), base = st.wrap.querySelector('.mapa-info:not([hidden])')?.getBoundingClientRect().top ?? r.bottom; const cx = (r.left + r.right) / 2, cy = (r.top + 120 + base) / 2; const c = st.pontos.filter(q => q.tipo === 'estande').map(q => ({ q, s: projetar(mundo(q), .4) })).filter(o => o.s.x > r.left + 20 && o.s.x < r.right - 20 && o.s.y > r.top + 120 && o.s.y < base - 20).sort((a, b) => Math.hypot(a.s.x - cx, a.s.y - cy) - Math.hypot(b.s.x - cx, b.s.y - cy)); return c.length ? { id: c[0].q.id, nome: c[0].q.nome, x: c[0].s.x, y: c[0].s.y } : null; };
 window.__mapaProjetar = estande => { const m = st?.marcadores.find(m => m.e.k === String(estande)); return m ? projetar(m.g.position, 1) : null; };
 
-function abrirEstande(e, ctx) {
-  if (e.lista.length === 1) return abrirDetalhe(e.lista[0].slug, ctx);
+function abrirGrupo(p, ctx) {
+  const todas = ctx.dados.ativacoes.filter(a => String(a.estande) === p.k);
+  const naRota = new Set(p.itens.map(x => x.a.slug));
+  abrirEstande({ k: p.k, lista: todas, naRota, nome: ctx.dados.mapa.nomes?.[p.k]?.nome }, ctx, true);
+}
+
+function abrirEstande(e, ctx, sempreLista = true) {
+  if (e.lista.length === 1 && !sempreLista) return abrirDetalhe(e.lista[0].slug, ctx);
   if (!e.lista.length) {
     const s = document.getElementById('sheet');
     s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true"><button type="button" class="fechar" aria-label="Fechar">×</button>
-      <div class="marca">Estande ${esc(e.k)}</div><h2>${esc(e.nome)}</h2><p class="sub">Sem ativação cadastrada no site da CCXP.</p>
+      ${blocoLogo(logoDe(e.k, ctx.dados.mapa))}<div class="marca">Estande ${esc(e.k)}</div><h2>${esc(e.nome)}</h2><p class="sub">Sem ativação cadastrada no site da CCXP.</p>
       <button type="button" class="comochegar">Como chegar</button></article>`;
     s.hidden = false;
     s.querySelector('.fechar').onclick = () => { s.hidden = true; };
@@ -289,13 +320,17 @@ function abrirEstande(e, ctx) {
   const nome = /^\d+$/.test(e.k) ? `Estande ${e.k}` : NOME_ICONE[e.k] || e.k;
   const stt = ctx.store.get().status;
   s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true"><button type="button" class="fechar" aria-label="Fechar">×</button>
-    <div class="marca">${esc(e.lista[0].marca)}</div><h2>${esc(nome)}: ${e.lista.length} ativações</h2>
+    ${blocoLogo(logoDe(e.k, ctx.dados.mapa))}<div class="marca">${esc(nome)}</div><h2>${esc([...new Set(e.lista.map(a => a.marca))].join(', '))}</h2>
+    <p class="sub">${e.lista.length === 1 ? '1 ativação' : e.lista.length + ' ativações'} neste estande. Toque numa para ver como participar.</p>
     <div>${e.lista.map(a => `<div class="cartao${stt[a.slug] ? ' ' + stt[a.slug] : ''}"><span></span><button type="button" class="abrir" data-slug="${esc(a.slug)}"><div class="t">${esc(tituloCurto(a))}</div>
-      <div class="gift${a.brinde ? '' : ' sem'}">${a.brinde ? 'Brinde: ' + esc(a.brinde) : 'Brinde não informado'}</div></button></div>`).join('')}</div></article>`;
+      <div class="gift${a.brinde ? '' : ' sem'}">${a.brinde ? 'Brinde: ' + esc(a.brinde) : 'Brinde não informado'}</div>
+      ${e.naRota?.has(a.slug) ? '<span class="tag quero">Na rota de hoje</span>' : ''}${stt[a.slug] === 'feito' ? '<span class="tag">Feita</span>' : ''}</button></div>`).join('')}</div>
+    <div class="lado"><button type="button" class="comochegar">Como chegar</button></div></article>`;
   s.hidden = false;
   s.querySelector('.fechar').onclick = () => { s.hidden = true; };
   s.onclick = ev => { if (ev.target === s) s.hidden = true; };
   s.querySelectorAll('[data-slug]').forEach(b => b.onclick = () => abrirDetalhe(b.dataset.slug, ctx));
+  s.querySelector('.comochegar').onclick = () => { s.hidden = true; st.modo = 'ir'; st.ir.para = st.pontos.find(q => q.id === 'pino-' + e.k || q.id === e.k) || maisProximo(st.pontos, e.lista[0]); render(st.root, ctx); };
 }
 
 // ---- Trajeto: de um ponto do mapa até outro ----
@@ -394,12 +429,15 @@ function vista(tipo, ja = false, alvo = null) {
 function selecionar(i, voar = true) {
   st.sel = i; const p = st.paradas[i], info = st.wrap.querySelector('.mapa-info');
   if (!p) { info.hidden = true; return; }
-  st.paradas.forEach(q => { q.sprite.userData.esc.f = q === p ? .07 : .05; q.sprite.userData.esc.maxH = q === p ? 1.15 : .78; }); st.sujo = true;
+  st.paradas.forEach(q => { const e = q.sprite.userData.esc; e.f = q === p ? .075 : .05; e.maxH = q === p ? 1.1 : .75; }); st.sujo = true;
   info.hidden = false;
-  info.innerHTML = `<span class="n">${p.n}</span><div><div class="t">${esc(p.a.marca)}: ${esc(tituloCurto(p.a))}</div><div class="onde">${esc(local(p.a, st.ctx.dados.mapa))}</div></div>
+  const nomeEst = /^\d+$/.test(p.k) ? `Estande ${p.k}` : (NOME_ICONE[p.k] || p.k);
+  const ordem = p.itens.map(x => x.n), ativ = p.itens.length > 1 ? `${p.itens.length} ativações nesta rota` : tituloCurto(p.a);
+  const lg = logoDe(p.k, st.ctx.dados.mapa);
+  info.innerHTML = `${lg ? blocoLogo(lg, 'logo mini') : `<span class="n est">${esc(/^\d+$/.test(p.k) ? p.k : '★')}</span>`}<div><div class="t">${esc(nomeEst)}, ${esc(p.a.marca)}</div><div class="onde">Parada ${ordem.join(', ')} da rota. ${esc(ativ)}</div></div>
     <div class="nav2"><button type="button" data-ir="-1" aria-label="Parada anterior" ${i === 0 ? 'disabled' : ''}>‹</button><button type="button" data-abrir>Abrir</button><button type="button" data-ir="1" aria-label="Próxima parada" ${i === st.paradas.length - 1 ? 'disabled' : ''}>›</button></div>`;
   info.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => selecionar(Math.max(0, Math.min(st.paradas.length - 1, i + +b.dataset.ir))));
-  info.querySelector('[data-abrir]').onclick = () => abrirDetalhe(p.a.slug, st.ctx);
+  info.querySelector('[data-abrir]').onclick = () => abrirGrupo(p, st.ctx);
   if (voar) vista('3d', false, p.pos);
 }
 
@@ -466,7 +504,7 @@ export function render(root, ctx) {
   if (ctx.foco) {
     const a = ctx.dados.porSlug[ctx.foco]; ctx.foco = null;
     st.chaveRota = ''; montarRota(ctx);
-    const i = st.paradas.findIndex(p => p.a.slug === a?.slug);
+    const i = st.paradas.findIndex(p => p.itens.some(x => x.a.slug === a?.slug));
     if (i >= 0) { st.modo = 'rota'; atualizar(ctx); selecionar(i); }
     else if (a?.x !== undefined) { st.modo = 'tudo'; render(root, ctx); vista('3d', false, mundo(a)); return; }
     else atualizar(ctx);

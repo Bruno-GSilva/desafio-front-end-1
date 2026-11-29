@@ -35,3 +35,10 @@ export const tituloCurto = a => {
   if (t.toLowerCase().startsWith(m + ' - ')) t = t.slice(m.length + 3);
   return t;
 };
+
+// Logo oficial da marca do estande (página de marcas da CCXP), se houver.
+export function logoDe(estande, mapa) {
+  const n = mapa.nomes?.[String(estande)];
+  return n?.logo ? { src: n.logo, claro: n.claro, marca: n.marca } : null;
+}
+export const blocoLogo = (l, cls = 'logo') => l ? `<div class="${cls}${l.claro ? ' escuro' : ''}"><img src="${esc(l.src)}" alt="${esc(l.marca)}" loading="lazy"></div>` : '';
