@@ -1,0 +1,103 @@
+# HANDOFF: Caçador CCXP26
+
+Atualizado em 29/11/2026, 18:05 (São Paulo).
+
+## Objetivo
+PWA de fã (não oficial) para a CCXP26 (São Paulo Expo, 3 a 6/12/2026). Feito para o Bruno e divulgado no grupo de WhatsApp da CCXP. Serve para:
+- fazer o máximo de ativações e pegar brindes, com uma rota otimizada por dia;
+- ver os painéis com estrela, marcados como "Garantir" (reserva tempo de fila) ou "Se der";
+- usar um mapa 3D/2D alinhado ao mapa oficial, com trajeto De → Para;
+- funcionar offline.
+
+As respostas ao Bruno são em português, escaneáveis: títulos curtos em negrito e uma ideia por linha. Ele usa o app no celular (cerca de 360 px de largura).
+
+## Onde está
+- Código: `/home/claude/ccxp-app` (some com a sessão; a fonte de verdade é o GitHub).
+- Repo: `Bruno-GSilva/desafio-front-end-1`. A branch local `feat/cacador` é publicada como **`cacador-ccxp26`** no remoto `gh`.
+- No ar: https://cacador-ccxp26.vercel.app. Projeto Vercel `cacador-ccxp26`, team `team_muar5rZMxGLimTBmimf7xwum`.
+- Versão no ar: `VERSAO = '1418d95c2c'`, commit `72ecd4d` (os testes passaram contra o site publicado).
+
+## Como rodar, testar e publicar
+1. Recuperar o código numa sessão nova: `git clone https://github.com/Bruno-GSilva/desafio-front-end-1 ccxp-app && cd ccxp-app && git checkout cacador-ccxp26`. Se o repo não estiver acessível, adicionar com `add_repo`.
+2. Depois de mexer em qualquer coisa em `public/`: `node scripts/build_sw.mjs` (gera um novo VERSAO no sw.js).
+3. Testes de unidade: `npm test`. Na última rodada: 52 passaram, 0 falharam.
+4. Testes de navegador:
+   - subir o servidor: `python3 -m http.server 8774 -d public &`
+   - rodar: `python3 tests/e2e.py http://localhost:8774 mapa`
+   - esperado: `FALHAS: 0`
+5. Commit com o rodapé obrigatório:
+   ```
+   Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+   Claude-Session: https://claude.ai/code/session_016epTAS4XPSmw4Zq4uo9tkc
+   ```
+6. Push: `git push gh feat/cacador:refs/heads/cacador-ccxp26`.
+7. Publicar com `mcp__Vercel__create_deployment`:
+   - parâmetros: `teamId=team_muar5rZMxGLimTBmimf7xwum`, `forceNew=1`, `skipAutoDetectionConfirmation=1`
+   - requestBody: `{"name":"cacador-ccxp26","project":"cacador-ccxp26","target":"production","gitSource":{"type":"github","org":"Bruno-GSilva","repo":"desafio-front-end-1","ref":"cacador-ccxp26"}}`
+8. Conferir se subiu: `curl -s https://cacador-ccxp26.vercel.app/sw.js | grep VERSAO` deve bater com `public/sw.js`. Depois rodar o e2e contra a URL publicada.
+9. Atualizar dados do site:
+   - render: `python3 scripts/render_pagina.py https://ccxp.com.br/programacao /tmp/prog`
+   - copiar `/tmp/prog.txt` para `sources/palcos/prog_text.txt`
+   - extrair: `node scripts/extract_palcos.mjs`
+   - as ativações vêm de `scripts/extract_ativacoes.mjs` e `scripts/build_data.mjs`
+10. Grade de ruas do mapa: `python3 scripts/build_andar.py` (grava `andar` em `data/` e em `public/data/mapa.json`).
+11. Auditoria com fotos: `python3 tools/auditoria2.py`. As fotos saem em `/tmp/aud2`.
+
+## Mapa do código
+- `public/src/app.js`: carrega os dados, liga as abas, mede a altura do topo (`--topo`), trata o voltar do Android e abre os botões `?` (tutorial) e engrenagem (`views/ajustes.js`).
+- `public/src/store.js`: `localStorage` `cacador-ccxp26-v1` com status, notas, estrelas, prefs e posição. Tem `resetar(parte)`, `exportar` e `importar`.
+- `public/src/sessoes.js`: as 11 seções da programação (PALCOS), cada uma com nome, ponto no mapa e fila padrão. Também tem `buscarSessoes`.
+- `public/src/guia.js`:
+  - `caminho()`: A* 4-direções na grade `mapa.andar` (ruas de terra detectadas pela cor). Custa mais fora da rua e em cada curva.
+  - `instrucoes()`, `marvel()`, `destaquesDoDia()` (Jensen), `espelhos()` (Omelete que repete Thunder/Blast), `acontecendoAgora()`, `ics()`.
+- `public/src/roteiro.js`: `planejarDia` (vizinho mais próximo, com os horários fixos encaixados).
+- Views:
+  - `hoje.js`: cartão Marvel recolhível, destaques, rota.
+  - `caca.js`: lista de ativações.
+  - `palcos.js`: chips de 11 seções, busca de convidados, dicas de F&A.
+  - `mapa3d.js`: three.js r128, modos Rota/Trajeto/Tudo e 2D/3D.
+  - `detalhe.js`: folha da ativação.
+  - `ajustes.js`: tutorial, backup e os 3 resets com confirmação.
+- `public/src/tutorial.js`: chave `cacador-tutorial-2`.
+- Dados em `public/data/`:
+  - `ativacoes.json`: 84 itens, 83 nos dias abertos.
+  - `palcos.json`: 428 sessões em thunder, omelete, blast, universe, magic, omni, chiaroscuro, fa, creators, valley e rpg.
+  - `mapa.json`: pinos, ícones, ruas e `andar`.
+  - `mapa.jpg`: textura do mapa oficial.
+  - `logos/`.
+
+## Feito nesta sessão (commits)
+- `306732a`: auditoria de UI do mapa corrigida, foco em Marvel Day, 2D em pé, destaque do Jensen (sem foto), tutorial no botão `?`.
+- `a83370d`: aviso quando o site repete no Omelete um painel do Thunder ou do Blast.
+- `f32b2e4`: programação completa (todos os palcos, Fotos & Autógrafos com preço, Artists' Valley com mesa, RPG com mestre) e busca de convidados.
+- `72d4a2d`: cartão do Marvel Day começa recolhido.
+- `94dc263`: engrenagem de Ajustes (tutorial, backup e resetar progresso, estrelas ou tudo, com toque duplo). O rodapé saiu da Hoje e da Caça.
+- `72ecd4d`: rotas pelas ruas do desenho (A*), passo a passo novo e placar curto no cabeçalho em telas estreitas.
+
+## Pendente / pedidos abertos
+- Bruno vai mandar **prints de posts do Instagram da CCXP**. O Instagram bloqueia leitura automática. Quando chegarem, incluir brindes, ativações e mudanças de horário.
+- Combinado: **na quarta (2/12), reler o site** e atualizar ativações, brindes e painéis que ainda estão "Em breve" (Thunder de quinta, por exemplo).
+- Bruno pediu para conferir no celular se o trajeto passa pelas ruas certas. Ainda não respondeu.
+- Skills criadas e talvez salvas por ele: `auditoria-visual-app`, `handoff-salvar`, `handoff-retomar`.
+
+## Decisões e restrições (não quebrar)
+- Só fazer push na branch **`cacador-ccxp26`**. Nunca na `main`.
+- **Não usar chaves de API** tiradas do JS do site da CCXP (a tentativa com Typesense foi negada). Ler só páginas públicas renderizadas.
+- **Sem foto de pessoas reais** baixada da web (o Bruno pediu foto do Jensen e foi recusado; o destaque é só texto).
+- VM da Maya: mudanças só via `vm_tarefa_criar`, com aprovação do Bruno por senha. Nunca mexer em `/home/bruno/maya` ou `/opt/maya-v2`, nem reiniciar serviços.
+- O app avisa que é não oficial. Onde o site da CCXP é ambíguo (painéis repetidos entre palcos), mostrar o aviso em vez de escolher um palco.
+- Jensen, Stallone e Samuel L. Jackson são convidados de estúdio e **não têm sessão de Fotos & Autógrafos**.
+- Design: sinalização de evento. Fundo branco, tinta `#1d1f24`, placa amarela `#ffd400`, vermelho do Marvel Day `#c8202f`, fonte Overpass. Nada de visual "cara de IA".
+
+## Armadilhas conhecidas
+- O token do `gh` é inválido e o MCP da Vercel não sobe arquivos grandes. Por isso o deploy é sempre via `gitSource` (passo 7).
+- Sempre rodar `build_sw.mjs` depois de mexer em `public/`. Sem isso, o celular não atualiza.
+- No A*, usar `Float64Array` para os custos. Com `Float32` a checagem de estado obsoleto descarta caminhos válidos.
+- Ao detectar a cor da rua, exigir `r >= g + 8`. Sem isso, a grama conta como rua.
+- Em 360 px o cabeçalho aperta. O `.pl-b` esconde a contagem de brindes abaixo de 420 px.
+- O site da CCXP põe painéis do Thunder e do Blast também na lista do Omelete (A Corte do Rei, Road House/Vought, Hadestown, Harry Potter, Emicida…).
+- `render_pagina.py` precisa clicar em "CARREGAR MAIS" (já clica) e usa o proxy em `HTTPS_PROXY`.
+- Os testes de toque no mapa dependem de focar o estande antes de tocar, por causa do culling dos sprites.
+
+## Próximo passo sugerido
+Esperar o retorno do Bruno sobre o trajeto no celular. Se não houver nada novo até quarta, rodar o passo 9 em 2/12 para atualizar a programação e as ativações, depois testar e publicar.

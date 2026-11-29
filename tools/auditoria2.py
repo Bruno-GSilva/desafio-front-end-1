@@ -1,0 +1,30 @@
+import subprocess, sys, time, json, datetime
+from playwright.sync_api import sync_playwright
+srv = subprocess.Popen([sys.executable, '-m', 'http.server', '8774', '-d', '/home/claude/ccxp-app/public'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); time.sleep(1)
+O = '/tmp/aud2/'
+try:
+  with sync_playwright() as p:
+    b = p.chromium.launch(args=['--use-gl=swiftshader','--enable-unsafe-swiftshader'])
+    c = b.new_context(viewport={'width': 360, 'height': 780}, device_scale_factor=2, has_touch=True, is_mobile=True, timezone_id='America/Sao_Paulo')
+    c.add_init_script("localStorage.setItem('cacador-tutorial-2','1')"); pg = c.new_page()
+    erros = []; pg.on('pageerror', lambda e: erros.append(str(e)))
+    def shot(n, w=900): pg.wait_for_timeout(w); pg.screenshot(path=O + n + '.png')
+    pg.goto('http://localhost:8774/#mapa'); shot('01-rota', 3000)
+    pg.click('.mapa-info [data-ir="1"]'); shot('02-rota-prox', 1200)
+    pg.click('[data-t=d2]'); shot('03-2d', 1500)
+    pg.click('[data-t=d2]'); shot('04-3d', 1500)
+    pg.click('[data-m=tudo]'); shot('05-tudo', 1500)
+    pg.click('[data-t=d2]'); shot('06-tudo-2d', 1500); pg.click('[data-t=d2]'); pg.wait_for_timeout(800)
+    pg.click('[data-m=ir]'); shot('07-trajeto', 1200)
+    pg.click('[data-campo=para]'); pg.fill('#busca-ponto', 'thunder'); pg.wait_for_timeout(150); pg.locator('.escolher .ponto').first.click(); shot('08-trajeto-thunder', 1600)
+    pg.click('[data-passos]'); shot('09-passos', 500); pg.click('#sheet .fechar'); pg.wait_for_timeout(300)
+    pg.click('[data-t=onde]'); pg.fill('#busca-ponto', ''); shot('10-onde', 500); pg.click('#sheet .fechar')
+    pg.goto('http://localhost:8774/#hoje'); pg.wait_for_selector('[data-view=hoje]'); shot('11-hoje-qui', 800)
+    pg.screenshot(path=O+'11b-hoje-qui-full.png', full_page=True)
+    pg.click('[data-dia="05"]'); shot('12-hoje-sab', 600)
+    pg.goto('http://localhost:8774/#mapa'); pg.wait_for_timeout(1000); pg.click('[data-m=rota]'); pg.wait_for_timeout(500)
+    pg.click('.dias-mini [data-dia="05"]'); shot('13-mapa-sab', 1500)
+    pg.set_viewport_size({'width': 780, 'height': 360}); shot('14-paisagem', 1500)
+    print(json.dumps(erros))
+    b.close()
+finally: srv.terminate()
