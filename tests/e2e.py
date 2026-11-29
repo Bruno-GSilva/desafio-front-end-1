@@ -47,8 +47,24 @@ def fluxo_basico(p):
     ok(not erros, f'sem erros no console {erros[:3]}')
     b.close()
 
+def offline(p):
+    b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader']); ctx = b.new_context(viewport={'width': 390, 'height': 844})
+    pg = ctx.new_page()
+    pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')
+    pg.evaluate("navigator.serviceWorker.ready.then(() => true)"); pg.reload(); pg.wait_for_selector('[data-view=hoje]')
+    pg.wait_for_function("navigator.serviceWorker.controller !== null", timeout=15000)
+    pg.wait_for_timeout(1500)
+    ctx.set_offline(True)
+    pg.reload(); pg.wait_for_selector('[data-view=hoje]', timeout=10000)
+    ok(pg.locator('.item').count() > 5, 'offline: Hoje abre com o roteiro')
+    pg.goto(URL + '#mapa'); pg.wait_for_selector('[data-view=mapa] canvas', timeout=10000); pg.wait_for_timeout(2000)
+    ok(pg.evaluate("window.__mapaFrames") > 0, 'offline: mapa abre')
+    ok(pg.evaluate("document.fonts.check('16px Bowlby')"), 'offline: fontes locais')
+    b.close()
+
 with sync_playwright() as p:
     fluxo_basico(p)
+    offline(p)
     if 'mapa' in sys.argv or os.environ.get('E2E_MAPA'): __import__('sys').path.insert(0, __import__('os').path.dirname(__file__)) or __import__('e2e_mapa').rodar(p, URL, ok)
 if srv: srv.terminate()
 print('FALHAS:', len(falhas)); sys.exit(1 if falhas else 0)

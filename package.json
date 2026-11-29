@@ -1,1 +1,9 @@
-{"name":"cacador-ccxp26","private":true,"type":"module","scripts":{"test":"node --test tests/*.test.mjs"}}
+{
+ "name": "cacador-ccxp26",
+ "private": true,
+ "type": "module",
+ "scripts": {
+  "test": "node --test tests/*.test.mjs",
+  "build": "node scripts/build_data.mjs && cp data/mapa.json public/data/mapa.json && node scripts/build_sw.mjs"
+ }
+}
