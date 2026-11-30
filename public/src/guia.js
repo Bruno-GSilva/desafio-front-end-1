@@ -123,19 +123,39 @@ export function instrucoes(de, para, mapa, pontos) {
     if (u && (u.nome && u.nome === t.nome || (!u.nome && !t.nome && (u.h === t.h || t.len < 0.03)) || (t.len < 0.02 && !t.nome))) { u.fim = t.fim; u.len += t.len; }
     else junto.push({ ...t });
   }
-  const ign = [de.id, para.id], via = (t) => t.nome ? `pel${t.nome.startsWith('corredor') ? 'o' : 'a'} ${t.nome}` : 'pelo corredor';
-  const na = (t) => t.nome ? `n${t.nome.startsWith('corredor') ? 'o' : 'a'} ${t.nome}` : 'no corredor';
-  const usadas = new Set();
-  const passos = [`Comece em ${de.nome} e siga ${junto.length ? via(junto[0]) : 'em frente'}.`];
+  const ign = [de.id, para.id], usadas = new Set();
+  const art = (n) => n.startsWith('corredor') ? 'o' : 'a';
+  // marco para trechos sem nome: palco/área grande perto, senão o estande mais perto da curva
+  const marco = (p) => {
+    const r0 = referencia(p, pontos, ign);
+    if (r0 && !usadas.has(r0)) { usadas.add(r0); return `perto de ${r0}`; }
+    const e = pontos.filter(q => q.tipo === 'estande' && !ign.includes(q.id) && !usadas.has(q.id))
+      .reduce((m, q) => !m || dist(q, p) < dist(m, p) ? q : m, null);
+    if (!e || dist(e, p) > 0.08) return null;
+    usadas.add(e.id);
+    const [, n, marca] = e.nome.match(/^Estande (\d+), ([^(]*)/) || [];
+    return n ? `no estande ${n}${marca?.trim() ? ` (${marca.trim()})` : ''}` : `perto de ${e.nome}`;
+  };
+  const inicio = junto[0];
+  let passos = [`Comece em ${de.nome} e siga ${!inicio ? 'em frente' : inicio.nome ? `pel${art(inicio.nome)} ${inicio.nome}` : 'em frente'}.`];
   for (let i = 1; i < junto.length; i++) {
-    const a = junto[i - 1], b = junto[i], r0 = referencia(b.ini, pontos, ign), ref = r0 && !usadas.has(r0) ? r0 : null;
-    if (ref) usadas.add(ref);
-    passos.push(`Vire à ${lado(dir(a.ini, a.fim), dir(b.ini, b.fim))} ${na(b)}${ref ? ` (perto de ${ref})` : ''}.`);
+    const a = junto[i - 1], b = junto[i], v = lado(dir(a.ini, a.fim), dir(b.ini, b.fim));
+    // duas viradas sem nome muito perto uma da outra viram um passo só
+    const c = junto[i + 1];
+    if (!b.nome && c && b.len < 0.035) {
+      const v2 = lado(dir(b.ini, b.fim), dir(c.ini, c.fim)), m = marco(b.ini);
+      passos.push(`Vire à ${v}${m ? ` ${m}` : ''} e logo depois à ${v2}${c.nome ? ` n${art(c.nome)} ${c.nome}` : v2 === v ? ' de novo' : ''}.`);
+      i++; continue;
+    }
+    if (b.nome) { const r0 = referencia(b.ini, pontos, ign), ref = r0 && !usadas.has(r0) ? r0 : null; if (ref) usadas.add(ref);
+      passos.push(`Vire à ${v} n${art(b.nome)} ${b.nome}${ref ? ` (perto de ${ref})` : ''}.`); }
+    else { const m = marco(b.ini); passos.push(`Vire à ${v} ${m || 'na próxima esquina'}.`); }
   }
+  passos = passos.filter((s, i) => s !== passos[i - 1]);
   const ult = junto[junto.length - 1];
   if (ult) passos.push(`O destino fica à sua ${lado(dir(ult.ini, ult.fim), dir(ult.fim, para))}.`);
   if (MEZANINO.has(para.id)) passos.push('Ele fica no mezanino: suba pelo Portão 4.');
-  passos.push(`Chegou: ${para.nome}.`);
+  passos.push(`Chegou: ${para.nome}${/[.!?]$/.test(para.nome) ? '' : '.'}`);
   return passos;
 }
 

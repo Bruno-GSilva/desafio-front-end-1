@@ -45,6 +45,13 @@ export function buscarPontos(pontos, q) {
   const num = p => +(p.id.match(/^pino-(\d+)/)?.[1] || 999);
   if (!t) { const o = { estande: 0, area: 1, servico: 2, acesso: 3 }; return [...pontos].sort((a, b) => o[a.tipo] - o[b.tipo] || num(a) - num(b) || a.nome.localeCompare(b.nome)); }
   const ordem = { area: 0, estande: 1, acesso: 2, servico: 3 };
+  // número (ou "estande 12"): primeiro o número exato, depois os que começam com ele (5 → 50…59), depois o resto
+  const n = t.match(/^(?:estande\s*)?(\d{1,2})$/)?.[1];
+  if (n) {
+    const nivel = p => { const k = String(num(p)); return k === n ? 0 : (p.tipo !== 'servico' && k.startsWith(n)) ? 1 : 2; };
+    return pontos.filter(p => nivel(p) < 2 || p.busca.includes(t))
+      .sort((a, b) => nivel(a) - nivel(b) || num(a) - num(b) || ordem[a.tipo] - ordem[b.tipo] || a.nome.localeCompare(b.nome));
+  }
   return pontos.filter(p => p.busca.includes(t))
     .sort((a, b) => (b.busca.startsWith(t) - a.busca.startsWith(t)) || ordem[a.tipo] - ordem[b.tipo] || a.nome.localeCompare(b.nome));
 }

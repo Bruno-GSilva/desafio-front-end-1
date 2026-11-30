@@ -80,3 +80,18 @@ test('espelhos liga sessão do Omelete ao painel do Thunder com o mesmo tema no 
   assert.equal(m.get(id('omelete', '06', '17:30'))?.palco, 'blast'); // O Diabo Veste Prada
   for (const [k] of m) assert.ok(k.startsWith('omelete'));
 });
+// Passo a passo intuitivo: toda virada tem rua com nome ou um lugar de referência, e nada se repete.
+const VAGO = /(no|pelo) corredor(?! dos)\b(?! \(perto)/;
+const amostra = [['palco_omelete', 'pino-1'], ['pino-34', 'palco_thunder'], ['ccxp_store', 'palco_blast'], ['pino-12', 'banheiro-0'], ['palco_thunder', 'pino-88'], ['pino-15', 'pino-70'], ['pino-60', 'pino-20'], ['fotos_autografos', 'pino-40']];
+test('passo a passo: nenhuma virada é só "no corredor" e nenhum passo se repete', () => {
+  for (const [a, b] of amostra) {
+    const passos = instrucoes(P(a), P(b), mapa, pontos);
+    for (const s of passos) assert.doesNotMatch(s, VAGO, `${a}→${b}: "${s}"`);
+    for (let i = 1; i < passos.length; i++) assert.notEqual(passos[i], passos[i - 1], `${a}→${b} repetido: ${passos[i]}`);
+    assert.match(passos.at(-1), /^Chegou:/);
+  }
+});
+test('passo a passo: virada sem nome de rua cita um estande ou palco perto', () => {
+  const t = instrucoes(P('palco_thunder'), P('pino-88'), mapa, pontos).slice(1, -2);
+  for (const s of t) if (/^Vire/.test(s) && !/Rua|Epic Street|corredor dos portões/.test(s)) assert.match(s, /estande \d+|perto d[eoa]/, s);
+});

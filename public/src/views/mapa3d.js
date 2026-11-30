@@ -359,7 +359,7 @@ function definir(campo, ponto) {
   if (campo === 'de') st.ctx.store.setPosicao({ x: ponto.x, y: ponto.y, t: Date.now(), nome: `de ${ponto.nome}` });
   document.getElementById('sheet').hidden = true;
   if (st.modo !== 'ir') { st.ctx.toast('Posição marcada. A rota sai daí.'); render(st.root, st.ctx); return; }
-  desenharIr(true); painelIr(); atualizarBotaoOnde();
+  painelIr(); desenharIr(true); atualizarBotaoOnde();
 }
 
 function escolher(campo) {
@@ -371,7 +371,7 @@ function escolher(campo) {
   s.hidden = false;
   const lista = s.querySelector('.pontos'), inp = s.querySelector('#busca-ponto');
   const desenhar = () => {
-    const q = inp.value.trim(), r = /^\d{1,2}$/.test(q) ? st.pontos.filter(p => p.id === 'pino-' + q).concat(buscarPontos(st.pontos, q)) : buscarPontos(st.pontos, q);
+    const r = buscarPontos(st.pontos, inp.value);
     lista.innerHTML = [...new Set(r)].slice(0, 80).map(p => `<button type="button" class="ponto" data-id="${p.id}">${esc(p.nome)}</button>`).join('') || '<p class="vazio">Nada com esse nome.</p>';
     lista.querySelectorAll('.ponto').forEach(b => b.onclick = () => definir(campo, st.pontos.find(q => q.id === b.dataset.id)));
   };
@@ -411,7 +411,7 @@ function acharPerto(tipo) {
     if (!r) { st.ctx.toast('Nenhuma ativação com brinde pendente neste dia.'); return; }
     st.ctx.toast(`Brinde: ${r.ativacao.brinde}`); st.ir.para = r.ponto;
   } else st.ir.para = pertoDe(de, tipo, st.pontos);
-  desenharIr(true); painelIr();
+  painelIr(); desenharIr(true);
 }
 
 function passoAPasso() {
@@ -434,7 +434,7 @@ function desenharIr(voar) {
     const p = mundo(para), g = alfinete(PLACA); g.position.set(p.x, TOPO, p.z); st.irGrupo.add(g);
     const c = etiqueta('Chegada', { fundo: '#ffd400', cor: '#1d1f24', escala: 1.1, prio: 91 }); c.position.set(p.x, TOPO + 1.55, p.z); st.irGrupo.add(c);
     window.__mapaIr = pts.length;
-    if (voar) enquadrar([mundo(de), mundo(para)]);
+    if (voar) enquadrarIr();
   }
   st.sujo = true;
 }
@@ -443,30 +443,50 @@ function desenharIr(voar) {
 // Área útil da tela (descontando os controles de cima e o painel de baixo), em fração da altura.
 function areaUtil() {
   const r = st.canvas.getBoundingClientRect(), topo = st.wrap.querySelector('.mapa-ctl')?.getBoundingClientRect(), info = st.wrap.querySelector('.mapa-info:not([hidden])')?.getBoundingClientRect();
+  const fab = st.wrap.querySelector('.mapa-fab')?.getBoundingClientRect();
   const lateral = info && info.width < r.width * .7; // paisagem: painel fica de lado
   const y0 = topo ? topo.bottom - r.top : 0, y1 = info && !lateral ? info.top - r.top : r.height;
-  return { y0: y0 / r.height, y1: Math.max(y0 + 60, y1) / r.height };
+  const x0 = lateral ? info.right - r.left : 0, x1 = fab && fab.height > fab.width ? fab.left - r.left - 4 : r.width; // botões em coluna (retrato) tapam a direita
+  return { y0: y0 / r.height, y1: Math.max(y0 + 60, y1) / r.height, x0: x0 / r.width, x1: Math.max(x0 + 60, x1) / r.width };
 }
 
 // Câmera que mostra os pontos dados, centrada na área útil. No 2D fica em cima; no retrato, gira o mapa em pé.
-function enquadrar(pontos, ja = false) {
+function enquadrar(pontos, ja = false, conferir = false) {
   const box = new THREE.Box3().setFromPoints(pontos); const c = box.getCenter(new THREE.Vector3()), tam = box.getSize(new THREE.Vector3());
   const t = Math.tan(st.cam.fov * Math.PI / 360), a = st.cam.aspect, u = areaUtil(), frac = u.y1 - u.y0;
   const retrato = a < 1, girar = st.d2 && retrato;
   const largura = girar ? tam.z : tam.x, profundidade = girar ? tam.x : tam.z;
   let h = Math.max(6, largura * 1.15 / (2 * t * a), profundidade * 1.2 / (2 * t * frac));
   if (!st.d2) h *= .8;
-  h = Math.min(h, st.ctl.maxDistance * .95);
-  // desloca o alvo para o centro da área útil (a área livre não é o meio exato da tela)
-  const desloc = (.5 - (u.y0 + u.y1) / 2) * 2 * t * h; // em unidades de mundo, na direção "para cima" da tela
-  let P, T;
-  if (st.d2) {
-    if (girar) { T = new THREE.Vector3(c.x + desloc, 0, c.z); P = new THREE.Vector3(T.x + .001, h, T.z); }
-    else { T = new THREE.Vector3(c.x, 0, c.z + desloc); P = new THREE.Vector3(T.x, h, T.z + .001); }
-  } else { T = new THREE.Vector3(c.x, 0, c.z + desloc * .9); P = new THREE.Vector3(T.x, h * .8, T.z + h * .62); }
+  const pose = (h) => {
+    // desloca o alvo para o centro da área útil (a área livre não é o meio exato da tela)
+    const desloc = (.5 - (u.y0 + u.y1) / 2) * 2 * t * h, lado = ((u.x0 + u.x1) / 2 - .5) * 2 * t * a * h;
+    if (st.d2) {
+      if (girar) { const T = new THREE.Vector3(c.x + desloc, 0, c.z - lado); return { T, P: new THREE.Vector3(T.x + .001, h, T.z) }; }
+      const T = new THREE.Vector3(c.x - lado, 0, c.z + desloc); return { T, P: new THREE.Vector3(T.x, h, T.z + .001) };
+    }
+    const T = new THREE.Vector3(c.x - lado, 0, c.z + desloc * .9); return { T, P: new THREE.Vector3(T.x, h * .8, T.z + h * .62) };
+  };
+  // com conferir: afasta a câmera até todos os pontos caberem na área livre (entre os controles, o painel e os botões)
+  const cabe = ({ P, T }) => {
+    const cam = st.cam.clone(); cam.position.copy(P); cam.up.set(0, 1, 0); cam.lookAt(T); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    const m = .04;
+    return pontos.every(q => { const v = q.clone().project(cam), x = (v.x + 1) / 2, y = (1 - v.y) / 2;
+      return v.z < 1 && x >= u.x0 + m && x <= u.x1 - m && y >= u.y0 + m && y <= u.y1 - m; });
+  };
+  let alvo = pose(Math.min(h, st.ctl.maxDistance * .95));
+  if (conferir) for (let k = 0; k < 24 && !cabe(alvo) && h < st.ctl.maxDistance * .95; k++) { h *= 1.1; alvo = pose(Math.min(h, st.ctl.maxDistance * .95)); }
+  const { P, T } = alvo;
   if (ja || matchMedia('(prefers-reduced-motion: reduce)').matches) { st.cam.position.copy(P); st.ctl.target.copy(T); st.ctl.update(); st.sujo = true; return; }
   st.anim = { p0: st.cam.position.clone(), t0: st.ctl.target.clone(), P, T, s: performance.now() };
 }
+// Pontos que o trajeto precisa mostrar: a linha inteira, o boneco e a placa "Chegada" (que ficam no alto).
+function pontosIr() {
+  const { de, para } = st.ir;
+  const pts = caminho(de, para, st.ctx.dados.mapa).map(mundo), a = mundo(de), b = mundo(para);
+  return [...pts, a.clone().setY(TOPO + 1.3), b.clone().setY(TOPO + 2.1)];
+}
+function enquadrarIr(ja = false) { enquadrar(pontosIr(), ja, true); }
 function focar(pos) { const r = 3.2; enquadrar([pos.clone().add(new THREE.Vector3(-r, 0, -r * .5)), pos.clone().add(new THREE.Vector3(r, 0, r * .5))]); }
 function visaoGeral(ja = false) {
   const m = st.ctx.dados.mapa, xs = m.contorno.map(p => p[0]), ys = m.contorno.map(p => p[1]);
@@ -475,7 +495,7 @@ function visaoGeral(ja = false) {
   enquadrar([a, b], ja);
 }
 function centralizar() {
-  if (st.modo === 'ir' && st.ir.de && st.ir.para) return enquadrar([mundo(st.ir.de), mundo(st.ir.para)]);
+  if (st.modo === 'ir' && st.ir.de && st.ir.para) return enquadrarIr();
   const o = origemAtual(st.ctx);
   if (o) return focar(mundo(o));
   if (st.modo === 'rota' && st.paradas[st.sel]) return focar(st.paradas[st.sel].pos);
@@ -531,11 +551,11 @@ export function render(root, ctx) {
   try { if (!st) criar(ctx); } catch (e) { root.innerHTML = '<section data-view="mapa"><p class="vazio">Este celular não conseguiu abrir o mapa. Use a aba Caça.</p></section>'; return; }
   st.ctx = ctx; st.root = root;
   if (!st.ir.de) { const o = origemAtual(ctx); st.ir.de = o ? maisProximo(st.pontos, o) : st.pontos.find(q => q.id === 'pino-2'); }
-  let abrirEscolha = null, enquadrarIr = false;
+  let abrirEscolha = null, voarIr = false;
   if (ctx.marcarAqui) { ctx.marcarAqui = false; abrirEscolha = 'de'; }
-  if (ctx.irParaPonto) { st.modo = 'ir'; st.ir.para = st.pontos.find(q => q.id === ctx.irParaPonto) || st.ir.para; ctx.irParaPonto = null; enquadrarIr = true; }
+  if (ctx.irParaPonto) { st.modo = 'ir'; st.ir.para = st.pontos.find(q => q.id === ctx.irParaPonto) || st.ir.para; ctx.irParaPonto = null; voarIr = true; }
   if (ctx.pertoTipo) { st.modo = 'ir'; const t = ctx.pertoTipo; ctx.pertoTipo = null; setTimeout(() => acharPerto(t), 0); }
-  if (ctx.irPara) { const a = ctx.dados.porSlug[ctx.irPara]; ctx.irPara = null; if (a?.x !== undefined) { st.modo = 'ir'; st.ir.para = maisProximo(st.pontos, a); enquadrarIr = true; } }
+  if (ctx.irPara) { const a = ctx.dados.porSlug[ctx.irPara]; ctx.irPara = null; if (a?.x !== undefined) { st.modo = 'ir'; st.ir.para = maisProximo(st.pontos, a); voarIr = true; } }
   root.innerHTML = '<section data-view="mapa"></section>';
   root.firstChild.appendChild(st.wrap);
   st.wrap.querySelector('.mapa-ctl')?.remove(); st.wrap.querySelector('.mapa-fab')?.remove();
@@ -554,7 +574,7 @@ export function render(root, ctx) {
   st.wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.sel = -1; st.ir.tocando = null; render(root, ctx); if (st.modo === 'tudo') visaoGeral(); });
   st.wrap.querySelector('[data-t=serv]').onclick = ev => { st.servicos.visible = !st.servicos.visible; ev.currentTarget.setAttribute('aria-pressed', st.servicos.visible); st.sujo = true; };
   st.wrap.querySelector('[data-t=onde]').onclick = () => escolher('de');
-  st.wrap.querySelector('[data-t=d2]').onclick = () => { st.d2 = !st.d2; aplicarModoCamera(); render(root, ctx); visaoGeral(); };
+  st.wrap.querySelector('[data-t=d2]').onclick = () => { st.d2 = !st.d2; aplicarModoCamera(); render(root, ctx); if (st.modo === 'ir' && st.ir.de && st.ir.para) enquadrarIr(); else visaoGeral(); };
   st.wrap.querySelector('[data-t=centro]').onclick = centralizar;
   if (!st.iniciado) { const w = st.canvas.clientWidth, h = st.canvas.clientHeight; if (w && h) { st.renderer.setSize(w, h, false); st.cam.aspect = w / h; st.cam.updateProjectionMatrix(); } }
   ctx.redesenharMapa = () => atualizar(ctx);
@@ -566,8 +586,8 @@ export function render(root, ctx) {
     else if (a?.x !== undefined) { st.modo = 'tudo'; render(root, ctx); focar(mundo(a)); return; }
     else atualizar(ctx);
   } else atualizar(ctx);
-  if (st.modo === 'ir') { desenharIr(enquadrarIr || !st.iniciado); }
-  if (!st.iniciado) { st.iniciado = true; if (st.modo === 'rota' && st.paradas[0]) { st.anim = null; const p = st.paradas[0].pos; const r = 3.2; enquadrar([p.clone().add(new THREE.Vector3(-r, 0, -r * .5)), p.clone().add(new THREE.Vector3(r, 0, r * .5))], true); } else visaoGeral(true); }
+  if (st.modo === 'ir') { desenharIr(voarIr || !st.iniciado); }
+  if (!st.iniciado) { st.iniciado = true; if (st.modo === 'rota' && st.paradas[0]) { st.anim = null; const p = st.paradas[0].pos; const r = 3.2; enquadrar([p.clone().add(new THREE.Vector3(-r, 0, -r * .5)), p.clone().add(new THREE.Vector3(r, 0, r * .5))], true); } else if (st.modo === 'ir' && st.ir.de && st.ir.para) enquadrarIr(true); else visaoGeral(true); }
   st.sujo = true;
   if (abrirEscolha) escolher(abrirEscolha);
   if (!st.raf) st.raf = requestAnimationFrame(loop);

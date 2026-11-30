@@ -34,3 +34,17 @@ test('lista começa pelos estandes e não repete nomes', () => {
 test('estacionamento e metrô ficam fora (estão fora do pavilhão)', () => {
   assert.ok(!pontos.some(p => /Estacionamento|Transfer do metrô/.test(p.nome)));
 });
+test('número digitado: o estande exato vem primeiro, depois os que começam com ele', () => {
+  const ids = q => buscarPontos(pontos, q).map(p => p.id);
+  assert.equal(ids('35')[0], 'pino-35');
+  assert.equal(ids('9')[0], 'pino-9');
+  // "5" não é estande (é o metrô, fora do pavilhão): vêm 50 a 59, nunca 15, 25, 35 na frente
+  const cinco = ids('5');
+  assert.match(cinco[0], /^pino-5\d$/);
+  assert.ok(!cinco.slice(0, 10).some(id => /^pino-[1-4]5$/.test(id)), cinco.slice(0, 10).join());
+  // "1" é a entrada de convidados (dois pontos): os dois vêm antes de 10, 11…
+  const um = buscarPontos(pontos, '1').slice(0, 2);
+  assert.ok(um.every(p => /^pino-1(-\d+)?$/.test(p.id)), um.map(p => p.id).join());
+  // "estande 12" também acha o 12 primeiro
+  assert.equal(ids('estande 12')[0], 'pino-12');
+});
