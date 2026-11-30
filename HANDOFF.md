@@ -15,7 +15,7 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Código: `/home/claude/ccxp-app` (some com a sessão; a fonte de verdade é o GitHub).
 - Repo: `Bruno-GSilva/desafio-front-end-1`. A branch local `feat/cacador` é publicada como **`cacador-ccxp26`** no remoto `gh`.
 - No ar: https://cacador-ccxp26.vercel.app. Projeto Vercel `cacador-ccxp26`, team `team_muar5rZMxGLimTBmimf7xwum`.
-- Versão no ar: `VERSAO = '6d61653acb'`, commit seguinte ao `7fc6a0e` (e2e passou contra o site publicado).
+- Versão no ar: `VERSAO = '8564a09f09'` (30/11, depois da segunda leva de correções da auditoria) (e2e passou contra o site publicado).
 - Nesta sessão o clone está em `/home/claude/desafio-front-end-1` e o remoto se chama `origin` (push: `git push origin cacador-ccxp26`).
 
 ## Como rodar, testar e publicar
@@ -81,7 +81,8 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Combinado: **na quarta (2/12), reler o site** e atualizar ativações, brindes e painéis que ainda estão "Em breve" (Thunder de quinta, por exemplo).
 - Bruno achou o trajeto "melhor, mas não tão intuitivo". Auditoria visual de 29/11 feita; ele aprovou e foram corrigidos os 4 itens principais (commit `6aa9d7c`).
 - Atalhos Banheiro/Água/Comida/Brinde do Trajeto ganharam linha própria (`.perto-ir`, 4 colunas).
-- Itens da auditoria ainda abertos: portões não aparecem na busca, destinos repetidos "(2)", folha do passo a passo tapa o mapa, troca de aba guarda a rolagem, botões ?/engrenagem com 36 px e links de "Agende antes de ir" com 19 px, placeholder cortado em "Onde você está?", "Brinde" sozinho na 2ª linha, "Como chegar" quebrando, ordem confusa na folha do Pokémon, tela pós-evento.
+- Segunda leva (30/11), todos os itens da auditoria: portões/porta/saída acham as entradas; repetidos ganham o estande mais perto ainda não usado (sem "(2)"; 2º pino do mesmo estande fica `oculto`, só serve para tocar no mapa); passo a passo virou cartão no painel (Passo N de M, Anterior/Próximo, "Ver todos" abre a lista, último passo vira Cheguei); trocar de aba volta ao topo; área de toque dos botões ?/engrenagem 42x44 via ::after; links de "Agende antes de ir" com mais espaço; placeholder curto; "Achar perto" em 4 colunas; "Como chegar" não quebra; folha do estande mostra o nome do mapa e a marca embaixo; cabeçalho não gruda com o celular deitado; depois de 6/12 20h a Hoje mostra o resumo (feitas, brindes agrupados).
+- Não mexido: títulos em CAIXA ALTA vêm assim do site da CCXP.
 - Ideia discutida e deixada de lado pelo Bruno: GPS no mapa oficial + bússola + passo a passo em cartão sobre o mapa.
 - `sources/` não vai pro git: em sessão nova 2 testes de unidade falham (extract/palcos) até rodar o passo 9 de novo.
 - Skills criadas e talvez salvas por ele: `auditoria-visual-app`, `handoff-salvar`, `handoff-retomar`.

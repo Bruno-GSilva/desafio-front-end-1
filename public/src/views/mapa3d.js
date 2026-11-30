@@ -324,7 +324,8 @@ function abrirEstande(e, ctx) {
   const s = document.getElementById('sheet'), stt = ctx.store.get().status;
   const marcas = [...new Set(e.lista.map(a => a.marca))].join(', ') || e.nome;
   s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true" aria-labelledby="est-t"><button type="button" class="fechar" aria-label="Fechar">×</button>
-    ${blocoLogo(logoDe(e.k, ctx.dados.mapa))}<div class="marca">Estande ${esc(e.k)}${e.lista.length && e.nome && !marcas.includes(e.nome.slice(0, 6)) ? `, ${esc(e.nome)}` : ''}</div><h2 id="est-t">${esc(marcas)}</h2>
+    ${blocoLogo(logoDe(e.k, ctx.dados.mapa))}<div class="marca">Estande ${esc(e.k)}</div><h2 id="est-t">${esc(e.nome || marcas)}</h2>
+    ${e.nome && marcas !== e.nome && !e.nome.includes(marcas.slice(0, 6)) ? `<p class="sub marca-est">Marca: ${esc(marcas)}</p>` : ''}
     <p class="sub">${e.lista.length ? `${e.lista.length === 1 ? '1 ativação' : e.lista.length + ' ativações'} neste estande.` : 'Sem ativação cadastrada no site da CCXP.'}</p>
     <div class="lista-est">${e.lista.map(a => `<div class="cartao${stt[a.slug] ? ' ' + stt[a.slug] : ''}">
       <button type="button" class="check" data-feito="${esc(a.slug)}" aria-pressed="${stt[a.slug] === 'feito'}" aria-label="Marcar ${esc(tituloCurto(a))} como feita">${ICONE_CHECK}</button>
@@ -366,7 +367,7 @@ function escolher(campo) {
   const s = document.getElementById('sheet');
   s.innerHTML = `<article class="detalhe escolher" role="dialog" aria-modal="true" aria-labelledby="esc-t"><button type="button" class="fechar" aria-label="Fechar">×</button>
     <h2 id="esc-t">${campo === 'de' ? 'Onde você está?' : 'Para onde vai?'}</h2>
-    <input id="busca-ponto" type="search" placeholder="Número do estande, marca, palco, banheiro…" autocomplete="off" aria-label="Buscar lugar">
+    <input id="busca-ponto" type="search" placeholder="Nº do estande, marca ou palco" autocomplete="off" aria-label="Buscar lugar">
     <button type="button" class="tocar" data-tocar>Tocar no mapa</button><div class="pontos"></div></article>`;
   s.hidden = false;
   const lista = s.querySelector('.pontos'), inp = s.querySelector('#busca-ponto');
@@ -388,6 +389,23 @@ function painelIr() {
   if (tocando) {
     info.innerHTML = `<div class="dica forte">Toque no mapa ${tocando === 'de' ? 'onde você está' : 'para onde vai'}. O app escolhe o ponto mais perto.</div><div class="chips-ir"><button type="button" data-cancelar>Cancelar</button></div>`;
     info.querySelector('[data-cancelar]').onclick = () => { st.ir.tocando = null; painelIr(); };
+    return;
+  }
+  // passo a passo: um passo por vez dentro do painel, com o mapa à vista
+  const chave = de && para ? de.id + '>' + para.id : '';
+  if (st.ir.passo != null && st.ir.passoChave !== chave) st.ir.passo = null;
+  if (st.ir.passo != null) {
+    const passos = instrucoes(de, para, st.ctx.dados.mapa, st.pontos), k = Math.min(st.ir.passo, passos.length - 1), ult = k === passos.length - 1;
+    info.innerHTML = `<div class="passo-card" aria-live="polite"><div class="pp-topo"><span>Passo ${k + 1} de ${passos.length}</span>
+        <button type="button" class="link" data-pp-lista>Ver todos</button><button type="button" class="fechar-pp" data-pp-fechar aria-label="Fechar passo a passo">×</button></div>
+      <p class="pp-txt">${esc(passos[k])}</p>
+      <div class="pp-nav"><button type="button" data-pp-ant ${k ? '' : 'disabled'}>‹ Anterior</button>
+        <button type="button" class="forte" ${ult ? 'data-cheguei' : 'data-pp-prox'}>${ult ? 'Cheguei' : 'Próximo ›'}</button></div></div>`;
+    info.querySelector('[data-pp-ant]').onclick = () => { st.ir.passo = k - 1; painelIr(); };
+    info.querySelector('[data-pp-prox]')?.addEventListener('click', () => { st.ir.passo = k + 1; painelIr(); });
+    info.querySelector('[data-cheguei]')?.addEventListener('click', () => { const p = st.ir.para; st.ir.para = null; st.ir.passo = null; definir('de', p); st.ctx.toast('Pronto. Escolha o próximo destino.'); });
+    info.querySelector('[data-pp-fechar]').onclick = () => { st.ir.passo = null; painelIr(); enquadrarIr(); };
+    info.querySelector('[data-pp-lista]').onclick = () => listaPassos(passos);
     return;
   }
   info.innerHTML = `<div class="trajeto"><div class="campos">
@@ -415,8 +433,11 @@ function acharPerto(tipo) {
 }
 
 function passoAPasso() {
-  const { de, para } = st.ir, s = document.getElementById('sheet');
-  const passos = instrucoes(de, para, st.ctx.dados.mapa, st.pontos);
+  st.ir.passo = 0; st.ir.passoChave = st.ir.de.id + '>' + st.ir.para.id;
+  painelIr(); enquadrarIr();
+}
+function listaPassos(passos) {
+  const s = document.getElementById('sheet');
   s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true" aria-labelledby="pp-t"><button type="button" class="fechar" aria-label="Fechar">×</button>
     <h2 id="pp-t">Passo a passo</h2><ol class="passos">${passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
     <p class="aviso">Esquerda e direita contam para quem está andando no sentido do trajeto. Os nomes das ruas são os das placas do pavilhão (Rua 1 a 4, Epic Street e Ruas A a O).</p></article>`;

@@ -48,3 +48,16 @@ test('número digitado: o estande exato vem primeiro, depois os que começam com
   // "estande 12" também acha o 12 primeiro
   assert.equal(ids('estande 12')[0], 'pino-12');
 });
+test('portão, porta e saída acham as entradas do pavilhão', () => {
+  for (const q of ['portão', 'portao', 'saida']) assert.ok(buscarPontos(pontos, q).some(p => p.tipo === 'acesso'), q);
+});
+test('nenhum lugar na lista termina em "(2)": repetidos ganham outra referência ou ficam só uma vez', () => {
+  const l = buscarPontos(pontos, '');
+  assert.ok(!l.some(p => /\(\d\)$/.test(p.nome)), l.filter(p => /\(\d\)$/.test(p.nome)).map(p => p.nome).slice(0, 4).join(' | '));
+  // o mesmo estande com dois pinos aparece uma vez na lista, mas os dois continuam no catálogo (para tocar no mapa)
+  assert.equal(l.filter(p => p.id.startsWith('pino-25')).length, 1);
+  assert.equal(pontos.filter(p => p.id.startsWith('pino-25')).length, 2);
+  // banheiros com nomes diferentes entre si
+  const b = l.filter(p => p.nome.startsWith('Banheiro')).map(p => p.nome);
+  assert.equal(new Set(b).size, b.length);
+});

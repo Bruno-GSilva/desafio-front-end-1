@@ -69,7 +69,7 @@ async function iniciar() {
     if ('ResizeObserver' in window) new ResizeObserver(medir).observe(topo);
     addEventListener('resize', medir);
   }
-  window.addEventListener('hashchange', render);
+  window.addEventListener('hashchange', () => { window.scrollTo(0, 0); render(); });
   // Botão "voltar" do celular fecha a folha aberta em vez de sair do app
   const folha = document.getElementById('sheet'); let empilhada = false, voltando = false;
   new MutationObserver(() => {

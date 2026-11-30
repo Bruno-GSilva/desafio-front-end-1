@@ -60,12 +60,25 @@ function falta(item, agoraSP, dia) {
   return '';
 }
 
+// o mesmo brinde da mesma marca (ex.: a Guilda em vários horários) aparece uma vez, com a contagem
+const agrupar = l => { const m = new Map(); for (const a of l) { const t = `${a.marca}: ${a.brinde}`; m.set(t, (m.get(t) || 0) + 1); } return [...m]; };
+// Depois do domingo: resumo do que foi feito, no lugar da próxima parada.
+function fimEvento(dados, estado) {
+  const feitas = dados.ativacoes.filter(a => estado.status[a.slug] === 'feito'), brindes = feitas.filter(a => a.brinde);
+  const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
+  return `<div class="proxima fim-evento"><div class="rot">A CCXP26 acabou</div>
+    <div class="nome">${feitas.length ? `Você fez ${plural(feitas.length, 'ativação', 'ativações')} e pegou ${plural(brindes.length, 'brinde', 'brindes')}` : 'Nenhuma ativação marcada como feita'}</div>
+    ${brindes.length ? `<ul class="brindes-fim">${agrupar(brindes).map(([t, n]) => `<li>${esc(t)}${n > 1 ? ` <b>(${n}x)</b>` : ''}</li>`).join('')}</ul>` : ''}
+    <p class="obs">O progresso continua salvo neste celular. Até a CCXP27!</p></div>`;
+}
+
 export function render(root, ctx) {
   const { dados, store } = ctx;
   const estado = store.get();
   const agoraSP = emSP(new Date());
   const itens = roteiroDoDia(ctx);
   const antesDoEvento = agoraSP.data < '2026-12-03';
+  const depois = agoraSP.data > '2026-12-06' || (agoraSP.data === '2026-12-06' && agoraSP.hora >= '20:00');
   const agendar = dados.ativacoes.filter(a => a.agendamento !== 'nao' && a.dias.some(d => DIAS_BRUNO.includes(d)) && estado.status[a.slug] !== 'feito');
   const prox = itens.find(i => i.tipo === 'ativacao');
   const agoraL = acontecendoAgora({ agora: new Date(), ativacoes: dados.ativacoes, palcos: dados.palcos, estado });
@@ -105,7 +118,7 @@ export function render(root, ctx) {
       <button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>
     ${antesDoEvento && agendar.length ? `<div class="antes"><h3>Agende antes de ir</h3><p>Estas pedem horário marcado no app oficial da CCXP.</p>
       <ul>${agendar.map(a => `<li><a href="#" data-slug="${esc(a.slug)}">${esc(a.marca)}: ${esc(tituloCurto(a))}</a>${a.agendamento === 'misto' ? ' (ou fila no local)' : ''}</li>`).join('')}</ul></div>` : ''}
-    ${prox ? `<div class="proxima"><div class="rot">${agoraSP.dia === ctx.dia ? 'Próxima parada' : `Primeira parada, ${NOME_DIA[ctx.dia]}`}</div>
+    ${depois ? fimEvento(dados, estado) : prox ? `<div class="proxima"><div class="rot">${agoraSP.dia === ctx.dia ? 'Próxima parada' : `Primeira parada, ${NOME_DIA[ctx.dia]}`}</div>
       <div class="nome">${esc(prox.ref.marca)}: ${esc(tituloCurto(prox.ref))}</div><div class="onde">${esc(local(prox.ref, dados.mapa))}</div>
       ${prox.ref.brinde ? `<div class="gift">Brinde: ${esc(prox.ref.brinde)}</div>` : ''}
       <div class="acoes2"><button type="button" class="principal" data-feito="${esc(prox.ref.slug)}">Já fiz</button>
