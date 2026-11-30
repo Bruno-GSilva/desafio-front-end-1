@@ -2,7 +2,8 @@ import { infoPalco } from './sessoes.js';
 // Ajuda para se achar: instruções em texto, o que está perto e o que está acontecendo agora.
 import { emSP, minutos } from './tempo.js';
 
-const dist = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 0.32);
+let FY = 0.32; // altura/largura do desenho; o mapa plano manda o seu (fatorY)
+const dist = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * FY);
 const perto = (arr, v, k) => arr.reduce((m, r) => Math.abs(r[k] - v) < Math.abs(m[k] - v) ? r : m, arr[0]);
 const REFERENCIA = ['palco_thunder', 'palco_omelete', 'palco_blast', 'palco_omni', 'artists_valley', 'ccxp_store', 'magic_market', 'ccxplay', 'cosplay_universe', 'fotos_autografos'];
 
@@ -52,20 +53,21 @@ function celulaLivre(g, p) {
     }
   return melhor;
 }
-function aEstrela(g, ini, fim) {
+// inis/fims: listas de células (o mapa plano usa as portas dos quatro lados do estande); `extra` = custo de partir de cada uma
+function aEstrela(g, inis, fims, extra = []) {
   const { w, livre, rua, borda } = g, N = w * g.h * 4, CURVA = 6, FORA = 6;
   const custo = new Float64Array(N).fill(Infinity), veio = new Int32Array(N).fill(-1);
-  const fx = fim % w, fy = Math.floor(fim / w), heur = (i) => Math.abs(i % w - fx) + Math.abs(Math.floor(i / w) - fy);
+  const alvo = new Set(fims), heur = (i) => { let m = Infinity; for (const f of fims) m = Math.min(m, Math.abs(i % w - f % w) + Math.abs(Math.floor(i / w) - Math.floor(f / w))); return m; };
   const heap = []; // [f, estado]
   const push = (f, s) => { heap.push([f, s]); let k = heap.length - 1; while (k) { const p = (k - 1) >> 1; if (heap[p][0] <= heap[k][0]) break; [heap[p], heap[k]] = [heap[k], heap[p]]; k = p; } };
   const pop = () => { const t = heap[0], u = heap.pop(); if (heap.length) { heap[0] = u; let k = 0; for (;;) { const l = 2 * k + 1, r = l + 1; let m = k; if (l < heap.length && heap[l][0] < heap[m][0]) m = l; if (r < heap.length && heap[r][0] < heap[m][0]) m = r; if (m === k) break; [heap[m], heap[k]] = [heap[k], heap[m]]; k = m; } } return t; };
   const DX = [1, -1, 0, 0], DY = [0, 0, 1, -1];
-  for (let d = 0; d < 4; d++) { custo[ini * 4 + d] = 0; push(heur(ini), ini * 4 + d); }
+  inis.forEach((ini, k) => { for (let d = 0; d < 4; d++) { custo[ini * 4 + d] = extra[k] || 0; push((extra[k] || 0) + heur(ini), ini * 4 + d); } });
   let achou = -1;
   while (heap.length) {
     const [f, s] = pop(), i = s >> 2, d = s & 3;
     if (f - heur(i) > custo[s] + 1e-6) continue;
-    if (i === fim) { achou = s; break; }
+    if (alvo.has(i)) { achou = s; break; }
     const x = i % w, y = (i - x) / w;
     for (let nd = 0; nd < 4; nd++) {
       const nx = x + DX[nd], ny = y + DY[nd];
@@ -82,17 +84,53 @@ function aEstrela(g, ini, fim) {
   return cel.reverse();
 }
 const memo = new Map();
+// Portas de um estande no mapa plano: a primeira célula de rua em cada direção (cima, baixo, lados),
+// só as que não ficam muito mais longe que a mais perto. Devolve [células, custo extra de cada uma].
+const portasMapa = new WeakMap();
+function portas(g, p, mapa) {
+  // portas calculadas do desenho (scripts/novo_mapa.py): o meio dos lados do próprio estande que dão para a rua
+  if (mapa?.portas) {
+    let idx = portasMapa.get(mapa);
+    if (!idx) { idx = new Map(mapa.portas.map(e => [e.x + ',' + e.y, e.portas])); portasMapa.set(mapa, idx); }
+    const l = idx.get(p.x + ',' + p.y);
+    if (l) {
+      const cel = l.map(([x, y]) => celulaLivre(g, { x, y })).filter(c => c >= 0);
+      const d = l.map(([x, y]) => Math.hypot(x - p.x, (y - p.y) * FY) * g.w), min = Math.min(...d);
+      if (cel.length === l.length) return [cel, d.map(v => (v - min) * 1.5)];
+    }
+  }
+  const cx = Math.max(0, Math.min(g.w - 1, Math.floor(p.x * g.w))), cy = Math.max(0, Math.min(g.h - 1, Math.floor(p.y * g.h)));
+  const achadas = [];
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]])
+    for (let k = 0; k < 60; k++) {
+      const x = cx + dx * k, y = cy + dy * k; if (x < 0 || y < 0 || x >= g.w || y >= g.h) break;
+      if (g.rua[y * g.w + x]) { achadas.push([y * g.w + x, k * (dx ? 1 : g.h / g.w / 0.3)]); break; } // distância em escala parecida nos dois eixos
+    }
+  if (!achadas.length) { const c = celulaLivre(g, p); return c < 0 ? [[], []] : [[c], [0]]; }
+  const min = Math.min(...achadas.map(a => a[1])), boas = achadas.filter(a => a[1] <= min * 1.8 + 3);
+  return [boas.map(a => a[0]), boas.map(a => (a[1] - min) * 1.5)];
+}
 export function caminho(a, b, mapa) {
-  const g = grade(mapa);
+  const g = grade(mapa); FY = mapa.fatorY ?? 0.32;
   if (!g) return [a, b];
-  const ca = celulaLivre(g, a), cb = celulaLivre(g, b);
-  if (ca < 0 || cb < 0) return [a, b];
-  const chave = ca + ':' + cb;
-  let cel = memo.get(chave);
-  if (!cel) { cel = aEstrela(g, ca, cb) || [ca, cb]; if (memo.size > 400) memo.clear(); memo.set(chave, cel); }
+  let cel;
+  if (mapa.estilo === 'plano') {
+    const [pa, ea] = portas(g, a, mapa), [pb] = portas(g, b, mapa);
+    if (!pa.length || !pb.length) return [a, b];
+    const chave = 'p' + pa.join(',') + ':' + pb.join(',');
+    cel = memo.get(chave);
+    if (!cel) { cel = aEstrela(g, pa, pb, ea) || [pa[0], pb[0]]; if (memo.size > 400) memo.clear(); memo.set(chave, cel); }
+  } else {
+    const ca = celulaLivre(g, a), cb = celulaLivre(g, b);
+    if (ca < 0 || cb < 0) return [a, b];
+    const chave = ca + ':' + cb;
+    cel = memo.get(chave);
+    if (!cel) { cel = aEstrela(g, [ca], [cb]) || [ca, cb]; if (memo.size > 400) memo.clear(); memo.set(chave, cel); }
+  }
   const pt = (i) => ({ x: (i % g.w + 0.5) / g.w, y: (Math.floor(i / g.w) + 0.5) / g.h });
   // só os cantos: tira as células em linha reta
   const cantos = cel.filter((c, k) => k === 0 || k === cel.length - 1 || ((cel[k - 1] % g.w === c % g.w) !== (c % g.w === cel[k + 1] % g.w)));
+  if (mapa.estilo === 'plano') return cantos.map(pt);
   return [a, ...cantos.map(pt), b];
 }
 
@@ -101,17 +139,21 @@ const lado = (d1, d2) => (d1.x * d2.y - d1.y * d2.x) > 0 ? 'direita' : 'esquerda
 const dir = (p, q) => ({ x: q.x - p.x, y: q.y - p.y });
 
 // Instruções em texto, com esquerda/direita em relação a quem está andando.
+const LIMITES = { portoes: 0.76, ruaTol: 0.03, vMin: 0.25, vMax: 0.75 }; // mapa ilustrado; o plano manda os seus
 function nomeTrecho(p, q, mapa) {
-  const h = Math.abs(p.y - q.y) < 1e-6;
-  if (h) { const r = perto(mapa.ruasH, p.y, 'y'); return { h, nome: Math.abs(r.y - p.y) < 0.03 ? r.nome : p.y > 0.76 ? 'corredor dos portões' : null }; }
-  const r = perto(mapa.ruasV, p.x, 'x'); return { h, nome: Math.abs(r.x - p.x) < 0.012 && p.y > 0.25 && p.y < 0.75 ? `Rua ${r.nome}` : null };
+  const h = Math.abs(p.y - q.y) < 1e-6, L = mapa.limites || LIMITES;
+  if (h) { const r = perto(mapa.ruasH, p.y, 'y'); return { h, nome: Math.abs(r.y - p.y) < L.ruaTol ? r.nome : p.y > L.portoes ? 'corredor dos portões' : null }; }
+  const r = perto(mapa.ruasV, p.x, 'x'); return { h, nome: Math.abs(r.x - p.x) < 0.012 && p.y > L.vMin && p.y < L.vMax ? `Rua ${r.nome}` : null };
 }
 export function instrucoes(de, para, mapa, pontos) {
+  FY = mapa.fatorY ?? 0.32;
   if (de.id === para.id || dist(de, para) < 0.004) return ['Você já está no destino.'];
   const pts = caminho(de, para, mapa);
   // trechos da rua (sem o primeiro e o último, que entram e saem dos estandes)
+  // (no mapa plano o caminho já começa e termina na porta, então entram todos)
   let tr = [];
-  for (let i = 1; i < pts.length - 2; i++) {
+  const plano = mapa.estilo === 'plano';
+  for (let i = plano ? 0 : 1; i < pts.length - (plano ? 1 : 2); i++) {
     const p = pts[i], q = pts[i + 1], n = nomeTrecho(p, q, mapa), len = dist(p, q);
     tr.push({ ...n, ini: p, fim: q, len });
   }

@@ -11,6 +11,7 @@ import { instrucoes, pertoDe, brindePerto, caminho, marvel, destaquesDoDia } fro
 const W = 48;
 let H = 15.1;
 let st = null;
+let plano = false; // mapa simplificado (só nomes, sem desenho): só 2D, sem hastes, linha fina
 window.__mapaFrames = 0; window.__mapaRota = 0; window.__mapaIr = 0;
 
 const PLACA = 0xffd400;
@@ -144,18 +145,19 @@ function fita(pontos, largura, cor, y) {
   }
   return g;
 }
-const linhaRota = (pts, grupo) => { grupo.add(fita(pts, .5, 0x1d1f24, TOPO + .02)); grupo.add(fita(pts, .3, PLACA, TOPO + .03)); };
+const linhaRota = (pts, grupo) => { const [b, m] = plano ? [.24, .14] : [.5, .3]; grupo.add(fita(pts, b, 0x1d1f24, TOPO + .02)); grupo.add(fita(pts, m, PLACA, TOPO + .03)); };
 
 // ---------- cena ----------
 function criar(ctx) {
   const { mapa } = ctx.dados;
+  plano = mapa.estilo === 'plano';
   H = W * mapa.altura / mapa.largura;
   const wrap = document.createElement('div'); wrap.className = 'mapa-wrap';
   const canvas = document.createElement('canvas'); wrap.appendChild(canvas);
   let teste = false; try { teste = localStorage.getItem('cacador-teste') === '1'; } catch {}
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: teste });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xb9d8e6);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(plano ? 0xe6e8eb : 0xb9d8e6);
   const cam = new THREE.PerspectiveCamera(50, 1, .1, 300);
   const ctl = new THREE.OrbitControls(cam, canvas);
   Object.assign(ctl, { enableDamping: true, maxPolarAngle: 1.25, minDistance: 3, maxDistance: 90, screenSpacePanning: false });
@@ -180,13 +182,16 @@ function criar(ctx) {
   for (const [n, lista] of Object.entries(mapa.pinos)) {
     if (+n <= 5) continue;
     const ativ = porEstande.get(n) || [], p = mundo(lista[0]);
-    const g = new THREE.Group(); g.position.set(p.x, TOPO, p.z); g.add(haste(.55));
-    const lab = cartaoEstande(n, mapa, { f: .042, maxH: .62, prio: ativ.length ? 40 : 20 }); lab.position.y = .85; g.add(lab);
+    const g = new THREE.Group(); g.position.set(p.x, TOPO, p.z);
+    let lab;
+    if (plano) { lab = etiqueta(n, { fundo: ativ.length ? '#1d1f24' : 'rgba(29,31,36,.55)', escala: .5, prio: ativ.length ? 40 : 20 }); lab.position.y = .05; }
+    else { g.add(haste(.55)); lab = cartaoEstande(n, mapa, { f: .042, maxH: .62, prio: ativ.length ? 40 : 20 }); lab.position.y = .85; }
+    g.add(lab);
     tudo.add(g);
     marcadores.push({ g, lab, e: { k: n, x: lista[0].x, y: lista[0].y, lista: ativ, nome: (mapa.nomes?.[n]?.nome || '') } });
   }
   // palcos e áreas: totem + nome
-  for (const k of Object.keys(CURTO)) {
+  for (const k of plano ? [] : Object.keys(CURTO)) { // no plano o desenho já escreve o nome dos palcos
     const ic = mapa.icones[k]; if (!ic) continue;
     const grande = k === 'palco_thunder' || k === 'palco_omelete', p = mundo(ic);
     const s = etiqueta(CURTO[k], { fundo: grande ? '#c8202f' : 'rgba(29,31,36,.85)', escala: grande ? 1.3 : .85, prio: grande ? 70 : 50 }); s.position.set(p.x, TOPO + (grande ? 2.1 : 1.3), p.z); scene.add(s);
@@ -197,19 +202,20 @@ function criar(ctx) {
   const servicos = new THREE.Group(); servicos.visible = true; scene.add(servicos);
   const iconesServ = [];
   for (const k of Object.keys(SERV)) [].concat(mapa.icones[k] || []).forEach((ic, i) => {
-    const p = mundo(ic), g = new THREE.Group(); g.position.set(p.x, TOPO, p.z); g.add(haste(.6, 0x666b73));
-    const s = iconeServico(k); s.position.y = .75; g.add(s); servicos.add(g);
+    const p = mundo(ic), g = new THREE.Group(); g.position.set(p.x, TOPO, p.z); if (!plano) g.add(haste(.6, 0x666b73));
+    const s = iconeServico(k); s.position.y = plano ? .05 : .75; if (plano) { s.userData.esc.f *= .7; s.userData.esc.maxH *= .7; } g.add(s); servicos.add(g);
     iconesServ.push({ s, tipo: k, id: `${k}-${i}` });
   });
   const pe = mundo(mapa.pinos['2'][0]);
-  const ent = etiqueta('Entrada', { fundo: '#ffd400', cor: '#1d1f24', prio: 60 }); ent.position.set(pe.x, TOPO + 1, pe.z); scene.add(ent);
-  const pEnt = haste(.85); pEnt.position.set(pe.x, TOPO, pe.z); scene.add(pEnt);
+  const ent = etiqueta('Entrada', { fundo: '#ffd400', cor: '#1d1f24', prio: 60, escala: plano ? .7 : 1 }); ent.position.set(pe.x, TOPO + (plano ? .05 : 1), pe.z); scene.add(ent);
+  if (!plano) { const pEnt = haste(.85); pEnt.position.set(pe.x, TOPO, pe.z); scene.add(pEnt); }
 
   const rota = new THREE.Group(), irGrupo = new THREE.Group(), extras = new THREE.Group();
   scene.add(rota, irGrupo, extras);
   st = { wrap, canvas, renderer, scene, cam, ctl, marcadores, tudo, rota, irGrupo, extras, servicos, iconesServ, chao: [ilha, fundo],
     pontos: listarPontos(mapa, ctx.dados.ativacoes), ir: { de: null, para: null, tocando: null },
-    raf: 0, sujo: true, anim: null, modo: 'rota', paradas: [], sel: -1, chaveRota: '', chaveExtras: '', d2: false };
+    raf: 0, sujo: true, anim: null, modo: 'rota', paradas: [], sel: -1, chaveRota: '', chaveExtras: '', d2: plano };
+  if (plano) aplicarModoCamera();
   ctl.addEventListener('change', () => (st.sujo = true));
   new ResizeObserver(() => { const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return; renderer.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); st.sujo = true; }).observe(canvas);
 
@@ -265,9 +271,15 @@ function montarRota(ctx) {
   let pts = [origem ? { x: origem.x, y: origem.y } : mapa.pinos['2'][0]];
   window.__mapaOrigem = origem ? [origem.x, origem.y] : null;
   if (origem) { const pv = mundo(origem), b = boneco(); b.position.set(pv.x, TOPO, pv.z); st.rota.add(b); }
-  for (const p of st.paradas) pts = pts.concat(caminho(pts[pts.length - 1], p.a, mapa).slice(1));
+  let ant = pts[0];
+  if (plano) pts = []; // no plano a linha sai da porta, não do meio do estande
+  for (const p of st.paradas) { const seg = caminho(ant, p.a, mapa); pts = pts.concat(plano ? seg : seg.slice(1)); ant = p.a; }
   if (st.paradas.length) linhaRota(pts, st.rota);
   st.paradas.forEach((p, k) => {
+    if (plano) { // número da parada, pequeno e no chão; a próxima em amarelo
+      const s = etiqueta(String(k + 1), { fundo: k === 0 ? '#ffd400' : '#ffffff', cor: '#1d1f24', escala: k === 0 ? .8 : .6, prio: 80 - Math.min(k, 30) / 100 });
+      s.position.set(p.pos.x, TOPO + .06, p.pos.z); st.rota.add(s); p.sprite = s; return;
+    }
     const s = /^\d+$/.test(p.k) ? cartaoEstande(p.k, mapa, { destaque: k === 0, prio: 80 - Math.min(k, 30) / 100 }) : etiqueta(CURTO[p.k] || NOME_ICONE[p.k] || p.k, { fundo: k === 0 ? '#ffd400' : '#ffffff', cor: '#1d1f24', escala: 1.3, prio: 80 });
     s.position.set(p.pos.x, TOPO + 1.25, p.pos.z); st.rota.add(s); p.sprite = s;
     const h = haste(1.1); h.position.set(p.pos.x, TOPO, p.pos.z); st.rota.add(h);
@@ -282,19 +294,19 @@ function montarExtras(ctx) {
   st.extras.clear(); const mapa = ctx.dados.mapa;
   for (const d of destaquesDoDia(ctx.dia, ctx.dados.palcos)) {
     const ic = mapa.icones[d.ponto]; if (!ic) continue; const p = mundo(ic);
-    const s = etiqueta(`${d.nome}, ${d.ini}`, { fundo: '#c8202f', escala: 1.25, prio: 95 }); s.position.set(p.x, TOPO + 3.1, p.z); st.extras.add(s);
+    const s = etiqueta(`${d.nome}, ${d.ini}`, { fundo: '#c8202f', escala: plano ? .7 : 1.25, prio: 95 }); s.position.set(p.x, TOPO + (plano ? .08 : 3.1), p.z); st.extras.add(s);
   }
   if (ctx.dia === '03') for (const l of marvel([], []).lugares) {
     const n = l.id.replace('pino-', ''), q = mapa.pinos[n]?.[0]; if (!q) continue; const p = mundo(q);
-    const s = etiqueta(l.id === 'pino-14' ? 'Marvel Day: Arena Vingadores' : 'Marvel Day: Marvel Store', { fundo: '#c8202f', escala: 1, prio: 85 }); s.position.set(p.x, TOPO + 1.9, p.z); st.extras.add(s);
-    const h = haste(1.6, 0xc8202f); h.position.set(p.x, TOPO, p.z); st.extras.add(h);
+    const s = etiqueta(plano ? 'Marvel Day' : l.id === 'pino-14' ? 'Marvel Day: Arena Vingadores' : 'Marvel Day: Marvel Store', { fundo: '#c8202f', escala: plano ? .6 : 1, prio: 85 }); s.position.set(p.x, TOPO + (plano ? .07 : 1.9), p.z); st.extras.add(s);
+    if (!plano) { const h = haste(1.6, 0xc8202f); h.position.set(p.x, TOPO, p.z); st.extras.add(h); }
   }
   st.sujo = true;
 }
 
 function selecionar(i, voar = true) {
   st.sel = i; const p = st.paradas[i], info = st.wrap.querySelector('.mapa-info');
-  st.paradas.forEach(q => { const e = q.sprite.userData.esc; e.f = q === p ? .07 : .05; e.maxH = q === p ? 1 : .75; q.sprite.userData.prio = q === p ? 92 : 80 - Math.min(st.paradas.indexOf(q), 30) / 100; });
+  st.paradas.forEach(q => { const e = q.sprite.userData.esc; e.f = plano ? (q === p ? .026 : .017) : q === p ? .07 : .05; e.maxH = plano ? (q === p ? .45 : .3) : q === p ? 1 : .75; q.sprite.userData.prio = q === p ? 92 : 80 - Math.min(st.paradas.indexOf(q), 30) / 100; });
   st.sujo = true;
   const lg = logoDe(p.k, st.ctx.dados.mapa);
   const nome = /^\d+$/.test(p.k) ? `Estande ${p.k}, ${p.a.marca}` : (NOME_ICONE[p.k] || p.k);
@@ -453,7 +465,7 @@ function desenharIr(voar) {
   if (de && para) {
     const pts = caminho(de, para, st.ctx.dados.mapa); linhaRota(pts, st.irGrupo);
     const p = mundo(para), g = alfinete(PLACA); g.position.set(p.x, TOPO, p.z); st.irGrupo.add(g);
-    const c = etiqueta('Chegada', { fundo: '#ffd400', cor: '#1d1f24', escala: 1.1, prio: 91 }); c.position.set(p.x, TOPO + 1.55, p.z); st.irGrupo.add(c);
+    const c = etiqueta('Chegada', { fundo: '#ffd400', cor: '#1d1f24', escala: plano ? .75 : 1.1, prio: 91 }); c.position.set(p.x, TOPO + (plano ? .9 : 1.55), p.z); st.irGrupo.add(c);
     window.__mapaIr = pts.length;
     if (voar) enquadrarIr();
   }
@@ -475,7 +487,7 @@ function areaUtil() {
 function enquadrar(pontos, ja = false, conferir = false) {
   const box = new THREE.Box3().setFromPoints(pontos); const c = box.getCenter(new THREE.Vector3()), tam = box.getSize(new THREE.Vector3());
   const t = Math.tan(st.cam.fov * Math.PI / 360), a = st.cam.aspect, u = areaUtil(), frac = u.y1 - u.y0;
-  const retrato = a < 1, girar = st.d2 && retrato;
+  const retrato = a < 1, girar = st.d2 && retrato && !plano;
   const largura = girar ? tam.z : tam.x, profundidade = girar ? tam.x : tam.z;
   let h = Math.max(6, largura * 1.15 / (2 * t * a), profundidade * 1.2 / (2 * t * frac));
   if (!st.d2) h *= .8;
@@ -507,10 +519,29 @@ function pontosIr() {
   const pts = caminho(de, para, st.ctx.dados.mapa).map(mundo), a = mundo(de), b = mundo(para);
   return [...pts, a.clone().setY(TOPO + 1.3), b.clone().setY(TOPO + 2.1)];
 }
-function enquadrarIr(ja = false) { enquadrar(pontosIr(), ja, true); }
+function enquadrarIr(ja = false) {
+  if (plano) {
+    const { de, para } = st.ir, k = caixaLegivel(0), xs = [de.x, para.x];
+    if (Math.max(...xs) - Math.min(...xs) > k.meia * 2 * .9) {
+      const lado = Math.sign(para.x - de.x) || 1, c = caixaLegivel(de.x + lado * (k.meia * .8));
+      return enquadrar([mundo({ x: c.x0, y: c.y0 }), mundo({ x: c.x1, y: c.y1 })], ja);
+    }
+  }
+  enquadrar(pontosIr(), ja, true);
+}
 function focar(pos) { const r = 3.2; enquadrar([pos.clone().add(new THREE.Vector3(-r, 0, -r * .5)), pos.clone().add(new THREE.Vector3(r, 0, r * .5))]); }
+// Caixa (em coordenadas do mapa) que mostra a altura inteira do pavilhão com letra legível, centrada em cx.
+function caixaLegivel(cx) {
+  const m = st.ctx.dados.mapa, ys = m.contorno.map(p => p[1]), xs = m.contorno.map(p => p[0]);
+  const y0 = Math.min(...ys), y1 = Math.max(...ys), u = areaUtil(), r = st.canvas.getBoundingClientRect();
+  const larg = (y1 - y0) * H * (r.width * (u.x1 - u.x0)) / (r.height * (u.y1 - u.y0)) / W; // em fração da largura
+  const meia = Math.min(larg, Math.max(...xs) - Math.min(...xs)) / 2;
+  const c = Math.max(Math.min(...xs) + meia, Math.min(Math.max(...xs) - meia, cx));
+  return { x0: c - meia, x1: c + meia, y0, y1, meia };
+}
 function visaoGeral(ja = false) {
   const m = st.ctx.dados.mapa, xs = m.contorno.map(p => p[0]), ys = m.contorno.map(p => p[1]);
+  if (plano && st.cam.aspect < 1.6) { const o = origemAtual(st.ctx), k = caixaLegivel(o ? o.x : .5); return enquadrar([mundo({ x: k.x0, y: k.y0 }), mundo({ x: k.x1, y: k.y1 })], ja); }
   const a = mundo({ x: Math.min(...xs), y: Math.min(...ys) }), b = mundo({ x: Math.max(...xs), y: Math.max(...ys) });
   if (!st.d2 && st.cam.aspect < 1) { const meio = mundo({ x: .5, y: .45 }); return enquadrar([meio.clone().add(new THREE.Vector3(-9, 0, -4)), meio.clone().add(new THREE.Vector3(9, 0, 4))], ja); }
   enquadrar([a, b], ja);
@@ -585,7 +616,7 @@ export function render(root, ctx) {
       <button type="button" class="ic" data-t="serv" aria-pressed="${st.servicos.visible}" aria-label="Mostrar serviços (banheiro, água, comida)" title="Serviços">${ICONE.servicos}</button></div>
     <div class="mapa-fab">
       <button type="button" class="fab onde" data-t="onde">${ICONE.pessoa}</button>
-      <button type="button" class="fab txt" data-t="d2" aria-pressed="${st.d2}" aria-label="${st.d2 ? 'Ver em 3D' : 'Ver de cima, em 2D'}">${st.d2 ? '3D' : '2D'}</button>
+ ${plano ? '' : `<button type="button" class="fab txt" data-t="d2" aria-pressed="${st.d2}" aria-label="${st.d2 ? 'Ver em 3D' : 'Ver de cima, em 2D'}">${st.d2 ? '3D' : '2D'}</button>`}
       <button type="button" class="fab" data-t="centro" aria-label="Centralizar" title="Centralizar">${ICONE.centro}</button></div>`);
   if (!st.wrap.querySelector('.mapa-info')) {
     st.wrap.insertAdjacentHTML('beforeend', '<div class="mapa-info" hidden></div>');
@@ -595,7 +626,7 @@ export function render(root, ctx) {
   st.wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.sel = -1; st.ir.tocando = null; render(root, ctx); if (st.modo === 'tudo') visaoGeral(); });
   st.wrap.querySelector('[data-t=serv]').onclick = ev => { st.servicos.visible = !st.servicos.visible; ev.currentTarget.setAttribute('aria-pressed', st.servicos.visible); st.sujo = true; };
   st.wrap.querySelector('[data-t=onde]').onclick = () => escolher('de');
-  st.wrap.querySelector('[data-t=d2]').onclick = () => { st.d2 = !st.d2; aplicarModoCamera(); render(root, ctx); if (st.modo === 'ir' && st.ir.de && st.ir.para) enquadrarIr(); else visaoGeral(); };
+  const bt2d = st.wrap.querySelector('[data-t=d2]'); if (bt2d) bt2d.onclick = () => { st.d2 = !st.d2; aplicarModoCamera(); render(root, ctx); if (st.modo === 'ir' && st.ir.de && st.ir.para) enquadrarIr(); else visaoGeral(); };
   st.wrap.querySelector('[data-t=centro]').onclick = centralizar;
   if (!st.iniciado) { const w = st.canvas.clientWidth, h = st.canvas.clientHeight; if (w && h) { st.renderer.setSize(w, h, false); st.cam.aspect = w / h; st.cam.updateProjectionMatrix(); } }
   ctx.redesenharMapa = () => atualizar(ctx);

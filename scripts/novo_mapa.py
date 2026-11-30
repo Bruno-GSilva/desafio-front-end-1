@@ -1,6 +1,8 @@
 """Troca o fundo do mapa pelo mapa simplificado (mapa_ccxp_2026.pdf, de @luanamiyuki e @mamyn3rd).
 
-Uso: python3 scripts/novo_mapa.py caminho/do/mapa.pdf
+Uso: python3 scripts/novo_mapa.py data/mapa_ccxp_2026.pdf
+   grava em data/plano/ (mapa.json e mapa.jpg). Para ativar: cp data/plano/mapa.json data/mapa.json &&
+   cp data/plano/mapa.jpg public/data/mapa.jpg && npm run build. Lê o data/mapa.json do mapa ILUSTRADO como origem.
 
 - Gera public/data/mapa.jpg recortando o pavilhão do PDF (com legenda e crédito).
 - Recalcula todas as posições de data/mapa.json no novo desenho:
@@ -16,7 +18,7 @@ from scipy import ndimage
 
 PDF = sys.argv[1]
 # recorte do pavilhão no PDF a 150 dpi
-X0, Y0, X1, Y1 = 30, 370, 1760, 880
+X0, Y0, X1, Y1 = 30, 370, 1752, 880
 LARG = 4096
 ESC = LARG / (X1 - X0)
 ALT = round((Y1 - Y0) * ESC)
@@ -28,7 +30,10 @@ with tempfile.TemporaryDirectory() as d:
     subprocess.run(['pdftoppm', '-r', str(150 * ESC), '-png', PDF, f'{d}/p'], check=True)
     im = Image.open(f'{d}/p-1.png').convert('RGB')
 im = im.crop((round(X0 * ESC), round(Y0 * ESC), round(X0 * ESC) + LARG, round(Y0 * ESC) + ALT))
-im.save('public/data/mapa.jpg', quality=88, optimize=True)
+# tira o logo CCXP26 do canto (o app já tem nome); legenda e crédito ficam
+ImageDraw.Draw(im).rectangle([round((40 - X0) * ESC), round((385 - Y0) * ESC), round((315 - X0) * ESC), round((455 - Y0) * ESC)], fill=(255, 255, 255))
+import os; os.makedirs('data/plano', exist_ok=True)
+im.save('data/plano/mapa.jpg', quality=88, optimize=True)
 
 # ---- ruas no desenho novo (centro dos rótulos "RUA X" e das faixas)
 NOVO_V = {'O': 430, 'N': 506, 'M': 577, 'L': 645.5, 'K': 715, 'J': 783, 'I': 851, 'H': 918.5, 'G': 984, 'F': 1079, 'E': 1173,
@@ -60,6 +65,7 @@ ICONES_NOVOS = {'artists_valley': (1021, 746), 'ccxp_store': (1283, 746), 'cospl
                 'palco_omni': (238, 702), 'palco_thunder': (1645, 628)}
 
 velho = json.load(open('data/mapa.json'))
+assert velho.get('estilo') != 'plano', 'data/mapa.json já é o plano: rode a partir do mapa ilustrado'
 vV = {r['nome']: r['x'] for r in velho['ruasV']}
 vH = {r['nome']: r['y'] for r in velho['ruasH']}
 # eixo x: ruas + âncoras de fora (Magic Market à esquerda, Thunder e estacionamento à direita)
@@ -93,13 +99,43 @@ dentro = ndimage.binary_erosion(np.asarray(cont).astype(bool), iterations=1)
 anda &= dentro
 rot, n = ndimage.label(anda)
 anda = rot == (1 + int(np.argmax(ndimage.sum(anda, rot, range(1, n + 1)))))
+# ---- portas: cada estande é um retângulo colorido no PDF. A porta é o meio de cada lado do PRÓPRIO
+# retângulo que dá para a rua (sem cair em outro retângulo). Assim a linha nunca atravessa o vizinho.
+import pdfplumber
+S = 150 / 72
+pg = pdfplumber.open(PDF).pages[0]
+def cor_ok(c):
+    return isinstance(c, (list, tuple)) and len(c) == 3 and (max(c) - min(c)) > 0.05
+retang = [(r['x0'] * S, r['top'] * S, r['x1'] * S, r['bottom'] * S) for r in pg.rects + pg.curves if r.get('fill') and cor_ok(r.get('non_stroking_color'))]
+retang = [r for r in retang if (r[2] - r[0]) * (r[3] - r[1]) < 300000]  # sem o fundo
+dentro_de = lambda x, y, r, m=0: r[0] - m <= x <= r[2] + m and r[1] - m <= y <= r[3] + m
+def anda_px150(x, y):
+    cx, cy = int((x - X0) * ESC // CEL), int((y - Y0) * ESC // CEL)
+    return 0 <= cx < gw and 0 <= cy < gh and anda[cy, cx] and not any(dentro_de(x, y, r) for r in retang)
+portas, sem = [], []
+alvos = [(k, p) for k, l in pinos.items() for p in l] + [(k, v) for k, v in icones.items() if not isinstance(v, list)]
+for k, p in alvos:
+    x, y = X0 + p['x'] * (X1 - X0), Y0 + p['y'] * (Y1 - Y0)
+    cands = sorted([r for r in retang if dentro_de(x, y, r, 6)], key=lambda r: (r[2] - r[0]) * (r[3] - r[1]))
+    for r in cands:
+        # porta na frente do ponto (importa nos retângulos compridos: faixa de comida, Artists' Valley)
+        mx, my = min(max(x, r[0] + 4), r[2] - 4), min(max(y, r[1] + 4), r[3] - 4)
+        ok = [[nx(px), ny(py)] for px, py in ((mx, r[1] - 7), (mx, r[3] + 7), (r[0] - 7, my), (r[2] + 7, my)) if anda_px150(px, py)]
+        if ok: portas.append({'x': p['x'], 'y': p['y'], 'portas': ok}); break
+    else: sem.append(k)
+print('portas para', len(portas), 'de', len(alvos), 'lugares; sem retângulo/porta:', sorted(set(sem)))
 pack = lambda m: base64.b64encode(np.packbits(m.astype(np.uint8).ravel()).tobytes()).decode()
 
 novo = {**velho, 'fonte': 'mapa_ccxp_2026.pdf (@luanamiyuki e @mamyn3rd)', 'largura': LARG, 'altura': ALT, 'contorno': contorno,
         'ruasH': [{'nome': k, 'y': ny(v)} for k, v in NOVO_H.items()],
         'ruasV': [{'nome': k, 'x': nx(NOVO_V[k])} for k in sorted(NOVO_V)],
-        'pinos': pinos, 'icones': icones, 'andar': {'w': gw, 'h': gh, 'b64': pack(anda), 'dentro': pack(dentro)}}
-json.dump(novo, open('data/mapa.json', 'w'), ensure_ascii=False)
+        'pinos': pinos, 'icones': icones,
+        # sem 'dentro': no mapa plano só se anda pelas ruas (o resto do pavilhão é estande)
+        'andar': {'w': gw, 'h': gh, 'b64': pack(anda)},
+        'portas': portas,
+        'estilo': 'plano', 'fatorY': round(ALT / LARG, 3),
+        'limites': {'portoes': ny(812), 'ruaTol': 0.04, 'vMin': ny(538), 'vMax': ny(798)}}
+json.dump(novo, open('data/plano/mapa.json', 'w'), ensure_ascii=False)
 print('imagem', LARG, 'x', ALT, '| grade', gw, 'x', gh, 'ruas', round(anda.mean() * 100, 1), '%')
 
 # ---- conferência: pinos e ícones desenhados por cima, e a grade de andar
