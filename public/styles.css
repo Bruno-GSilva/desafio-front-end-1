@@ -252,6 +252,8 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .inverter:disabled{opacity:.35}
 .chips-ir{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}
 .chips-ir button{flex:none;min-height:38px;padding:0 12px;border-radius:999px;border:1.5px solid var(--linha);background:var(--fundo);font-weight:700;font-size:14px}
+.perto-ir{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:6px}
+.perto-ir button{min-height:40px;padding:0 4px;border-radius:999px;border:1.5px solid var(--linha);background:var(--fundo);font-weight:700;font-size:13px;white-space:nowrap}
 .chips-ir .forte{background:var(--tinta);color:var(--placa);border-color:var(--tinta)}
 .lista-est .cartao .t{font-size:15.5px}
 .ajuda{border:0;background:var(--suave);width:36px;height:36px;border-radius:50%;font-weight:800;font-size:17px;flex:none}

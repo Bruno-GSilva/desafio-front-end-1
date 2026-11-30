@@ -15,7 +15,7 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Código: `/home/claude/ccxp-app` (some com a sessão; a fonte de verdade é o GitHub).
 - Repo: `Bruno-GSilva/desafio-front-end-1`. A branch local `feat/cacador` é publicada como **`cacador-ccxp26`** no remoto `gh`.
 - No ar: https://cacador-ccxp26.vercel.app. Projeto Vercel `cacador-ccxp26`, team `team_muar5rZMxGLimTBmimf7xwum`.
-- Versão no ar: `VERSAO = 'baf145be9f'`, commit `6aa9d7c` (e2e passou contra o site publicado).
+- Versão no ar: `VERSAO = '6d61653acb'`, commit seguinte ao `7fc6a0e` (e2e passou contra o site publicado).
 - Nesta sessão o clone está em `/home/claude/desafio-front-end-1` e o remoto se chama `origin` (push: `git push origin cacador-ccxp26`).
 
 ## Como rodar, testar e publicar
@@ -80,7 +80,8 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Bruno vai mandar **prints de posts do Instagram da CCXP**. O Instagram bloqueia leitura automática. Quando chegarem, incluir brindes, ativações e mudanças de horário.
 - Combinado: **na quarta (2/12), reler o site** e atualizar ativações, brindes e painéis que ainda estão "Em breve" (Thunder de quinta, por exemplo).
 - Bruno achou o trajeto "melhor, mas não tão intuitivo". Auditoria visual de 29/11 feita; ele aprovou e foram corrigidos os 4 itens principais (commit `6aa9d7c`).
-- Itens da auditoria ainda abertos: portões não aparecem na busca, destinos repetidos "(2)", folha do passo a passo tapa o mapa, chips Banheiro/Água/Comida/Brinde escondidos na linha do trajeto, troca de aba guarda a rolagem, botões ?/engrenagem com 36 px e links de "Agende antes de ir" com 19 px, placeholder cortado em "Onde você está?", "Brinde" sozinho na 2ª linha, "Como chegar" quebrando, ordem confusa na folha do Pokémon, tela pós-evento.
+- Atalhos Banheiro/Água/Comida/Brinde do Trajeto ganharam linha própria (`.perto-ir`, 4 colunas).
+- Itens da auditoria ainda abertos: portões não aparecem na busca, destinos repetidos "(2)", folha do passo a passo tapa o mapa, troca de aba guarda a rolagem, botões ?/engrenagem com 36 px e links de "Agende antes de ir" com 19 px, placeholder cortado em "Onde você está?", "Brinde" sozinho na 2ª linha, "Como chegar" quebrando, ordem confusa na folha do Pokémon, tela pós-evento.
 - Ideia discutida e deixada de lado pelo Bruno: GPS no mapa oficial + bússola + passo a passo em cartão sobre o mapa.
 - `sources/` não vai pro git: em sessão nova 2 testes de unidade falham (extract/palcos) até rodar o passo 9 de novo.
 - Skills criadas e talvez salvas por ele: `auditoria-visual-app`, `handoff-salvar`, `handoff-retomar`.

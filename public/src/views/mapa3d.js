@@ -394,8 +394,8 @@ function painelIr() {
       <button type="button" class="campo" data-campo="de"><span>De</span>${esc(de ? de.nome : 'Escolher')}</button>
       <button type="button" class="campo" data-campo="para"><span>Para</span>${esc(para ? para.nome : 'Toque no mapa ou escolha')}</button></div>
       <button type="button" class="inverter" data-inverter aria-label="Inverter De e Para" ${de && para ? '' : 'disabled'}>⇅</button></div>
-    <div class="chips-ir">${de && para ? '<button type="button" class="forte" data-passos>Passo a passo</button><button type="button" data-cheguei>Cheguei</button><button type="button" data-limpar aria-label="Limpar destino">Limpar</button>' : ''}
-      <button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>`;
+    ${de && para ? '<div class="chips-ir"><button type="button" class="forte" data-passos>Passo a passo</button><button type="button" data-cheguei>Cheguei</button><button type="button" data-limpar aria-label="Limpar destino">Limpar</button></div>' : ''}
+    <div class="perto-ir" role="group" aria-label="Ir para o mais perto"><button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>`;
   info.querySelectorAll('[data-campo]').forEach(b => b.onclick = () => escolher(b.dataset.campo));
   info.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => acharPerto(b.dataset.perto));
   info.querySelector('[data-passos]')?.addEventListener('click', passoAPasso);
