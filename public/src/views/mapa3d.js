@@ -512,7 +512,7 @@ function focar(pos) { const r = 3.2; enquadrar([pos.clone().add(new THREE.Vector
 function visaoGeral(ja = false) {
   const m = st.ctx.dados.mapa, xs = m.contorno.map(p => p[0]), ys = m.contorno.map(p => p[1]);
   const a = mundo({ x: Math.min(...xs), y: Math.min(...ys) }), b = mundo({ x: Math.max(...xs), y: Math.max(...ys) });
-  if (!st.d2 && st.cam.aspect < 1) { const meio = mundo({ x: .5, y: .45 }); return enquadrar([meio.clone().add(new THREE.Vector3(-9, 0, -4)), meio.clone().add(new THREE.Vector3(9, 0, 4))], ja); }
+  if (!st.d2 && st.cam.aspect < 1) { const meio = mundo({ x: .5, y: .56 }); return enquadrar([meio.clone().add(new THREE.Vector3(-9, 0, -4)), meio.clone().add(new THREE.Vector3(9, 0, 4))], ja); }
   enquadrar([a, b], ja);
 }
 function centralizar() {

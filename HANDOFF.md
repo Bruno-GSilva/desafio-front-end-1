@@ -15,7 +15,7 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Código: `/home/claude/ccxp-app` (some com a sessão; a fonte de verdade é o GitHub).
 - Repo: `Bruno-GSilva/desafio-front-end-1`. A branch local `feat/cacador` é publicada como **`cacador-ccxp26`** no remoto `gh`.
 - No ar: https://cacador-ccxp26.vercel.app. Projeto Vercel `cacador-ccxp26`, team `team_muar5rZMxGLimTBmimf7xwum`.
-- Versão no ar: `VERSAO = '8564a09f09'` (30/11, depois da segunda leva de correções da auditoria) (e2e passou contra o site publicado).
+- Versão no ar: `VERSAO = 'b5c082a40b'` (30/11 tarde: mapa simplificado + dados do site relidos) (e2e passou contra o site publicado).
 - Nesta sessão o clone está em `/home/claude/desafio-front-end-1` e o remoto se chama `origin` (push: `git push origin cacador-ccxp26`).
 
 ## Como rodar, testar e publicar
@@ -82,6 +82,8 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Bruno achou o trajeto "melhor, mas não tão intuitivo". Auditoria visual de 29/11 feita; ele aprovou e foram corrigidos os 4 itens principais (commit `6aa9d7c`).
 - Atalhos Banheiro/Água/Comida/Brinde do Trajeto ganharam linha própria (`.perto-ir`, 4 colunas).
 - Segunda leva (30/11), todos os itens da auditoria: portões/porta/saída acham as entradas; repetidos ganham o estande mais perto ainda não usado (sem "(2)"; 2º pino do mesmo estande fica `oculto`, só serve para tocar no mapa); passo a passo virou cartão no painel (Passo N de M, Anterior/Próximo, "Ver todos" abre a lista, último passo vira Cheguei); trocar de aba volta ao topo; área de toque dos botões ?/engrenagem 42x44 via ::after; links de "Agende antes de ir" com mais espaço; placeholder curto; "Achar perto" em 4 colunas; "Como chegar" não quebra; folha do estande mostra o nome do mapa e a marca embaixo; cabeçalho não gruda com o celular deitado; depois de 6/12 20h a Hoje mostra o resumo (feitas, brindes agrupados).
+- Mapa trocado (30/11) pelo mapa simplificado que o Bruno mandou: `data/mapa_ccxp_2026.pdf` (crédito @luanamiyuki e @mamyn3rd, fica visível no desenho). `python3 scripts/novo_mapa.py data/mapa_ccxp_2026.pdf` gera `public/data/mapa.jpg` e reescreve `data/mapa.json` (posições pelo nome no PDF; serviços e entradas levados pela grade de ruas; grade `andar` = branco/cinza dentro do contorno). Atenção: o script lê o `data/mapa.json` ANTIGO como origem; rodar de novo em cima do novo distorce os serviços — para refazer, partir do mapa.json do commit fe1e0a1. Conferência visual em /tmp/mapa_conferir.png. Limites em guia.js (corredor dos portões y>0.86, ruas verticais 0.33–0.84) e dist com fator 0.295 foram ajustados ao novo desenho.
+- Dados relidos do site em 30/11: 90 ativações (6 novas da Chiaroscuro, sem slug no site — extract_ativacoes gera slug a partir de marca+título), 437 sessões (Thunder de quinta preenchido, Percy Jackson, CCXP Orchestra, Shrek no Blast…). Três "Em breve" do Thunder mudaram de horário e sumiram (03 12:15, 05 12:45, 06 16:30); estrela marcada neles se perde.
 - Não mexido: títulos em CAIXA ALTA vêm assim do site da CCXP.
 - Ideia discutida e deixada de lado pelo Bruno: GPS no mapa oficial + bússola + passo a passo em cartão sobre o mapa.
 - `sources/` não vai pro git: em sessão nova 2 testes de unidade falham (extract/palcos) até rodar o passo 9 de novo.

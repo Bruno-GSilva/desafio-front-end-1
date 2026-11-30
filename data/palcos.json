@@ -319,8 +319,8 @@
   "palco": "blast",
   "dia": "06",
   "ini": "15:30",
-  "titulo": "Em breve (a anunciar)",
-  "descricao": "",
+  "titulo": "Atelier de Cultura apresenta Shrek - Ao Vivo do Pântano",
+  "descricao": "O pântano mais famoso do cinema chega ao Palco Blast! Tiago Abravanel, Evelyn Castro e Baccic comandam a 'Shrek TV', com game de Passa ou Repassa, o número What's Up Duloc e muita confusão no reino de Tão Tão Distante. Com Analu Pimenta.",
   "fim": "16:00"
  },
  {
@@ -1527,7 +1527,7 @@
   "dia": "03",
   "ini": "14:50",
   "titulo": "Imagem & Dragão",
-  "descricao": "No Palco Magic, Rafa Studart e Didi Braguinha apresentam o Imagem & Dragão! No comando das lousas, Edu Sousa e Rafael Loureiro, artistas da Chiaroscuro, formam duplas com pessoas escolhidas na plateia. A missão: adivinhar criaturas em 60s só com desenhos ou mímicas (sem falar!). Em 3 rodadas, quem pontuar mais vence e leva prêmios!",
+  "descricao": "No Palco Magic, Rafa Studart e Didi Braguinha apresentam o Imagem & Dragão! No comando das lousas, Edu Souza e Rafael Loureiro, artistas da Chiaroscuro, formam duplas com pessoas escolhidas na plateia. A missão: adivinhar criaturas em 60s só com desenhos ou mímicas (sem falar!). Em 3 rodadas, quem pontuar mais vence e leva prêmios!",
   "fim": "15:20"
  },
  {
@@ -1648,6 +1648,15 @@
   "fim": "15:00"
  },
  {
+  "id": "magic-05-1500",
+  "palco": "magic",
+  "dia": "05",
+  "ini": "15:00",
+  "titulo": "Corrida do Dragão by Sunny Geek",
+  "descricao": "A Sunny Geek traz a épica Corrida de Dragão para o Palco Magic! Com narração de Rafa Studart e Didi Braguinha, os participantes apostam no favorito e jogam cartas secretas. A cada carta virada, os dragões avançam, recuam ou voam da pista! Vence quem acertar o pódio e juntar o maior tesouro nessa corrida única. E o melhor: os participantes ganham prêmios!",
+  "fim": "16:05"
+ },
+ {
   "id": "magic-05-1605",
   "palco": "magic",
   "dia": "05",
@@ -1726,6 +1735,15 @@
   "ini": "17:30",
   "titulo": "Desafio dos Fandoms - Criaturas de Harry Potter",
   "descricao": "ATENÇÃO, FÃS DE HARRY POTTER! Estamos à procura dos maiores especialistas em criaturas mágicas do mundo bruxo! Você tiraria nota máxima em Trato das Criaturas Mágicas? Então chegou a hora de provar! Participe dos desafios, teste seus conhecimentos e concorra a prêmios incríveis!",
+  "fim": "18:00"
+ },
+ {
+  "id": "magic-06-1800",
+  "palco": "magic",
+  "dia": "06",
+  "ini": "18:00",
+  "titulo": "Me Engana Que Eu Jogo",
+  "descricao": "Jogos de trivia existem há 90 anos e todos eles esperam que você acerte. Mas não aqui, porque um dos participantes é um traidor infiltrado que quer errar as respostas. Porém, ele não pode chamar muita atenção pra si, senão ele perde. Esse é o “Me Engana que eu Jogo”.",
   "fim": "18:45"
  },
  {
@@ -3268,21 +3286,12 @@
   "fim": "20:30"
  },
  {
-  "id": "thunder-03-1215",
-  "palco": "thunder",
-  "dia": "03",
-  "ini": "12:15",
-  "titulo": "Em breve (a anunciar)",
-  "descricao": "",
-  "fim": "12:30"
- },
- {
   "id": "thunder-03-1230",
   "palco": "thunder",
   "dia": "03",
   "ini": "12:30",
-  "titulo": "Em breve (a anunciar)",
-  "descricao": "",
+  "titulo": "Screening Especial - Vingadores: Ultimato Encore",
+  "descricao": "Uma exibição especial na programação do Marvel Day no Palco Thunder! Venha conferir nas telonas Vingadores: Ultimato Encore e sinta de novo toda a energia desse clássico épico ao lado de milhares de fãs!",
   "fim": "14:00"
  },
  {
@@ -3290,8 +3299,8 @@
   "palco": "thunder",
   "dia": "03",
   "ini": "16:00",
-  "titulo": "Em breve (a anunciar)",
-  "descricao": "",
+  "titulo": "ASSEMBLE! CCXP Live Talk Show",
+  "descricao": "O Assemble! CCXP Live Talk Show chega ao Palco Thunder com um encontro especial que celebra diferentes facetas do universo Marvel, reunindo artistas e talentos que fazem parte da história que a gente tanto ama. Apresentado pelo rei do spoiler, João Jedi, e pela maravilhosa Isa Pagliari, Assemble! CCXP Live Talk show é um programa pra quem ama quadrinhos, as vozes por trás dos heróis e tudo que faz esse universo ser tão épico. Já prepara o coração e vem viver esse encontro com a gente no CCXPMarvelDay da CCXP26!",
   "fim": "17:30"
  },
  {
@@ -3308,8 +3317,8 @@
   "palco": "thunder",
   "dia": "04",
   "ini": "13:45",
-  "titulo": "Em breve (a anunciar)",
-  "descricao": "",
+  "titulo": "SCREENING O SENHOR DOS ANÉIS: A SOCIEDADE DO ANEL",
+  "descricao": "A jornada que mudou a história do cinema de volta à telona! A Warner Bros. convida os fãs para um screening especial de O Senhor dos Anéis: A Sociedade do Anel, o capítulo inicial da trilogia. Prepare-se para cruzar os portões do Condado e embarcar mais uma vez nessa aventura inesquecível ao lado da Sociedade!",
   "fim": "15:15"
  },
  {
@@ -3349,13 +3358,13 @@
   "fim": "21:00"
  },
  {
-  "id": "thunder-05-1245",
+  "id": "thunder-05-1230",
   "palco": "thunder",
   "dia": "05",
-  "ini": "12:45",
-  "titulo": "Em breve (a anunciar)",
-  "descricao": "",
-  "fim": "14:15"
+  "ini": "12:30",
+  "titulo": "SCREENING PERCY JACKSON",
+  "descricao": "As portas do Acampamento Meio-Sangue estão abertas no Palco Thunder! Prepare-se para assistir em primeira mão ao penúltimo episódio da 3ª temporada de Percy Jackson e os Olimpianos. Uma oportunidade única para você conferir os próximos passos dessa profecia antes da estreia oficial!",
+  "fim": "14:00"
  },
  {
   "id": "thunder-05-1545",
@@ -3418,15 +3427,15 @@
   "ini": "15:15",
   "titulo": "TVG Apresenta: Avenida Brasil 2 entra em campo",
   "descricao": "Oi Oi Oi: é o Divino invadindo a CCXP! Prepare-se para spoilers inéditos e exclusivos de Avenida Brasil 2. O elenco da continuação da novela sobe ao Palco Thunder para revelar o que mudou em 15 anos. Afinal, quem volta nunca volta igual. E tem mais: a rainha Marta marca presença em um papo imperdível sobre sua cinebiografia nos cinemas, com gancho para a Copa do Mundo Feminina. Para fechar, o painel traz ainda uma grande novidade da FIFA 2027TM! Toca pra cá, esse encontro vai fazer história!",
-  "fim": "16:30"
+  "fim": "16:45"
  },
  {
-  "id": "thunder-06-1630",
+  "id": "thunder-06-1645",
   "palco": "thunder",
   "dia": "06",
-  "ini": "16:30",
-  "titulo": "Em breve (a anunciar)",
-  "descricao": "",
+  "ini": "16:45",
+  "titulo": "CCXP ORCHESTRA",
+  "descricao": "Prepare-se para viver as trilhas sonoras que embalam o seu coração com a nossa CCXP ORCHESTRA! Uma apresentação épica que abre as cortinas para as próximas emoções deste último dia de CCXP26!",
   "fim": "17:30"
  },
  {
@@ -3813,6 +3822,26 @@
   "palco": "valley",
   "dia": "03",
   "ini": "17:00",
+  "titulo": "Ricardo Mango",
+  "mesa": "2",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-03-1700-2",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "Glitch Tellend",
+  "mesa": "1",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-03-1700-3",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "17:00",
   "titulo": "Rafael Bittencourt",
   "mesa": "3",
   "descricao": "",
@@ -3923,6 +3952,26 @@
   "palco": "valley",
   "dia": "04",
   "ini": "17:00",
+  "titulo": "Ricardo Mango",
+  "mesa": "2",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-04-1700-2",
+  "palco": "valley",
+  "dia": "04",
+  "ini": "17:00",
+  "titulo": "Glitch Tellend",
+  "mesa": "1",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-04-1700-3",
+  "palco": "valley",
+  "dia": "04",
+  "ini": "17:00",
   "titulo": "Rafael Bittencourt",
   "mesa": "3",
   "descricao": "",
@@ -4010,6 +4059,26 @@
  },
  {
   "id": "valley-05-1700",
+  "palco": "valley",
+  "dia": "05",
+  "ini": "17:00",
+  "titulo": "Ricardo Mango",
+  "mesa": "2",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-05-1700-2",
+  "palco": "valley",
+  "dia": "05",
+  "ini": "17:00",
+  "titulo": "Glitch Tellend",
+  "mesa": "1",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-05-1700-3",
   "palco": "valley",
   "dia": "05",
   "ini": "17:00",
@@ -4110,6 +4179,26 @@
  },
  {
   "id": "valley-06-1700",
+  "palco": "valley",
+  "dia": "06",
+  "ini": "17:00",
+  "titulo": "Ricardo Mango",
+  "mesa": "2",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-06-1700-2",
+  "palco": "valley",
+  "dia": "06",
+  "ini": "17:00",
+  "titulo": "Glitch Tellend",
+  "mesa": "1",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-06-1700-3",
   "palco": "valley",
   "dia": "06",
   "ini": "17:00",

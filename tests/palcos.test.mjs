@@ -27,7 +27,8 @@ test('todas as seções da programação, sem a Spoiler Night (02/12)', () => {
 test('ids do Thunder e do Omelete continuam os mesmos (estrelas salvas não se perdem)', () => {
   const antigo = JSON.parse(readFileSync('/tmp/palcos_antigo.json', 'utf8'));
   const novos = new Set(l.map(s => s.id));
-  const sumiram = antigo.filter(s => !novos.has(s.id)).map(s => s.id);
+  // "Em breve" pode sumir quando o site troca o horário ao anunciar a sessão de verdade
+  const sumiram = antigo.filter(s => !novos.has(s.id) && !/^Em breve/.test(s.titulo)).map(s => s.id);
   assert.deepEqual(sumiram, []);
 });
 test('Fotos & Autógrafos traz convidado, tipo e preço', () => {

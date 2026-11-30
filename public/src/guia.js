@@ -2,7 +2,7 @@ import { infoPalco } from './sessoes.js';
 // Ajuda para se achar: instruções em texto, o que está perto e o que está acontecendo agora.
 import { emSP, minutos } from './tempo.js';
 
-const dist = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 0.32);
+const dist = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 0.295);
 const perto = (arr, v, k) => arr.reduce((m, r) => Math.abs(r[k] - v) < Math.abs(m[k] - v) ? r : m, arr[0]);
 const REFERENCIA = ['palco_thunder', 'palco_omelete', 'palco_blast', 'palco_omni', 'artists_valley', 'ccxp_store', 'magic_market', 'ccxplay', 'cosplay_universe', 'fotos_autografos'];
 
@@ -103,8 +103,8 @@ const dir = (p, q) => ({ x: q.x - p.x, y: q.y - p.y });
 // Instruções em texto, com esquerda/direita em relação a quem está andando.
 function nomeTrecho(p, q, mapa) {
   const h = Math.abs(p.y - q.y) < 1e-6;
-  if (h) { const r = perto(mapa.ruasH, p.y, 'y'); return { h, nome: Math.abs(r.y - p.y) < 0.03 ? r.nome : p.y > 0.76 ? 'corredor dos portões' : null }; }
-  const r = perto(mapa.ruasV, p.x, 'x'); return { h, nome: Math.abs(r.x - p.x) < 0.012 && p.y > 0.25 && p.y < 0.75 ? `Rua ${r.nome}` : null };
+  if (h) { const r = perto(mapa.ruasH, p.y, 'y'); return { h, nome: Math.abs(r.y - p.y) < 0.04 ? r.nome : p.y > 0.86 ? 'corredor dos portões' : null }; }
+  const r = perto(mapa.ruasV, p.x, 'x'); return { h, nome: Math.abs(r.x - p.x) < 0.012 && p.y > 0.33 && p.y < 0.84 ? `Rua ${r.nome}` : null };
 }
 export function instrucoes(de, para, mapa, pontos) {
   if (de.id === para.id || dist(de, para) < 0.004) return ['Você já está no destino.'];

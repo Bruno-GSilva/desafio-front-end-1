@@ -1085,5 +1085,71 @@
   "dias_fonte": null,
   "janela": null,
   "janela_fonte": null
+ },
+ "chiaroscuro-studios-artistas-presentes-no-stand-domingo": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "06"
+  ],
+  "dias_fonte": "Na domingo, estarão presentes",
+  "janela": null,
+  "janela_fonte": null
+ },
+ "chiaroscuro-studios-artistas-presentes-no-stand-sexta-feira": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "04"
+  ],
+  "dias_fonte": "Na sexta-feira, estarão presentes",
+  "janela": null,
+  "janela_fonte": null
+ },
+ "chiaroscuro-studios-artistas-presentes-no-stand-quinta-feira": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03"
+  ],
+  "dias_fonte": "Na quinta-feira, estarão presentes",
+  "janela": null,
+  "janela_fonte": null
+ },
+ "chiaroscuro-studios-macro-toys-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "chiaroscuro-studios-artistas-presentes-no-stand-sabado": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "05"
+  ],
+  "dias_fonte": "Na sábado, estarão presentes",
+  "janela": null,
+  "janela_fonte": null
+ },
+ "chiaroscuro-studios-blue-relic-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
  }
 }
