@@ -7,7 +7,7 @@ const PALAVRAS = { hidratacao: 'água bebedouro', alimentacao: 'comida lanche', 
 const PALAVRAS_ACESSO = 'portao portoes porta entrada saida acesso';
 
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const dist = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 0.295);
+const dist = (a, b) => Math.hypot(a.x - b.x, (a.y - b.y) * 0.32);
 
 export function listarPontos(mapa, ativacoes) {
   const marcas = {};
