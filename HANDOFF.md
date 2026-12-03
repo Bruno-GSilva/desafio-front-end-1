@@ -15,7 +15,7 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Código: `/home/claude/ccxp-app` (some com a sessão; a fonte de verdade é o GitHub).
 - Repo: `Bruno-GSilva/desafio-front-end-1`. A branch local `feat/cacador` é publicada como **`cacador-ccxp26`** no remoto `gh`.
 - No ar: https://cacador-ccxp26.vercel.app. Projeto Vercel `cacador-ccxp26`, team `team_muar5rZMxGLimTBmimf7xwum`.
-- Versão no ar: `VERSAO = '9f40b7c9cf'` (03/12 16h00, pedido do Bruno) (e2e passou contra o site publicado).
+- Versão no ar: `VERSAO = '7ac8272f13'` (03/12 16h20, pedido do Bruno) (e2e passou contra o site publicado).
 - Nesta sessão o clone está em `/home/claude/desafio-front-end-1` e o remoto se chama `origin` (push: `git push origin cacador-ccxp26`).
 
 ## Como rodar, testar e publicar
@@ -89,6 +89,7 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Dados relidos de novo em 02/12 (23h): 113 ativações (23 novas: TuzzyCards x6, Capcom x3, Warner Godzilla/Duna, Chiaroscuro e parceiros, Pokémon GO 10 anos, Parade The Boys, Sampa Sky, Sketch Robot, BB Visa pelúcia Caramelo…) e 447 sessões (Thunder 19h Doutor Destino, Blast quase todo preenchido, Jovem Nerd + Jambô no Valley…). O site passou a mandar slug para as ativações da Chiaroscuro, Guilda, Folgosi e Patties: `RENOMEADAS` em store.js migra o progresso salvo; `SESSOES_MOVIDAS` migra estrela de sessão que mudou de horário (omelete-06-1510 → 1515). Marcas novas ligadas em data/marcas-estande.json.
 - Dicas dos grupos de WhatsApp (02/12 23h40): `public/data/dicas.json` (links de agendamento só de domínio .com.br das marcas, brindes extras, filas, macetes), lidas do Supabase da Maya (grupos VIVA O ÉPICO e LINKS E QR CODES). Aparecem recolhidas na Hoje ("Dicas do grupo") e como "Dica do grupo" na folha da ativação do mesmo estande. Teste em tests/dicas.test.mjs. Para atualizar: editar o JSON e `node scripts/build_sw.mjs`.
 - Tarefa agendada "Atualizar Caçador CCXP26" (3x/dia, 8h35, 15h35 e 20h35 de 3 a 6/12): relê o site da CCXP e os grupos (desde `processadoAte` do dicas.json), atualiza dados e dicas, testa, publica e avisa o Bruno.
+- Rodada 03/12 16h20 (pedido): dicas de matérias da imprensa (origem 'imprensa' em dicas.json): BB Caça ao Caramelo e Fandom Quest, Free Fire, Warner, Mentos Fresh Dive, DAN DA DAN, Crunchyroll. Site sem mudanças.
 - Rodada 03/12 16h00 (pedido): Paramount (fila virtual longa, algumas ativações conferem assinatura), HP 4–6h.
 - Rodada 03/12 15h35: site sem mudanças (113 ativações); dicas dos grupos: fila do HP 5–6h sem agendamento, Jeep 1h30–2h com pausas, Paramount (meia + boné top 3), Crunchyroll em lotes, Shein leque, Magicarket, Asmodee, Redragon por sorteio, power bank grande vai pro locker. **Atenção**: durante o evento o site esconde as sessões de hoje que já começaram; NÃO regravar palcos.json só com o extract (perde as passadas): só aplicar se houver sessão nova/alterada, mantendo as antigas. tests/palcos.test.mjs passou a tolerar sessões já passadas.
 - Rodada 03/12 08h35: site da CCXP sem mudanças (113 ativações, 447 sessões); dicas: Thunder (pulseira não garante entrada, nova leva às 9h), lockers pagos, Iron Studios juntado à dica de PcD.

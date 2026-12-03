@@ -1,6 +1,6 @@
 {
-  "atualizado": "03/12, 16h00",
-  "processadoAte": "2026-12-03T18:57:50Z",
+  "atualizado": "03/12, 16h20",
+  "processadoAte": "2026-12-03T19:04:00Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -25,7 +25,7 @@
       "marca": "Crunchyroll",
       "estande": 55,
       "url": "https://www.crunchyrollnaccxp.com.br/agendamentos",
-      "obs": "Horários abrem em lotes (na quinta, 12h30 e 14h30): deixe a página de horários aberta e atualize. Com agendamento, cerca de 30 min de fila."
+      "obs": "Reserva antecipada só para assinantes, pelo Web App (QR code no estande). Horários abrem em lotes (na quinta, 12h30 e 14h30). Com agendamento, cerca de 30 min de fila."
     },
     {
       "marca": "Seara",
@@ -285,7 +285,7 @@
       "tipo": "macete",
       "estande": 55,
       "marca": "Crunchyroll",
-      "texto": "Cada atividade dá 1 ficha; 2 fichas = 1 jogada na garra. A ficha também troca direto por pin, tote ou adesivo.",
+      "texto": "Cada atividade dá 1 ficha; 2 fichas = 1 jogada na garra. A ficha também troca direto por chapéu de Witch Hat Atelier, pin de Black Clover, tote ou adesivo.",
       "origem": "jovvi"
     },
     {
@@ -366,6 +366,54 @@
       "marca": "Hello Kitty",
       "texto": "Tirinhas de foto: senhas na abertura (sessões até 14h30) e a partir das 15h. Encontro com a Hello Kitty: senha 1h antes.",
       "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 21,
+      "marca": "BB Visa",
+      "texto": "Caça ao Caramelo: ache a pelúcia do Caramelo escondida nos corredores, escaneie o QR code, cadastre-se e retire um pin no estande do BB (cerca de 2.500 pins).",
+      "origem": "imprensa",
+      "curto": "Pin (achando o Caramelo nos corredores)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 21,
+      "marca": "BB Visa",
+      "texto": "Fandom Quest: equipes de 4 fazem 4 desafios de 40 segundos; quem completa escolhe um brinde.",
+      "origem": "imprensa",
+      "curto": "Brinde à escolha (Fandom Quest)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 56,
+      "marca": "Free Fire",
+      "texto": "Free Fire: cada ativação (tiro a laser, photocard etc.) dá adesivos; complete o percurso, troque por fichas e use na máquina de prêmios (pelúcias surpresa e ecobag grande).",
+      "origem": "imprensa",
+      "curto": "Pelúcia ou ecobag (máquina de prêmios)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 60,
+      "marca": "Warner",
+      "texto": "Warner: Duna dá adesivo e cupom de 15% da Cinemark (na Sala do Trono concorre a copo). Godzilla e Kong: tiaras no rugido e copos na área dos mapas.",
+      "origem": "imprensa",
+      "curto": "Adesivo, tiara e chance de copo"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 37,
+      "marca": "Mentos",
+      "texto": "Fresh Dive: disputa em dupla, 3 chances cada para acertar o alvo; os dois ganham brinde, independentemente do resultado. Por ordem de chegada.",
+      "origem": "imprensa",
+      "curto": "Brinde garantido (Fresh Dive)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 26,
+      "marca": "DAN DA DAN",
+      "texto": "DAN DA DAN: máquina de garras e máquina de soco por ordem de chegada; brindes são pin, sacola e chaveiro.",
+      "origem": "imprensa",
+      "curto": "Pin, sacola ou chaveiro"
     }
   ],
   "filas": {
@@ -373,6 +421,7 @@
     "34": 120
   },
   "origens": {
-    "jovvi": "Guia da CCXP 26 da Jovvi TCG (jovvitcg.com.br/ccxp2026), feito com notícias e posts das marcas. Não oficial."
+    "jovvi": "Guia da CCXP 26 da Jovvi TCG (jovvitcg.com.br/ccxp2026), feito com notícias e posts das marcas. Não oficial.",
+    "imprensa": "Matérias de sites de notícias (Estação Nerd, Olhar Digital, Suco de Mangá, Gamers & Games, Trambicast) sobre os estandes. Não oficial."
   }
 }
