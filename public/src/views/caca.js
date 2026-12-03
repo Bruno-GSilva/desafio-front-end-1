@@ -1,24 +1,31 @@
 import { esc, local, tituloCurto } from '../util.js';
 import { DIAS_BRUNO, NOME_DIA } from '../tempo.js';
 import { ICONE_CHECK } from './hoje.js';
+import { naCompra, progressoBrindes, outrosBrindes } from '../montar.js';
+
+/** Etiqueta Grátis / Na compra para quem tem brinde. */
+export const tagBrinde = a => !a.brinde ? '' : naCompra(a) ? '<span class="tag compra">Na compra</span>' : '<span class="tag gratis">Grátis</span>';
 
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const FILTROS = [
   ['brinde', 'Tem brinde', a => !!a.brinde],
+  ['gratis', 'Brinde grátis', a => !!a.brinde && !naCompra(a)],
   ['marvel', 'Marvel', a => /marvel|vingador|avenger|doutor destino|doomsday|x-men|homem-aranha|deadpool|wolverine/i.test(a.titulo + ' ' + a.descricao)],
   ['semag', 'Sem agendamento', a => a.agendamento === 'nao'],
-  ['pend', 'Pendentes', (a, st) => !st[a.slug] || st[a.slug] === 'quero'],
+  ['pend', 'Faltam', (a, st) => !st[a.slug] || st[a.slug] === 'quero'],
   ['quero', 'Quero fazer', (a, st) => st[a.slug] === 'quero'],
-  ['feito', 'Feitas', (a, st) => st[a.slug] === 'feito'],
+  ['feito', 'Já fiz', (a, st) => st[a.slug] === 'feito'],
 ];
 
 export function render(root, ctx) {
   const f = ctx.filtros;
   root.innerHTML = `<section data-view="caca">
     <a class="bt-montar" href="#montar"><b>Montar meu dia</b><span>Escolha as suas e veja se cabe no dia</span></a>
+    <div class="progresso" id="progresso" role="status"></div>
     <div class="busca"><input id="busca" type="search" placeholder="Buscar marca, brinde ou atividade" value="${esc(ctx.busca || '')}" aria-label="Buscar ativações" autocomplete="off">
     <div class="chips" role="group" aria-label="Filtros">${FILTROS.map(([k, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!f[k]}">${n}</button>`).join('')}</div></div>
     <div class="lista" id="lista"></div>
+    <div id="outros"></div>
     </section>`;
   const desenhar = () => {
     const st = ctx.store.get().status, q = norm(ctx.busca || '');
@@ -36,8 +43,14 @@ export function render(root, ctx) {
           <div class="marca">${esc(a.marca)}</div><div class="t">${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, ctx.dados.mapa))}. ${dias(a)}${a.janela ? `, ${a.janela.ini} às ${a.janela.fim}` : ''}.</div>
           <div class="gift${a.brinde ? '' : ' sem'}">${a.brinde ? 'Brinde: ' + esc(a.brinde) : 'Brinde não informado'}</div>
-          ${s === 'quero' ? '<span class="tag quero">Quero fazer</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button></div>`;
+          ${tagBrinde(a)}${s === 'quero' ? '<span class="tag quero">Quero fazer</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button></div>`;
     }).join('') : '<p class="vazio">Nenhuma ativação com esses filtros. Tire um filtro ou mude a busca.</p>');
+    const pr = progressoBrindes(ctx.dados.ativacoes, st), pct = pr.total ? Math.round(pr.pegos * 100 / pr.total) : 0;
+    root.querySelector('#progresso').innerHTML = `<div class="pr-txt"><b>Peguei ${pr.pegos} de ${pr.total} brindes</b><span>${pr.quero ? `faltam ${pr.quero} que você quer` : `${pct}%`}</span></div>
+      <div class="pr-barra" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
+    const ou = (q || f.pend || f.quero || f.feito || f.semag || f.marvel) ? [] : outrosBrindes(ctx.dados.ativacoes, ctx.dados.dicas).filter(x => !(f.gratis && x.compra));
+    root.querySelector('#outros').innerHTML = ou.length ? `<h3 class="outros-t">Outros brindes nos estandes</h3><p class="conta">Não estão na lista de ativações do site. Fonte: guia Jovvi, não oficial.</p>
+      <ul class="outros">${ou.map(x => `<li><b>${esc(x.marca)}</b> · estande ${x.estande} ${x.compra ? '<span class="tag compra">Na compra</span>' : '<span class="tag gratis">Grátis</span>'}<br>${esc(x.texto)}</li>`).join('')}</ul>` : '';
     root.querySelectorAll('.cartao .abrir').forEach(c => c.onclick = () => ctx.abrirDetalhe(c.dataset.slug));
     root.querySelectorAll('.cartao .check').forEach(c => c.onclick = () => {
       const slug = c.dataset.feito, agora = ctx.store.get().status[slug] === 'feito' ? null : 'feito';

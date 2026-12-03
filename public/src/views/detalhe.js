@@ -3,15 +3,17 @@ import { NOME_DIA } from '../tempo.js';
 
 const sheet = () => document.getElementById('sheet');
 
-// O que os grupos da CCXP no WhatsApp falaram deste estande (data/dicas.json). Não oficial.
+// O que os grupos da CCXP no WhatsApp e o guia da Jovvi falaram deste estande (data/dicas.json). Não oficial.
 function blocoGrupo(a, d) {
   if (!d || typeof a.estande !== 'number') return '';
   const ag = d.agendamentos.filter(x => x.estande === a.estande), di = d.dicas.filter(x => x.estande === a.estande);
   if (!ag.length && !di.length) return '';
-  return `<div class="bloco grupo"><h3>Dica do grupo</h3>
+  const grupo = ag.length || di.some(x => !x.origem), guia = di.some(x => x.origem);
+  return `<div class="bloco grupo"><h3>${grupo && !guia ? 'Dica do grupo' : 'Dicas'}</h3>
     ${ag.map(x => `<p>${x.obs ? esc(x.obs) : 'Tem agendamento no site da marca.'}${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Abrir agendamento</a>` : ''}</p>`).join('')}
-    ${di.map(x => `<p>${esc(x.texto)}</p>`).join('')}
-    <p class="fonte">Relato de participantes no WhatsApp, não oficial.</p></div>`;
+    ${di.map(x => `<p>${x.compra ? '<span class="tag compra">Na compra</span> ' : ''}${esc(x.texto)}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</p>`).join('')}
+    ${grupo ? '<p class="fonte">Grupo: relato de participantes no WhatsApp, não oficial.</p>' : ''}
+    ${guia ? `<p class="fonte">Guia Jovvi: ${esc(d.origens?.jovvi || 'guia de fãs, não oficial.')}</p>` : ''}</div>`;
 }
 
 export function fecharDetalhe() { const s = sheet(); s.hidden = true; s.innerHTML = ''; }

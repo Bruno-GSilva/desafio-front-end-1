@@ -74,10 +74,10 @@ const ROTULO = { agendamento: 'Agendamento', brinde: 'Brinde', fila: 'Fila', mac
 function cartaoGrupo(dados) {
   const d = dados.dicas; if (!d) return '';
   const link = a => a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.marca)}</a>` : `<b>${esc(a.marca)}</b>`;
-  return `<details class="grupo-dicas"><summary>Dicas do grupo: agendamentos e macetes</summary>
+  return `<details class="grupo-dicas"><summary>Dicas: agendamentos, brindes e macetes</summary>
     <h3>Links de agendamento</h3><ul>${d.agendamentos.map(a => `<li>${link(a)}${a.obs ? `: ${esc(a.obs)}` : ''}</li>`).join('')}</ul>
-    <h3>Brindes, filas e macetes</h3><ul>${d.dicas.map(x => `<li><b>${ROTULO[x.tipo]}:</b> ${esc(x.texto)}</li>`).join('')}</ul>
-    <p class="aviso">Relatos de participantes nos grupos da CCXP (${esc(d.atualizado)}), não oficiais.</p></details>`;
+    <h3>Brindes, filas e macetes</h3><ul>${d.dicas.map(x => `<li><b>${ROTULO[x.tipo]}${x.marca ? ` · ${esc(x.marca)}${typeof x.estande === 'number' ? ` (${x.estande})` : ''}` : ''}:</b> ${esc(x.texto)}${x.compra ? ' <i>Na compra.</i>' : ''}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</li>`).join('')}</ul>
+    <p class="aviso">Relatos de participantes nos grupos da CCXP (${esc(d.atualizado)}), não oficiais.${d.origens?.jovvi ? ` Os marcados (guia Jovvi) vêm do ${esc(d.origens.jovvi)}` : ''}</p></details>`;
 }
 // o mesmo brinde da mesma marca (ex.: a Guilda em vários horários) aparece uma vez, com a contagem
 const agrupar = l => { const m = new Map(); for (const a of l) { const t = `${a.marca}: ${a.brinde}`; m.set(t, (m.get(t) || 0) + 1); } return [...m]; };
@@ -106,7 +106,7 @@ export function render(root, ctx) {
   const parada = i => {
     if (i.tipo === 'ativacao') {
       const a = i.ref; n++;
-      const quando = i.janela ? `${i.ini} às ${i.fim}${falta(i, agoraSP, ctx.dia) ? ', ' + falta(i, agoraSP, ctx.dia) : ''}` : `por volta das ${i.ini}`;
+      const quando = i.janela ? `${i.ini} às ${i.fim}${falta(i, agoraSP, ctx.dia) ? ', ' + falta(i, agoraSP, ctx.dia) : ''}` : (i.foraDoHorario ? 'Depois do horário do evento' : `por volta das ${i.ini}`);
       return `<li class="parada${i.janela ? ' fixo' : ''}${i.foraDoHorario ? ' fora' : ''}"><span class="n">${n}</span>
         <button type="button" class="abrir" data-slug="${esc(a.slug)}"><div class="hora">${quando}</div>
           <div class="t">${esc(a.marca)}: ${esc(tituloCurto(a))}</div>

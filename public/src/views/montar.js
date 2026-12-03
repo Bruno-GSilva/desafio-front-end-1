@@ -3,13 +3,15 @@
 import { esc, tituloCurto, logoDe, blocoLogo } from '../util.js';
 import { NOME_DIA } from '../tempo.js';
 import { seletorDia } from './hoje.js';
-import { filaEstimada, proximoPasso, contaDoDia, duracaoTexto } from '../montar.js';
+import { filaEstimada, proximoPasso, contaDoDia, duracaoTexto, naCompra } from '../montar.js';
+import { tagBrinde } from './caca.js';
 
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const MARVEL = /marvel|vingador|avenger|doutor destino|doomsday|x-men|homem-aranha|deadpool|wolverine/i;
 const CHIPS = [
   ['escolhidas', 'Escolhidas', (a, st) => st[a.slug] === 'quero'],
   ['brinde', 'Com brinde', a => !!a.brinde],
+  ['gratis', 'Brinde grátis', a => !!a.brinde && !naCompra(a)],
   ['semag', 'Sem agendamento', a => a.agendamento === 'nao'],
   ['marvel', 'Marvel', a => MARVEL.test(a.titulo + ' ' + a.descricao), dia => dia === '03'],
 ];
@@ -45,7 +47,7 @@ export function render(root, ctx) {
           ${blocoLogo(logoDe(a.estande, ctx.dados.mapa), 'cm-logo') || '<span class="cm-logo vazio"></span>'}
           <span class="cm-txt"><span class="marca">${esc(a.marca)}</span><span class="t">${esc(tituloCurto(a))}</span>
           ${a.brinde ? `<span class="gift">Brinde: ${esc(a.brinde)}</span>` : ''}
-          <span class="cm-tags">${typeof a.estande === 'number' ? `<span class="tag">Estande ${a.estande}</span>` : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}${a.janela ? `<span class="tag">${a.janela.ini}–${a.janela.fim}</span>` : ''}</span></span>
+          <span class="cm-tags">${tagBrinde(a)}${typeof a.estande === 'number' ? `<span class="tag">Estande ${a.estande}</span>` : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}${a.janela ? `<span class="tag">${a.janela.ini}–${a.janela.fim}</span>` : ''}</span></span>
           <span class="cm-marca" aria-hidden="true">${sel ? '✓' : '+'}</span></button>
         <button type="button" class="cm-fila${min >= 60 ? ' longa' : ''}" data-fila="${esc(a.slug)}" aria-label="Fila estimada de ${duracaoTexto(min)}. Tocar para mudar">⏱ ${duracaoTexto(min)}${min >= 60 ? ' · vá cedo' : ''}</button>
       </div>`;

@@ -38,3 +38,27 @@ test('roteiro usa a duração de cada parada', () => {
   assert.equal(min(b.fim) - min(b.ini), 95);
   assert.equal(min(a.fim) - min(a.ini), 25);
 });
+
+import { naCompra, progressoBrindes, outrosBrindes } from '../public/src/montar.js';
+
+test('brinde na compra x grátis: olha só o texto do brinde', () => {
+  assert.equal(naCompra({ brinde: 'Pelúcia do Caramelo da Silva (compras a partir de R$ 800 com cartão BB Visa)' }), true);
+  assert.equal(naCompra({ brinde: '10% de desconto na CCXP Store (cartão BB/Visa)' }), true);
+  assert.equal(naCompra({ brinde: 'Pin e pôster' }), false);
+  assert.equal(naCompra({ brinde: null }), false);
+});
+
+test('progresso: brindes pegos de todos e das escolhidas, só nos dias do evento', () => {
+  const l = [at('a', { brinde: 'x' }), at('b', { brinde: 'y' }), at('c', { brinde: null }), at('d', { brinde: 'z', dias: [] })];
+  const p = progressoBrindes(l, { a: 'feito', b: 'quero', c: 'feito' });
+  assert.deepEqual(p, { pegos: 1, total: 2, quero: 1 });
+});
+
+test('outros brindes: só os do guia em estandes sem ativação com brinde', () => {
+  const dicas = { dicas: [
+    { tipo: 'brinde', estande: 87, origem: 'jovvi', marca: 'Topps', texto: 'cards' },
+    { tipo: 'brinde', estande: 10, origem: 'jovvi', marca: 'X', texto: 'já tem' },
+    { tipo: 'brinde', estande: 5, texto: 'do grupo' }] };
+  const o = outrosBrindes([at('a', { brinde: 'x' })], dicas);
+  assert.deepEqual(o.map(x => x.marca), ['Topps']);
+});

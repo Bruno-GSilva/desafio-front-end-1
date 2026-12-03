@@ -105,9 +105,149 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Quinta costuma ter as filas de estande mais curtas: bom dia para garantir ativações e brindes."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 51,
+      "marca": "TuzzyCards",
+      "texto": "Complete as 4 ativações da Tuzzy (UNO Pokémon, quebra-cabeça de Lorcana, quiz e Encontre a Carta, em trio) e ganhe uma carta promo exclusiva de Lorcana.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 23,
+      "marca": "CCG",
+      "texto": "Faça a demo do Naruto Card Game e ganhe a Carta de Chakra CP-001 (Naruto e Sasuke).",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 87,
+      "marca": "Topps",
+      "texto": "Mais de 30 mil cards grátis nos 4 dias (Disney, Marvel, Star Wars), enquanto durar o estoque. Também tem card personalizado.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 46,
+      "marca": "Seara",
+      "texto": "Leve uma carta de TCG original chamada Pepita e troque por uma porção de Chicken Supreme.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 46,
+      "marca": "Seara",
+      "texto": "Pebolim da G3X: quem vence o Gaules leva brinde exclusivo. No app Mundo Seara, os 3 melhores do dia ganham voucher iFood de R$ 100.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 80,
+      "marca": "Panini",
+      "texto": "Card exclusivo do Pelé em qualquer compra de colecionável de esporte, enquanto durar.",
+      "origem": "jovvi",
+      "compra": true
+    },
+    {
+      "tipo": "brinde",
+      "estande": 80,
+      "marca": "Panini",
+      "texto": "Comprando 2 mangás (ex.: Hana-Kimi, Honey Lemon Soda) ganha ímãs surpresa. Mangás com 40% de desconto.",
+      "origem": "jovvi",
+      "compra": true
+    },
+    {
+      "tipo": "brinde",
+      "estande": 62,
+      "marca": "Big Head",
+      "texto": "Card colecionável da turma de Harry Potter em versão patinho.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "macete",
+      "estande": 55,
+      "marca": "Crunchyroll",
+      "texto": "Cada atividade dá 1 ficha; 2 fichas = 1 jogada na garra. A ficha também troca direto por pin, tote ou adesivo.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "fila",
+      "estande": 73,
+      "marca": "JBC",
+      "texto": "Autógrafo do Inio Asano: senha na JBC sex 15h30, sáb 13h ou dom 11h; sessões sex 18h30, sáb 16h30 e dom 12h. 1 por pessoa.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 29,
+      "marca": "Funko",
+      "texto": "7 Funko Pop exclusivos da CCXP. Comprou 1: adesivos, botton e pin; 2 ou mais: também tote bag.",
+      "origem": "jovvi",
+      "compra": true
+    },
+    {
+      "tipo": "brinde",
+      "estande": 37,
+      "marca": "Mentos",
+      "texto": "Jogou o Plinko gigante (Potinho), ganhou brinde garantido.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 28,
+      "marca": "Fanta",
+      "texto": "Escape game de fábrica assombrada em grupo: dá tirante e copo exclusivo com LED.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 39,
+      "marca": "Pokémon GO",
+      "texto": "Complete as atividades e ganhe uma jogada na garra (pôster de 10 anos).",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 43,
+      "marca": "Red Bull",
+      "texto": "Campeonatos de EA FC 27 e Street Fighter 6 com controle de PS5 de prêmio.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 43,
+      "marca": "Red Bull",
+      "texto": "Na compra de Red Bull: 1 lata = cordão, 2 = copo, 3 = copo metalizado.",
+      "origem": "jovvi",
+      "compra": true
+    },
+    {
+      "tipo": "brinde",
+      "estande": 32,
+      "marca": "Lenovo",
+      "texto": "Minigame de Fortnite da Lenovo: o 1º do dia leva notebook Legion; 2º e 3º levam impressora 3D Bambu Lab e kit Residiuum.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "fila",
+      "estande": 32,
+      "marca": "Iron Studios",
+      "texto": "Workshop de model kit Bandai: pegue a senha entre 11h e 13h.",
+      "origem": "jovvi"
+    },
+    {
+      "tipo": "fila",
+      "estande": 71,
+      "marca": "Hello Kitty",
+      "texto": "Tirinhas de foto: senhas na abertura (sessões até 14h30) e a partir das 15h. Encontro com a Hello Kitty: senha 1h antes.",
+      "origem": "jovvi"
     }
   ],
   "filas": {
     "57": 90
+  },
+  "origens": {
+    "jovvi": "Guia da CCXP 26 da Jovvi TCG (jovvitcg.com.br/ccxp2026), feito com notícias e posts das marcas. Não oficial."
   }
 }

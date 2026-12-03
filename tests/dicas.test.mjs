@@ -15,3 +15,9 @@ test('dicas: estandes existem, links https e textos curtos', () => {
     assert.ok(x.texto.length <= 220, x.texto);
   }
 });
+
+test('dicas do guia Jovvi: têm marca e a origem está descrita', () => {
+  const j = d.dicas.filter(x => x.origem);
+  assert.ok(j.length >= 10);
+  for (const x of j) { assert.ok(d.origens[x.origem], x.texto); assert.ok(x.marca, x.texto); }
+});

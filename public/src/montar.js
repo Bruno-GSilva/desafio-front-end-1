@@ -35,3 +35,18 @@ export function contaDoDia({ dia, ativacoes, palcos, estado, dicas, agora }) {
 
 /** "2h10", "45 min". */
 export const duracaoTexto = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
+
+/** Brinde que exige compra (ou é desconto). Olha só o texto do brinde. */
+export const naCompra = a => !!a.brinde && /\bcompr|R\$\s?\d|desconto/i.test(a.brinde);
+
+/** Brindes pegos (feito) de todas as ativações com brinde nos dias do evento, e quantas ainda estão em "Quero". */
+export function progressoBrindes(ativacoes, status = {}) {
+  const l = ativacoes.filter(a => a.brinde && a.dias.length);
+  return { pegos: l.filter(a => status[a.slug] === 'feito').length, total: l.length, quero: l.filter(a => status[a.slug] === 'quero').length };
+}
+
+/** Brindes do guia (dicas com origem) em estandes que não têm ativação com brinde no site. */
+export function outrosBrindes(ativacoes, dicas) {
+  const com = new Set(ativacoes.filter(a => a.brinde).map(a => a.estande));
+  return (dicas?.dicas || []).filter(x => x.origem && x.marca && x.tipo === 'brinde' && !com.has(x.estande));
+}
