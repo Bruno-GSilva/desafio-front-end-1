@@ -15,6 +15,19 @@ export function baixarLembrete(ev) {
 }
 const nomePalco = p => infoPalco(p.palco).nome;
 
+const ic = (d, cls = '') => `<svg class="ico${cls ? ' ' + cls : ''}" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICO = {
+  banheiro: '<circle cx="7" cy="4" r="2"/><path d="M5 22v-7H3l2-7h4l2 7H9v7"/><circle cx="17" cy="4" r="2"/><path d="M15 22v-8h-1V9a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v5h-1v8"/>',
+  agua: '<path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/>',
+  comida: '<path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>',
+  brinde: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13"/><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 11.5 5.5 12 8c.5-2.5 2-5 4.5-5a2.5 2.5 0 0 1 0 5"/>',
+  pino: '<path d="M20 10c0 5-5.5 10.2-7.4 11.8a1 1 0 0 1-1.2 0C9.5 20.2 4 15 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
+  agenda: '<path d="M8 2v4M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="m9 16 2 2 4-4"/>',
+  escudo: '<path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/>',
+  ideia: '<path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/>',
+  seta: '<path d="m9 18 6-6-6-6"/>', mapa: '<path d="M14.1 5.6a2 2 0 0 0 1.8 0l3.7-1.9a1 1 0 0 1 1.4.9v12.8a1 1 0 0 1-.6.9l-4.5 2.3a2 2 0 0 1-1.8 0l-4.2-2.1a2 2 0 0 0-1.8 0l-3.7 1.9A1 1 0 0 1 3 19.4V6.6a1 1 0 0 1 .6-.9l4.5-2.3a2 2 0 0 1 1.8 0z"/><path d="M15 5.8v15M9 3.2v15"/>',
+  info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+};
 export const ICONE_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 // O roteiro do dia, compartilhado com o mapa (mesma ordem, mesmos números).
@@ -42,14 +55,14 @@ export function roteiroDoDia(ctx) {
 function cartaoMarvel(ctx) {
   const m = marvel(ctx.dados.ativacoes, ctx.dados.palcos), est = ctx.store.get();
   const n = m.paineis.length + m.ativacoes.length;
-  return `<details class="destaque recolhe" data-marvel${ctx.marvelAberto ? ' open' : ''}><summary><h3>Quinta é Marvel Day</h3><span>${n} itens</span></summary>
+  return `<div class="tile l2 painel-aberto marvel-aberto" id="painel-marvel"><h3>Quinta é Marvel Day · ${n} itens</h3>
     <p>Dia inteiro dedicado à Marvel, com o painel de Vingadores: Doutor Destino e programação nos palcos Thunder, Blast e Omelete. Os outros estandes funcionam normalmente.</p>
     <div class="itens">
       ${m.paineis.map(p => `<div class="it"><span>${esc(p.titulo)}<small>${esc(infoPalco(p.palco).nome)}, ${p.ini}</small></span><button type="button" data-estrela="${p.id}" aria-pressed="${!!est.estrelas[p.id]}">${est.estrelas[p.id] ? '★ Marcado' : '☆ Quero ver'}</button></div>`).join('')}
       ${m.ativacoes.map(a => `<div class="it"><span>${esc(a.marca)}: ${esc(tituloCurto(a))}<small>${esc(local(a, ctx.dados.mapa))}</small></span><button type="button" data-slug="${esc(a.slug)}">Ver</button></div>`).join('')}
       ${m.lugares.map(l => `<div class="it"><span>${esc(l.nome)}<small>Estande ${l.id.replace('pino-', '')}</small></span><button type="button" data-ponto="${l.id}">Como chegar</button></div>`).join('')}
     </div>
-    <label class="alternar"><input type="checkbox" data-pref-marvel ${est.prefs?.marvel ? 'checked' : ''}> Começar a rota de quinta pelas ativações da Marvel</label></details>`;
+    <label class="alternar"><input type="checkbox" data-pref-marvel ${est.prefs?.marvel ? 'checked' : ''}> Começar a rota de quinta pelas ativações da Marvel</label></div>`;
 }
 
 function cartaoDestaques(ctx) {
@@ -74,10 +87,10 @@ const ROTULO = { agendamento: 'Agendamento', brinde: 'Brinde', fila: 'Fila', mac
 function cartaoGrupo(dados) {
   const d = dados.dicas; if (!d) return '';
   const link = a => a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.marca)}</a>` : `<b>${esc(a.marca)}</b>`;
-  return `<details class="grupo-dicas"><summary>Dicas: agendamentos, brindes e macetes</summary>
+  return `<div class="tile l2 painel-aberto grupo-dicas" id="painel-dicas"><h3>Dicas: agendamentos, brindes e macetes</h3>
     <h3>Links de agendamento</h3><ul>${d.agendamentos.map(a => `<li>${link(a)}${a.obs ? `: ${esc(a.obs)}` : ''}</li>`).join('')}</ul>
     <h3>Brindes, filas e macetes</h3><ul>${d.dicas.map(x => `<li><b>${ROTULO[x.tipo]}${x.marca ? ` · ${esc(x.marca)}${typeof x.estande === 'number' ? ` (${x.estande})` : ''}` : ''}:</b> ${esc(x.texto)}${x.compra ? ' <i>Na compra.</i>' : ''}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</li>`).join('')}</ul>
-    <p class="aviso">Relatos de participantes nos grupos da CCXP (${esc(d.atualizado)}), não oficiais.${d.origens?.jovvi ? ` Os marcados (guia Jovvi) vêm do ${esc(d.origens.jovvi)}` : ''}</p></details>`;
+    <p class="aviso">Relatos de participantes nos grupos da CCXP (${esc(d.atualizado)}), não oficiais.${d.origens?.jovvi ? ` Os marcados (guia Jovvi) vêm do ${esc(d.origens.jovvi)}` : ''}</p></div>`;
 }
 // o mesmo brinde da mesma marca (ex.: a Guilda em vários horários) aparece uma vez, com a contagem
 const agrupar = l => { const m = new Map(); for (const a of l) { const t = `${a.marca}: ${a.brinde}`; m.set(t, (m.get(t) || 0) + 1); } return [...m]; };
@@ -106,58 +119,64 @@ export function render(root, ctx) {
   const parada = i => {
     if (i.tipo === 'ativacao') {
       const a = i.ref; n++;
-      const quando = i.janela ? `${i.ini} às ${i.fim}${falta(i, agoraSP, ctx.dia) ? ', ' + falta(i, agoraSP, ctx.dia) : ''}` : (i.foraDoHorario ? 'Depois do horário do evento' : `por volta das ${i.ini}`);
+      const f = i.janela ? falta(i, agoraSP, ctx.dia) : '';
+      const quando = i.janela ? `<b>${i.ini}–${i.fim}</b>${f ? ` · ${f}` : ''}` : i.foraDoHorario ? 'Depois do horário' : `<b>~${i.ini}</b>`;
+      const fila = filaEstimada(a, ctx.store.get().filas || {}, dados.dicas);
       return `<li class="parada${i.janela ? ' fixo' : ''}${i.foraDoHorario ? ' fora' : ''}"><span class="n">${n}</span>
         <button type="button" class="abrir" data-slug="${esc(a.slug)}"><div class="hora">${quando}</div>
           <div class="t">${esc(a.marca)}: ${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, dados.mapa))}</div>
-          ${a.brinde ? `<div class="gift">Brinde: ${esc(a.brinde)}</div>` : ''}
-          ${(() => { const m = filaEstimada(a, ctx.store.get().filas || {}, dados.dicas); return m >= 60 ? `<div class="alerta">Fila ~${duracaoTexto(m)}: vá cedo</div>` : ''; })()}
-          ${a.agendamento !== 'nao' ? '<div class="alerta">Precisa de agendamento no app oficial</div>' : ''}
-          ${i.conflito ? '<div class="alerta">Bate com outro compromisso</div>' : ''}
-          ${i.foraDoHorario ? '<div class="onde">Provavelmente não cabe hoje</div>' : ''}</button>
+          ${a.brinde ? `<div class="gift">${ic(ICO.brinde)}${esc(a.brinde)}</div>` : ''}
+          ${fila >= 60 || a.agendamento !== 'nao' || i.conflito || i.janela ? `<div class="etqs">${i.janela ? '<span class="etq fixo">Horário fixo</span>' : ''}${fila >= 60 ? `<span class="etq fila">Fila ~${duracaoTexto(fila)}: vá cedo</span>` : ''}${a.agendamento !== 'nao' ? '<span class="etq ag">Agendamento no app</span>' : ''}${i.conflito ? '<span class="etq conf">Bate com outro horário</span>' : ''}</div>` : ''}</button>
         <button type="button" class="check" data-feito="${esc(a.slug)}" aria-pressed="false" aria-label="Marcar ${esc(a.marca)} como feito">${ICONE_CHECK}</button></li>`;
     }
     const p = i.ref, palco = infoPalco(p.palco).nome;
     if (i.tipo === 'painel') return `<li class="parada painel"><span class="n">★</span>
-        <button type="button" class="abrir" data-palco="${p.id}"><div class="hora">Fila às ${i.ini}, painel às ${p.ini}</div>
+        <button type="button" class="abrir" data-palco="${p.id}"><div class="hora"><b>${i.ini}</b> fila · painel às ${p.ini}</div>
         <div class="t">${esc(p.titulo)}</div><div class="onde">${palco}, termina por volta das ${p.fim}</div>
-        ${i.conflito ? '<div class="alerta">Bate com outro compromisso</div>' : ''}</button><span></span></li>`;
+        ${i.conflito ? '<div class="etqs"><span class="etq conf">Bate com outro horário</span></div>' : ''}</button><span></span></li>`;
     return `<li class="parada lembrete"><span class="n">☆</span>
         <button type="button" class="abrir" data-palco="${p.id}"><div class="hora">${p.ini}, se der tempo</div><div class="t">${esc(p.titulo)}</div><div class="onde">${palco}</div></button><span></span></li>`;
   };
 
-  root.innerHTML = `<section data-view="hoje">
-    ${agoraL.length ? `<div class="agora-bloco"><h3>Acontecendo agora</h3>${agoraL.map((i, k) => {
+  const nq = queroDoDia(ctx), aberto = ctx.hojeAberto;
+  const cabe = itens.filter(x => !x.foraDoHorario), fora = itens.filter(x => x.foraDoHorario);
+  const ehMarvel = ctx.dia === '03';
+  const conta = ehMarvel ? (() => { const m = marvel(dados.ativacoes, dados.palcos); return m.paineis.length + m.ativacoes.length; })() : 0;
+  root.innerHTML = `<section data-view="hoje" class="bento">
+    <div class="dias-bento l2" role="group" aria-label="Dia">${DIAS_BRUNO.map(d => `<button type="button" data-dia="${d}" aria-pressed="${d === ctx.dia}"><small>${NOME_DIA[d].split(' ')[0]}</small><b>${NOME_DIA[d].split(' ')[1]}</b></button>`).join('')}</div>
+    ${agoraL.length ? `<div class="tile l2 agora-bloco"><h3>Acontecendo agora</h3>${agoraL.map((i, k) => {
       const nome = i.tipo === 'painel' ? `${i.ref.titulo} (${nomePalco(i.ref)})` : `${i.ref.marca}: ${tituloCurto(i.ref)}`;
       return `<div class="ag"><div class="quando">${i.estado === 'agora' ? `Agora, termina em ${duracaoTexto(i.minutos)}` : `Começa em ${duracaoTexto(i.minutos)}`}</div>
         <div class="t">${esc(nome)}</div><div class="bts"><button type="button" data-ag-ir="${k}">Como chegar</button><button type="button" data-lembrar="${k}">Lembrar</button></div></div>`; }).join('')}</div>` : ''}
-    ${seletorDia(ctx.dia)}
-    ${ctx.dia === '03' ? cartaoMarvel(ctx) : ''}${cartaoDestaques(ctx)}
-    <div class="perto" role="group" aria-label="Achar perto de você"><span>Achar perto:</span>
-      <button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>
-    ${cartaoGrupo(dados)}
-    ${antesDoEvento && agendar.length ? `<div class="antes"><h3>Agende antes de ir</h3><p>Estas pedem horário marcado no app oficial da CCXP.</p>
+    ${antesDoEvento && agendar.length ? `<div class="tile l2 antes"><h3>Agende antes de ir</h3><p>Estas pedem horário marcado no app oficial da CCXP.</p>
       <ul>${agendar.map(a => `<li><a href="#" data-slug="${esc(a.slug)}">${esc(a.marca)}: ${esc(tituloCurto(a))}</a>${a.agendamento === 'misto' ? ' (ou fila no local)' : ''}</li>`).join('')}</ul></div>` : ''}
-    ${depois ? fimEvento(dados, estado) : prox ? `<div class="proxima"><div class="rot">${agoraSP.dia === ctx.dia ? 'Próxima parada' : `Primeira parada, ${NOME_DIA[ctx.dia]}`}</div>
-      <div class="nome">${esc(prox.ref.marca)}: ${esc(tituloCurto(prox.ref))}</div><div class="onde">${esc(local(prox.ref, dados.mapa))}</div>
-      ${prox.ref.brinde ? `<div class="gift">Brinde: ${esc(prox.ref.brinde)}</div>` : ''}
-      <div class="acoes2"><button type="button" class="principal" data-feito="${esc(prox.ref.slug)}">Já fiz</button>
-        <button type="button" data-slug="${esc(prox.ref.slug)}">Como participar</button>
-        ${prox.ref.x !== undefined ? '<button type="button" data-rota>Ver rota</button>' : ''}</div></div>`
-      : `<p class="vazio">Nada pendente para ${NOME_DIA[ctx.dia]}. Veja outras ativações na aba Caça.</p>`}
-    <a class="bt-montar" href="#montar"><b>Montar meu dia</b><span>${queroDoDia(ctx) ? `${queroDoDia(ctx)} escolhidas · ajustar` : 'Escolha suas ativações e veja se cabe'}</span></a>
-    <h2 id="rota-titulo">Rota de ${NOME_DIA[ctx.dia]}</h2>
-    ${queroDoDia(ctx) ? `<div class="seg rota-modo" role="group" aria-label="Quais ativações entram na rota">
-      <button type="button" data-rota-modo="minhas" aria-pressed="${rotaSoQuero(ctx)}">Minhas (${queroDoDia(ctx)})</button>
-      <button type="button" data-rota-modo="todas" aria-pressed="${!rotaSoQuero(ctx)}">Todas do dia</button></div>`
-      : '<p class="sub dica-quero">Quer uma rota só com as suas? Marque as ativações como <b>Quero</b> na aba Caça.</p>'}
-    <div class="ondeestou"><span>Você está ${origemAtual(ctx) ? esc((origemAtual(ctx).nome || '').replace(/^(de|do|de perto de) /, '')) || 'no ponto marcado' : 'na entrada'}</span><button type="button" data-aqui>Mudar</button></div>
-    <p class="sub">A rota sai daí, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma e a rota recomeça de lá.</p>
-    ${(() => { // o que não cabe no horário do dia fica recolhido no fim, para a rota não virar uma lista de 98
-      const cabe = itens.filter(i => !i.foraDoHorario), fora = itens.filter(i => i.foraDoHorario);
-      return `<ol class="rota">${cabe.map(parada).join('')}</ol>${fora.length ? `<details class="fora-rota"><summary>Mais ${fora.length} ${fora.length === 1 ? 'ativação que não cabe' : 'ativações que não cabem'} hoje</summary>
-        <p class="sub">Passam do horário do evento se você fizer todas as de cima. Escolha as suas em Montar meu dia.</p><ol class="rota">${fora.map(parada).join('')}</ol></details>` : ''}`; })()}
+    ${depois ? `<div class="l2">${fimEvento(dados, estado)}</div>` : prox ? `<div class="tile l2 proxima"><div class="rot">${agoraSP.dia === ctx.dia ? 'Próxima parada' : `Primeira parada, ${NOME_DIA[ctx.dia]}`}</div>
+      <div class="nome">${esc(prox.ref.marca)}: ${esc(tituloCurto(prox.ref))}</div><div class="onde">${ic(ICO.pino)}${esc(local(prox.ref, dados.mapa))}</div>
+      ${prox.ref.brinde ? `<div class="gift">${ic(ICO.brinde)}${esc(prox.ref.brinde)}</div>` : ''}
+      <button type="button" class="principal" data-feito="${esc(prox.ref.slug)}">${ICONE_CHECK}Já fiz</button>
+      <div class="acoes2"><button type="button" data-slug="${esc(prox.ref.slug)}">${ic(ICO.info)}Como participar</button>
+        ${prox.ref.x !== undefined ? `<button type="button" data-rota>${ic(ICO.mapa)}Ver rota</button>` : ''}</div></div>`
+      : `<p class="tile l2 vazio">Nada pendente para ${NOME_DIA[ctx.dia]}. Veja outras ativações na aba Caça.</p>`}
+    <div class="tile perto-bento" role="group" aria-label="Achar perto de você"><h3>Achar perto</h3><div class="grade-perto">
+      ${[['banheiro', 'banheiro', 'Banheiro'], ['hidratacao', 'agua', 'Água'], ['alimentacao', 'comida', 'Comida'], ['brinde', 'brinde', 'Brinde']].map(([k, i, n]) => `<button type="button" data-perto="${k}" class="p-${i}"><span class="bolha">${ic(ICO[i])}</span>${n}</button>`).join('')}</div></div>
+    <a class="tile montar-bento" href="#montar"><span class="bolha">${ic(ICO.agenda)}</span><h3>Montar meu dia</h3><span class="sub2">${nq ? `${nq} ${nq === 1 ? 'escolhida' : 'escolhidas'} · ajustar` : 'Escolha suas ativações e veja se cabe'}</span>${ic(ICO.seta, 'seta')}</a>
+    ${ehMarvel ? `<button type="button" class="tile mini marvel-bento" data-abrir="marvel" aria-expanded="${aberto === 'marvel'}" aria-controls="painel-marvel"><span class="bolha">${ic(ICO.escudo)}</span><h3>Marvel Day</h3><span class="sub2">${conta} itens</span>${ic(ICO.seta, 'seta')}</button>` : ''}
+    ${dados.dicas ? `<button type="button" class="tile mini dicas-bento${ehMarvel ? '' : ' l2'}" data-abrir="dicas" aria-expanded="${aberto === 'dicas'}" aria-controls="painel-dicas"><span class="bolha">${ic(ICO.ideia)}</span><h3>Dicas</h3><span class="sub2">Agendamentos, brindes e macetes</span>${ic(ICO.seta, 'seta')}</button>` : ''}
+    ${aberto === 'marvel' && ehMarvel ? cartaoMarvel(ctx) : ''}${aberto === 'dicas' ? cartaoGrupo(dados) : ''}
+    ${cartaoDestaques(ctx) ? `<div class="l2 destaques-bento">${cartaoDestaques(ctx)}</div>` : ''}
+    <div class="tile l2 rota-bento">
+      <h2 id="rota-titulo">Rota de ${NOME_DIA[ctx.dia]}</h2>
+      <div class="ondeestou"><span>${ic(ICO.pino)}Você está ${origemAtual(ctx) ? esc((origemAtual(ctx).nome || '').replace(/^(de|do|de perto de) /, '')) || 'no ponto marcado' : 'na entrada'}</span><button type="button" data-aqui>Mudar</button></div>
+      ${nq ? `<div class="seg rota-modo" role="group" aria-label="Quais ativações entram na rota">
+        <button type="button" data-rota-modo="minhas" aria-pressed="${rotaSoQuero(ctx)}">Minhas (${nq})</button>
+        <button type="button" data-rota-modo="todas" aria-pressed="${!rotaSoQuero(ctx)}">Todas do dia</button></div>`
+        : '<p class="sub dica-quero">Quer uma rota só com as suas? Marque as ativações como <b>Quero</b> na aba Caça ou em Montar meu dia.</p>'}
+      <ol class="rota">${cabe.map(parada).join('')}</ol>
+      ${fora.length ? `<details class="fora-rota"><summary>Mais ${fora.length} ${fora.length === 1 ? 'ativação que não cabe' : 'ativações que não cabem'} hoje</summary>
+        <p class="sub">Passam do horário do evento se você fizer todas as de cima. Escolha as suas em Montar meu dia.</p><ol class="rota">${fora.map(parada).join('')}</ol></details>` : ''}
+      <p class="sub rodape-rota">A rota sai de onde você está, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma.</p>
+    </div>
   </section>`;
 
   root.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => { ctx.dia = b.dataset.dia; render(root, ctx); });
@@ -175,7 +194,7 @@ export function render(root, ctx) {
     const y = scrollY; render(root, ctx); scrollTo(0, y);
   });
   root.querySelectorAll('[data-ponto]').forEach(b => b.onclick = () => { ctx.irParaPonto = b.dataset.ponto; location.hash = '#mapa'; });
-  const dm = root.querySelector('details[data-marvel]'); if (dm) dm.ontoggle = () => { ctx.marvelAberto = dm.open; };
+  root.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => { ctx.hojeAberto = ctx.hojeAberto === b.dataset.abrir ? null : b.dataset.abrir; const y = scrollY; render(root, ctx); scrollTo(0, y); });
   root.querySelectorAll('[data-rota-modo]').forEach(b => b.onclick = () => { store.setPref('rota', b.dataset.rotaModo === 'todas' ? 'todas' : null); const y = scrollY; render(root, ctx); scrollTo(0, y); });
   if (ctx.focoRota) { ctx.focoRota = false; requestAnimationFrame(() => root.querySelector('#rota-titulo')?.scrollIntoView({ block: 'start' })); }
   const pm = root.querySelector('[data-pref-marvel]'); if (pm) pm.onchange = () => { store.setPref('marvel', pm.checked || null); const y = scrollY; render(root, ctx); scrollTo(0, y); };

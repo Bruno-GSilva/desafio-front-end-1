@@ -392,3 +392,99 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 .outros li{padding:10px 12px;margin-bottom:8px;border-radius:12px;background:var(--suave);font-size:14.5px;line-height:1.4}
 .fora-rota{margin:6px 0 16px;border:1.5px solid var(--linha);border-radius:12px;padding:0 12px}
 .fora-rota summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+
+/* ===== Tela Hoje em blocos (bento), cores Marvel: vermelho, preto, azul, dourado ===== */
+:root{--mv-vermelho:#e62429;--mv-vinho:#9b1117;--mv-preto:#151515;--mv-azul:#1f5bc4;--mv-ceu:#1592d6;--mv-ouro:#ffc928;--mv-laranja:#f2702a;--mv-verde:#0f8a5f;
+  --bt-borda:2.5px solid var(--mv-preto);--bt-sombra:4px 4px 0 var(--mv-preto);--bt-raio:16px;--bt-gap:10px}
+.bento{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--bt-gap);padding-bottom:16px}
+.bento>*{margin:0;min-width:0}
+.bento .l2{grid-column:1/-1}
+.bento .tile{border:var(--bt-borda);border-radius:var(--bt-raio);box-shadow:var(--bt-sombra);background:#fff;padding:12px 14px;color:var(--mv-preto)}
+.bento .tile h3{margin:0;font-size:15px;font-weight:900;text-transform:uppercase;letter-spacing:.02em;line-height:1.15}
+.bento .ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-4px}
+.bento button,.bento a{transition:transform .12s ease,box-shadow .12s ease}
+.bento .tile:is(button,a):active,.bento .proxima button:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--mv-preto)}
+.bento :is(button,a):focus-visible{outline:3px solid var(--mv-azul);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.bento button,.bento a{transition:none}}
+
+/* dias */
+.dias-bento{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.dias-bento button{display:grid;place-items:center;min-height:58px;border:var(--bt-borda);border-radius:14px;background:#fff;color:var(--mv-preto);box-shadow:3px 3px 0 var(--mv-preto);padding:4px 0}
+.dias-bento small{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em}
+.dias-bento b{font-size:24px;line-height:1;font-weight:900}
+.dias-bento button[aria-pressed=true]{background:var(--mv-vermelho);color:#fff}
+
+/* próxima parada: quadro vermelho com retícula de gibi */
+.bento .proxima{background:var(--mv-vermelho) radial-gradient(rgba(0,0,0,.13) 1.2px,transparent 1.6px) 0 0/9px 9px;color:#fff;margin:0;padding:14px}
+.bento .proxima .rot{font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;display:inline-block;background:var(--mv-preto);color:var(--mv-ouro);padding:3px 8px;border-radius:6px}
+.bento .proxima .nome{font-size:23px;font-weight:900;line-height:1.12;margin:8px 0 6px;letter-spacing:-.01em}
+.bento .proxima .onde,.bento .proxima .gift{display:flex;gap:6px;align-items:flex-start;font-size:15px;font-weight:700;margin-top:4px;color:#fff}
+.bento .proxima .gift{background:rgba(255,255,255,.16);border-radius:8px;padding:4px 8px}
+.bento .proxima .principal{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:52px;margin-top:12px;border:var(--bt-borda);border-radius:12px;background:var(--mv-ouro);color:var(--mv-preto);font-size:18px;font-weight:900;text-transform:uppercase;box-shadow:3px 3px 0 var(--mv-preto)}
+.bento .proxima .principal svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.bento .proxima .acoes2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.bento .proxima .acoes2 button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 8px;border:var(--bt-borda);border-radius:12px;background:#fff;color:var(--mv-preto);font-weight:800;font-size:14.5px;box-shadow:3px 3px 0 var(--mv-preto)}
+.bento .fim-evento{border:var(--bt-borda);box-shadow:var(--bt-sombra)}
+
+/* achar perto */
+.perto-bento .grade-perto{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.perto-bento button{display:grid;justify-items:center;gap:3px;min-height:62px;border:0;background:none;padding:2px;font-size:12.5px;font-weight:800;color:var(--mv-preto)}
+.bento .bolha{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;border:2px solid var(--mv-preto);color:#fff}
+.p-banheiro .bolha{background:var(--mv-azul)}.p-agua .bolha{background:var(--mv-ceu)}.p-comida .bolha{background:var(--mv-laranja)}.p-brinde .bolha{background:var(--mv-verde)}
+
+/* montar, marvel, dicas: blocos-botão */
+.bento .montar-bento,.bento .mini{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;text-decoration:none;font:inherit;cursor:pointer;min-height:96px}
+.bento .montar-bento{background:var(--mv-preto);color:#fff}
+.bento .montar-bento h3{color:var(--mv-ouro);font-size:17px}
+.bento .montar-bento .bolha{background:var(--mv-ouro);color:var(--mv-preto);border-color:var(--mv-ouro)}
+.bento .sub2{font-size:13.5px;font-weight:600;line-height:1.3;padding-right:18px}
+.bento .seta{position:absolute;right:10px;bottom:12px}
+.bento .marvel-bento{background:var(--mv-vinho);color:#fff}
+.bento .marvel-bento .bolha{background:var(--mv-vermelho);border-color:#fff}
+.bento .dicas-bento{background:var(--mv-azul);color:#fff}
+.bento .dicas-bento .bolha{background:#fff;color:var(--mv-azul);border-color:#fff}
+.bento .mini[aria-expanded=true] .seta{transform:rotate(90deg)}
+.bento .painel-aberto{background:#fffdf4}
+.bento .painel-aberto h3{margin-bottom:6px}
+.bento .painel-aberto .itens{margin-top:8px}
+.bento .grupo-dicas{border-color:var(--mv-preto)}
+
+/* acontecendo agora, agende antes, destaques */
+.bento .agora-bloco{border:var(--bt-borda);background:var(--mv-ouro)}
+.bento .antes{border:var(--bt-borda);border-left:8px solid var(--mv-vermelho)}
+.bento .destaques-bento{display:grid;gap:var(--bt-gap)}
+.bento .destaques-bento .destaque{margin:0;border:var(--bt-borda);box-shadow:var(--bt-sombra)}
+
+/* rota */
+.bento .rota-bento{padding:14px 12px}
+.bento .rota-bento h2{margin:0 0 8px;font-size:22px;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+.bento .ondeestou{border:2px solid var(--mv-preto);margin:0 0 8px}
+.bento .ondeestou span{display:flex;gap:6px;align-items:center}
+.bento .ondeestou button{background:var(--mv-azul);min-height:44px}
+.bento .dica-quero{margin:0 0 4px}
+.bento .rodape-rota{margin:10px 0 0;font-size:13px}
+.bento .parada{padding:8px 0}
+.bento .parada .hora{font-size:14px;color:var(--mv-preto);font-weight:600}
+.bento .parada .hora b{font-weight:900}
+.bento .parada .t{font-size:15.5px}
+.bento .parada .gift{display:flex;gap:5px;align-items:flex-start;color:var(--mv-verde);font-weight:700;margin-top:2px}
+.bento .parada .gift .ico{width:16px;height:16px;margin-top:2px}
+.bento .etqs{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.bento .etq{font-size:12px;font-weight:800;border-radius:6px;padding:2px 7px;color:#fff;background:var(--mv-preto)}
+.bento .etq.fila{background:var(--mv-vermelho)}
+.bento .etq.ag{background:var(--mv-azul)}
+.bento .etq.conf{background:var(--mv-laranja)}
+.bento .parada::before{background:var(--mv-vermelho)}
+.bento .parada.fixo .n{background:var(--mv-preto);color:var(--mv-ouro)}
+.bento .fora-rota{border:2px solid var(--mv-preto)}
+
+/* telas largas e celular deitado: atalhos à esquerda, rota à direita */
+@media (min-width:700px){
+  .bento{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .bento .dias-bento,.bento .agora-bloco,.bento .antes{grid-column:1/-1}
+  .bento .proxima,.bento .painel-aberto,.bento .destaques-bento{grid-column:1/3}
+  .bento .rota-bento{grid-column:3/5;grid-row:2/span 6;align-self:start}
+}
+@media (max-width:370px){.bento .proxima .nome{font-size:21px}.perto-bento button{font-size:12px}.bento .bolha{width:34px;height:34px}}
+.bento .proxima .acoes2 button{white-space:nowrap;font-size:14px;gap:5px}
+@media (max-width:370px),(min-width:700px) and (max-width:900px){.bento .proxima .acoes2 .ico{display:none}}
