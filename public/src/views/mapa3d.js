@@ -146,7 +146,7 @@ function fita(pontos, largura, cor, y) {
   }
   return g;
 }
-const linhaRota = (pts, grupo) => { const [b, m] = plano ? [.24, .14] : [.5, .3]; grupo.add(fita(pts, b, 0x1d1f24, TOPO + .02)); grupo.add(fita(pts, m, PLACA, TOPO + .03)); };
+const linhaRota = (pts, grupo) => { const [b, m] = [.24, .14]; /* linha fina nos dois mapas */ grupo.add(fita(pts, b, 0x1d1f24, TOPO + .02)); grupo.add(fita(pts, m, PLACA, TOPO + .03)); };
 
 // ---------- cena ----------
 function criar(ctx) {
