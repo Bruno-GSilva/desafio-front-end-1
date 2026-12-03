@@ -6,6 +6,8 @@ import { seletorDia } from './hoje.js';
 import { filaEstimada, proximoPasso, contaDoDia, duracaoTexto, naCompra, brindeNoEstande } from '../montar.js';
 import { tagBrinde } from './caca.js';
 
+const NOME_PRIO = { alta: '▲ Alta', media: '● Média', baixa: '▼ Baixa' };
+const PROXIMA_PRIO = { media: 'alta', alta: 'baixa', baixa: 'media' };
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const MARVEL = /marvel|vingador|avenger|doutor destino|doomsday|x-men|homem-aranha|deadpool|wolverine/i;
 const CHIPS = [
@@ -20,7 +22,7 @@ export function render(root, ctx) {
   const f = ctx.filtrosMontar || (ctx.filtrosMontar = {});
   root.innerHTML = `<section data-view="montar">
     <h2 class="titulo-montar">Montar meu dia</h2>
-    <p class="sub">Toque nas ativações que você quer. O ⏱ é a fila estimada: toque nele para ajustar.</p>
+    <p class="sub">Toque nas ativações que você quer. O ⏱ é a fila estimada e o selo é a prioridade: toque neles para mudar. Alta vai primeiro na rota; Baixa é a primeira a sair se o dia não couber.</p>
     ${seletorDia(ctx.dia)}
     <div class="busca"><input id="busca-montar" type="search" placeholder="Buscar marca ou brinde" value="${esc(ctx.buscaMontar || '')}" aria-label="Buscar ativações" autocomplete="off">
     <div class="chips" role="group" aria-label="Filtros">${CHIPS.filter(c => !c[3] || c[3](ctx.dia)).map(([k, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!f[k]}">${n}</button>`).join('')}</div></div>
@@ -34,7 +36,7 @@ export function render(root, ctx) {
     return a => ordemFixa.get(a.slug);
   };
   const desenhar = () => {
-    const est = ctx.store.get(), st = est.status, filas = est.filas || {}, q = norm(ctx.buscaMontar || '');
+    const est = ctx.store.get(), st = est.status, filas = est.filas || {}, prios = est.prioridades || {}, q = norm(ctx.buscaMontar || '');
     let l = ctx.dados.ativacoes.filter(a => a.dias.includes(ctx.dia) && st[a.slug] !== 'feito' && st[a.slug] !== 'pular');
     for (const [k, , fn, so] of CHIPS) if (f[k] && (!so || so(ctx.dia))) l = l.filter(a => fn(a, st));
     if (q) l = l.filter(a => norm([a.marca, a.titulo, a.brinde || ''].join(' ')).includes(q));
@@ -49,7 +51,8 @@ export function render(root, ctx) {
           ${a.brinde ? `<span class="gift">Brinde: ${esc(a.brinde)}</span>` : (r => r ? `<span class="gift relato">Brinde (relato do grupo): ${esc(r)}</span>` : '')(brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes))}
           <span class="cm-tags">${tagBrinde(a)}${a.extra ? '<span class="tag extra">Fora do site</span>' : ''}${typeof a.estande === 'number' ? `<span class="tag">Estande ${a.estande}</span>` : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}${a.janela ? `<span class="tag">${a.janela.ini}–${a.janela.fim}</span>` : ''}</span></span>
           <span class="cm-marca" aria-hidden="true">${sel ? '✓' : '+'}</span></button>
-        <button type="button" class="cm-fila${min >= 60 ? ' longa' : ''}" data-fila="${esc(a.slug)}" aria-label="Fila estimada de ${duracaoTexto(min)}. Tocar para mudar">⏱ ${duracaoTexto(min)}${min >= 60 ? ' · vá cedo' : ''}</button>
+        <div class="cm-base"><button type="button" class="cm-fila${min >= 60 ? ' longa' : ''}" data-fila="${esc(a.slug)}" aria-label="Fila estimada de ${duracaoTexto(min)}. Tocar para mudar">⏱ ${duracaoTexto(min)}${min >= 60 ? ' · vá cedo' : ''}</button>
+        ${sel ? (n => `<button type="button" class="cm-prio p-${n}" data-prio="${esc(a.slug)}" aria-label="Prioridade ${NOME_PRIO[n]}. Tocar para mudar">${NOME_PRIO[n]}</button>`)(prios[a.slug] || 'media') : ''}</div>
       </div>`;
     }).join('') : '<p class="vazio">Nada com esses filtros. Tire um filtro ou mude a busca.</p>';
 
@@ -65,6 +68,10 @@ export function render(root, ctx) {
     root.querySelectorAll('[data-escolher]').forEach(b => b.onclick = () => {
       const s = b.dataset.escolher, ja = ctx.store.get().status[s] === 'quero';
       ctx.store.setStatus(s, ja ? null : 'quero'); ctx.store.setPref('rota', null); desenhar();
+    });
+    root.querySelectorAll('[data-prio]').forEach(b => b.onclick = () => {
+      const s = b.dataset.prio, atual = ctx.store.get().prioridades?.[s] || 'media';
+      ctx.store.setPrioridade(s, PROXIMA_PRIO[atual]); desenhar();
     });
     root.querySelectorAll('[data-fila]').forEach(b => b.onclick = () => {
       const s = b.dataset.fila, a = ctx.dados.porSlug[s], atual = filaEstimada(a, ctx.store.get().filas || {}, ctx.dados.dicas);

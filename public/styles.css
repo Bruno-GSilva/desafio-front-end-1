@@ -585,3 +585,12 @@ html,body{background:var(--papel)}
 .tag.extra{color:var(--mv-azul,#1f5bc4)}
 /* brinde relatado pelos grupos: verde como o do site, com o rótulo "relato do grupo" */
 .cartao .gift.relato,.cm .gift.relato{color:var(--mv-verde,#0f8a5f);font-weight:700;font-style:normal}
+/* prioridade no Montar meu dia e na rota */
+.cm-base{display:flex;border-top:2.5px solid var(--mv-preto,#151515)}
+[data-view=montar] .cm-base .cm-fila{flex:1;border-top:0;border-radius:0 0 0 11px}
+.cm-prio{flex:none;min-width:112px;min-height:44px;border:0;border-left:2.5px solid var(--mv-preto,#151515);font:inherit;font-weight:900;font-size:14px;border-radius:0 0 11px 0;padding:0 12px}
+.cm-prio.p-alta{background:var(--mv-vermelho,#e62429);color:#fff}
+.cm-prio.p-media{background:#fff;color:var(--mv-preto,#151515)}
+.cm-prio.p-baixa{background:#d9d4c6;color:var(--mv-preto,#151515)}
+.bento .etq.prio-alta{background:var(--mv-vermelho)}
+.bento .etq.prio-baixa{background:#8a857a}
