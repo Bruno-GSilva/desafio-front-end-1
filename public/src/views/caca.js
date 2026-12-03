@@ -15,6 +15,7 @@ const FILTROS = [
 export function render(root, ctx) {
   const f = ctx.filtros;
   root.innerHTML = `<section data-view="caca">
+    <a class="bt-montar" href="#montar"><b>Montar meu dia</b><span>Escolha as suas e veja se cabe no dia</span></a>
     <div class="busca"><input id="busca" type="search" placeholder="Buscar marca, brinde ou atividade" value="${esc(ctx.busca || '')}" aria-label="Buscar ativações" autocomplete="off">
     <div class="chips" role="group" aria-label="Filtros">${FILTROS.map(([k, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!f[k]}">${n}</button>`).join('')}</div></div>
     <div class="lista" id="lista"></div>

@@ -6,7 +6,8 @@ const EMPATE = 0.05;     // distância (fração do mapa) em que 'quero' passa n
 const dist = (a, b) => (a && b && a.x !== undefined && b.x !== undefined) ? Math.hypot(a.x - b.x, (a.y - b.y) * 0.32) : Infinity;
 
 // soQuero: a rota só com as ativações que a pessoa marcou como "Quero" (painéis com estrela continuam entrando).
-export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null, prioridade = null, soQuero = false }) {
+export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null, prioridade = null, soQuero = false, duracao = null }) {
+  const dur = a => (duracao ? duracao(a) : DURACAO);
   const [abre, fecha] = HORARIOS[dia].map(minutos);
   let inicio = abre;
   if (agora) { const sp = emSP(agora); if (sp.dia === dia) inicio = Math.max(abre, minutos(sp.hora)); }
@@ -30,27 +31,28 @@ export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa
   const livres = pendentes.filter(a => !a.janela);
   const entrada = mapa.pinos?.['2']?.[0];
   let pos = origem || entrada;
-  const proxima = () => {
+  // espia a próxima (a mais perto, 'quero' no empate) sem tirar da lista; `tira` confirma
+  const espia = () => {
     const prio = prioridade ? livres.filter(a => prioridade.has(a.slug)) : [];
     const base = prio.length ? prio : livres;
     let best = Infinity;
     for (const a of base) best = Math.min(best, dist(pos, a));
     const cands = base.filter(a => dist(pos, a) <= best + EMPATE || (best === Infinity));
-    const escolha = cands.find(a => st[a.slug] === 'quero') || cands.reduce((m, a) => dist(pos, a) < dist(pos, m) ? a : m, cands[0]);
-    livres.splice(livres.indexOf(escolha), 1);
-    if (escolha.x !== undefined) pos = escolha;
-    return escolha;
+    return cands.find(a => st[a.slug] === 'quero') || cands.reduce((m, a) => dist(pos, a) < dist(pos, m) ? a : m, cands[0]);
   };
+  const tira = (escolha) => { livres.splice(livres.indexOf(escolha), 1); if (escolha.x !== undefined) pos = escolha; return escolha; };
+  const proxima = () => tira(espia());
 
   const out = [];
   let t = inicio;
   for (const f of fixos) {
-    while (livres.length && t + DURACAO <= f.ini) { out.push({ tipo: 'ativacao', ref: proxima(), ini: t, fim: t + DURACAO, bloqueia: false }); t += DURACAO; }
+    // encaixa antes do horário fixo enquanto a próxima (mais perto) cabe
+    while (livres.length) { const r = espia(), d = dur(r); if (t + d > f.ini) break; tira(r); out.push({ tipo: 'ativacao', ref: r, ini: t, fim: t + d, bloqueia: false }); t += d; }
     out.push({ ...f, conflito: f.ini < t });
     t = Math.max(t, f.fim);
     if (f.tipo === 'ativacao' && f.ref.x !== undefined) pos = f.ref;
   }
-  while (livres.length) { out.push({ tipo: 'ativacao', ref: proxima(), ini: t, fim: t + DURACAO, bloqueia: false, foraDoHorario: t + DURACAO > fecha }); t += DURACAO; }
+  while (livres.length) { const r = proxima(), d = dur(r); out.push({ tipo: 'ativacao', ref: r, ini: t, fim: t + d, bloqueia: false, foraDoHorario: t + d > fecha }); t += d; }
 
   return [...out, ...lembretes].sort((a, b) => a.ini - b.ini || (a.bloqueia ? -1 : 1))
     .map(i => ({ ...i, ini: hhmm(i.ini), fim: hhmm(i.fim) }));

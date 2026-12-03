@@ -106,5 +106,8 @@
       "estande": null,
       "texto": "Quinta costuma ter as filas de estande mais curtas: bom dia para garantir ativações e brindes."
     }
-  ]
+  ],
+  "filas": {
+    "57": 90
+  }
 }

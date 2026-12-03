@@ -2,6 +2,7 @@ import { infoPalco, filaPadrao } from '../sessoes.js';
 import { planejarDia } from '../roteiro.js';
 import { DIAS_BRUNO, NOME_DIA, emSP, minutos } from '../tempo.js';
 import { esc, local, tituloCurto } from '../util.js';
+import { duracaoDe, filaEstimada, duracaoTexto } from '../montar.js';
 import { acontecendoAgora, ics, marvel, destaquesDoDia } from '../guia.js';
 
 export const seletorDia = (dia, attr = 'data-dia') => `<div class="seg" role="group" aria-label="Dia">${DIAS_BRUNO.map(d =>
@@ -34,7 +35,7 @@ export const rotaSoQuero = (ctx) => ctx.store.get().prefs?.rota !== 'todas' && q
 export function roteiroDoDia(ctx) {
   const est = ctx.store.get();
   const prioridade = ctx.dia === '03' && est.prefs?.marvel ? new Set(marvel(ctx.dados.ativacoes, ctx.dados.palcos).ativacoes.map(a => a.slug)) : null;
-  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade, soQuero: rotaSoQuero(ctx) });
+  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade, soQuero: rotaSoQuero(ctx), duracao: duracaoDe(est.filas || {}, ctx.dados.dicas) });
 }
 
 // Quinta é Marvel Day: painéis da Marvel no Palco Omelete, ativações dos filmes e os lugares da Marvel.
@@ -111,6 +112,7 @@ export function render(root, ctx) {
           <div class="t">${esc(a.marca)}: ${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, dados.mapa))}</div>
           ${a.brinde ? `<div class="gift">Brinde: ${esc(a.brinde)}</div>` : ''}
+          ${(() => { const m = filaEstimada(a, ctx.store.get().filas || {}, dados.dicas); return m >= 60 ? `<div class="alerta">Fila ~${duracaoTexto(m)}: vá cedo</div>` : ''; })()}
           ${a.agendamento !== 'nao' ? '<div class="alerta">Precisa de agendamento no app oficial</div>' : ''}
           ${i.conflito ? '<div class="alerta">Bate com outro compromisso</div>' : ''}
           ${i.foraDoHorario ? '<div class="onde">Provavelmente não cabe hoje</div>' : ''}</button>
@@ -144,7 +146,8 @@ export function render(root, ctx) {
         <button type="button" data-slug="${esc(prox.ref.slug)}">Como participar</button>
         ${prox.ref.x !== undefined ? '<button type="button" data-rota>Ver rota</button>' : ''}</div></div>`
       : `<p class="vazio">Nada pendente para ${NOME_DIA[ctx.dia]}. Veja outras ativações na aba Caça.</p>`}
-    <h2>Rota de ${NOME_DIA[ctx.dia]}</h2>
+    <a class="bt-montar" href="#montar"><b>Montar meu dia</b><span>${queroDoDia(ctx) ? `${queroDoDia(ctx)} escolhidas · ajustar` : 'Escolha suas ativações e veja se cabe'}</span></a>
+    <h2 id="rota-titulo">Rota de ${NOME_DIA[ctx.dia]}</h2>
     ${queroDoDia(ctx) ? `<div class="seg rota-modo" role="group" aria-label="Quais ativações entram na rota">
       <button type="button" data-rota-modo="minhas" aria-pressed="${rotaSoQuero(ctx)}">Minhas (${queroDoDia(ctx)})</button>
       <button type="button" data-rota-modo="todas" aria-pressed="${!rotaSoQuero(ctx)}">Todas do dia</button></div>`
@@ -171,6 +174,7 @@ export function render(root, ctx) {
   root.querySelectorAll('[data-ponto]').forEach(b => b.onclick = () => { ctx.irParaPonto = b.dataset.ponto; location.hash = '#mapa'; });
   const dm = root.querySelector('details[data-marvel]'); if (dm) dm.ontoggle = () => { ctx.marvelAberto = dm.open; };
   root.querySelectorAll('[data-rota-modo]').forEach(b => b.onclick = () => { store.setPref('rota', b.dataset.rotaModo === 'todas' ? 'todas' : null); const y = scrollY; render(root, ctx); scrollTo(0, y); });
+  if (ctx.focoRota) { ctx.focoRota = false; requestAnimationFrame(() => root.querySelector('#rota-titulo')?.scrollIntoView({ block: 'start' })); }
   const pm = root.querySelector('[data-pref-marvel]'); if (pm) pm.onchange = () => { store.setPref('marvel', pm.checked || null); const y = scrollY; render(root, ctx); scrollTo(0, y); };
   root.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => { ctx.pertoTipo = b.dataset.perto; location.hash = '#mapa'; });
   root.querySelectorAll('[data-ag-ir]').forEach(b => b.onclick = () => { const i = agoraL[+b.dataset.agIr];

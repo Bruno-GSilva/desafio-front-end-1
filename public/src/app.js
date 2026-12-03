@@ -5,13 +5,14 @@ import * as hoje from './views/hoje.js';
 import * as caca from './views/caca.js';
 import * as palcos from './views/palcos.js';
 import * as mapa3d from './views/mapa3d.js';
+import * as montar from './views/montar.js';
 import { abrirDetalhe } from './views/detalhe.js';
 import { esc } from './util.js';
 import { iniciarTutorial, tutorialVisto } from './tutorial.js';
 import { listarPontos } from './pontos.js';
 
 const app = document.getElementById('app');
-const VIEWS = { hoje, caca, mapa: mapa3d, palcos };
+const VIEWS = { hoje, caca, mapa: mapa3d, palcos, montar };
 const store = criarStore();
 
 const ler = async p => { const r = await fetch(p, { cache: 'no-cache' }); if (!r.ok) throw new Error(p + ' ' + r.status); return r.json(); };

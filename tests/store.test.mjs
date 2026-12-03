@@ -44,7 +44,7 @@ test('resetar limpa só a parte pedida e salva', () => {
   a.resetar('estrelas');
   assert.deepEqual(a.get().estrelas, {});
   a.resetar('tudo');
-  assert.deepEqual(criarStore(s).get(), { status: {}, notas: {}, estrelas: {}, prefs: {} });
+  assert.deepEqual(criarStore(s).get(), { status: {}, notas: {}, estrelas: {}, prefs: {}, filas: {} });
 });
 
 test('ativação que trocou de slug no site leva junto o "feito" e a nota', () => {
