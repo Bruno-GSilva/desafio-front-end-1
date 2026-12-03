@@ -515,3 +515,65 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 :is([data-view=caca],[data-view=hoje]) .check[aria-pressed=true] svg{stroke:#fff}
 [data-view=caca] .outros-t{text-transform:uppercase;font-weight:900}
 [data-view=caca] .outros li{border:2px solid var(--mv-preto);box-shadow:3px 3px 0 var(--mv-preto);background:#fff;border-radius:12px}
+/* Montar meu dia */
+[data-view=montar] .titulo-montar{font-weight:900;text-transform:uppercase;font-size:24px}
+[data-view=montar] .busca input{border:var(--bt-borda);border-radius:12px;box-shadow:3px 3px 0 var(--mv-preto)}
+[data-view=montar] .lista-montar{gap:12px}
+[data-view=montar] .cm{border:var(--bt-borda);box-shadow:var(--bt-sombra);border-radius:14px;overflow:visible}
+[data-view=montar] .cm.sel{border-color:var(--mv-preto);box-shadow:var(--bt-sombra),inset 7px 0 0 var(--mv-vermelho)}
+[data-view=montar] .cm-txt .marca{color:var(--mv-vermelho);font-weight:900;text-transform:uppercase;letter-spacing:.03em;font-size:12.5px}
+[data-view=montar] .cm-txt .t{font-weight:800}
+[data-view=montar] .cm-txt .gift{color:var(--mv-verde);font-weight:700}
+[data-view=montar] .cm-marca{border:2.5px solid var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto)}
+[data-view=montar] .cm.sel .cm-marca{background:var(--mv-vermelho);color:#fff}
+[data-view=montar] .cm-logo{border:2px solid var(--mv-preto)}
+[data-view=montar] .cm-fila{border-top:2.5px solid var(--mv-preto);background:var(--mv-ouro);border-radius:0 0 11px 11px;font-weight:800}
+[data-view=montar] .cm-fila.longa{background:var(--mv-vermelho);color:#fff}
+[data-view=montar] .tag{border-width:2px;font-weight:800}
+.barra-dia{border:var(--bt-borda);box-shadow:var(--bt-sombra);background:var(--mv-preto)}
+.barra-dia .bd-txt b{color:var(--mv-ouro)}
+.bd-ir{border:2px solid var(--mv-preto);background:var(--mv-ouro);box-shadow:2px 2px 0 #fff3}
+/* Palcos */
+[data-view=palcos] .seg,[data-view=montar] .seg{background:none;padding:0;gap:6px}
+[data-view=palcos] .seg button,[data-view=montar] .seg button{border:2.5px solid var(--mv-preto);background:#fff;color:var(--mv-preto);border-radius:12px;box-shadow:3px 3px 0 var(--mv-preto);font-weight:900}
+[data-view=palcos] .seg button[aria-pressed=true],[data-view=montar] .seg button[aria-pressed=true]{background:var(--mv-vermelho);color:#fff;box-shadow:3px 3px 0 var(--mv-preto)}
+[data-view=palcos] .cab-palco h2{font-weight:900;text-transform:uppercase}
+[data-view=palcos] .dica-palco{border:2.5px solid var(--mv-preto);background:var(--mv-ouro);border-radius:0;box-shadow:3px 3px 0 var(--mv-preto);font-weight:600}
+[data-view=palcos] .sessao{border:var(--bt-borda);border-radius:14px;box-shadow:var(--bt-sombra);background:#fff;padding:12px 10px;margin-bottom:12px}
+[data-view=palcos] .sessao .hora{font-weight:900;color:var(--mv-vermelho)}
+[data-view=palcos] .sessao .t{font-weight:800}
+[data-view=palcos] .busca input{border:var(--bt-borda);border-radius:12px;box-shadow:3px 3px 0 var(--mv-preto)}
+
+/* Cabeçalho de capa de revista e abas em quadrinhos */
+.topo{border-bottom:3px solid var(--mv-preto)}
+.topo h1{font-weight:900;text-transform:uppercase;letter-spacing:.01em;font-size:20px;font-style:italic}
+.topo h1 .ed{color:var(--mv-vermelho)}
+.placar{border:2px solid var(--mv-preto);background:var(--mv-ouro);color:var(--mv-preto);border-radius:8px;padding:2px 8px;font-weight:700;box-shadow:2px 2px 0 var(--mv-preto)}
+.ajuda{border:2px solid var(--mv-preto);background:#fff;box-shadow:2px 2px 0 var(--mv-preto)}
+.abas{border-top:3px solid var(--mv-preto);gap:6px;padding:6px 8px calc(6px + env(safe-area-inset-bottom));height:calc(var(--nav) + 6px + env(safe-area-inset-bottom));box-sizing:border-box}
+.abas a{border:2px solid var(--mv-preto);border-radius:10px;color:var(--mv-preto);background:#fff;box-shadow:2px 2px 0 var(--mv-preto);font-weight:800}
+.abas a[aria-current=page]{background:var(--mv-vermelho);color:#fff}
+.abas a[aria-current=page]::before{display:none}
+/* Mapa: painéis e botões como quadros */
+.mapa-info{border:var(--bt-borda);box-shadow:var(--bt-sombra)}
+.mapa-ctl .seg{border:2.5px solid var(--mv-preto);box-shadow:3px 3px 0 var(--mv-preto)}
+.mapa-ctl .seg button[aria-pressed=true]{background:var(--mv-vermelho);color:#fff;box-shadow:none}
+.fab{border:2.5px solid var(--mv-preto)!important;box-shadow:3px 3px 0 var(--mv-preto)!important}
+.detalhe{border-top:3px solid var(--mv-preto)}
+
+/* Balões de fala nas dicas e recordatórios */
+.detalhe .bloco.grupo p:not(.fonte),.grupo-dicas li{position:relative;background:#fff;border:2px solid var(--mv-preto);border-radius:16px;padding:8px 12px;margin:0 0 14px;list-style:none}
+.detalhe .bloco.grupo p:not(.fonte)::after,.grupo-dicas li::after{content:"";position:absolute;left:18px;bottom:-11px;width:16px;height:12px;background:#fff;border:2px solid var(--mv-preto);border-top:0;border-right:0;transform:skewX(-35deg);border-radius:0 0 0 4px}
+.grupo-dicas ul{padding:0;margin:8px 0}
+.bento .etq.fixo,.bento .etq.fila{border-radius:0;border:2px solid var(--mv-preto)}
+.bento .etq.fixo{background:var(--mv-ouro);color:var(--mv-preto)}
+
+/* POW! ao marcar feito */
+.pow{position:fixed;left:50%;top:42%;z-index:100;transform:translate(-50%,-50%) rotate(-8deg) scale(.4);opacity:0;pointer-events:none;
+  font:900 52px/1 Overpass,system-ui,sans-serif;font-style:italic;color:var(--mv-ouro);-webkit-text-stroke:3px var(--mv-preto);text-shadow:5px 5px 0 var(--mv-vermelho);
+  animation:pow .9s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pow{0%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(.4)}25%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1.1)}70%{opacity:1;transform:translate(-50%,-50%) rotate(-8deg) scale(1)}100%{opacity:0;transform:translate(-50%,-50%) rotate(-8deg) scale(1.15)}}
+.topo h1{font-size:18px}
+.placar{flex:none;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none;font-size:12.5px;padding:2px 6px}
+.topo-l .lado-d{gap:7px}
+@media (max-width:370px){.topo h1{font-size:16px}.placar{font-size:12px}}

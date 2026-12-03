@@ -41,6 +41,7 @@ async function iniciar() {
       store.setStatus(slug, feito ? 'feito' : null);
       if (feito && a?.x !== undefined) store.setPosicao({ x: a.x, y: a.y, t: Date.now(), nome: typeof a.estande === 'number' ? `do estande ${a.estande} (${a.marca})` : `de perto de ${a.marca}` });
       placar();
+      if (feito) pow();
     },
     irMapa: alvo => { ctx.foco = alvo; location.hash = '#mapa'; if (atual === 'mapa') render(); },
   };
@@ -92,3 +93,14 @@ async function iniciar() {
 }
 
 iniciar().catch(e => { app.innerHTML = `<p class="vazio">Erro ao abrir: ${esc(e.message)}</p>`; });
+
+// Onomatopeia de gibi ao marcar uma ativação como feita (some sozinha; nada para quem pediu menos movimento).
+const POWS = ['POW!', 'TCHAM!', 'ZAP!', 'BOOM!', 'KAPOW!'];
+function pow() {
+  try { if (matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch { return; }
+  const el = document.createElement('div');
+  el.className = 'pow'; el.setAttribute('aria-hidden', 'true');
+  el.textContent = POWS[Math.floor(Math.random() * POWS.length)];
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 900);
+}
