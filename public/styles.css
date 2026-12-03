@@ -597,3 +597,94 @@ html,body{background:var(--papel)}
 .cm-prio{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .cm-prio small{font-size:10.5px;font-weight:700;opacity:.85}
 .cm-prio.sug{border-left-style:dashed}
+
+/* ===== Correções da auditoria 03/12 09h20 ===== */
+/* Marvel Day e Dicas abertos: itens em quadrinhos */
+.bento .painel-aberto .grupo-t{margin:14px 0 6px;font-size:13px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;color:var(--mv-vermelho)}
+.itens-hq,.ag-lista{display:grid;gap:8px}
+.item-hq,.ag-item{display:flex;align-items:center;gap:10px;background:#fff;border:2px solid var(--mv-preto);border-radius:12px;box-shadow:3px 3px 0 var(--mv-preto);padding:8px 10px}
+.ih-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;line-height:1.25}
+.ih-txt b{font-weight:800;font-size:15px}
+.ih-txt small{font-size:13px;color:var(--cinza);font-weight:600}
+.bt-hq{flex:none;min-height:44px;padding:0 12px;display:inline-flex;align-items:center;justify-content:center;border:2px solid var(--mv-preto);border-radius:10px;background:var(--mv-ouro);color:var(--mv-preto);font:inherit;font-weight:800;font-size:14px;box-shadow:2px 2px 0 var(--mv-preto);text-decoration:none;white-space:nowrap;cursor:pointer}
+.bt-hq.on{background:var(--mv-vermelho);color:#fff}
+.bt-hq:active{transform:translate(2px,2px);box-shadow:none}
+.bento .painel-aberto .alternar{margin-top:14px}
+
+/* Balões de fala: ponta desenhada (dois triângulos), sem cortar a borda */
+.grupo-dicas .baloes{padding:0;margin:8px 0}
+.detalhe .bloco.grupo p:not(.fonte),.grupo-dicas .baloes li{position:relative;background:#fff;border:2px solid var(--mv-preto);border-radius:16px;padding:8px 12px;margin:0 0 18px;list-style:none}
+.detalhe .bloco.grupo p:not(.fonte)::after,.grupo-dicas .baloes li::after{content:"";position:absolute;left:22px;bottom:-14px;width:0;height:0;border:0;border-style:solid;border-width:14px 14px 0 0;border-color:var(--mv-preto) transparent transparent transparent;background:none;transform:none;border-radius:0}
+.detalhe .bloco.grupo p:not(.fonte)::before,.grupo-dicas .baloes li::before{content:"";position:absolute;left:24.5px;bottom:-9.5px;z-index:1;width:0;height:0;border-style:solid;border-width:10px 10px 0 0;border-color:#fff transparent transparent transparent}
+.grupo-dicas li{list-style:none}
+
+/* aviso "Feito": uma linha curta acima das abas, por baixo das folhas abertas */
+.toast{width:max-content;max-width:calc(100% - 28px);z-index:35;border:2.5px solid var(--mv-preto);box-shadow:3px 3px 0 var(--mv-preto);background:var(--mv-ouro);color:var(--mv-preto);font-weight:800;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Montar: barra some quando vazia; lista com espaço para ela */
+.barra-dia[hidden]{display:none}
+
+/* Rota: paradas fora do horário sem etiquetas desbotadas demais */
+.bento .parada.fora{opacity:.75}
+
+/* Cabeçalho: barra de progresso como faixa de gibi */
+.barra{height:8px;background:#fff;border:2px solid var(--mv-preto);border-radius:99px;margin-top:8px}
+.barra i{background:var(--mv-vermelho)}
+
+/* Detalhe da ativação, Ajustes e tutorial em HQ */
+.detalhe{background:var(--papel)}
+.detalhe .fechar{background:#fff;border:2.5px solid var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto);font-weight:900}
+.detalhe .fechar:focus{outline:none}
+.detalhe .fechar:focus-visible{outline:3px solid var(--mv-azul);outline-offset:2px}
+.detalhe .bloco h3{color:var(--mv-vermelho);font-weight:900;text-transform:uppercase;letter-spacing:.04em;font-size:12.5px}
+.detalhe a{color:var(--mv-azul);font-weight:700}
+.detalhe .acoes button{border:2.5px solid var(--mv-preto);box-shadow:3px 3px 0 var(--mv-preto);background:#fff;font-weight:900}
+.detalhe .acoes button[aria-pressed=true]{background:var(--mv-vermelho);color:#fff}
+.detalhe .comochegar{border:2.5px solid var(--mv-preto);box-shadow:3px 3px 0 var(--mv-preto)}
+.detalhe .vermapa{color:var(--mv-azul)}
+.detalhe .bloco{background:#fff;border:2px solid var(--mv-preto);border-radius:12px;padding:10px 12px}
+.detalhe .bloco.grupo{background:transparent;border:0;padding:0}
+.detalhe .logo{border:2px solid var(--mv-preto)}
+.ajustes .linha-aj,.ajustes .lado button,.ajustes .bkarea button{border:2.5px solid var(--mv-preto);box-shadow:3px 3px 0 var(--mv-preto);background:#fff;border-radius:12px;font-weight:800}
+.ajustes .bloco{background:transparent;border:0;padding:0}
+.tutorial .balao{border:3px solid var(--mv-preto);box-shadow:5px 5px 0 var(--mv-preto);background:#fff}
+.tutorial .passo{display:inline-block;background:var(--mv-preto);color:var(--mv-ouro);padding:2px 8px;border-radius:6px;font-weight:900}
+.tutorial h2{font-weight:900;text-transform:uppercase}
+.tut-acoes button{box-shadow:2px 2px 0 var(--mv-preto)}
+.tut-acoes .principal{background:var(--mv-vermelho);color:#fff;border-color:var(--mv-preto)}
+.tutorial .foco{box-shadow:0 0 0 4px var(--mv-ouro),0 0 0 9999px rgba(20,22,26,.62)}
+
+/* Palcos: estrela e configuração */
+[data-view=palcos] .estrela{border:2.5px solid var(--mv-preto);color:var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto)}
+[data-view=palcos] .estrela[aria-pressed=true]{background:var(--mv-ouro);border-color:var(--mv-preto)}
+[data-view=palcos] .cfg{background:var(--papel);border:2px solid var(--mv-preto);border-radius:10px}
+[data-view=palcos] .cfg .modo button{border:2px solid var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto)}
+[data-view=palcos] .cfg .modo button[aria-pressed=true]{background:var(--mv-vermelho);color:#fff}
+[data-view=palcos] .cfg input{border:2px solid var(--mv-preto)}
+
+/* Mapa: painel inferior em HQ */
+.dias-mini{background:none;padding:0;gap:6px}
+.dias-mini button{border:2px solid var(--mv-preto);background:#fff;color:var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto);min-height:36px}
+.dias-mini button[aria-pressed=true]{background:var(--mv-vermelho);color:#fff;box-shadow:2px 2px 0 var(--mv-preto)}
+.parada-nav .seta,.campo,.inverter{border:2px solid var(--mv-preto)}
+.chips-ir button,.perto-ir button,.perto.mini button{border:2px solid var(--mv-preto);color:var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto);background:#fff;font-weight:800}
+.chips-ir .forte{background:var(--mv-preto);color:var(--mv-ouro)}
+.passo-card .pp-nav button{border:2px solid var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto)}
+.passo-card .pp-nav .forte{background:var(--mv-vermelho);color:#fff;border-color:var(--mv-preto)}
+.passo-card .pp-topo span{color:var(--mv-vermelho);font-weight:900}
+
+/* Celular deitado: cabeçalho e abas finos, painel do mapa baixo */
+@media (orientation:landscape) and (max-height:520px){
+  .topo{padding-top:calc(4px + env(safe-area-inset-top));padding-bottom:4px}
+  .topo .barra{display:none}
+  .topo h1{font-size:16px}
+  :root{--nav:46px}
+  .abas{padding-top:4px;padding-bottom:calc(4px + env(safe-area-inset-bottom))}
+  .abas a{flex-direction:row;gap:6px;font-size:13px}
+  .abas a svg{width:18px;height:18px}
+  .mapa-info{max-height:calc(100% - 70px);overflow:auto;width:min(340px,48%)}
+}
+a.bt-hq,.grupo-dicas a.bt-hq,.bento a.bt-hq{text-decoration:none;color:var(--mv-preto);padding:0 14px}
+.detalhe .fechar:focus,.detalhe .fechar:focus-visible{outline:none;border-color:var(--mv-azul)}
+.tut-acoes [data-tut=pular]{border:0;box-shadow:none;background:none;text-decoration:underline;padding:0 4px}
+.passo-card .fechar-pp{border:2px solid var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto);background:#fff}

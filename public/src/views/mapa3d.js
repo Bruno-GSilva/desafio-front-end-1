@@ -158,7 +158,7 @@ function criar(ctx) {
   let teste = false; try { teste = localStorage.getItem('cacador-teste') === '1'; } catch {}
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: teste });
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.outputEncoding = THREE.sRGBEncoding;
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(plano ? 0xe6e8eb : 0xb9d8e6);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(plano ? 0xe6e8eb : 0xf6edd5); // papel da HQ em volta do pavilhão
   const cam = new THREE.PerspectiveCamera(50, 1, .1, 300);
   const ctl = new THREE.OrbitControls(cam, canvas);
   Object.assign(ctl, { enableDamping: true, maxPolarAngle: 1.25, minDistance: 3, maxDistance: 90, screenSpacePanning: false });
@@ -301,8 +301,8 @@ function montarExtras(ctx) {
   }
   if (ctx.dia === '03') for (const l of marvel([], []).lugares) {
     const n = l.id.replace('pino-', ''), q = mapa.pinos[n]?.[0]; if (!q) continue; const p = mundo(q);
-    const s = etiqueta(plano ? 'Marvel Day' : l.id === 'pino-14' ? 'Marvel Day: Arena Vingadores' : 'Marvel Day: Marvel Store', { fundo: '#c8202f', escala: plano ? .6 : 1, prio: 85 }); s.position.set(p.x, TOPO + (plano ? .07 : 1.9), p.z); st.extras.add(s);
-    if (!plano) { const h = haste(1.6, 0xc8202f); h.position.set(p.x, TOPO, p.z); st.extras.add(h); }
+    const s = etiqueta('Marvel Day', { fundo: '#c8202f', escala: plano ? .6 : .8, prio: 85 }); s.position.set(p.x, TOPO + (plano ? .07 : 2.6), p.z); st.extras.add(s);
+    if (!plano) { const h = haste(2.3, 0xc8202f); h.position.set(p.x, TOPO, p.z); st.extras.add(h); }
   }
   st.sujo = true;
 }
@@ -318,7 +318,7 @@ function selecionar(i, voar = true) {
   info.innerHTML = `${diasMini(st.ctx)}
     <div class="parada-nav"><button type="button" class="seta" data-ir="-1" aria-label="Parada anterior" ${i === 0 ? 'disabled' : ''}>‹</button>
       <button type="button" class="cont" data-abrir>${lg ? blocoLogo(lg, 'logo mini') : `<span class="n est">${esc(/^\d+$/.test(p.k) ? p.k : '★')}</span>`}
-        <span class="txt"><span class="t">${esc(nome)}</span><span class="onde">Parada ${ordem.join(', ')} de ${st.totalParadas}${p.itens.length > 1 ? `: ${p.itens.length} ativações` : ''}</span>
+        <span class="txt"><span class="t">${esc(nome)}</span><span class="onde">${p.itens.length > 1 ? `${p.itens.length} ativações · parada ${ordem[0]} de ${st.totalParadas}` : `Parada ${ordem[0]} de ${st.totalParadas}`}</span>
         <span class="onde">${esc(p.itens.length > 1 ? 'Toque para ver todas' : tituloCurto(p.a))}</span></span></button>
       <button type="button" class="seta" data-ir="1" aria-label="Próxima parada" ${i === st.paradas.length - 1 ? 'disabled' : ''}>›</button></div>`;
   info.querySelectorAll('[data-ir]').forEach(b => b.onclick = () => selecionar(Math.max(0, Math.min(st.paradas.length - 1, i + +b.dataset.ir))));
@@ -455,7 +455,7 @@ function listaPassos(passos) {
   const s = document.getElementById('sheet');
   s.innerHTML = `<article class="detalhe" role="dialog" aria-modal="true" aria-labelledby="pp-t"><button type="button" class="fechar" aria-label="Fechar">×</button>
     <h2 id="pp-t">Passo a passo</h2><ol class="passos">${passos.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
-    <p class="aviso">Esquerda e direita contam para quem está andando no sentido do trajeto. Os nomes das ruas são os das placas do pavilhão (Rua 1 a 4, Epic Street e Ruas A a O).</p></article>`;
+    <p class="aviso">Esquerda e direita contam para quem está andando no sentido do trajeto. Os nomes das ruas são os das placas do pavilhão (Avenidas 1 a 4 e Ruas A a O).</p></article>`;
   s.hidden = false;
   s.querySelector('.fechar').onclick = () => { s.hidden = true; };
   s.onclick = ev => { if (ev.target === s) s.hidden = true; };
@@ -547,7 +547,7 @@ function visaoGeral(ja = false) {
   // 2D de pé (mapa plano, ou fundo simplificado no 2D): mostra a altura toda do pavilhão com letra legível, perto de onde a pessoa está
   if ((plano || (st.d2 && m.soRua)) && st.cam.aspect < 1.6) { const o = origemAtual(st.ctx), p = st.modo === 'rota' && st.paradas[Math.max(0, st.sel)]?.a, k = caixaLegivel(o ? o.x : p ? p.x : .5); return enquadrar([mundo({ x: k.x0, y: k.y0 }), mundo({ x: k.x1, y: k.y1 })], ja); }
   const a = mundo({ x: Math.min(...xs), y: Math.min(...ys) }), b = mundo({ x: Math.max(...xs), y: Math.max(...ys) });
-  if (!st.d2 && st.cam.aspect < 1) { const meio = mundo({ x: .5, y: .45 }); return enquadrar([meio.clone().add(new THREE.Vector3(-9, 0, -4)), meio.clone().add(new THREE.Vector3(9, 0, 4))], ja); }
+  if (!st.d2 && st.cam.aspect < 1) { const meio = mundo({ x: .5, y: (Math.min(...ys) + Math.max(...ys)) / 2 }); return enquadrar([meio.clone().add(new THREE.Vector3(-8, 0, -2.5)), meio.clone().add(new THREE.Vector3(8, 0, 2.5))], ja); } // celular em pé no 3D: o miolo do pavilhão enche a tela
   enquadrar([a, b], ja);
 }
 function centralizar() {

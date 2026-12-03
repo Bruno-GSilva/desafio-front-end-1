@@ -57,11 +57,9 @@ function cartaoMarvel(ctx) {
   const n = m.paineis.length + m.ativacoes.length;
   return `<div class="tile l2 painel-aberto marvel-aberto" id="painel-marvel"><h3>Quinta é Marvel Day · ${n} itens</h3>
     <p>Dia inteiro dedicado à Marvel, com o painel de Vingadores: Doutor Destino e programação nos palcos Thunder, Blast e Omelete. Os outros estandes funcionam normalmente.</p>
-    <div class="itens">
-      ${m.paineis.map(p => `<div class="it"><span>${esc(p.titulo)}<small>${esc(infoPalco(p.palco).nome)}, ${p.ini}</small></span><button type="button" data-estrela="${p.id}" aria-pressed="${!!est.estrelas[p.id]}">${est.estrelas[p.id] ? '★ Marcado' : '☆ Quero ver'}</button></div>`).join('')}
-      ${m.ativacoes.map(a => `<div class="it"><span>${esc(a.marca)}: ${esc(tituloCurto(a))}<small>${esc(local(a, ctx.dados.mapa))}</small></span><button type="button" data-slug="${esc(a.slug)}">Ver</button></div>`).join('')}
-      ${m.lugares.map(l => `<div class="it"><span>${esc(l.nome)}<small>Estande ${l.id.replace('pino-', '')}</small></span><button type="button" data-ponto="${l.id}">Como chegar</button></div>`).join('')}
-    </div>
+    ${m.paineis.length ? `<h4 class="grupo-t">Painéis e sessões</h4><div class="itens-hq">${m.paineis.map(p => `<div class="item-hq"><div class="ih-txt"><b>${esc(p.titulo)}</b><small>${esc(infoPalco(p.palco).nome)} · ${p.ini}</small></div><button type="button" class="bt-hq${est.estrelas[p.id] ? ' on' : ''}" data-estrela="${p.id}" aria-pressed="${!!est.estrelas[p.id]}">${est.estrelas[p.id] ? '★ Marcado' : '☆ Quero ver'}</button></div>`).join('')}</div>` : ''}
+    ${m.ativacoes.length ? `<h4 class="grupo-t">Ativações</h4><div class="itens-hq">${m.ativacoes.map(a => `<div class="item-hq"><div class="ih-txt"><b>${esc(a.marca)}: ${esc(tituloCurto(a))}</b><small>${esc(local(a, ctx.dados.mapa))}</small></div><button type="button" class="bt-hq" data-slug="${esc(a.slug)}">Ver</button></div>`).join('')}</div>` : ''}
+    ${m.lugares.length ? `<h4 class="grupo-t">Lugares</h4><div class="itens-hq">${m.lugares.map(l => `<div class="item-hq"><div class="ih-txt"><b>${esc(l.nome)}</b><small>Estande ${l.id.replace('pino-', '')}</small></div><button type="button" class="bt-hq" data-ponto="${l.id}">Como chegar</button></div>`).join('')}</div>` : ''}
     <label class="alternar"><input type="checkbox" data-pref-marvel ${est.prefs?.marvel ? 'checked' : ''}> Começar a rota de quinta pelas ativações da Marvel</label></div>`;
 }
 
@@ -82,14 +80,13 @@ function falta(item, agoraSP, dia) {
   return '';
 }
 
-// Dicas dos grupos de WhatsApp (data/dicas.json): links de agendamento e macetes, recolhido por padrão.
-const ROTULO = { agendamento: 'Agendamento', brinde: 'Brinde', fila: 'Fila', macete: 'Macete' };
+// Dicas dos grupos de WhatsApp (data/dicas.json): links de agendamento e dicas, recolhido por padrão.
+const ROTULO = { agendamento: 'Agendamento', brinde: 'Brinde', fila: 'Fila', macete: 'Dica' };
 function cartaoGrupo(dados) {
   const d = dados.dicas; if (!d) return '';
-  const link = a => a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.marca)}</a>` : `<b>${esc(a.marca)}</b>`;
-  return `<div class="tile l2 painel-aberto grupo-dicas" id="painel-dicas"><h3>Dicas: agendamentos, brindes e macetes</h3>
-    <h3>Links de agendamento</h3><ul>${d.agendamentos.map(a => `<li>${link(a)}${a.obs ? `: ${esc(a.obs)}` : ''}</li>`).join('')}</ul>
-    <h3>Brindes, filas e macetes</h3><ul>${d.dicas.map(x => `<li><b>${ROTULO[x.tipo]}${x.marca ? ` · ${esc(x.marca)}${typeof x.estande === 'number' ? ` (${x.estande})` : ''}` : ''}:</b> ${esc(x.texto)}${x.compra ? ' <i>Na compra.</i>' : ''}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</li>`).join('')}</ul>
+  return `<div class="tile l2 painel-aberto grupo-dicas" id="painel-dicas"><h3>Dicas: agendamentos e brindes</h3>
+    <h4 class="grupo-t">Links de agendamento</h4><div class="ag-lista">${d.agendamentos.map(a => `<div class="ag-item"><div class="ih-txt"><b>${esc(a.marca)}</b>${a.obs ? `<small>${esc(a.obs)}</small>` : ''}</div>${a.url ? `<a class="bt-hq" href="${esc(a.url)}" target="_blank" rel="noopener">Agendar</a>` : ''}</div>`).join('')}</div>
+    <h4 class="grupo-t">Brindes, filas e dicas</h4><ul class="baloes">${d.dicas.map(x => `<li><b>${ROTULO[x.tipo]}${x.marca ? ` · ${esc(x.marca)}${typeof x.estande === 'number' ? ` (${x.estande})` : ''}` : ''}:</b> ${esc(x.texto)}${x.compra ? ' <i>Na compra.</i>' : ''}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</li>`).join('')}</ul>
     <p class="aviso">Relatos de participantes nos grupos da CCXP (${esc(d.atualizado)}), não oficiais.${d.origens?.jovvi ? ` Os marcados (guia Jovvi) vêm do ${esc(d.origens.jovvi)}` : ''}</p></div>`;
 }
 // o mesmo brinde da mesma marca (ex.: a Guilda em vários horários) aparece uma vez, com a contagem
@@ -127,7 +124,7 @@ export function render(root, ctx) {
           <div class="t">${esc(a.marca)}: ${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, dados.mapa))}</div>
           ${a.brinde ? `<div class="gift">${ic(ICO.brinde)}${esc(a.brinde)}</div>` : ''}
-          ${(() => { const e = ctx.store.get(), pr = e.prioridades?.[a.slug] || (sugerirPrioridade(a, e.filas || {}, dados.dicas) === 'alta' ? 'alta' : null); return pr && pr !== 'media' ? `<div class="etqs"><span class="etq prio-${pr}">Prioridade ${pr === 'alta' ? 'alta' : 'baixa'}</span></div>` : ''; })()}
+          ${(() => { const e = ctx.store.get(), pr = e.prioridades?.[a.slug]; return pr && pr !== 'media' ? `<div class="etqs"><span class="etq prio-${pr}">Prioridade ${pr === 'alta' ? 'alta' : 'baixa'}</span></div>` : ''; })()}
           ${fila >= 60 || a.agendamento !== 'nao' || i.conflito || i.janela ? `<div class="etqs">${i.janela ? '<span class="etq fixo">Horário fixo</span>' : ''}${fila >= 60 ? `<span class="etq fila">Fila ~${duracaoTexto(fila)}: vá cedo</span>` : ''}${a.agendamento !== 'nao' ? '<span class="etq ag">Agendamento no app</span>' : ''}${i.conflito ? '<span class="etq conf">Bate com outro horário</span>' : ''}</div>` : ''}</button>
         <button type="button" class="check" data-feito="${esc(a.slug)}" aria-pressed="false" aria-label="Marcar ${esc(a.marca)} como feito">${ICONE_CHECK}</button></li>`;
     }
@@ -163,7 +160,7 @@ export function render(root, ctx) {
       ${[['banheiro', 'banheiro', 'Banheiro'], ['hidratacao', 'agua', 'Água'], ['alimentacao', 'comida', 'Comida'], ['brinde', 'brinde', 'Brinde']].map(([k, i, n]) => `<button type="button" data-perto="${k}" class="p-${i}"><span class="bolha">${ic(ICO[i])}</span>${n}</button>`).join('')}</div></div>
     <a class="tile montar-bento" href="#montar"><span class="bolha">${ic(ICO.agenda)}</span><h3>Montar meu dia</h3><span class="sub2">${nq ? `${nq} ${nq === 1 ? 'escolhida' : 'escolhidas'} · ajustar` : 'Escolha suas ativações e veja se cabe'}</span>${ic(ICO.seta, 'seta')}</a>
     ${ehMarvel ? `<button type="button" class="tile mini marvel-bento" data-abrir="marvel" aria-expanded="${aberto === 'marvel'}" aria-controls="painel-marvel"><span class="bolha">${ic(ICO.escudo)}</span><h3>Marvel Day</h3><span class="sub2">${conta} itens</span>${ic(ICO.seta, 'seta')}</button>` : ''}
-    ${dados.dicas ? `<button type="button" class="tile mini dicas-bento${ehMarvel ? '' : ' l2'}" data-abrir="dicas" aria-expanded="${aberto === 'dicas'}" aria-controls="painel-dicas"><span class="bolha">${ic(ICO.ideia)}</span><h3>Dicas</h3><span class="sub2">Agendamentos, brindes e macetes</span>${ic(ICO.seta, 'seta')}</button>` : ''}
+    ${dados.dicas ? `<button type="button" class="tile mini dicas-bento${ehMarvel ? '' : ' l2'}" data-abrir="dicas" aria-expanded="${aberto === 'dicas'}" aria-controls="painel-dicas"><span class="bolha">${ic(ICO.ideia)}</span><h3>Dicas</h3><span class="sub2">Agendamentos, brindes e filas</span>${ic(ICO.seta, 'seta')}</button>` : ''}
     ${aberto === 'marvel' && ehMarvel ? cartaoMarvel(ctx) : ''}${aberto === 'dicas' ? cartaoGrupo(dados) : ''}
     ${cartaoDestaques(ctx) ? `<div class="l2 destaques-bento">${cartaoDestaques(ctx)}</div>` : ''}
     <div class="tile l2 rota-bento">

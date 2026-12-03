@@ -22,7 +22,7 @@ export function render(root, ctx) {
   const f = ctx.filtrosMontar || (ctx.filtrosMontar = {});
   root.innerHTML = `<section data-view="montar">
     <h2 class="titulo-montar">Montar meu dia</h2>
-    <p class="sub">Toque nas ativações que você quer. O ⏱ é a fila estimada e o selo é a prioridade (o app sugere: estúdios e filas longas = Alta). Toque neles para mudar. Alta vai primeiro na rota; Baixa é a primeira a sair se o dia não couber.</p>
+    <p class="sub">Toque para escolher. ⏱ = fila estimada; o selo = prioridade (toque para mudar).</p>
     ${seletorDia(ctx.dia)}
     <div class="busca"><input id="busca-montar" type="search" placeholder="Buscar marca ou brinde" value="${esc(ctx.buscaMontar || '')}" aria-label="Buscar ativações" autocomplete="off">
     <div class="chips" role="group" aria-label="Filtros">${CHIPS.filter(c => !c[3] || c[3](ctx.dia)).map(([k, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!f[k]}">${n}</button>`).join('')}</div></div>
@@ -58,7 +58,7 @@ export function render(root, ctx) {
 
     const c = contaDoDia({ dia: ctx.dia, ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, dicas: ctx.dados.dicas, agora: new Date() });
     const barra = root.querySelector('#barra-dia');
-    barra.className = 'barra-dia' + (c.escolhidas ? (c.cabe ? ' ok' : ' passa') : '');
+    barra.className = 'barra-dia' + (c.escolhidas ? (c.cabe ? ' ok' : ' passa') : ''); barra.hidden = !c.escolhidas;
     barra.innerHTML = c.escolhidas
       ? `<div class="bd-txt"><b>${c.escolhidas} ${c.escolhidas === 1 ? 'escolhida' : 'escolhidas'}</b> · ~${duracaoTexto(c.minutos)}
           <span>${c.cabe ? `cabe em ${NOME_DIA[ctx.dia]} ✓` : `passa ${duracaoTexto(c.passa)} do horário`}</span></div>

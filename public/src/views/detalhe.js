@@ -1,16 +1,19 @@
 import { esc, md, local, logoDe, blocoLogo } from '../util.js';
+import { brindeNoEstande } from '../montar.js';
 import { NOME_DIA } from '../tempo.js';
 
 const sheet = () => document.getElementById('sheet');
 
 // O que os grupos da CCXP no WhatsApp e o guia da Jovvi falaram deste estande (data/dicas.json). Não oficial.
-function blocoGrupo(a, d) {
+function blocoGrupo(a, d, ativacoes = []) {
   if (!d || typeof a.estande !== 'number') return '';
-  const ag = d.agendamentos.filter(x => x.estande === a.estande), di = d.dicas.filter(x => x.estande === a.estande);
-  if (!ag.length && !di.length) return '';
-  const grupo = ag.length || di.some(x => !x.origem), guia = di.some(x => x.origem);
+  const ag = d.agendamentos.filter(x => x.estande === a.estande), brinde = brindeNoEstande(a, d, ativacoes) || '', comoP = a.comoParticipar || '';
+  const di = d.dicas.filter(x => x.estande === a.estande && !(brinde && brinde.includes(x.texto)) && !(a.extra && comoP.includes(x.texto.slice(0, 40))));
+  const ags = a.extra ? [] : ag;
+  if (!ags.length && !di.length) return '';
+  const grupo = ags.length || di.some(x => !x.origem), guia = di.some(x => x.origem);
   return `<div class="bloco grupo"><h3>${grupo && !guia ? 'Dica do grupo' : 'Dicas'}</h3>
-    ${ag.map(x => `<p>${x.obs ? esc(x.obs) : 'Tem agendamento no site da marca.'}${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Abrir agendamento</a>` : ''}</p>`).join('')}
+    ${ags.map(x => `<p>${x.obs ? esc(x.obs) : 'Tem agendamento no site da marca.'}${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Abrir agendamento</a>` : ''}</p>`).join('')}
     ${di.map(x => `<p>${x.compra ? '<span class="tag compra">Na compra</span> ' : ''}${esc(x.texto)}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</p>`).join('')}
     ${grupo ? '<p class="fonte">Grupo: relato de participantes no WhatsApp, não oficial.</p>' : ''}
     ${guia ? `<p class="fonte">Guia Jovvi: ${esc(d.origens?.jovvi || 'guia de fãs, não oficial.')}</p>` : ''}</div>`;
@@ -29,13 +32,13 @@ export function abrirDetalhe(slug, ctx) {
       <button type="button" class="fechar" aria-label="Fechar">×</button>
       ${blocoLogo(logoDe(a.estande, ctx.dados.mapa))}
       <div class="marca">${esc(a.marca)}</div><h2 id="dt">${esc(a.titulo)}</h2>
-      <div class="bloco"><h3>Brinde</h3>${a.brinde ? `<p class="gift">${esc(a.brinde)}</p>${a.extra ? `<p class="fonte">Não está no site oficial. Fonte: ${a.fonte.url ? `<a href="${esc(a.fonte.url)}" target="_blank" rel="noopener">${esc(a.fonte.rotulo)}</a>` : esc(a.fonte.rotulo)}.</p>` : `<p class="fonte">No site: “${esc(a.brinde_fonte)}”</p>`}` : '<p>O site não informa brinde.</p>'}</div>
+      <div class="bloco"><h3>Brinde</h3>${a.brinde ? `<p class="gift">${esc(a.brinde)}</p>${a.extra ? `<p class="fonte">Não está no site oficial. Fonte: ${a.fonte.url ? `<a href="${esc(a.fonte.url)}" target="_blank" rel="noopener">${esc(a.fonte.rotulo)}</a>` : esc(a.fonte.rotulo)}.</p>` : `<p class="fonte">No site: “${esc(a.brinde_fonte)}”</p>`}` : (r => r ? `<p class="gift">${esc(r)}</p><p class="fonte">Relato dos grupos de WhatsApp, não oficial.</p>` : '<p>O site não informa brinde.</p>')(brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes))}</div>
       <div class="acoes" role="group" aria-label="Status">
         ${[['feito', 'Feito'], ['quero', 'Quero'], ['pular', 'Pular']].map(([k, n]) => `<button type="button" data-st="${k}" aria-pressed="${st === k}">${n}</button>`).join('')}</div>
       <div class="bloco"><h3>Onde</h3><p>${esc(local(a, ctx.dados.mapa))}</p>${a.x !== undefined ? '<div class="lado"><button type="button" class="comochegar">Como chegar</button><button type="button" class="vermapa">Ver no mapa</button></div>' : ''}</div>
       <div class="bloco"><h3>Quando</h3><p>${dias}${a.janela ? `, das ${a.janela.ini} às ${a.janela.fim}` : ''}</p></div>
       <div class="bloco"><h3>Agendamento</h3><p>${a.extra ? 'Veja em Como participar' : ag}${a.senha ? '. Distribuição de senhas em horários fixos.' : ''}</p></div>
-      ${blocoGrupo(a, ctx.dados.dicas)}
+      ${blocoGrupo(a, ctx.dados.dicas, ctx.dados.ativacoes)}
       <div class="bloco"><h3>O que é</h3><p>${md(a.descricao)}</p></div>
       <div class="bloco"><h3>Como participar</h3><p>${md(a.comoParticipar)}</p></div>
       ${a.restricoes && !/^nenhuma\.?$/i.test(a.restricoes) ? `<div class="bloco"><h3>Restrições</h3><p>${md(a.restricoes)}</p></div>` : ''}
