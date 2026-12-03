@@ -43,7 +43,7 @@ export function render(root, ctx) {
           <div class="marca">${esc(a.marca)}</div><div class="t">${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, ctx.dados.mapa))}. ${dias(a)}${a.janela ? `, ${a.janela.ini} às ${a.janela.fim}` : ''}.</div>
           ${(() => { const r = brindeNoEstande(a, ctx.dados.dicas); return a.brinde ? `<div class="gift">Brinde: ${esc(a.brinde)}</div>` : r ? `<div class="gift relato">No estande (relato, não oficial): ${esc(r)}</div>` : '<div class="gift sem">Brinde não informado pelo site</div>'; })()}
-          ${tagBrinde(a)}${s === 'quero' ? '<span class="tag quero">Quero fazer</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button></div>`;
+          ${tagBrinde(a)}${a.extra ? '<span class="tag extra">Fora do site oficial</span>' : ''}${s === 'quero' ? '<span class="tag quero">Quero fazer</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button></div>`;
     }).join('') : '<p class="vazio">Nenhuma ativação com esses filtros. Tire um filtro ou mude a busca.</p>');
     const pr = progressoBrindes(ctx.dados.ativacoes, st), pct = pr.total ? Math.round(pr.pegos * 100 / pr.total) : 0;
     root.querySelector('#progresso').innerHTML = `<div class="pr-txt"><b>Peguei ${pr.pegos} de ${pr.total} brindes</b><span>${pr.quero ? `faltam ${pr.quero} que você quer` : `${pct}%`}</span></div>

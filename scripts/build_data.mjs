@@ -21,6 +21,15 @@ export function montar(raw, enr, marcas, mapa) {
   });
 }
 
+export function montarExtras(extras, mapa) {
+  return extras.map(e => {
+    const p = mapa.pinos[String(e.estande)]?.[0];
+    if (!p) throw new Error(`extra sem estande no mapa: ${e.slug}`);
+    if (!e.fonte?.rotulo) throw new Error(`extra sem fonte: ${e.slug}`);
+    return { senha: false, agendamento: 'nao', ...e, x: p.x, y: p.y };
+  });
+}
+
 export function validar(lista, raw) {
   const erros = [];
   const porMarca = {};
@@ -46,6 +55,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const erros = validar(l, raw);
   for (const a of l) if (a.estande !== null && a.x === undefined) erros.push(`${a.slug}: estande ${a.estande} sem posição no mapa`);
   if (erros.length) { console.error(erros.join('\n')); process.exit(1); }
+  // Ativações fora do site oficial (estandes com brinde que a CCXP não lista): data/extras.json, com fonte própria.
+  const extras = montarExtras(ler('data/extras.json'), ler('data/mapa.json'));
+  const slugs = new Set(l.map(a => a.slug));
+  for (const e of extras) { if (slugs.has(e.slug)) { console.error('extra repetida', e.slug); process.exit(1); } l.push(e); }
   writeFileSync('public/data/ativacoes.json', JSON.stringify(l));
-  console.log(l.length, 'ativações ok,', l.filter(a => a.brinde).length, 'com brinde');
+  console.log(l.length, 'ativações ok (' + extras.length + ' fora do site),', l.filter(a => a.brinde).length, 'com brinde');
 }

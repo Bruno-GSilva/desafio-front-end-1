@@ -29,12 +29,12 @@ export function abrirDetalhe(slug, ctx) {
       <button type="button" class="fechar" aria-label="Fechar">×</button>
       ${blocoLogo(logoDe(a.estande, ctx.dados.mapa))}
       <div class="marca">${esc(a.marca)}</div><h2 id="dt">${esc(a.titulo)}</h2>
-      <div class="bloco"><h3>Brinde</h3>${a.brinde ? `<p class="gift">${esc(a.brinde)}</p><p class="fonte">No site: “${esc(a.brinde_fonte)}”</p>` : '<p>O site não informa brinde.</p>'}</div>
+      <div class="bloco"><h3>Brinde</h3>${a.brinde ? `<p class="gift">${esc(a.brinde)}</p>${a.extra ? `<p class="fonte">Não está no site oficial. Fonte: ${a.fonte.url ? `<a href="${esc(a.fonte.url)}" target="_blank" rel="noopener">${esc(a.fonte.rotulo)}</a>` : esc(a.fonte.rotulo)}.</p>` : `<p class="fonte">No site: “${esc(a.brinde_fonte)}”</p>`}` : '<p>O site não informa brinde.</p>'}</div>
       <div class="acoes" role="group" aria-label="Status">
         ${[['feito', 'Feito'], ['quero', 'Quero'], ['pular', 'Pular']].map(([k, n]) => `<button type="button" data-st="${k}" aria-pressed="${st === k}">${n}</button>`).join('')}</div>
       <div class="bloco"><h3>Onde</h3><p>${esc(local(a, ctx.dados.mapa))}</p>${a.x !== undefined ? '<div class="lado"><button type="button" class="comochegar">Como chegar</button><button type="button" class="vermapa">Ver no mapa</button></div>' : ''}</div>
       <div class="bloco"><h3>Quando</h3><p>${dias}${a.janela ? `, das ${a.janela.ini} às ${a.janela.fim}` : ''}</p></div>
-      <div class="bloco"><h3>Agendamento</h3><p>${ag}${a.senha ? '. Distribuição de senhas em horários fixos.' : ''}</p></div>
+      <div class="bloco"><h3>Agendamento</h3><p>${a.extra ? 'Veja em Como participar' : ag}${a.senha ? '. Distribuição de senhas em horários fixos.' : ''}</p></div>
       ${blocoGrupo(a, ctx.dados.dicas)}
       <div class="bloco"><h3>O que é</h3><p>${md(a.descricao)}</p></div>
       <div class="bloco"><h3>Como participar</h3><p>${md(a.comoParticipar)}</p></div>

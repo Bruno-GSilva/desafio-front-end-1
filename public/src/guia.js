@@ -55,7 +55,7 @@ function celulaLivre(g, p) {
 }
 // inis/fims: listas de células (o mapa plano usa as portas dos quatro lados do estande); `extra` = custo de partir de cada uma
 function aEstrela(g, inis, fims, extra = []) {
-  const { w, livre, rua, borda } = g, N = w * g.h * 4, CURVA = 6, FORA = 6;
+  const { w, livre, rua, borda } = g, N = w * g.h * 4, CURVA = 6, FORA = 6, BEIRA = 2.5; // beira da rua custa mais: a linha fica no meio
   const custo = new Float64Array(N).fill(Infinity), veio = new Int32Array(N).fill(-1);
   const alvo = new Set(fims), heur = (i) => { let m = Infinity; for (const f of fims) m = Math.min(m, Math.abs(i % w - f % w) + Math.abs(Math.floor(i / w) - Math.floor(f / w))); return m; };
   const heap = []; // [f, estado]
@@ -74,7 +74,7 @@ function aEstrela(g, inis, fims, extra = []) {
       if (nx < 0 || ny < 0 || nx >= w || ny >= g.h) continue;
       const j = ny * w + nx;
       if (!livre[j]) continue;
-      const c = custo[s] + (rua[j] ? 1 + (4 - borda[j]) * 0.8 : FORA) + (nd !== d ? CURVA : 0), ns = j * 4 + nd;
+      const c = custo[s] + (rua[j] ? 1 + (4 - borda[j]) * BEIRA : FORA) + (nd !== d ? CURVA : 0), ns = j * 4 + nd;
       if (c < custo[ns]) { custo[ns] = c; veio[ns] = s; push(c + heur(j), ns); }
     }
   }

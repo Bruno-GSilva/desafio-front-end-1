@@ -1,0 +1,253 @@
+[
+ {
+  "slug": "extra-nintendo-mochila",
+  "marca": "Nintendo",
+  "titulo": "Mochila-saco do My Nintendo",
+  "tipos": [
+   "Brinde",
+   "Games"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Estande da Nintendo com jogos para testar, incluindo Pokémon Pokopia. Quem tem conta Nintendo retira uma mochila-saco (sacochila) do Nintendo Switch Sports Resort, enquanto durar.",
+  "comoParticipar": "Crie a conta Nintendo antes e gere o QR code do My Nintendo. Mostre no estande. Segundo os grupos, são dois horários por dia para retirar e só dá para ir uma vez.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Mochila-saco do Nintendo Switch Sports Resort (quem tem conta Nintendo)",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 38,
+  "extra": true,
+  "compra": false,
+  "fonte": {
+   "rotulo": "Guia Jovvi (Olhar Digital), grupos do WhatsApp e Caçadores de Brindes",
+   "url": "https://jovvitcg.com.br/ccxp2026"
+  }
+ },
+ {
+  "slug": "extra-topps-cards",
+  "marca": "Topps",
+  "titulo": "Cards promocionais da Topps",
+  "tipos": [
+   "Brinde",
+   "Cards"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Mais de 30 mil cards grátis nos 4 dias (Disney, Marvel, Star Wars), enquanto durar o estoque. Também tem card personalizado.",
+  "comoParticipar": "Passe no estande da Topps.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Cards de Disney, Marvel e Star Wars (grátis, enquanto durar)",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 87,
+  "extra": true,
+  "compra": false,
+  "fonte": {
+   "rotulo": "Guia Jovvi (J-Wave)",
+   "url": "https://jovvitcg.com.br/ccxp2026"
+  }
+ },
+ {
+  "slug": "extra-panini-pele",
+  "marca": "Panini",
+  "titulo": "Card exclusivo do Pelé",
+  "tipos": [
+   "Loja"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Card exclusivo do Pelé em qualquer compra de colecionável de esporte da Panini, enquanto durar.",
+  "comoParticipar": "Compre um colecionável de esporte no estande da Panini.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Card exclusivo do Pelé (na compra)",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 80,
+  "extra": true,
+  "compra": true,
+  "fonte": {
+   "rotulo": "Guia Jovvi (J-Wave)",
+   "url": "https://jovvitcg.com.br/ccxp2026"
+  }
+ },
+ {
+  "slug": "extra-panini-imas",
+  "marca": "Panini",
+  "titulo": "Ímãs surpresa de mangá",
+  "tipos": [
+   "Loja"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Comprando 2 volumes de títulos como Hana-Kimi ou Honey Lemon Soda, você ganha ímãs surpresa. Mangás com 40% de desconto.",
+  "comoParticipar": "Compre 2 mangás participantes no estande da Panini.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Ímãs surpresa (na compra de 2 mangás)",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 80,
+  "extra": true,
+  "compra": true,
+  "fonte": {
+   "rotulo": "Guia Jovvi (J-Wave)",
+   "url": "https://jovvitcg.com.br/ccxp2026"
+  }
+ },
+ {
+  "slug": "extra-funko-event",
+  "marca": "Funko",
+  "titulo": "Funko Event Edition com brinde",
+  "tipos": [
+   "Loja"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "7 Funko Pop exclusivos da CCXP (Chopper, Vivi, Anya, Beerus e mais). Comprou 1: adesivos, botton e pin; 2 ou mais: também tote bag.",
+  "comoParticipar": "Compre no estande da Funko.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Adesivos, botton e pin; 2 ou mais: também tote bag (na compra)",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 29,
+  "extra": true,
+  "compra": true,
+  "fonte": {
+   "rotulo": "Guia Jovvi (GKPB)",
+   "url": "https://jovvitcg.com.br/ccxp2026"
+  }
+ },
+ {
+  "slug": "extra-bighead-card",
+  "marca": "Big Head",
+  "titulo": "Card da Big Head",
+  "tipos": [
+   "Brinde",
+   "Cards"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Card colecionável com a turma de Harry Potter em versão patinho.",
+  "comoParticipar": "Passe no estande da Big Head.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Card de Harry Potter em versão patinho",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 62,
+  "extra": true,
+  "compra": false,
+  "fonte": {
+   "rotulo": "Guia Jovvi (post da Big Head)",
+   "url": "https://jovvitcg.com.br/ccxp2026"
+  }
+ },
+ {
+  "slug": "extra-jbc-asano",
+  "marca": "JBC",
+  "titulo": "Autógrafo do Inio Asano",
+  "tipos": [
+   "Autógrafos"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "O autor de Boa Noite Punpun autografa no estande da JBC: sex 18h30, sáb 16h30 e dom 12h.",
+  "comoParticipar": "Pegue a senha na JBC: sex às 15h30, sáb às 13h ou dom às 11h. Vagas limitadas.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Autógrafo do Inio Asano (1 por pessoa)",
+  "brinde_fonte": null,
+  "dias": [
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 73,
+  "extra": true,
+  "compra": false,
+  "fonte": {
+   "rotulo": "Guia Jovvi (J-Wave)",
+   "url": "https://jovvitcg.com.br/ccxp2026"
+  },
+  "senha": true
+ },
+ {
+  "slug": "extra-fanta-escape",
+  "marca": "Fanta",
+  "titulo": "Escape game da Fanta",
+  "tipos": [
+   "Escape room"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Escape game de fábrica assombrada em grupo, com tirante e copo exclusivo com LED de brinde.",
+  "comoParticipar": "Fila por ordem de chegada no estande da Fanta.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Tirante e copo exclusivo com LED",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 28,
+  "extra": true,
+  "compra": false,
+  "fonte": {
+   "rotulo": "Guia Jovvi (Conexão Pop)",
+   "url": "https://jovvitcg.com.br/ccxp2026"
+  }
+ }
+]

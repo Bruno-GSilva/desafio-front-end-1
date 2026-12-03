@@ -37,7 +37,7 @@ export function contaDoDia({ dia, ativacoes, palcos, estado, dicas, agora }) {
 export const duracaoTexto = m => m < 60 ? `${m} min` : `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
 
 /** Brinde que exige compra (ou é desconto). Olha só o texto do brinde. */
-export const naCompra = a => !!a.brinde && /\bcompr|R\$\s?\d|desconto/i.test(a.brinde);
+export const naCompra = a => !!a.brinde && (!!a.compra || /\bcompr|R\$\s?\d|desconto/i.test(a.brinde));
 
 /** Brindes pegos (feito) de todas as ativações com brinde nos dias do evento, e quantas ainda estão em "Quero". */
 export function progressoBrindes(ativacoes, status = {}) {

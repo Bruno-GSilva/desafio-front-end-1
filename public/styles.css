@@ -582,3 +582,4 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 html,body{background:var(--papel)}
 .topo,.abas,.busca,:is([data-view=caca],[data-view=montar],[data-view=palcos]) .busca{background:var(--papel)}
 .mapa-wrap,.mapa{background:var(--papel)}
+.tag.extra{color:var(--mv-azul,#1f5bc4)}

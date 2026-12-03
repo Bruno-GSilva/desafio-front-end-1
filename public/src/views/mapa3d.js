@@ -273,9 +273,10 @@ function montarRota(ctx) {
   window.__mapaOrigem = origem ? [origem.x, origem.y] : null;
   if (origem) { const pv = mundo(origem), b = boneco(); b.position.set(pv.x, TOPO, pv.z); st.rota.add(b); }
   let ant = pts[0];
-  if (plano) pts = []; // no plano a linha sai da porta, não do meio do estande
+  const soPorta = s => mapa.soRua && s.length > 2 ? s.slice(1, -1) : s; // fundo simplificado: a linha liga as portas, na rua
+  if (plano || mapa.soRua) pts = []; // a linha sai da porta, não do meio do estande
   // a linha vai só até as próximas paradas: com dezenas delas, as linhas se cruzam e o mapa some
-  for (const p of st.paradas.slice(0, LINHA_MAX)) { const seg = caminho(ant, p.a, mapa); pts = pts.concat(plano ? seg : seg.slice(1)); ant = p.a; }
+  for (const p of st.paradas.slice(0, LINHA_MAX)) { const seg = soPorta(caminho(ant, p.a, mapa)); pts = pts.concat(plano || mapa.soRua ? seg : seg.slice(1)); ant = p.a; }
   if (st.paradas.length) linhaRota(pts, st.rota);
   st.paradas.forEach((p, k) => {
     if (plano) { // número da parada, pequeno e no chão; a próxima em amarelo
@@ -465,7 +466,7 @@ function desenharIr(voar) {
   const { de, para } = st.ir;
   if (de) { const p = mundo(de), b = boneco(); b.position.set(p.x, TOPO, p.z); st.irGrupo.add(b); }
   if (de && para) {
-    const pts = caminho(de, para, st.ctx.dados.mapa); linhaRota(pts, st.irGrupo);
+    const m0 = st.ctx.dados.mapa, c0 = caminho(de, para, m0), pts = m0.soRua && c0.length > 2 ? c0.slice(1, -1) : c0; linhaRota(pts, st.irGrupo);
     const p = mundo(para), g = alfinete(PLACA); g.position.set(p.x, TOPO, p.z); st.irGrupo.add(g);
     const c = etiqueta('Chegada', { fundo: '#ffd400', cor: '#1d1f24', escala: plano ? .75 : 1.1, prio: 91 }); c.position.set(p.x, TOPO + (plano ? .9 : 1.55), p.z); st.irGrupo.add(c);
     window.__mapaIr = pts.length;
