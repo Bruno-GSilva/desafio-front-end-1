@@ -343,3 +343,8 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 .grupo-dicas ul{margin:0 0 8px;padding-left:18px}
 .grupo-dicas li{margin:6px 0;line-height:1.4}
 .grupo-dicas a,.bloco.grupo a{color:var(--tinta);font-weight:700;text-decoration:underline;padding:6px 0}
+
+/* rota: só as minhas x todas */
+.rota-modo{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;margin:6px 0 8px;border-radius:14px;background:var(--suave)}
+.rota-modo button{min-height:44px;border:0;border-radius:10px;background:transparent;font-weight:700;font-size:15px;color:var(--cinza)}
+.rota-modo button[aria-pressed="true"]{background:var(--fundo);color:var(--tinta);box-shadow:0 1px 3px rgba(0,0,0,.12)}

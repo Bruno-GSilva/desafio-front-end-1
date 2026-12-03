@@ -23,10 +23,18 @@ export function origemAtual(ctx) {
   return p && Date.now() - p.t < 12 * 3600e3 ? p : null;
 }
 
+// Quantas ativações do dia a pessoa marcou como "Quero" (ainda não feitas).
+export function queroDoDia(ctx) {
+  const st = ctx.store.get().status;
+  return ctx.dados.ativacoes.filter(a => a.dias.includes(ctx.dia) && st[a.slug] === 'quero').length;
+}
+// Rota "minhas" (só as marcadas como Quero) é o padrão quando há alguma marcada; "todas" se a pessoa escolher.
+export const rotaSoQuero = (ctx) => ctx.store.get().prefs?.rota !== 'todas' && queroDoDia(ctx) > 0;
+
 export function roteiroDoDia(ctx) {
   const est = ctx.store.get();
   const prioridade = ctx.dia === '03' && est.prefs?.marvel ? new Set(marvel(ctx.dados.ativacoes, ctx.dados.palcos).ativacoes.map(a => a.slug)) : null;
-  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade });
+  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade, soQuero: rotaSoQuero(ctx) });
 }
 
 // Quinta é Marvel Day: painéis da Marvel no Palco Omelete, ativações dos filmes e os lugares da Marvel.
@@ -137,6 +145,10 @@ export function render(root, ctx) {
         ${prox.ref.x !== undefined ? '<button type="button" data-rota>Ver rota</button>' : ''}</div></div>`
       : `<p class="vazio">Nada pendente para ${NOME_DIA[ctx.dia]}. Veja outras ativações na aba Caça.</p>`}
     <h2>Rota de ${NOME_DIA[ctx.dia]}</h2>
+    ${queroDoDia(ctx) ? `<div class="seg rota-modo" role="group" aria-label="Quais ativações entram na rota">
+      <button type="button" data-rota-modo="minhas" aria-pressed="${rotaSoQuero(ctx)}">Minhas (${queroDoDia(ctx)})</button>
+      <button type="button" data-rota-modo="todas" aria-pressed="${!rotaSoQuero(ctx)}">Todas do dia</button></div>`
+      : '<p class="sub dica-quero">Quer uma rota só com as suas? Marque as ativações como <b>Quero</b> na aba Caça.</p>'}
     <div class="ondeestou"><span>Você está ${origemAtual(ctx) ? esc((origemAtual(ctx).nome || '').replace(/^(de|do|de perto de) /, '')) || 'no ponto marcado' : 'na entrada'}</span><button type="button" data-aqui>Mudar</button></div>
     <p class="sub">A rota sai daí, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma e a rota recomeça de lá.</p>
     <ol class="rota">${itens.map(parada).join('')}</ol>
@@ -158,6 +170,7 @@ export function render(root, ctx) {
   });
   root.querySelectorAll('[data-ponto]').forEach(b => b.onclick = () => { ctx.irParaPonto = b.dataset.ponto; location.hash = '#mapa'; });
   const dm = root.querySelector('details[data-marvel]'); if (dm) dm.ontoggle = () => { ctx.marvelAberto = dm.open; };
+  root.querySelectorAll('[data-rota-modo]').forEach(b => b.onclick = () => { store.setPref('rota', b.dataset.rotaModo === 'todas' ? 'todas' : null); const y = scrollY; render(root, ctx); scrollTo(0, y); });
   const pm = root.querySelector('[data-pref-marvel]'); if (pm) pm.onchange = () => { store.setPref('marvel', pm.checked || null); const y = scrollY; render(root, ctx); scrollTo(0, y); };
   root.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => { ctx.pertoTipo = b.dataset.perto; location.hash = '#mapa'; });
   root.querySelectorAll('[data-ag-ir]').forEach(b => b.onclick = () => { const i = agoraL[+b.dataset.agIr];

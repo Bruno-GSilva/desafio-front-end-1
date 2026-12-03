@@ -5,12 +5,13 @@ const EMPATE = 0.05;     // distância (fração do mapa) em que 'quero' passa n
 
 const dist = (a, b) => (a && b && a.x !== undefined && b.x !== undefined) ? Math.hypot(a.x - b.x, (a.y - b.y) * 0.32) : Infinity;
 
-export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null, prioridade = null }) {
+// soQuero: a rota só com as ativações que a pessoa marcou como "Quero" (painéis com estrela continuam entrando).
+export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null, prioridade = null, soQuero = false }) {
   const [abre, fecha] = HORARIOS[dia].map(minutos);
   let inicio = abre;
   if (agora) { const sp = emSP(agora); if (sp.dia === dia) inicio = Math.max(abre, minutos(sp.hora)); }
   const st = estado.status || {}, estrelas = estado.estrelas || {};
-  const pendentes = ativacoes.filter(a => a.dias.includes(dia) && st[a.slug] !== 'feito' && st[a.slug] !== 'pular');
+  const pendentes = ativacoes.filter(a => a.dias.includes(dia) && st[a.slug] !== 'feito' && st[a.slug] !== 'pular' && (!soQuero || st[a.slug] === 'quero'));
 
   const fixos = [], lembretes = [];
   for (const p of palcos.filter(p => p.dia === dia && estrelas[p.id])) {

@@ -68,3 +68,10 @@ test('prioridade coloca as escolhidas primeiro', () => {
   const r = plano({ ativacoes: [at('perto', { x: .79, y: .88 }), at('longe', { x: .1, y: .1 })], prioridade: new Set(['longe']) });
   assert.deepEqual(slugs(r), ['longe', 'perto']);
 });
+
+test('rota só com as que a pessoa marcou como Quero (e as com horário fixo marcadas como Quero)', () => {
+  const ativacoes = [at('a', { x: .1 }), at('b', { x: .2 }), at('c', { x: .3, janela: { ini: '14:00', fim: '15:00' } }), at('d', { x: .4, janela: { ini: '16:00', fim: '17:00' } })];
+  const estado = { status: { b: 'quero', d: 'quero' }, estrelas: {} };
+  assert.deepEqual(slugs(plano({ ativacoes, estado, soQuero: true })).sort(), ['b', 'd']);
+  assert.deepEqual(slugs(plano({ ativacoes, estado })).sort(), ['a', 'b', 'c', 'd']);
+});
