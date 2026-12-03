@@ -3,7 +3,7 @@
 import { esc, tituloCurto, logoDe, blocoLogo } from '../util.js';
 import { NOME_DIA } from '../tempo.js';
 import { seletorDia } from './hoje.js';
-import { filaEstimada, proximoPasso, contaDoDia, duracaoTexto, naCompra } from '../montar.js';
+import { filaEstimada, proximoPasso, contaDoDia, duracaoTexto, naCompra, brindeNoEstande } from '../montar.js';
 import { tagBrinde } from './caca.js';
 
 const norm = s => String(s).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
@@ -46,7 +46,7 @@ export function render(root, ctx) {
         <button type="button" class="cm-toggle" data-escolher="${esc(a.slug)}" aria-pressed="${sel}" aria-label="${sel ? 'Tirar' : 'Pôr'} ${esc(a.marca)} ${sel ? 'do' : 'no'} meu dia">
           ${blocoLogo(logoDe(a.estande, ctx.dados.mapa), 'cm-logo') || '<span class="cm-logo vazio"></span>'}
           <span class="cm-txt"><span class="marca">${esc(a.marca)}</span><span class="t">${esc(tituloCurto(a))}</span>
-          ${a.brinde ? `<span class="gift">Brinde: ${esc(a.brinde)}</span>` : ''}
+          ${a.brinde ? `<span class="gift">Brinde: ${esc(a.brinde)}</span>` : (r => r ? `<span class="gift relato">Brinde (relato do grupo): ${esc(r)}</span>` : '')(brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes))}
           <span class="cm-tags">${tagBrinde(a)}${a.extra ? '<span class="tag extra">Fora do site</span>' : ''}${typeof a.estande === 'number' ? `<span class="tag">Estande ${a.estande}</span>` : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}${a.janela ? `<span class="tag">${a.janela.ini}–${a.janela.fim}</span>` : ''}</span></span>
           <span class="cm-marca" aria-hidden="true">${sel ? '✓' : '+'}</span></button>
         <button type="button" class="cm-fila${min >= 60 ? ' longa' : ''}" data-fila="${esc(a.slug)}" aria-label="Fila estimada de ${duracaoTexto(min)}. Tocar para mudar">⏱ ${duracaoTexto(min)}${min >= 60 ? ' · vá cedo' : ''}</button>

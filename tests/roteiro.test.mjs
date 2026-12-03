@@ -75,3 +75,11 @@ test('rota só com as que a pessoa marcou como Quero (e as com horário fixo mar
   assert.deepEqual(slugs(plano({ ativacoes, estado, soQuero: true })).sort(), ['b', 'd']);
   assert.deepEqual(slugs(plano({ ativacoes, estado })).sort(), ['a', 'b', 'c', 'd']);
 });
+
+test('prioridade: Alta vem primeiro mesmo mais longe; Baixa fica por último e é a que não cabe', () => {
+  const ativacoes = [at('perto', { x: .79, y: .88 }), at('longe', { x: .1, y: .1 }), at('baixa', { x: .78, y: .88 })];
+  const estado = { status: { perto: 'quero', longe: 'quero', baixa: 'quero' }, estrelas: {}, prioridades: { longe: 'alta', baixa: 'baixa' } };
+  const r = planejarDia({ dia: '04', agora: null, ativacoes, palcos: [], estado, mapa, soQuero: true, duracao: () => 200 });
+  assert.deepEqual(r.map(i => i.ref.slug), ['longe', 'perto', 'baixa']);
+  assert.equal(r.at(-1).foraDoHorario, true);
+});

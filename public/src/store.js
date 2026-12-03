@@ -1,5 +1,5 @@
 const CHAVE = 'cacador-ccxp26-v1';
-const vazio = () => ({ status: {}, notas: {}, estrelas: {}, prefs: {}, filas: {} });
+const vazio = () => ({ status: {}, notas: {}, estrelas: {}, prefs: {}, filas: {}, prioridades: {} });
 // O site da CCXP trocou o endereço (slug) de algumas ativações; o progresso salvo acompanha.
 export const RENOMEADAS = {
   'chiaroscuro-studios-artistas-presentes-no-stand-quinta-feira': 'artistas-presentes-no-stand-quinta-feira',
@@ -39,6 +39,7 @@ export function criarStore(storage = globalThis.localStorage) {
     setPosicao(p) { estado.posicao = p; salvar(); },
     setPref: (k, v) => set('prefs', k, v),
     setFila: (slug, min) => set('filas', slug, min),
+    setPrioridade: (slug, nivel) => set('prioridades', slug, nivel === 'media' ? null : nivel),
     resetar(parte) {
       if (parte === 'progresso') { estado.status = {}; estado.notas = {}; }
       else if (parte === 'estrelas') estado.estrelas = {};

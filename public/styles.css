@@ -583,3 +583,5 @@ html,body{background:var(--papel)}
 .topo,.abas,.busca,:is([data-view=caca],[data-view=montar],[data-view=palcos]) .busca{background:var(--papel)}
 .mapa-wrap,.mapa{background:var(--papel)}
 .tag.extra{color:var(--mv-azul,#1f5bc4)}
+/* brinde relatado pelos grupos: verde como o do site, com o rótulo "relato do grupo" */
+.cartao .gift.relato,.cm .gift.relato{color:var(--mv-verde,#0f8a5f);font-weight:700;font-style:normal}

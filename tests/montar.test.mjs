@@ -70,3 +70,10 @@ test('brinde no estande: só quando o site não diz, e só do mesmo estande', ()
   assert.equal(brindeNoEstande(at('a', { estande: 39, brinde: 'pin' }), dicas), null);
   assert.equal(brindeNoEstande(at('a', { estande: 40, brinde: null }), dicas), null);
 });
+
+test('brinde no estande: relato que cita uma ativação vale só para ela', () => {
+  const l = [at('re', { estande: 22, titulo: 'Escape Room - Resident Evil', brinde: null }), at('sf', { estande: 22, titulo: 'Street Fighter – desafie seu amigo!', brinde: null })];
+  const dicas = { dicas: [{ tipo: 'brinde', estande: 22, texto: 'Escape room de Resident Evil: ecobag.' }] };
+  assert.match(brindeNoEstande(l[0], dicas, l), /ecobag/);
+  assert.equal(brindeNoEstande(l[1], dicas, l), null);
+});

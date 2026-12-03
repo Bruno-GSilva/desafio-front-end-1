@@ -1,7 +1,9 @@
 import { HORARIOS, minutos, hhmm, emSP } from './tempo.js';
 
 const DURACAO = 20;      // estimativa média por ativação (min)
-const EMPATE = 0.05;     // distância (fração do mapa) em que 'quero' passa na frente
+const EMPATE = 0.05;
+const NIVEL = { alta: 0, media: 1, baixa: 2 };
+export const PRIORIDADES = ['alta', 'media', 'baixa'];     // distância (fração do mapa) em que 'quero' passa na frente
 
 const dist = (a, b) => (a && b && a.x !== undefined && b.x !== undefined) ? Math.hypot(a.x - b.x, (a.y - b.y) * 0.32) : Infinity;
 
@@ -11,7 +13,8 @@ export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa
   const [abre, fecha] = HORARIOS[dia].map(minutos);
   let inicio = abre;
   if (agora) { const sp = emSP(agora); if (sp.dia === dia) inicio = Math.max(abre, minutos(sp.hora)); }
-  const st = estado.status || {}, estrelas = estado.estrelas || {};
+  const st = estado.status || {}, estrelas = estado.estrelas || {}, prios = estado.prioridades || {};
+  const nivel = a => NIVEL[prios[a.slug]] ?? 1; // Alta 0, Média 1 (padrão), Baixa 2
   const pendentes = ativacoes.filter(a => a.dias.includes(dia) && st[a.slug] !== 'feito' && st[a.slug] !== 'pular' && (!soQuero || st[a.slug] === 'quero'));
 
   const fixos = [], lembretes = [];
@@ -34,7 +37,9 @@ export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa
   // espia a próxima (a mais perto, 'quero' no empate) sem tirar da lista; `tira` confirma
   const espia = () => {
     const prio = prioridade ? livres.filter(a => prioridade.has(a.slug)) : [];
-    const base = prio.length ? prio : livres;
+    const grupo = prio.length ? prio : livres;
+    // prioridade da pessoa: Alta antes de Média antes de Baixa; dentro do nível, a mais perto
+    const menor = Math.min(...grupo.map(nivel)), base = grupo.filter(a => nivel(a) === menor);
     let best = Infinity;
     for (const a of base) best = Math.min(best, dist(pos, a));
     const cands = base.filter(a => dist(pos, a) <= best + EMPATE || (best === Infinity));

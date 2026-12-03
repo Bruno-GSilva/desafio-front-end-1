@@ -51,9 +51,17 @@ export function outrosBrindes(ativacoes, dicas) {
   return (dicas?.dicas || []).filter(x => x.origem && x.marca && x.tipo === 'brinde' && !com.has(x.estande));
 }
 
-/** Quando o site não diz o brinde: o que os grupos ou o guia Jovvi relataram NO MESMO ESTANDE (pode ser de outra ativação dele). */
-export function brindeNoEstande(a, dicas) {
+/** Quando o site não diz o brinde: o que os grupos ou o guia Jovvi relataram no mesmo estande.
+ *  Se o relato cita o nome de uma ativação do estande (ex.: "Resident Evil"), vale só para ela; senão, para todas do estande. */
+const PALAVRA = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const VAZIAS = new Set(['para', 'com', 'sua', 'seu', 'dos', 'das', 'que', 'uma', 'experience', 'experiencia', 'desafio', 'games', 'game', 'antes', 'lancamento']);
+const chaves = a => PALAVRA(a.titulo || '').split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !VAZIAS.has(w));
+export function brindeNoEstande(a, dicas, ativacoes = []) {
   if (a.brinde || typeof a.estande !== 'number') return null;
-  const l = (dicas?.dicas || []).filter(x => x.tipo === 'brinde' && x.estande === a.estande);
+  const vizinhas = ativacoes.filter(x => x.estande === a.estande);
+  const l = (dicas?.dicas || []).filter(x => x.tipo === 'brinde' && x.estande === a.estande).filter(x => {
+    const t = PALAVRA(x.texto), cita = vizinhas.filter(v => chaves(v).some(w => t.includes(w)));
+    return !cita.length || cita.some(v => v.slug === a.slug);
+  });
   return l.length ? l.map(x => x.texto).join(' ') : null;
 }
