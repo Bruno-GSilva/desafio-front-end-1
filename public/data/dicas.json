@@ -1,6 +1,6 @@
 {
-  "atualizado": "03/12, 11h50",
-  "processadoAte": "2026-12-03T14:51:48Z",
+  "atualizado": "03/12, 15h35",
+  "processadoAte": "2026-12-03T18:29:11Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -13,7 +13,7 @@
       "marca": "HBO Max (Harry Potter)",
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
-      "obs": "Horários abrem ao longo do dia e esgotam em minutos. Também dá para entrar pela fila no local."
+      "obs": "Horários abrem ao longo do dia e esgotam em minutos. Sem agendamento, a fila no local chegou a 5–6h na quinta. O QR code dado na fila é só controle da equipe."
     },
     {
       "marca": "Prime Video",
@@ -25,7 +25,7 @@
       "marca": "Crunchyroll",
       "estande": 55,
       "url": "https://www.crunchyrollnaccxp.com.br/agendamentos",
-      "obs": ""
+      "obs": "Horários abrem em lotes (na quinta, 12h30 e 14h30): deixe a página de horários aberta e atualize. Com agendamento, cerca de 30 min de fila."
     },
     {
       "marca": "Seara",
@@ -43,13 +43,13 @@
       "marca": "Jeep (chaveiros dos Vingadores)",
       "estande": 34,
       "url": "https://www.jeep.com.br/form-eventos/jeep-avenger-ccxp.html",
-      "obs": "Preencha o cadastro e mostre no estande para ganhar o chaveiro; tire print do final."
+      "obs": "Cadastro no site; no estande o chaveiro sai pela fila (1h30–2h na quinta)."
     },
     {
       "marca": "Paramount+ (fila virtual)",
       "estande": 58,
       "url": "https://www.paramountplusnaccxp.com.br/home",
-      "obs": "Fila virtual pelo site."
+      "obs": "Fila virtual pelo site (a internet do pavilhão costuma travar na hora de entrar)."
     }
   ],
   "dicas": [
@@ -85,12 +85,12 @@
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Na quinta ainda distribuíam às 8h30, com nova leva prometida às 9h. A credencial só sai a partir das 9h."
+      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Na quinta lotou por volta das 9h; depois só entra se liberar lugar."
     },
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Fila preferencial (PcD) tem limite de pessoas. A pulseira preferencial é dada pela CCXP e vale também na fila de compras dos exclusivos da Iron Studios (32)."
+      "texto": "Preferencial (PcD): fila com limite de pessoas; a pulseira é dada pela CCXP e vale na Iron Studios (32). Na Amazon e na Warner não precisa agendar."
     },
     {
       "tipo": "fila",
@@ -106,11 +106,6 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Epic: suba a escada perto dos guichês de entrada. Lá ficam banheiros exclusivos e a sala de retirada do kit."
-    },
-    {
-      "tipo": "macete",
-      "estande": null,
-      "texto": "Quinta costuma ter as filas de estande mais curtas: bom dia para garantir ativações e brindes."
     },
     {
       "tipo": "brinde",
@@ -129,23 +124,16 @@
     {
       "tipo": "brinde",
       "estande": 34,
-      "texto": "Chaveiros dos Vingadores: preencha o cadastro do Jeep Avenger e mostre no estande (tire print do final).",
+      "texto": "Chaveiro dos Vingadores (escolhe entre 2 modelos): é só fila, mas levou 1h30–2h na quinta e a equipe pausa a fila quando lota. Foto com o Jeep imprime um pôster.",
       "marca": "Jeep",
-      "curto": "Chaveiro dos Vingadores"
-    },
-    {
-      "tipo": "brinde",
-      "estande": 44,
-      "texto": "Pelúcia: disputa de jogo de tabuleiro em dupla; só leva quem ganhar.",
-      "marca": "Redragon",
-      "curto": "Pelúcia (dupla vencedora)"
+      "curto": "Chaveiro dos Vingadores (+ pôster na foto)"
     },
     {
       "tipo": "brinde",
       "estande": 58,
-      "texto": "Boné: no jogo de esquiar (Descendo a Montanha), fique entre os 3 primeiros.",
+      "texto": "Descendo a Montanha (esqui): quem joga ganha meia e quem fica entre os 3 primeiros leva boné. A fila anda rápido.",
       "marca": "Paramount+",
-      "curto": "Boné (top 3 no esqui)"
+      "curto": "Meia; boné no top 3 do esqui"
     },
     {
       "tipo": "brinde",
@@ -158,7 +146,7 @@
     {
       "tipo": "macete",
       "estande": null,
-      "texto": "Ande com a credencial no pescoço: estão barrando quem volta do banheiro sem ela."
+      "texto": "Ande com a credencial no pescoço: barram quem volta do banheiro sem ela. Dá para sair do evento e voltar (bipam a credencial), mas a fila de volta é longa."
     },
     {
       "tipo": "macete",
@@ -194,25 +182,38 @@
       "curto": "Copo que brilha"
     },
     {
-      "tipo": "fila",
-      "estande": 44,
-      "texto": "Redragon: jogo em 3 partes, 4 pessoas por vez, uma pelúcia por grupo (sorteada).",
-      "marca": "Redragon"
-    },
-    {
-      "tipo": "fila",
-      "estande": null,
-      "texto": "Preferencial (PCD etc.): na Amazon e na Warner não precisa agendar; a equipe intercala com quem agendou."
-    },
-    {
       "tipo": "macete",
       "estande": null,
       "texto": "Cuidado: quem vende chaveiro ou quadro na porta do evento não é da CCXP e vai cobrar."
     },
     {
-      "tipo": "fila",
+      "tipo": "brinde",
+      "estande": 44,
+      "marca": "Redragon",
+      "texto": "Redragon: jogo de tabuleiro em grupo (4 por vez, 3 partes). No fim a pelúcia sai por sorteio no PC, com uma frase no fone: é mais sorte que jogo.",
+      "curto": "Pelúcia (sorteio no fim)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 84,
+      "marca": "Shein",
+      "texto": "Shein: qualquer ativação dá um leque; para ganhar, poste a foto no feed. A fila chama de 10 em 10 e anda rápido.",
+      "curto": "Leque (postando a foto)"
+    },
+    {
+      "tipo": "brinde",
       "estande": null,
-      "texto": "Thunder de quinta lotou por volta das 9h; depois só entra se liberar lugar."
+      "texto": "Magicarket: tente puxar a espada da pedra; se ela sair, você ganha um copo."
+    },
+    {
+      "tipo": "brinde",
+      "estande": null,
+      "texto": "Asmodee: escaneie o QR code do estande, faça o cadastro e siga o Instagram deles para ganhar brinde."
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Power bank grande está sendo mandado para o locker na revista; leve uma pequena."
     },
     {
       "tipo": "brinde",
@@ -368,7 +369,8 @@
     }
   ],
   "filas": {
-    "57": 90
+    "57": 120,
+    "34": 120
   },
   "origens": {
     "jovvi": "Guia da CCXP 26 da Jovvi TCG (jovvitcg.com.br/ccxp2026), feito com notícias e posts das marcas. Não oficial."

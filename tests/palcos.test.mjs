@@ -6,6 +6,9 @@ import { extrairPalcos } from '../scripts/extract_palcos.mjs';
 
 const txt = readFileSync(new URL('../sources/palcos/prog_text.txt', import.meta.url), 'utf8');
 const l = extrairPalcos(txt);
+// Durante o evento o site esconde as sessões de hoje que já começaram: elas não são erro do extrator.
+const agoraSP = new Date(Date.now() - 3 * 3600e3).toISOString(); // 'AAAA-MM-DDTHH:MM' em São Paulo
+const jaPassou = s => `2026-12-${s.dia}T${s.ini}` < agoraSP.slice(0, 16);
 
 test('cada palco tem sessões em 03, 04 e 05', () => {
   for (const p of ['thunder', 'omelete']) for (const d of ['03', '04', '05'])
@@ -29,22 +32,31 @@ test('ids do Thunder e do Omelete continuam os mesmos (estrelas salvas não se p
   const antigo = JSON.parse(readFileSync('/tmp/palcos_antigo.json', 'utf8'));
   const novos = new Set(l.map(s => s.id));
   // "Em breve" pode sumir quando o site troca o horário ao anunciar a sessão de verdade
-  const sumiram = antigo.filter(s => !novos.has(s.id) && !/^Em breve/.test(s.titulo) && !(s.id in SESSOES_MOVIDAS)).map(s => s.id);
+  const sumiram = antigo.filter(s => !novos.has(s.id) && !/^Em breve/.test(s.titulo) && !(s.id in SESSOES_MOVIDAS) && !jaPassou(s)).map(s => s.id);
   assert.deepEqual(sumiram, []);
 });
 test('Fotos & Autógrafos traz convidado, tipo e preço', () => {
+  for (const s of l.filter(s => s.palco === 'fa')) {
+    assert.match(s.preco, /^R\$ \d/, s.id); assert.ok(s.convidado, s.id);
+    assert.doesNotMatch(s.descricao || '', /COMPRAR AGORA|Regras e condições/, s.id);
+  }
   const s = l.find(s => s.palco === 'fa' && s.dia === '03' && /Elijah Wood \| Sessão de Autógrafo/.test(s.titulo));
+  if (!s && jaPassou({ dia: '03', ini: '13:00' })) return;
   assert.equal(s.ini, '13:00');
   assert.equal(s.preco, 'R$ 440,00');
   assert.equal(s.convidado, 'Elijah Wood');
   assert.doesNotMatch(s.descricao, /COMPRAR AGORA|Regras e condições/);
 });
 test('Artists\' Valley traz a mesa', () => {
+  for (const v of l.filter(s => s.palco === 'valley')) assert.match(String(v.mesa), /^\d+$/, v.id);
   const s = l.find(s => s.palco === 'valley' && s.dia === '03' && s.titulo === 'Rafael Albuquerque');
+  if (!s && jaPassou({ dia: '03', ini: '14:00' })) return;
   assert.equal(s.mesa, '1');
   assert.equal(l.find(s => s.palco === 'valley' && /Chico Barney/.test(s.titulo)).mesa, '5');
 });
 test('RPG traz a mesa e o mestre', () => {
-  const s = l.find(s => s.palco === 'rpg' && s.dia === '03' && /D&D Marvel/.test(s.titulo));
+  for (const r of l.filter(s => s.palco === 'rpg' && /^Mesa \d+/.test(s.titulo))) assert.equal(String(r.mesa), r.titulo.match(/^Mesa (\d+)/)[1], r.id);
+  const s = l.find(s => s.palco === 'rpg' && s.dia === '03' && s.ini === '13:00' && /D&D Marvel/.test(s.titulo));
+  if (!s && jaPassou({ dia: '03', ini: '13:00' })) return;
   assert.equal(s.mesa, '2');
 });
