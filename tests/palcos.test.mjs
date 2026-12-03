@@ -1,4 +1,5 @@
 import test from 'node:test';
+import { SESSOES_MOVIDAS } from '../public/src/store.js';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { extrairPalcos } from '../scripts/extract_palcos.mjs';
@@ -28,7 +29,7 @@ test('ids do Thunder e do Omelete continuam os mesmos (estrelas salvas não se p
   const antigo = JSON.parse(readFileSync('/tmp/palcos_antigo.json', 'utf8'));
   const novos = new Set(l.map(s => s.id));
   // "Em breve" pode sumir quando o site troca o horário ao anunciar a sessão de verdade
-  const sumiram = antigo.filter(s => !novos.has(s.id) && !/^Em breve/.test(s.titulo)).map(s => s.id);
+  const sumiram = antigo.filter(s => !novos.has(s.id) && !/^Em breve/.test(s.titulo) && !(s.id in SESSOES_MOVIDAS)).map(s => s.id);
   assert.deepEqual(sumiram, []);
 });
 test('Fotos & Autógrafos traz convidado, tipo e preço', () => {

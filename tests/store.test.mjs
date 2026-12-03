@@ -46,3 +46,12 @@ test('resetar limpa só a parte pedida e salva', () => {
   a.resetar('tudo');
   assert.deepEqual(criarStore(s).get(), { status: {}, notas: {}, estrelas: {}, prefs: {} });
 });
+
+test('ativação que trocou de slug no site leva junto o "feito" e a nota', () => {
+  const mem = new Map([['cacador-ccxp26-v1', JSON.stringify({ status: { 'patties-burger': 'feito', 'chiaroscuro-studios-blue-relic-by-chiaroscuro-studios': 'quero' }, notas: { 'patties-burger': 'fila boa' } })]]);
+  const st = criarStore({ getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, v) });
+  assert.equal(st.get().status['encontro-de-fas-kadu-nasmar-e-gab-vaccaro'], 'feito');
+  assert.equal(st.get().status['blue-relic-by-chiaroscuro-studios'], 'quero');
+  assert.equal(st.get().notas['encontro-de-fas-kadu-nasmar-e-gab-vaccaro'], 'fila boa');
+  assert.equal(st.get().status['patties-burger'], undefined);
+});

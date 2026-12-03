@@ -1,11 +1,31 @@
 const CHAVE = 'cacador-ccxp26-v1';
 const vazio = () => ({ status: {}, notas: {}, estrelas: {}, prefs: {} });
+// O site da CCXP trocou o endereço (slug) de algumas ativações; o progresso salvo acompanha.
+export const RENOMEADAS = {
+  'chiaroscuro-studios-artistas-presentes-no-stand-quinta-feira': 'artistas-presentes-no-stand-quinta-feira',
+  'chiaroscuro-studios-artistas-presentes-no-stand-sexta-feira': 'artistas-presentes-no-stand-sexta-feira',
+  'chiaroscuro-studios-artistas-presentes-no-stand-sabado': 'artistas-presentes-no-stand-sabado',
+  'chiaroscuro-studios-artistas-presentes-no-stand-domingo': 'artistas-presentes-no-stand-domingo',
+  'chiaroscuro-studios-macro-toys-by-chiaroscuro-studios': 'macro-toys-by-chiaroscuro-studios',
+  'chiaroscuro-studios-blue-relic-by-chiaroscuro-studios': 'blue-relic-by-chiaroscuro-studios',
+  '03-12-18-00-as-19-00-guilda-fantasia-do-trono-ao-anel-1': '03-12-18-00-as-19-00-guilda-fantasia-do-trono-ao-anel',
+  'prefeitura-de-sao-paulo-felipe-folgosi': 'felipe-folgosi-quadrinhos-e-autografos',
+  'patties-burger': 'encontro-de-fas-kadu-nasmar-e-gab-vaccaro',
+};
+// sessões que mudaram de horário no site (o id é palco-dia-hora)
+export const SESSOES_MOVIDAS = { 'omelete-06-1510': 'omelete-06-1515' };
+function migrar(e) {
+  for (const [velho, novo] of Object.entries(SESSOES_MOVIDAS)) if (velho in e.estrelas) { if (!(novo in e.estrelas)) e.estrelas[novo] = e.estrelas[velho]; delete e.estrelas[velho]; }
+  for (const campo of ['status', 'notas']) for (const [velho, novo] of Object.entries(RENOMEADAS))
+    if (velho in e[campo]) { if (!(novo in e[campo])) e[campo][novo] = e[campo][velho]; delete e[campo][velho]; }
+  return e;
+}
 
 export function criarStore(storage = globalThis.localStorage) {
   let estado = vazio(), persistente = true;
   try {
     const s = storage.getItem(CHAVE);
-    if (s) estado = { ...vazio(), ...JSON.parse(s) };
+    if (s) estado = migrar({ ...vazio(), ...JSON.parse(s) });
     storage.setItem(CHAVE + '-teste', '1');
   } catch { persistente = false; }
   const salvar = () => { if (!persistente) return; try { storage.setItem(CHAVE, JSON.stringify(estado)); } catch { persistente = false; api.persistente = false; } };
@@ -29,7 +49,7 @@ export function criarStore(storage = globalThis.localStorage) {
       try {
         const o = JSON.parse(decodeURIComponent(escape(atob(b64.trim()))));
         if (!o || typeof o !== 'object' || typeof o.status !== 'object') return false;
-        estado = { ...vazio(), ...o }; salvar(); return true;
+        estado = migrar({ ...vazio(), ...o }); salvar(); return true;
       } catch { return false; }
     },
   };

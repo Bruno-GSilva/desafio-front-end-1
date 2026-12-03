@@ -532,19 +532,6 @@
   "janela": null,
   "janela_fonte": null
  },
- "prefeitura-de-sao-paulo-felipe-folgosi": {
-  "brinde": null,
-  "brinde_fonte": null,
-  "dias": [
-   "03",
-   "04",
-   "05",
-   "06"
-  ],
-  "dias_fonte": null,
-  "janela": null,
-  "janela_fonte": null
- },
  "disney-apresenta-ambulancia-grey-s-anatomy": {
   "brinde": null,
   "brinde_fonte": null,
@@ -574,19 +561,6 @@
  "mentos-potinho": {
   "brinde": "Brinde Mentos (quanto mais pontos, melhor)",
   "brinde_fonte": "seus pontos são somados e definem qual brinde você vai levar para casa",
-  "dias": [
-   "03",
-   "04",
-   "05",
-   "06"
-  ],
-  "dias_fonte": null,
-  "janela": null,
-  "janela_fonte": null
- },
- "patties-burger": {
-  "brinde": null,
-  "brinde_fonte": null,
   "dias": [
    "03",
    "04",
@@ -969,19 +943,6 @@
   },
   "janela_fonte": "DIA 04/12 - SEXTA - 16h às 17h"
  },
- "03-12-18-00-as-19-00-guilda-fantasia-do-trono-ao-anel-1": {
-  "brinde": "Recompensa secreta colecionável",
-  "brinde_fonte": "uma recompensa secreta e colecionável",
-  "dias": [
-   "03"
-  ],
-  "dias_fonte": "03/12 | 18:00 às 19:00",
-  "janela": {
-   "ini": "18:00",
-   "fim": "19:00"
-  },
-  "janela_fonte": "03/12 | 18:00 às 19:00"
- },
  "t-zombii-zona-de-descanso-pos-apocaliptica": {
   "brinde": null,
   "brinde_fonte": null,
@@ -1086,27 +1047,7 @@
   "janela": null,
   "janela_fonte": null
  },
- "chiaroscuro-studios-artistas-presentes-no-stand-domingo": {
-  "brinde": null,
-  "brinde_fonte": null,
-  "dias": [
-   "06"
-  ],
-  "dias_fonte": "Na domingo, estarão presentes",
-  "janela": null,
-  "janela_fonte": null
- },
- "chiaroscuro-studios-artistas-presentes-no-stand-sexta-feira": {
-  "brinde": null,
-  "brinde_fonte": null,
-  "dias": [
-   "04"
-  ],
-  "dias_fonte": "Na sexta-feira, estarão presentes",
-  "janela": null,
-  "janela_fonte": null
- },
- "chiaroscuro-studios-artistas-presentes-no-stand-quinta-feira": {
+ "artistas-presentes-no-stand-quinta-feira": {
   "brinde": null,
   "brinde_fonte": null,
   "dias": [
@@ -1116,7 +1057,37 @@
   "janela": null,
   "janela_fonte": null
  },
- "chiaroscuro-studios-macro-toys-by-chiaroscuro-studios": {
+ "artistas-presentes-no-stand-sexta-feira": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "04"
+  ],
+  "dias_fonte": "Na sexta-feira, estarão presentes",
+  "janela": null,
+  "janela_fonte": null
+ },
+ "artistas-presentes-no-stand-sabado": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "05"
+  ],
+  "dias_fonte": "Na sábado, estarão presentes",
+  "janela": null,
+  "janela_fonte": null
+ },
+ "artistas-presentes-no-stand-domingo": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "06"
+  ],
+  "dias_fonte": "Na domingo, estarão presentes",
+  "janela": null,
+  "janela_fonte": null
+ },
+ "macro-toys-by-chiaroscuro-studios": {
   "brinde": null,
   "brinde_fonte": null,
   "dias": [
@@ -1129,17 +1100,345 @@
   "janela": null,
   "janela_fonte": null
  },
- "chiaroscuro-studios-artistas-presentes-no-stand-sabado": {
+ "blue-relic-by-chiaroscuro-studios": {
   "brinde": null,
   "brinde_fonte": null,
   "dias": [
-   "05"
+   "03",
+   "04",
+   "05",
+   "06"
   ],
-  "dias_fonte": "Na sábado, estarão presentes",
+  "dias_fonte": null,
   "janela": null,
   "janela_fonte": null
  },
- "chiaroscuro-studios-blue-relic-by-chiaroscuro-studios": {
+ "03-12-18-00-as-19-00-guilda-fantasia-do-trono-ao-anel": {
+  "brinde": "Recompensa secreta colecionável",
+  "brinde_fonte": "uma recompensa secreta e colecionável",
+  "dias": [
+   "03"
+  ],
+  "dias_fonte": "03/12 | 18:00 às 19:00",
+  "janela": {
+   "ini": "18:00",
+   "fim": "19:00"
+  },
+  "janela_fonte": "03/12 | 18:00 às 19:00"
+ },
+ "felipe-folgosi-quadrinhos-e-autografos": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "encontro-de-fas-kadu-nasmar-e-gab-vaccaro": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "sala-da-conquista": {
+  "brinde": "Chance de prêmio no cofre",
+  "brinde_fonte": "Um cofre misterioso guarda um prêmio INCRÍVEL",
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "xppen-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "tuzzy-battle-championship-a-batalha-dos-campeoes": {
+  "brinde": "Prêmios da Tuzzy para os melhores do campeonato",
+  "brinde_fonte": "os melhores jogadores serão recompensados com diversos prêmios especiais da Tuzzy",
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "jet-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "tuzzy-cosplay-showdown": {
+  "brinde": "Prêmios da Tuzzy para os vencedores do concurso",
+  "brinde_fonte": "Os grandes vencedores de cada dia serão recompensados com prêmios incríveis da Tuzzy",
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": "Durante todos os dias da CCXP",
+  "janela": null,
+  "janela_fonte": null
+ },
+ "godzilla-e-kong-supernova": {
+  "brinde": "Crachá de agente Monarch",
+  "brinde_fonte": "ganhando seus crachás de agente",
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "overpower-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "duna-parte-tres-a-experiencia": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "bau-das-hq-s-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "os-4-desafios": {
+  "brinde": "Prêmio para quem completa os 4 desafios",
+  "brinde_fonte": "Complete os quatro desafios e garanta seu prêmio",
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "games-para-testar-antes-do-lancamento": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "ivan-reis-and-ghost-machine-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "evolukit-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "street-fighter-desafie-seu-amigo": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "parade-vought-a-origem": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "pokemon-go-celebracao-de-10-anos": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "mythos-by-chiaroscuro-studios": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "sampa-sky-360-a-cidade-das-pessoas": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "desafio-pro-player": {
+  "brinde": "Prêmios para quem vencer o pro player",
+  "brinde_fonte": "conquiste prêmios incríveis",
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "escape-room-resident-evil": {
+  "brinde": null,
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "bb-visa-spending": {
+  "brinde": "Pelúcia do Caramelo da Silva (compras a partir de R$ 800 com cartão BB Visa)",
+  "brinde_fonte": "Para as compras a partir de R$ 800,00 você pode ganhar uma pelúcia do Caramelo da Silva",
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "sketch-robot": {
+  "brinde": "Retrato seu desenhado por um braço robô",
+  "brinde_fonte": "um braço robo faz o desenho em papel em tempo real",
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null
+ },
+ "mpeg-by-chiaroscuro-studios": {
   "brinde": null,
   "brinde_fonte": null,
   "dias": [
