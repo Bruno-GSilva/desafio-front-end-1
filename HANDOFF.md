@@ -15,7 +15,7 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Código: `/home/claude/ccxp-app` (some com a sessão; a fonte de verdade é o GitHub).
 - Repo: `Bruno-GSilva/desafio-front-end-1`. A branch local `feat/cacador` é publicada como **`cacador-ccxp26`** no remoto `gh`.
 - No ar: https://cacador-ccxp26.vercel.app. Projeto Vercel `cacador-ccxp26`, team `team_muar5rZMxGLimTBmimf7xwum`.
-- Versão no ar: `VERSAO = (ver public/sw.js)` (30/11 tarde: mapa ANTIGO de volta + dados do site relidos) (e2e passou contra o site publicado).
+- Versão no ar: `VERSAO = 'fb9f7ae7e3'` (03/12 08h35, rodada agendada) (e2e passou contra o site publicado).
 - Nesta sessão o clone está em `/home/claude/desafio-front-end-1` e o remoto se chama `origin` (push: `git push origin cacador-ccxp26`).
 
 ## Como rodar, testar e publicar
@@ -88,6 +88,7 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 - Dados relidos de novo em 02/12 (23h): 113 ativações (23 novas: TuzzyCards x6, Capcom x3, Warner Godzilla/Duna, Chiaroscuro e parceiros, Pokémon GO 10 anos, Parade The Boys, Sampa Sky, Sketch Robot, BB Visa pelúcia Caramelo…) e 447 sessões (Thunder 19h Doutor Destino, Blast quase todo preenchido, Jovem Nerd + Jambô no Valley…). O site passou a mandar slug para as ativações da Chiaroscuro, Guilda, Folgosi e Patties: `RENOMEADAS` em store.js migra o progresso salvo; `SESSOES_MOVIDAS` migra estrela de sessão que mudou de horário (omelete-06-1510 → 1515). Marcas novas ligadas em data/marcas-estande.json.
 - Dicas dos grupos de WhatsApp (02/12 23h40): `public/data/dicas.json` (links de agendamento só de domínio .com.br das marcas, brindes extras, filas, macetes), lidas do Supabase da Maya (grupos VIVA O ÉPICO e LINKS E QR CODES). Aparecem recolhidas na Hoje ("Dicas do grupo") e como "Dica do grupo" na folha da ativação do mesmo estande. Teste em tests/dicas.test.mjs. Para atualizar: editar o JSON e `node scripts/build_sw.mjs`.
 - Tarefa agendada "Atualizar Caçador CCXP26" (3x/dia, 8h35, 15h35 e 20h35 de 3 a 6/12): relê o site da CCXP e os grupos (desde `processadoAte` do dicas.json), atualiza dados e dicas, testa, publica e avisa o Bruno.
+- Rodada 03/12 08h35: site da CCXP sem mudanças (113 ativações, 447 sessões); dicas: Thunder (pulseira não garante entrada, nova leva às 9h), lockers pagos, Iron Studios juntado à dica de PcD.
 - Rota "Minhas" (03/12): com alguma ativação do dia marcada como Quero, a rota da Hoje e do Mapa usa só as marcadas (`planejarDia({ soQuero })`, `rotaSoQuero` em hoje.js); botão Minhas (N) / Todas do dia salva `prefs.rota`.
 - "Montar meu dia" (03/12, `#montar`, views/montar.js + src/montar.js, design em docs/superpowers/specs/2026-12-03-montar-meu-dia-design.md): cartões grandes para escolher (status quero), ⏱ fila estimada ajustável (15/30/60/120, salva em `store.filas`; padrão 20, app 30, misto 45, relatos em `dicas.json.filas` por estande), barra "cabe no dia" e "Ver meu roteiro". O roteiro usa fila + 5 min de caminhada por parada; fila ≥ 60 min mostra "vá cedo". Botões na Hoje e na Caça.
 - Não mexido: títulos em CAIXA ALTA vêm assim do site da CCXP.

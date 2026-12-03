@@ -1,6 +1,6 @@
 {
-  "atualizado": "03/12, 08h30",
-  "processadoAte": "2026-12-03T11:22:26Z",
+  "atualizado": "03/12, 08h35",
+  "processadoAte": "2026-12-03T11:35:44Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -75,17 +75,12 @@
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Thunder: na noite anterior a CCXP põe pulseira em quem está na fila (é a contagem). A credencial só sai a partir das 9h, então retire antes se for dormir na fila."
+      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Na quinta ainda distribuíam às 8h30, com nova leva prometida às 9h. A credencial só sai a partir das 9h."
     },
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Fila preferencial (PcD) tem limite de pessoas. A pulseira preferencial é dada pela CCXP e vale também na fila de compras da Iron Studios."
-    },
-    {
-      "tipo": "fila",
-      "estande": 32,
-      "texto": "Iron Studios: fila para comprar os exclusivos; preferencial só com a pulseira da CCXP."
+      "texto": "Fila preferencial (PcD) tem limite de pessoas. A pulseira preferencial é dada pela CCXP e vale também na fila de compras dos exclusivos da Iron Studios (32)."
     },
     {
       "tipo": "fila",
@@ -101,11 +96,6 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Epic: suba a escada perto dos guichês de entrada. Lá ficam banheiros exclusivos e a sala de retirada do kit."
-    },
-    {
-      "tipo": "macete",
-      "estande": null,
-      "texto": "Cabines de foto: o QR code na saída leva direto para a sua foto."
     },
     {
       "tipo": "macete",
@@ -153,6 +143,11 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Ande com a credencial no pescoço: estão barrando quem volta do banheiro sem ela."
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Guarda-volumes: há lockers no evento, pagos."
     },
     {
       "tipo": "brinde",
