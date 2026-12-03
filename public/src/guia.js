@@ -114,7 +114,8 @@ export function caminho(a, b, mapa) {
   const g = grade(mapa); FY = mapa.fatorY ?? 0.32;
   if (!g) return [a, b];
   let cel;
-  if (mapa.estilo === 'plano') {
+  // só pela rua, saindo pela porta do estande: mapa plano ou mapa com `soRua` (fundo simplificado em 3D)
+  if (mapa.estilo === 'plano' || mapa.soRua) {
     const [pa, ea] = portas(g, a, mapa), [pb] = portas(g, b, mapa);
     if (!pa.length || !pb.length) return [a, b];
     const chave = 'p' + pa.join(',') + ':' + pb.join(',');

@@ -139,7 +139,8 @@ novo = {**velho, 'fonte': 'Mapa simplificado GA ao Quadrado (não oficial)', 'la
         'ruasV': [{'nome': k, 'x': nx(NOVO_V[k])} for k in sorted(NOVO_V)],
         'pinos': pinos, 'icones': icones,
         'andar': {'w': gw, 'h': gh, 'b64': pack(anda)},
-        'estilo': 'plano', 'fatorY': round(ALT / LARG, 3),
+        # 3D normal (hastes, 2D/3D); a rota anda só pela rua cinza, saindo pela porta do estande
+        'soRua': True, 'fatorY': round(ALT / LARG, 3),
         'limites': {'portoes': ny(1235), 'ruaTol': 0.04, 'vMin': ny(560), 'vMax': ny(1170)}}
 json.dump(novo, open('data/mapa.json', 'w'), ensure_ascii=False)
 

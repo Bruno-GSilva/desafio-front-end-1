@@ -11,6 +11,7 @@ import { instrucoes, pertoDe, brindePerto, caminho, marvel, destaquesDoDia } fro
 const W = 48;
 let H = 15.1;
 let st = null;
+const LINHA_MAX = 6; // paradas ligadas pela linha amarela na Rota
 let plano = false; // mapa simplificado (só nomes, sem desenho): só 2D, sem hastes, linha fina
 window.__mapaFrames = 0; window.__mapaRota = 0; window.__mapaIr = 0;
 
@@ -273,7 +274,8 @@ function montarRota(ctx) {
   if (origem) { const pv = mundo(origem), b = boneco(); b.position.set(pv.x, TOPO, pv.z); st.rota.add(b); }
   let ant = pts[0];
   if (plano) pts = []; // no plano a linha sai da porta, não do meio do estande
-  for (const p of st.paradas) { const seg = caminho(ant, p.a, mapa); pts = pts.concat(plano ? seg : seg.slice(1)); ant = p.a; }
+  // a linha vai só até as próximas paradas: com dezenas delas, as linhas se cruzam e o mapa some
+  for (const p of st.paradas.slice(0, LINHA_MAX)) { const seg = caminho(ant, p.a, mapa); pts = pts.concat(plano ? seg : seg.slice(1)); ant = p.a; }
   if (st.paradas.length) linhaRota(pts, st.rota);
   st.paradas.forEach((p, k) => {
     if (plano) { // número da parada, pequeno e no chão; a próxima em amarelo
@@ -487,7 +489,7 @@ function areaUtil() {
 function enquadrar(pontos, ja = false, conferir = false) {
   const box = new THREE.Box3().setFromPoints(pontos); const c = box.getCenter(new THREE.Vector3()), tam = box.getSize(new THREE.Vector3());
   const t = Math.tan(st.cam.fov * Math.PI / 360), a = st.cam.aspect, u = areaUtil(), frac = u.y1 - u.y0;
-  const retrato = a < 1, girar = st.d2 && retrato && !plano;
+  const retrato = a < 1, girar = st.d2 && retrato && !plano && !st.ctx.dados.mapa.soRua; // fundo simplificado: 2D sem girar (nomes de pé)
   const largura = girar ? tam.z : tam.x, profundidade = girar ? tam.x : tam.z;
   let h = Math.max(6, largura * 1.15 / (2 * t * a), profundidade * 1.2 / (2 * t * frac));
   if (!st.d2) h *= .8;
@@ -541,7 +543,8 @@ function caixaLegivel(cx) {
 }
 function visaoGeral(ja = false) {
   const m = st.ctx.dados.mapa, xs = m.contorno.map(p => p[0]), ys = m.contorno.map(p => p[1]);
-  if (plano && st.cam.aspect < 1.6) { const o = origemAtual(st.ctx), k = caixaLegivel(o ? o.x : .5); return enquadrar([mundo({ x: k.x0, y: k.y0 }), mundo({ x: k.x1, y: k.y1 })], ja); }
+  // 2D de pé (mapa plano, ou fundo simplificado no 2D): mostra a altura toda do pavilhão com letra legível, perto de onde a pessoa está
+  if ((plano || (st.d2 && m.soRua)) && st.cam.aspect < 1.6) { const o = origemAtual(st.ctx), p = st.modo === 'rota' && st.paradas[Math.max(0, st.sel)]?.a, k = caixaLegivel(o ? o.x : p ? p.x : .5); return enquadrar([mundo({ x: k.x0, y: k.y0 }), mundo({ x: k.x1, y: k.y1 })], ja); }
   const a = mundo({ x: Math.min(...xs), y: Math.min(...ys) }), b = mundo({ x: Math.max(...xs), y: Math.max(...ys) });
   if (!st.d2 && st.cam.aspect < 1) { const meio = mundo({ x: .5, y: .45 }); return enquadrar([meio.clone().add(new THREE.Vector3(-9, 0, -4)), meio.clone().add(new THREE.Vector3(9, 0, 4))], ja); }
   enquadrar([a, b], ja);

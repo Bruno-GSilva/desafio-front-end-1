@@ -272,6 +272,7 @@ textarea{width:100%;min-height:64px;border:1.5px solid var(--linha);border-radiu
 .destaque .alternar input{width:22px;height:22px;accent-color:var(--placa)}
 @media (orientation:landscape) and (max-height:520px){
   .mapa-info{right:auto;width:min(380px,55%)}
+  .mapa-info .dias-mini{display:none} /* deitado: o painel fica baixo e o mapa aparece */
   .mapa-fab{bottom:8px;flex-direction:row-reverse}
 }
 #placar{white-space:nowrap;font-size:13.5px}
