@@ -64,8 +64,8 @@ function cartaoDestaques(ctx) {
 function falta(item, agoraSP, dia) {
   if (!agoraSP || agoraSP.dia !== dia) return '';
   const now = minutos(agoraSP.hora), ini = minutos(item.ini), fim = minutos(item.fim);
-  if (now < ini) return `começa em ${ini - now} min`;
-  if (now < fim) return `termina em ${fim - now} min`;
+  if (now < ini) return `começa em ${duracaoTexto(ini - now)}`;
+  if (now < fim) return `termina em ${duracaoTexto(fim - now)}`;
   return '';
 }
 
@@ -130,7 +130,7 @@ export function render(root, ctx) {
   root.innerHTML = `<section data-view="hoje">
     ${agoraL.length ? `<div class="agora-bloco"><h3>Acontecendo agora</h3>${agoraL.map((i, k) => {
       const nome = i.tipo === 'painel' ? `${i.ref.titulo} (${nomePalco(i.ref)})` : `${i.ref.marca}: ${tituloCurto(i.ref)}`;
-      return `<div class="ag"><div class="quando">${i.estado === 'agora' ? `Agora, termina em ${i.minutos} min` : `Começa em ${i.minutos} min`}</div>
+      return `<div class="ag"><div class="quando">${i.estado === 'agora' ? `Agora, termina em ${duracaoTexto(i.minutos)}` : `Começa em ${duracaoTexto(i.minutos)}`}</div>
         <div class="t">${esc(nome)}</div><div class="bts"><button type="button" data-ag-ir="${k}">Como chegar</button><button type="button" data-lembrar="${k}">Lembrar</button></div></div>`; }).join('')}</div>` : ''}
     ${seletorDia(ctx.dia)}
     ${ctx.dia === '03' ? cartaoMarvel(ctx) : ''}${cartaoDestaques(ctx)}
@@ -154,7 +154,10 @@ export function render(root, ctx) {
       : '<p class="sub dica-quero">Quer uma rota só com as suas? Marque as ativações como <b>Quero</b> na aba Caça.</p>'}
     <div class="ondeestou"><span>Você está ${origemAtual(ctx) ? esc((origemAtual(ctx).nome || '').replace(/^(de|do|de perto de) /, '')) || 'no ponto marcado' : 'na entrada'}</span><button type="button" data-aqui>Mudar</button></div>
     <p class="sub">A rota sai daí, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma e a rota recomeça de lá.</p>
-    <ol class="rota">${itens.map(parada).join('')}</ol>
+    ${(() => { // o que não cabe no horário do dia fica recolhido no fim, para a rota não virar uma lista de 98
+      const cabe = itens.filter(i => !i.foraDoHorario), fora = itens.filter(i => i.foraDoHorario);
+      return `<ol class="rota">${cabe.map(parada).join('')}</ol>${fora.length ? `<details class="fora-rota"><summary>Mais ${fora.length} ${fora.length === 1 ? 'ativação que não cabe' : 'ativações que não cabem'} hoje</summary>
+        <p class="sub">Passam do horário do evento se você fizer todas as de cima. Escolha as suas em Montar meu dia.</p><ol class="rota">${fora.map(parada).join('')}</ol></details>` : ''}`; })()}
   </section>`;
 
   root.querySelectorAll('[data-dia]').forEach(b => b.onclick = () => { ctx.dia = b.dataset.dia; render(root, ctx); });
