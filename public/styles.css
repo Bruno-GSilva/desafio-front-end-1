@@ -489,3 +489,29 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 .bento .proxima .acoes2 button{white-space:nowrap;font-size:14px;gap:5px}
 @media (max-width:370px),(min-width:700px) and (max-width:900px){.bento .proxima .acoes2 .ico{display:none}}
 .cartao .gift.relato{color:var(--cinza);font-weight:600;font-style:italic}
+
+/* ===== App em estilo HQ: quadros com contorno preto, sombra sólida e calha branca entre eles ===== */
+/* Caça */
+[data-view=caca] .busca input{border:var(--bt-borda);border-radius:12px;box-shadow:3px 3px 0 var(--mv-preto)}
+:is([data-view=caca],[data-view=montar],[data-view=palcos]) .chip{border:2px solid var(--mv-preto);color:var(--mv-preto);font-weight:800;box-shadow:2px 2px 0 var(--mv-preto);margin:0 2px 3px 0}
+:is([data-view=caca],[data-view=montar],[data-view=palcos]) .chip[aria-pressed=true]{background:var(--mv-vermelho);border-color:var(--mv-preto);color:#fff}
+[data-view=caca] .bt-montar{border:var(--bt-borda);box-shadow:var(--bt-sombra);background:var(--mv-preto)}
+[data-view=caca] .bt-montar b{color:var(--mv-ouro);text-transform:uppercase;font-weight:900;letter-spacing:.01em}
+[data-view=caca] .progresso{border:var(--bt-borda);box-shadow:var(--bt-sombra);background:#fff;border-radius:var(--bt-raio)}
+[data-view=caca] .pr-txt b{font-weight:900;text-transform:uppercase;font-size:14.5px}
+[data-view=caca] .pr-barra{height:12px;border:2px solid var(--mv-preto);background:#fff}
+[data-view=caca] .pr-barra i{background:var(--mv-vermelho);border-radius:0}
+[data-view=caca] .lista{display:grid;gap:12px;padding-bottom:6px}
+[data-view=caca] .cartao{border:var(--bt-borda);border-radius:14px;box-shadow:var(--bt-sombra);background:#fff;padding:12px 12px 12px 10px;border-bottom:var(--bt-borda)}
+[data-view=caca] .cartao .marca{color:var(--mv-vermelho);font-weight:900;text-transform:uppercase;letter-spacing:.03em;font-size:12.5px}
+[data-view=caca] .cartao .t{font-weight:800;font-size:16.5px}
+[data-view=caca] .cartao .gift{color:var(--mv-verde);font-weight:700}
+[data-view=caca] .cartao.feito{background:#f3f3f3}
+[data-view=caca] .tag{border-width:2px;font-weight:800}
+[data-view=caca] .conta{font-weight:700;color:var(--mv-preto)}
+:is([data-view=caca],[data-view=hoje]) .check{border:2.5px solid var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto)}
+:is([data-view=caca],[data-view=hoje]) .check svg{stroke:var(--mv-preto)}
+:is([data-view=caca],[data-view=hoje]) .check[aria-pressed=true]{background:var(--mv-vermelho);border-color:var(--mv-preto)}
+:is([data-view=caca],[data-view=hoje]) .check[aria-pressed=true] svg{stroke:#fff}
+[data-view=caca] .outros-t{text-transform:uppercase;font-weight:900}
+[data-view=caca] .outros li{border:2px solid var(--mv-preto);box-shadow:3px 3px 0 var(--mv-preto);background:#fff;border-radius:12px}
