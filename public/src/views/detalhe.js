@@ -3,6 +3,17 @@ import { NOME_DIA } from '../tempo.js';
 
 const sheet = () => document.getElementById('sheet');
 
+// O que os grupos da CCXP no WhatsApp falaram deste estande (data/dicas.json). Não oficial.
+function blocoGrupo(a, d) {
+  if (!d || typeof a.estande !== 'number') return '';
+  const ag = d.agendamentos.filter(x => x.estande === a.estande), di = d.dicas.filter(x => x.estande === a.estande);
+  if (!ag.length && !di.length) return '';
+  return `<div class="bloco grupo"><h3>Dica do grupo</h3>
+    ${ag.map(x => `<p>${x.obs ? esc(x.obs) : 'Tem agendamento no site da marca.'}${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Abrir agendamento</a>` : ''}</p>`).join('')}
+    ${di.map(x => `<p>${esc(x.texto)}</p>`).join('')}
+    <p class="fonte">Relato de participantes no WhatsApp, não oficial.</p></div>`;
+}
+
 export function fecharDetalhe() { const s = sheet(); s.hidden = true; s.innerHTML = ''; }
 
 export function abrirDetalhe(slug, ctx) {
@@ -22,12 +33,13 @@ export function abrirDetalhe(slug, ctx) {
       <div class="bloco"><h3>Onde</h3><p>${esc(local(a, ctx.dados.mapa))}</p>${a.x !== undefined ? '<div class="lado"><button type="button" class="comochegar">Como chegar</button><button type="button" class="vermapa">Ver no mapa</button></div>' : ''}</div>
       <div class="bloco"><h3>Quando</h3><p>${dias}${a.janela ? `, das ${a.janela.ini} às ${a.janela.fim}` : ''}</p></div>
       <div class="bloco"><h3>Agendamento</h3><p>${ag}${a.senha ? '. Distribuição de senhas em horários fixos.' : ''}</p></div>
+      ${blocoGrupo(a, ctx.dados.dicas)}
       <div class="bloco"><h3>O que é</h3><p>${md(a.descricao)}</p></div>
       <div class="bloco"><h3>Como participar</h3><p>${md(a.comoParticipar)}</p></div>
       ${a.restricoes && !/^nenhuma\.?$/i.test(a.restricoes) ? `<div class="bloco"><h3>Restrições</h3><p>${md(a.restricoes)}</p></div>` : ''}
       ${a.regras ? `<div class="bloco"><h3>Regras da Guilda</h3><p>${md(a.regras)}</p></div>` : ''}
       <div class="bloco"><h3>Sua nota</h3><textarea id="nota" placeholder="Ex.: fila de 20 min, pegou o pin azul">${esc(est.notas[slug] || '')}</textarea></div>
-      <p class="aviso">Informações do site da CCXP em 29/11. As marcas podem mudar brindes e horários durante o evento.</p>
+      <p class="aviso">Informações do site da CCXP em 02/12. As marcas podem mudar brindes e horários durante o evento.</p>
     </article>`;
     s.querySelector('.fechar').onclick = fecharDetalhe;
     s.querySelectorAll('[data-st]').forEach(b => b.onclick = () => {

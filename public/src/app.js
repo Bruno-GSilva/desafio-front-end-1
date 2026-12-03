@@ -24,8 +24,8 @@ function toast(msg) {
 async function iniciar() {
   let dados;
   try {
-    const [ativacoes, palcosL, mapa] = await Promise.all([ler('data/ativacoes.json'), ler('data/palcos.json'), ler('data/mapa.json')]);
-    dados = { ativacoes, palcos: palcosL, mapa, porSlug: Object.fromEntries(ativacoes.map(a => [a.slug, a])) };
+    const [ativacoes, palcosL, mapa, dicas] = await Promise.all([ler('data/ativacoes.json'), ler('data/palcos.json'), ler('data/mapa.json'), ler('data/dicas.json').catch(() => null)]);
+    dados = { ativacoes, palcos: palcosL, mapa, dicas, porSlug: Object.fromEntries(ativacoes.map(a => [a.slug, a])) };
     dados.pontos = listarPontos(mapa, ativacoes);
   } catch (e) {
     app.innerHTML = `<p class="vazio">Não consegui abrir os dados. Conecte-se à internet uma vez para o app guardar tudo no celular.</p>`;

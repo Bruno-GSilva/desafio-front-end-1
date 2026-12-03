@@ -60,6 +60,16 @@ function falta(item, agoraSP, dia) {
   return '';
 }
 
+// Dicas dos grupos de WhatsApp (data/dicas.json): links de agendamento e macetes, recolhido por padrão.
+const ROTULO = { agendamento: 'Agendamento', brinde: 'Brinde', fila: 'Fila', macete: 'Macete' };
+function cartaoGrupo(dados) {
+  const d = dados.dicas; if (!d) return '';
+  const link = a => a.url ? `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.marca)}</a>` : `<b>${esc(a.marca)}</b>`;
+  return `<details class="grupo-dicas"><summary>Dicas do grupo: agendamentos e macetes</summary>
+    <h3>Links de agendamento</h3><ul>${d.agendamentos.map(a => `<li>${link(a)}${a.obs ? `: ${esc(a.obs)}` : ''}</li>`).join('')}</ul>
+    <h3>Brindes, filas e macetes</h3><ul>${d.dicas.map(x => `<li><b>${ROTULO[x.tipo]}:</b> ${esc(x.texto)}</li>`).join('')}</ul>
+    <p class="aviso">Relatos de participantes nos grupos da CCXP (${esc(d.atualizado)}), não oficiais.</p></details>`;
+}
 // o mesmo brinde da mesma marca (ex.: a Guilda em vários horários) aparece uma vez, com a contagem
 const agrupar = l => { const m = new Map(); for (const a of l) { const t = `${a.marca}: ${a.brinde}`; m.set(t, (m.get(t) || 0) + 1); } return [...m]; };
 // Depois do domingo: resumo do que foi feito, no lugar da próxima parada.
@@ -116,6 +126,7 @@ export function render(root, ctx) {
     ${ctx.dia === '03' ? cartaoMarvel(ctx) : ''}${cartaoDestaques(ctx)}
     <div class="perto" role="group" aria-label="Achar perto de você"><span>Achar perto:</span>
       <button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>
+    ${cartaoGrupo(dados)}
     ${antesDoEvento && agendar.length ? `<div class="antes"><h3>Agende antes de ir</h3><p>Estas pedem horário marcado no app oficial da CCXP.</p>
       <ul>${agendar.map(a => `<li><a href="#" data-slug="${esc(a.slug)}">${esc(a.marca)}: ${esc(tituloCurto(a))}</a>${a.agendamento === 'misto' ? ' (ou fila no local)' : ''}</li>`).join('')}</ul></div>` : ''}
     ${depois ? fimEvento(dados, estado) : prox ? `<div class="proxima"><div class="rot">${agoraSP.dia === ctx.dia ? 'Próxima parada' : `Primeira parada, ${NOME_DIA[ctx.dia]}`}</div>

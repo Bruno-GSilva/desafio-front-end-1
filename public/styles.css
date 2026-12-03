@@ -335,3 +335,11 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 .fim-evento .brindes-fim{margin:6px 0 4px;padding-left:18px;font-size:15px;max-height:260px;overflow:auto}
 .fim-evento .brindes-fim li{margin:3px 0}
 .fim-evento .obs{margin:6px 0 0;font-size:14px}
+
+/* dicas dos grupos de WhatsApp */
+.grupo-dicas{margin:12px 0;border:1.5px solid var(--linha);border-radius:14px;background:var(--fundo);padding:0 14px}
+.grupo-dicas summary{min-height:48px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.grupo-dicas h3{margin:6px 0 4px;font-size:15px}
+.grupo-dicas ul{margin:0 0 8px;padding-left:18px}
+.grupo-dicas li{margin:6px 0;line-height:1.4}
+.grupo-dicas a,.bloco.grupo a{color:var(--tinta);font-weight:700;text-decoration:underline;padding:6px 0}

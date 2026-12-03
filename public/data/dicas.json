@@ -1,0 +1,27 @@
+{
+  "atualizado": "02/12, 23h40",
+  "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO e LINKS E QR CODES). Relatos de participantes, não oficiais.",
+  "agendamentos": [
+    { "marca": "Warner (Godzilla e Kong, Duna)", "estande": 60, "url": "https://warnernaccxp.com.br/", "obs": "Cadastro no site; slots por hora. Também há QR code no estande." },
+    { "marca": "HBO Max (Harry Potter)", "estande": 57, "url": "https://hbomaxnaccxp.com.br/", "obs": "Na Spoiler Night: com agendamento ~30 min de fila; sem, fila quilométrica." },
+    { "marca": "Prime Video", "estande": 53, "url": "https://amazonprimenaccxp2026.com.br/tickets", "obs": "A maioria é fila por ordem de chegada; o agendamento é para assinantes." },
+    { "marca": "Crunchyroll", "estande": 55, "url": "https://www.crunchyrollnaccxp.com.br/agendamentos", "obs": "" },
+    { "marca": "Seara", "estande": 46, "url": "https://mundo.seara.com.br/home", "obs": "" },
+    { "marca": "Nintendo", "estande": 38, "url": null, "obs": "Crie a conta Nintendo antes e gere o QR code da conta. Dois horários por dia para retirar a bolsa; só dá para ir uma vez." }
+  ],
+  "dicas": [
+    { "tipo": "agendamento", "estande": null, "texto": "Os agendamentos abrem em lotes de manhã, à tarde e à noite. Um staff disse que o lote do dia abre às 12h. Seja rápido: esgota e a internet do pavilhão é ruim." },
+    { "tipo": "brinde", "estande": 86, "texto": "The Blind Box: 10 brindes surpresa por dia para as 10 primeiras pessoas que passarem no estande." },
+    { "tipo": "brinde", "estande": 66, "texto": "Fandom Box: escaneie um QR code do estande, siga o Instagram e faça o cadastro para concorrer a 3 Fandoms." },
+    { "tipo": "brinde", "estande": 82, "texto": "Piticas: moeda de Vingadores: Doutor Destino a cada R$ 199 em compras (6 modelos)." },
+    { "tipo": "brinde", "estande": 88, "texto": "Zona Criativa: máquina de brindes da Marvel (canecas, garrafas, almofadas)." },
+    { "tipo": "fila", "estande": null, "texto": "Thunder: na noite anterior a CCXP põe pulseira em quem está na fila (é a contagem). A credencial só sai a partir das 9h, então retire antes se for dormir na fila." },
+    { "tipo": "fila", "estande": null, "texto": "Fila preferencial (PcD) tem limite de pessoas. A pulseira preferencial é dada pela CCXP e vale também na fila de compras da Iron Studios." },
+    { "tipo": "fila", "estande": 32, "texto": "Iron Studios: fila para comprar os exclusivos; preferencial só com a pulseira da CCXP." },
+    { "tipo": "fila", "estande": 54, "texto": "Autógrafos do Brian Michael Bendis: a pré-venda esgotou, mas o Baú das HQs vende na hora, no estande da Chiaroscuro." },
+    { "tipo": "macete", "estande": null, "texto": "Revista: na Spoiler Night disseram que guarda-chuva não entra. Banquinho é \"proibido\", mas a revista deixou passar na fila; almofada é a alternativa segura." },
+    { "tipo": "macete", "estande": null, "texto": "Epic: suba a escada perto dos guichês de entrada. Lá ficam banheiros exclusivos e a sala de retirada do kit." },
+    { "tipo": "macete", "estande": null, "texto": "Cabines de foto: o QR code na saída leva direto para a sua foto." },
+    { "tipo": "macete", "estande": null, "texto": "Quinta costuma ter as filas de estande mais curtas: bom dia para garantir ativações e brindes." }
+  ]
+}
