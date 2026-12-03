@@ -1,7 +1,7 @@
 {
-  "atualizado": "02/12, 23h40",
-  "processadoAte": "2026-12-03T02:40:00Z",
-  "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO e LINKS E QR CODES). Relatos de participantes, não oficiais.",
+  "atualizado": "03/12, 08h30",
+  "processadoAte": "2026-12-03T11:22:26Z",
+  "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
       "marca": "Warner (Godzilla e Kong, Duna)",
@@ -19,7 +19,7 @@
       "marca": "Prime Video",
       "estande": 53,
       "url": "https://amazonprimenaccxp2026.com.br/tickets",
-      "obs": "A maioria é fila por ordem de chegada; o agendamento é para assinantes."
+      "obs": "O agendamento abre à meia-noite. Quem tem conta Prime precisa validar o e-mail no estande antes. A maioria das ativações é fila por ordem de chegada."
     },
     {
       "marca": "Crunchyroll",
@@ -38,6 +38,12 @@
       "estande": 38,
       "url": null,
       "obs": "Crie a conta Nintendo antes e gere o QR code da conta. Dois horários por dia para retirar a bolsa; só dá para ir uma vez."
+    },
+    {
+      "marca": "Jeep (chaveiros dos Vingadores)",
+      "estande": 34,
+      "url": "https://www.jeep.com.br/form-eventos/jeep-avenger-ccxp.html",
+      "obs": "Preencha o cadastro e mostre no estande para ganhar o chaveiro; tire print do final."
     }
   ],
   "dicas": [
@@ -105,6 +111,48 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Quinta costuma ter as filas de estande mais curtas: bom dia para garantir ativações e brindes."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 22,
+      "texto": "Escape room de Resident Evil: o brinde deste ano é uma ecobag. Vai em grupo (cerca de 5 pessoas) e leva uns 5 minutos.",
+      "marca": "Capcom"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 60,
+      "texto": "Duna: o copo de areia só sai quando toca a música no estande, umas 3 vezes por dia em hora aleatória. Não deixam ficar esperando lá dentro.",
+      "marca": "Warner"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 34,
+      "texto": "Chaveiros dos Vingadores: preencha o cadastro do Jeep Avenger e mostre no estande (tire print do final).",
+      "marca": "Jeep"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 44,
+      "texto": "Pelúcia: disputa de jogo de tabuleiro em dupla; só leva quem ganhar.",
+      "marca": "Redragon"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 58,
+      "texto": "Boné: no jogo de esquiar (Descendo a Montanha), fique entre os 3 primeiros.",
+      "marca": "Paramount+"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 82,
+      "texto": "Sacolinha: 3 itens por R$ 60 (uma camiseta e 2 itens aleatórios).",
+      "marca": "Piticas",
+      "compra": true
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Ande com a credencial no pescoço: estão barrando quem volta do banheiro sem ela."
     },
     {
       "tipo": "brinde",
