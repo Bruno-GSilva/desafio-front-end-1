@@ -12,7 +12,7 @@
   "comoParticipar": "Crie a conta Nintendo antes e gere o QR code do My Nintendo. Mostre no estande. Segundo os grupos, são dois horários por dia para retirar e só dá para ir uma vez.",
   "restricoes": "",
   "regras": "",
-  "brinde": "Mochila-saco do Nintendo Switch Sports Resort (quem tem conta Nintendo)",
+  "brinde": "Sacochila do Nintendo Switch Sports Resort e adesivos de Zelda (quem tem conta Nintendo)",
   "brinde_fonte": null,
   "dias": [
    "03",
@@ -248,6 +248,37 @@
   "fonte": {
    "rotulo": "Guia Jovvi (Conexão Pop)",
    "url": "https://jovvitcg.com.br/ccxp2026"
+  }
+ },
+ {
+  "slug": "duna-parte-tres-a-experiencia",
+  "marca": "Warner Bros.",
+  "titulo": "Duna Parte Três: A Experiência",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Misto (Agendamento ou Chegada)",
+  "descricao": "Em celebração ao encerramento da franquia Duna, a CCXP26 receberá a primeira exibição pública de Duna: Parte Três no Brasil. Na manhã de domingo, 6 de dezembro, os fãs terão a oportunidade de assistir em primeira mão à conclusão épica da trilogia em uma sessão exclusiva no Palco Thunder, durante um emocionante painel de despedida que marcará o fechamento de uma das sagas mais marcantes do cinema recente.\nNo estande, os visitantes poderão explorar ativações temáticas desenvolvidas para transportá-los para os universos épicos dos dois filmes, com experiências imersivas que prometem momentos marcantes.",
+  "comoParticipar": "Fila por ordem de chegada ou Agendamento via App. \n\nNo agendamento via APP serão liberados slots por hora, no link [https://warnernaccxp.com.br/](https://warnernaccxp.com.br/) e QR codes de agendamento  dispiníveis no estande.",
+  "restricoes": "Classificaçã: 14 anos.",
+  "regras": "",
+  "brinde": "Copo de areia de Duna (quando toca a música no estande)",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 60,
+  "extra": true,
+  "agendamento": "misto",
+  "fonte": {
+   "rotulo": "Saiu da lista do site em 03/12; continua no estande da Warner segundo os grupos",
+   "url": "https://ccxp.com.br/experiencias"
   }
  }
 ]

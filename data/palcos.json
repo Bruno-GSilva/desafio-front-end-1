@@ -1789,24 +1789,51 @@
   "ini": "14:30",
   "titulo": "O DESTINO DA MARVEL com PeeWee",
   "descricao": "Qual será o futuro do Universo Cinematográfico da Marvel? Leo e Miguel, do PeeWee, recebem convidados especiais para revisitar os grandes momentos do MCU, discutir seus desafios e imaginar os próximos capítulos dessa história. Entre previsões, escolhas difíceis e muita diversão, os participantes vão decidir quais heróis merecem novos filmes, quem deve se aposentar e quais serão os próximos grandes vilões da Marvel!",
-  "fim": "15:50"
+  "fim": "15:45"
  },
  {
-  "id": "omelete-03-1550",
+  "id": "omelete-03-1545",
   "palco": "omelete",
   "dia": "03",
-  "ini": "15:50",
+  "ini": "15:45",
   "titulo": "MEGA PAINEL DOS COLECIONÁVEIS - ESPECIAL CCXP MARVEL DAY",
   "descricao": "Os colecionáveis Marvel tomam o Palco Omelete. Hasbro, Iron Studios e McFarlane Toys se reúnem para apresentar novidades e lançamentos do universo Marvel, com convidados das três marcas e revelações feitas para quem coleciona.",
-  "fim": "16:15"
+  "fim": "16:00"
  },
  {
-  "id": "omelete-03-1615",
+  "id": "omelete-03-1600",
   "palco": "omelete",
   "dia": "03",
-  "ini": "16:15",
+  "ini": "16:00",
   "titulo": "De Quinta Podcast",
   "descricao": "Um dos maiores podcasts de cultura pop do Brasil, o De Quinta reúne um grupo especial de convidados para celebrarem o Marvel Day e disputarem com os apresentadores, Thiago Romariz e Guilherme Jacobs, o posto de maior conhecedor do MCU. O desafio é simples: montar a melhor equipe para desafiar o Doutor Destino. O vencedor, você escolhe!",
+  "fim": "16:45"
+ },
+ {
+  "id": "omelete-03-1645",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "16:45",
+  "titulo": "Estamos no Hype de: Marvel Talkshow",
+  "descricao": "",
+  "fim": "17:00"
+ },
+ {
+  "id": "omelete-03-1700",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "As vozes da Marvel",
+  "descricao": "",
+  "fim": "17:15"
+ },
+ {
+  "id": "omelete-03-1715",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "17:15",
+  "titulo": "Rogers: O Musical by Marvel",
+  "descricao": "",
   "fim": "17:45"
  },
  {
@@ -1814,9 +1841,27 @@
   "palco": "omelete",
   "dia": "03",
   "ini": "17:45",
-  "titulo": "O Julgamento de Steve Rogers com Guilda CCXPe Miguel Lokia",
+  "titulo": "O Julgamento de Steve Rogers com Guilda CCXP e Miguel Lokia",
   "descricao": "Steve Rogers, o Capitão América, está no banco dos réus! A Guilda CCXP, programa que conecta a CCXP às comunidades de fãs, recebe Miguel Lokia para um julgamento especial de um dos maiores heróis da Marvel. Entre decisões controversas, dilemas morais e momentos icônicos do MCU, os participantes vão debater se o Capitão América é realmente o herói que todos acreditam. E a plateia terá voz nesse veredito!",
-  "fim": "19:15"
+  "fim": "18:30"
+ },
+ {
+  "id": "omelete-03-1830",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "18:30",
+  "titulo": "CCXP TalkShow: Homem-Aranha",
+  "descricao": "",
+  "fim": "19:00"
+ },
+ {
+  "id": "omelete-03-1900",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "19:00",
+  "titulo": "Estamos no Hype de: Doomsday",
+  "descricao": "",
+  "fim": "20:00"
  },
  {
   "id": "omelete-03-2000",

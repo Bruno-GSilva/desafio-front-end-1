@@ -11,7 +11,6 @@ import { instrucoes, pertoDe, brindePerto, caminho, marvel, destaquesDoDia } fro
 const W = 48;
 let H = 15.1;
 let st = null;
-const LINHA_MAX = 6; // paradas ligadas pela linha amarela na Rota
 let plano = false; // mapa simplificado (só nomes, sem desenho): só 2D, sem hastes, linha fina
 window.__mapaFrames = 0; window.__mapaRota = 0; window.__mapaIr = 0;
 
@@ -259,7 +258,7 @@ window.__mapaProjetar = estande => { const m = st?.marcadores.find(m => m.e.k ==
 // ---------- rota do dia ----------
 function montarRota(ctx) {
   const origem = origemAtual(ctx), est = ctx.store.get();
-  const chave = ctx.dia + JSON.stringify(est.status) + JSON.stringify(est.estrelas) + JSON.stringify(origem) + JSON.stringify(est.prefs);
+  const chave = ctx.dia + JSON.stringify(est.status) + JSON.stringify(est.estrelas) + JSON.stringify(origem) + JSON.stringify(est.prefs) + JSON.stringify(est.prioridades || {}) + JSON.stringify(est.filas || {});
   if (chave === st.chaveRota) return; st.chaveRota = chave;
   const itens = roteiroDoDia(ctx), mapa = ctx.dados.mapa;
   st.rota.clear(); st.paradas = [];
@@ -272,12 +271,9 @@ function montarRota(ctx) {
   let pts = [origem ? { x: origem.x, y: origem.y } : mapa.pinos['2'][0]];
   window.__mapaOrigem = origem ? [origem.x, origem.y] : null;
   if (origem) { const pv = mundo(origem), b = boneco(); b.position.set(pv.x, TOPO, pv.z); st.rota.add(b); }
-  let ant = pts[0];
-  const soPorta = s => mapa.soRua && s.length > 2 ? s.slice(1, -1) : s; // fundo simplificado: a linha liga as portas, na rua
-  if (plano || mapa.soRua) pts = []; // a linha sai da porta, não do meio do estande
-  // a linha vai só até as próximas paradas: com dezenas delas, as linhas se cruzam e o mapa some
-  for (const p of st.paradas.slice(0, LINHA_MAX)) { const seg = soPorta(caminho(ant, p.a, mapa)); pts = pts.concat(plano || mapa.soRua ? seg : seg.slice(1)); ant = p.a; }
-  if (st.paradas.length) linhaRota(pts, st.rota);
+  // a linha mostra um trecho por vez, na ordem da rota (prioridade primeiro): de onde você está até a parada escolhida
+  st.inicioRota = pts[0]; st.trecho = new THREE.Group(); st.rota.add(st.trecho);
+  if (st.paradas.length) linhaTrecho(0);
   st.paradas.forEach((p, k) => {
     if (plano) { // número da parada, pequeno e no chão; a próxima em amarelo
       const s = etiqueta(String(k + 1), { fundo: k === 0 ? '#ffd400' : '#ffffff', cor: '#1d1f24', escala: k === 0 ? .8 : .6, prio: 80 - Math.min(k, 30) / 100 });
@@ -307,8 +303,17 @@ function montarExtras(ctx) {
   st.sujo = true;
 }
 
+function linhaTrecho(i) {
+  const mapa = st.ctx.dados.mapa, p = st.paradas[i]; if (!p || !st.trecho) return;
+  st.trecho.clear();
+  const de = i > 0 ? st.paradas[i - 1].a : st.inicioRota, seg = caminho(de, p.a, mapa);
+  const pts = mapa.soRua && seg.length > 2 ? seg.slice(1, -1) : seg; // fundo simplificado: liga as portas, na rua
+  if (pts.length > 1) linhaRota(pts, st.trecho);
+  st.sujo = true;
+}
+
 function selecionar(i, voar = true) {
-  st.sel = i; const p = st.paradas[i], info = st.wrap.querySelector('.mapa-info');
+  st.sel = i; linhaTrecho(i); const p = st.paradas[i], info = st.wrap.querySelector('.mapa-info');
   st.paradas.forEach(q => { const e = q.sprite.userData.esc; e.f = plano ? (q === p ? .026 : .017) : q === p ? .07 : .05; e.maxH = plano ? (q === p ? .45 : .3) : q === p ? 1 : .75; q.sprite.userData.prio = q === p ? 92 : 80 - Math.min(st.paradas.indexOf(q), 30) / 100; });
   st.sujo = true;
   const lg = logoDe(p.k, st.ctx.dados.mapa);

@@ -1,25 +1,25 @@
 {
-  "atualizado": "03/12, 08h35",
-  "processadoAte": "2026-12-03T11:35:44Z",
+  "atualizado": "03/12, 11h50",
+  "processadoAte": "2026-12-03T14:51:48Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
       "marca": "Warner (Godzilla e Kong, Duna)",
       "estande": 60,
       "url": "https://warnernaccxp.com.br/",
-      "obs": "Cadastro no site; slots por hora. Também há QR code no estande."
+      "obs": "Agendamento abre às 8h30, com horários de hora em hora, e esgota rápido. Também há QR code no estande."
     },
     {
       "marca": "HBO Max (Harry Potter)",
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
-      "obs": "Na Spoiler Night: com agendamento ~30 min de fila; sem, fila quilométrica."
+      "obs": "Horários abrem ao longo do dia e esgotam em minutos. Também dá para entrar pela fila no local."
     },
     {
       "marca": "Prime Video",
       "estande": 53,
       "url": "https://amazonprimenaccxp2026.com.br/tickets",
-      "obs": "O agendamento abre à meia-noite. Quem tem conta Prime precisa validar o e-mail no estande antes. A maioria das ativações é fila por ordem de chegada."
+      "obs": "O agendamento abre e esgota rápido (hoje abriu e acabou por volta das 9h). Quem tem conta Prime valida o e-mail no estande. Também há fila por ordem de chegada."
     },
     {
       "marca": "Crunchyroll",
@@ -44,6 +44,12 @@
       "estande": 34,
       "url": "https://www.jeep.com.br/form-eventos/jeep-avenger-ccxp.html",
       "obs": "Preencha o cadastro e mostre no estande para ganhar o chaveiro; tire print do final."
+    },
+    {
+      "marca": "Paramount+ (fila virtual)",
+      "estande": 58,
+      "url": "https://www.paramountplusnaccxp.com.br/home",
+      "obs": "Fila virtual pelo site."
     }
   ],
   "dicas": [
@@ -158,6 +164,55 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Guarda-volumes: há lockers no evento, pagos."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 38,
+      "texto": "Nintendo: crie a conta Nintendo e mostre o QR code da conta. Brindes: adesivos de Zelda e sacochila.",
+      "marca": "Nintendo",
+      "curto": "Adesivos de Zelda e sacochila"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 57,
+      "texto": "Harry Potter (HBO Max): brindes são pin de Harry Potter e tatuagem removível.",
+      "marca": "HBO Max",
+      "curto": "Pin de Harry Potter e tatuagem removível"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 58,
+      "texto": "Fotos com o Bob Esponja e o Patrick dão um pôster.",
+      "marca": "Paramount+",
+      "curto": "Pôster (foto com Bob Esponja)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 28,
+      "texto": "Escape room da Fanta: ganha um copo que brilha cheio de Fanta. Tem agendamento online de sessões.",
+      "marca": "Fanta",
+      "curto": "Copo que brilha"
+    },
+    {
+      "tipo": "fila",
+      "estande": 44,
+      "texto": "Redragon: jogo em 3 partes, 4 pessoas por vez, uma pelúcia por grupo (sorteada).",
+      "marca": "Redragon"
+    },
+    {
+      "tipo": "fila",
+      "estande": null,
+      "texto": "Preferencial (PCD etc.): na Amazon e na Warner não precisa agendar; a equipe intercala com quem agendou."
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Cuidado: quem vende chaveiro ou quadro na porta do evento não é da CCXP e vai cobrar."
+    },
+    {
+      "tipo": "fila",
+      "estande": null,
+      "texto": "Thunder de quinta lotou por volta das 9h; depois só entra se liberar lugar."
     },
     {
       "tipo": "brinde",
