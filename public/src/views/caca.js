@@ -1,7 +1,7 @@
 import { esc, local, tituloCurto } from '../util.js';
 import { DIAS_BRUNO, NOME_DIA } from '../tempo.js';
 import { ICONE_CHECK } from './hoje.js';
-import { naCompra, progressoBrindes, outrosBrindes } from '../montar.js';
+import { naCompra, progressoBrindes, outrosBrindes, brindeNoEstande } from '../montar.js';
 
 /** Etiqueta Grátis / Na compra para quem tem brinde. */
 export const tagBrinde = a => !a.brinde ? '' : naCompra(a) ? '<span class="tag compra">Na compra</span>' : '<span class="tag gratis">Grátis</span>';
@@ -42,7 +42,7 @@ export function render(root, ctx) {
         <button type="button" class="abrir" data-slug="${esc(a.slug)}">
           <div class="marca">${esc(a.marca)}</div><div class="t">${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, ctx.dados.mapa))}. ${dias(a)}${a.janela ? `, ${a.janela.ini} às ${a.janela.fim}` : ''}.</div>
-          <div class="gift${a.brinde ? '' : ' sem'}">${a.brinde ? 'Brinde: ' + esc(a.brinde) : 'Brinde não informado'}</div>
+          ${(() => { const r = brindeNoEstande(a, ctx.dados.dicas); return a.brinde ? `<div class="gift">Brinde: ${esc(a.brinde)}</div>` : r ? `<div class="gift relato">No estande (relato, não oficial): ${esc(r)}</div>` : '<div class="gift sem">Brinde não informado pelo site</div>'; })()}
           ${tagBrinde(a)}${s === 'quero' ? '<span class="tag quero">Quero fazer</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button></div>`;
     }).join('') : '<p class="vazio">Nenhuma ativação com esses filtros. Tire um filtro ou mude a busca.</p>');
     const pr = progressoBrindes(ctx.dados.ativacoes, st), pct = pr.total ? Math.round(pr.pegos * 100 / pr.total) : 0;

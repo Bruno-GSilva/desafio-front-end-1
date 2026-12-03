@@ -62,3 +62,11 @@ test('outros brindes: só os do guia em estandes sem ativação com brinde', () 
   const o = outrosBrindes([at('a', { brinde: 'x' })], dicas);
   assert.deepEqual(o.map(x => x.marca), ['Topps']);
 });
+
+import { brindeNoEstande } from '../public/src/montar.js';
+test('brinde no estande: só quando o site não diz, e só do mesmo estande', () => {
+  const dicas = { dicas: [{ tipo: 'brinde', estande: 39, texto: 'garra' }, { tipo: 'fila', estande: 39, texto: 'x' }] };
+  assert.equal(brindeNoEstande(at('a', { estande: 39, brinde: null }), dicas), 'garra');
+  assert.equal(brindeNoEstande(at('a', { estande: 39, brinde: 'pin' }), dicas), null);
+  assert.equal(brindeNoEstande(at('a', { estande: 40, brinde: null }), dicas), null);
+});

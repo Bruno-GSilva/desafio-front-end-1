@@ -50,3 +50,10 @@ export function outrosBrindes(ativacoes, dicas) {
   const com = new Set(ativacoes.filter(a => a.brinde).map(a => a.estande));
   return (dicas?.dicas || []).filter(x => x.origem && x.marca && x.tipo === 'brinde' && !com.has(x.estande));
 }
+
+/** Quando o site não diz o brinde: o que os grupos ou o guia Jovvi relataram NO MESMO ESTANDE (pode ser de outra ativação dele). */
+export function brindeNoEstande(a, dicas) {
+  if (a.brinde || typeof a.estande !== 'number') return null;
+  const l = (dicas?.dicas || []).filter(x => x.tipo === 'brinde' && x.estande === a.estande);
+  return l.length ? l.map(x => x.texto).join(' ') : null;
+}
