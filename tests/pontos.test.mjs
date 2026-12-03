@@ -42,8 +42,8 @@ test('número digitado: o estande exato vem primeiro, depois os que começam com
   const cinco = ids('5');
   assert.match(cinco[0], /^pino-5\d$/);
   assert.ok(!cinco.slice(0, 10).some(id => /^pino-[1-4]5$/.test(id)), cinco.slice(0, 10).join());
-  // "1" é a entrada de convidados (dois pontos): os dois vêm antes de 10, 11…
-  const um = buscarPontos(pontos, '1').slice(0, 2);
+  // "1" é a entrada de convidados (um ou dois pontos, conforme o mapa): vêm antes de 10, 11…
+  const um = buscarPontos(pontos, '1').slice(0, mapa.pinos['1'].length);
   assert.ok(um.every(p => /^pino-1(-\d+)?$/.test(p.id)), um.map(p => p.id).join());
   // "estande 12" também acha o 12 primeiro
   assert.equal(ids('estande 12')[0], 'pino-12');

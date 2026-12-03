@@ -93,5 +93,5 @@ test('passo a passo: nenhuma virada é só "no corredor" e nenhum passo se repet
 });
 test('passo a passo: virada sem nome de rua cita um estande ou palco perto', () => {
   const t = instrucoes(P('palco_thunder'), P('pino-88'), mapa, pontos).slice(1, -2);
-  for (const s of t) if (/^Vire/.test(s) && !/Rua|Epic Street|corredor dos portões/.test(s)) assert.match(s, /estande \d+|perto d[eoa]/, s);
+  for (const s of t) if (/^Vire/.test(s) && !/Rua|Avenida|Epic Street|corredor dos portões/.test(s)) assert.match(s, /estande \d+|perto d[eoa]/, s);
 });
