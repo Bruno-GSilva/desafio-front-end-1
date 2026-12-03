@@ -8,13 +8,13 @@ export const PRIORIDADES = ['alta', 'media', 'baixa'];     // distância (fraç�
 const dist = (a, b) => (a && b && a.x !== undefined && b.x !== undefined) ? Math.hypot(a.x - b.x, (a.y - b.y) * 0.32) : Infinity;
 
 // soQuero: a rota só com as ativações que a pessoa marcou como "Quero" (painéis com estrela continuam entrando).
-export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null, prioridade = null, soQuero = false, duracao = null }) {
+export function planejarDia({ dia, agora = null, ativacoes, palcos, estado, mapa, origem = null, prioridade = null, soQuero = false, duracao = null, sugestao = null }) {
   const dur = a => (duracao ? duracao(a) : DURACAO);
   const [abre, fecha] = HORARIOS[dia].map(minutos);
   let inicio = abre;
   if (agora) { const sp = emSP(agora); if (sp.dia === dia) inicio = Math.max(abre, minutos(sp.hora)); }
   const st = estado.status || {}, estrelas = estado.estrelas || {}, prios = estado.prioridades || {};
-  const nivel = a => NIVEL[prios[a.slug]] ?? 1; // Alta 0, Média 1 (padrão), Baixa 2
+  const nivel = a => NIVEL[prios[a.slug] || (sugestao && sugestao(a))] ?? 1; // Alta 0, Média 1 (padrão), Baixa 2; sem escolha, vale a sugerida
   const pendentes = ativacoes.filter(a => a.dias.includes(dia) && st[a.slug] !== 'feito' && st[a.slug] !== 'pular' && (!soQuero || st[a.slug] === 'quero'));
 
   const fixos = [], lembretes = [];

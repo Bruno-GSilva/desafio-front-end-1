@@ -39,7 +39,7 @@ export function criarStore(storage = globalThis.localStorage) {
     setPosicao(p) { estado.posicao = p; salvar(); },
     setPref: (k, v) => set('prefs', k, v),
     setFila: (slug, min) => set('filas', slug, min),
-    setPrioridade: (slug, nivel) => set('prioridades', slug, nivel === 'media' ? null : nivel),
+    setPrioridade: (slug, nivel) => set('prioridades', slug, nivel),
     resetar(parte) {
       if (parte === 'progresso') { estado.status = {}; estado.notas = {}; }
       else if (parte === 'estrelas') estado.estrelas = {};

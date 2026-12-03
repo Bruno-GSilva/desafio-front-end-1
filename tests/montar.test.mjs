@@ -77,3 +77,13 @@ test('brinde no estande: relato que cita uma ativação vale só para ela', () =
   assert.match(brindeNoEstande(l[0], dicas, l), /ecobag/);
   assert.equal(brindeNoEstande(l[1], dicas, l), null);
 });
+
+import { sugerirPrioridade } from '../public/src/montar.js';
+test('prioridade sugerida: estúdio, fila longa ou agendamento = alta; rápida e sem agendamento = baixa', () => {
+  assert.equal(sugerirPrioridade(at('w', { marca: 'Warner Bros.' }), {}, null), 'alta');
+  assert.equal(sugerirPrioridade(at('h', { marca: 'X', estande: 57 }), {}, { filas: { 57: 90 } }), 'alta');
+  assert.equal(sugerirPrioridade(at('a', { marca: 'X', agendamento: 'app' }), {}, null), 'alta');
+  assert.equal(sugerirPrioridade(at('b', { marca: 'X', brinde: 'Recompensa (80 primeiros)' }), {}, null), 'alta');
+  assert.equal(sugerirPrioridade(at('q', { marca: 'Mentos' }), {}, null), 'baixa');
+  assert.equal(sugerirPrioridade(at('m', { marca: 'X', agendamento: 'misto' }), {}, null), 'media');
+});

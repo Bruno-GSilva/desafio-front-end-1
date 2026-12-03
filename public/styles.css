@@ -594,3 +594,6 @@ html,body{background:var(--papel)}
 .cm-prio.p-baixa{background:#d9d4c6;color:var(--mv-preto,#151515)}
 .bento .etq.prio-alta{background:var(--mv-vermelho)}
 .bento .etq.prio-baixa{background:#8a857a}
+.cm-prio{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
+.cm-prio small{font-size:10.5px;font-weight:700;opacity:.85}
+.cm-prio.sug{border-left-style:dashed}

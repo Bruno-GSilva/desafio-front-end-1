@@ -2,7 +2,7 @@ import { infoPalco, filaPadrao } from '../sessoes.js';
 import { planejarDia } from '../roteiro.js';
 import { DIAS_BRUNO, NOME_DIA, emSP, minutos } from '../tempo.js';
 import { esc, local, tituloCurto } from '../util.js';
-import { duracaoDe, filaEstimada, duracaoTexto } from '../montar.js';
+import { duracaoDe, filaEstimada, duracaoTexto, sugerirPrioridade } from '../montar.js';
 import { acontecendoAgora, ics, marvel, destaquesDoDia } from '../guia.js';
 
 export const seletorDia = (dia, attr = 'data-dia') => `<div class="seg" role="group" aria-label="Dia">${DIAS_BRUNO.map(d =>
@@ -48,7 +48,7 @@ export const rotaSoQuero = (ctx) => ctx.store.get().prefs?.rota !== 'todas' && q
 export function roteiroDoDia(ctx) {
   const est = ctx.store.get();
   const prioridade = ctx.dia === '03' && est.prefs?.marvel ? new Set(marvel(ctx.dados.ativacoes, ctx.dados.palcos).ativacoes.map(a => a.slug)) : null;
-  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade, soQuero: rotaSoQuero(ctx), duracao: duracaoDe(est.filas || {}, ctx.dados.dicas) });
+  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade, soQuero: rotaSoQuero(ctx), duracao: duracaoDe(est.filas || {}, ctx.dados.dicas), sugestao: a => sugerirPrioridade(a, est.filas || {}, ctx.dados.dicas) });
 }
 
 // Quinta é Marvel Day: painéis da Marvel no Palco Omelete, ativações dos filmes e os lugares da Marvel.
@@ -127,7 +127,7 @@ export function render(root, ctx) {
           <div class="t">${esc(a.marca)}: ${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, dados.mapa))}</div>
           ${a.brinde ? `<div class="gift">${ic(ICO.brinde)}${esc(a.brinde)}</div>` : ''}
-          ${(() => { const pr = ctx.store.get().prioridades?.[a.slug]; return pr ? `<div class="etqs"><span class="etq prio-${pr}">Prioridade ${pr === 'alta' ? 'alta' : 'baixa'}</span></div>` : ''; })()}
+          ${(() => { const e = ctx.store.get(), pr = e.prioridades?.[a.slug] || (sugerirPrioridade(a, e.filas || {}, dados.dicas) === 'alta' ? 'alta' : null); return pr && pr !== 'media' ? `<div class="etqs"><span class="etq prio-${pr}">Prioridade ${pr === 'alta' ? 'alta' : 'baixa'}</span></div>` : ''; })()}
           ${fila >= 60 || a.agendamento !== 'nao' || i.conflito || i.janela ? `<div class="etqs">${i.janela ? '<span class="etq fixo">Horário fixo</span>' : ''}${fila >= 60 ? `<span class="etq fila">Fila ~${duracaoTexto(fila)}: vá cedo</span>` : ''}${a.agendamento !== 'nao' ? '<span class="etq ag">Agendamento no app</span>' : ''}${i.conflito ? '<span class="etq conf">Bate com outro horário</span>' : ''}</div>` : ''}</button>
         <button type="button" class="check" data-feito="${esc(a.slug)}" aria-pressed="false" aria-label="Marcar ${esc(a.marca)} como feito">${ICONE_CHECK}</button></li>`;
     }

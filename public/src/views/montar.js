@@ -3,7 +3,7 @@
 import { esc, tituloCurto, logoDe, blocoLogo } from '../util.js';
 import { NOME_DIA } from '../tempo.js';
 import { seletorDia } from './hoje.js';
-import { filaEstimada, proximoPasso, contaDoDia, duracaoTexto, naCompra, brindeNoEstande } from '../montar.js';
+import { filaEstimada, proximoPasso, contaDoDia, duracaoTexto, naCompra, brindeNoEstande, sugerirPrioridade } from '../montar.js';
 import { tagBrinde } from './caca.js';
 
 const NOME_PRIO = { alta: '▲ Alta', media: '● Média', baixa: '▼ Baixa' };
@@ -22,7 +22,7 @@ export function render(root, ctx) {
   const f = ctx.filtrosMontar || (ctx.filtrosMontar = {});
   root.innerHTML = `<section data-view="montar">
     <h2 class="titulo-montar">Montar meu dia</h2>
-    <p class="sub">Toque nas ativações que você quer. O ⏱ é a fila estimada e o selo é a prioridade: toque neles para mudar. Alta vai primeiro na rota; Baixa é a primeira a sair se o dia não couber.</p>
+    <p class="sub">Toque nas ativações que você quer. O ⏱ é a fila estimada e o selo é a prioridade (o app sugere: estúdios e filas longas = Alta). Toque neles para mudar. Alta vai primeiro na rota; Baixa é a primeira a sair se o dia não couber.</p>
     ${seletorDia(ctx.dia)}
     <div class="busca"><input id="busca-montar" type="search" placeholder="Buscar marca ou brinde" value="${esc(ctx.buscaMontar || '')}" aria-label="Buscar ativações" autocomplete="off">
     <div class="chips" role="group" aria-label="Filtros">${CHIPS.filter(c => !c[3] || c[3](ctx.dia)).map(([k, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!f[k]}">${n}</button>`).join('')}</div></div>
@@ -52,7 +52,7 @@ export function render(root, ctx) {
           <span class="cm-tags">${tagBrinde(a)}${a.extra ? '<span class="tag extra">Fora do site</span>' : ''}${typeof a.estande === 'number' ? `<span class="tag">Estande ${a.estande}</span>` : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}${a.janela ? `<span class="tag">${a.janela.ini}–${a.janela.fim}</span>` : ''}</span></span>
           <span class="cm-marca" aria-hidden="true">${sel ? '✓' : '+'}</span></button>
         <div class="cm-base"><button type="button" class="cm-fila${min >= 60 ? ' longa' : ''}" data-fila="${esc(a.slug)}" aria-label="Fila estimada de ${duracaoTexto(min)}. Tocar para mudar">⏱ ${duracaoTexto(min)}${min >= 60 ? ' · vá cedo' : ''}</button>
-        ${sel ? (n => `<button type="button" class="cm-prio p-${n}" data-prio="${esc(a.slug)}" aria-label="Prioridade ${NOME_PRIO[n]}. Tocar para mudar">${NOME_PRIO[n]}</button>`)(prios[a.slug] || 'media') : ''}</div>
+        ${sel ? ((n, sug) => `<button type="button" class="cm-prio p-${n}${sug ? ' sug' : ''}" data-prio="${esc(a.slug)}" data-atual="${n}" aria-label="Prioridade ${NOME_PRIO[n]}${sug ? ' (sugerida)' : ''}. Tocar para mudar">${NOME_PRIO[n]}${sug ? '<small>sugerida</small>' : ''}</button>`)(prios[a.slug] || sugerirPrioridade(a, filas, ctx.dados.dicas), !prios[a.slug]) : ''}</div>
       </div>`;
     }).join('') : '<p class="vazio">Nada com esses filtros. Tire um filtro ou mude a busca.</p>';
 
@@ -70,7 +70,7 @@ export function render(root, ctx) {
       ctx.store.setStatus(s, ja ? null : 'quero'); ctx.store.setPref('rota', null); desenhar();
     });
     root.querySelectorAll('[data-prio]').forEach(b => b.onclick = () => {
-      const s = b.dataset.prio, atual = ctx.store.get().prioridades?.[s] || 'media';
+      const s = b.dataset.prio, atual = b.dataset.atual || 'media';
       ctx.store.setPrioridade(s, PROXIMA_PRIO[atual]); desenhar();
     });
     root.querySelectorAll('[data-fila]').forEach(b => b.onclick = () => {

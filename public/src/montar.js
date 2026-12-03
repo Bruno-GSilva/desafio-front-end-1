@@ -65,3 +65,17 @@ export function brindeNoEstande(a, dicas, ativacoes = []) {
   });
   return l.length ? l.map(x => x.texto).join(' ') : null;
 }
+
+/** Prioridade sugerida quando a pessoa não escolheu: os concorridos primeiro.
+ *  Alta: grandes estúdios/streamings, fila estimada de 1h+, agendamento obrigatório ou brinde que acaba.
+ *  Baixa: fila curta, sem agendamento, sem senha e sem horário fixo (dá para fazer a qualquer hora). */
+const ESTUDIOS = /warner|hbo|prime video|amazon prime|paramount|disney|netflix|crunchyroll|globoplay|sony|marvel|nintendo/i;
+const ACABA = /primeir[oa]s|esgot|enquanto dur|limitad|vagas/i;
+export function sugerirPrioridade(a, filas = {}, dicas = null) {
+  const f = filaEstimada(a, filas, dicas);
+  if (ESTUDIOS.test(a.marca) || f >= 60 || a.agendamento === 'app' || ACABA.test(a.brinde || '')) return 'alta';
+  if (f <= 20 && a.agendamento === 'nao' && !a.senha && !a.janela) return 'baixa';
+  return 'media';
+}
+/** Prioridade que vale: a escolhida pela pessoa ou a sugerida. */
+export const prioridadeDe = (a, estado, dicas) => estado.prioridades?.[a.slug] || sugerirPrioridade(a, estado.filas || {}, dicas);
