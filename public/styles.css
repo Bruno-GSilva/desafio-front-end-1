@@ -688,3 +688,10 @@ a.bt-hq,.grupo-dicas a.bt-hq,.bento a.bt-hq{text-decoration:none;color:var(--mv-
 .detalhe .fechar:focus,.detalhe .fechar:focus-visible{outline:none;border-color:var(--mv-azul)}
 .tut-acoes [data-tut=pular]{border:0;box-shadow:none;background:none;text-decoration:underline;padding:0 4px}
 .passo-card .fechar-pp{border:2px solid var(--mv-preto);box-shadow:2px 2px 0 var(--mv-preto);background:#fff}
+/* Montar: logo que falta vira as iniciais da marca; busca fixa cobre a sombra dos cartões que passam por baixo */
+.cm-logo.vazio{background:var(--mv-vermelho);color:#fff;font:900 22px/1 Overpass,system-ui,sans-serif;border:2px solid var(--mv-preto);letter-spacing:.02em}
+:is([data-view=caca],[data-view=montar],[data-view=palcos]) .busca{margin:0 -16px;padding:6px 16px 8px;border-bottom:2px solid var(--mv-preto);box-shadow:0 6px 0 var(--papel)}
+[data-view=montar] .lista-montar{padding-bottom:150px}
+.barra-dia .bd-txt{white-space:normal}
+.barra-dia .bd-txt span.bd-tempo{display:inline;white-space:nowrap;font-size:15px;opacity:1;color:#fff;font-weight:400}
+[data-view=caca] .cartao .gift.sem{color:var(--cinza);font-weight:500}

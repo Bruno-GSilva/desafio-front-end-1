@@ -46,9 +46,9 @@ export function render(root, ctx) {
       const sel = st[a.slug] === 'quero', min = filaEstimada(a, filas, ctx.dados.dicas);
       return `<div class="cm${sel ? ' sel' : ''}">
         <button type="button" class="cm-toggle" data-escolher="${esc(a.slug)}" aria-pressed="${sel}" aria-label="${sel ? 'Tirar' : 'Pôr'} ${esc(a.marca)} ${sel ? 'do' : 'no'} meu dia">
-          ${blocoLogo(logoDe(a.estande, ctx.dados.mapa), 'cm-logo') || '<span class="cm-logo vazio"></span>'}
+          ${blocoLogo(logoDe(a.estande, ctx.dados.mapa), 'cm-logo') || `<span class="cm-logo vazio" aria-hidden="true">${esc(a.marca.replace(/[^\p{L}\p{N} ]/gu, '').trim().split(/\s+/).slice(0, 2).map(w => w[0]).join('').toUpperCase())}</span>`}
           <span class="cm-txt"><span class="marca">${esc(a.marca)}</span><span class="t">${esc(tituloCurto(a))}</span>
-          ${a.brinde ? `<span class="gift">Brinde: ${esc(a.brinde)}</span>` : (r => r ? `<span class="gift relato">Brinde (relato do grupo): ${esc(r)}</span>` : '')(brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes))}
+          ${a.brinde ? `<span class="gift">Brinde: ${esc(a.brinde)}</span>` : (r => r ? `<span class="gift relato">Brinde (grupo): ${esc(r)}</span>` : '')(brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes, true))}
           <span class="cm-tags">${tagBrinde(a)}${a.extra ? '<span class="tag extra">Fora do site</span>' : ''}${typeof a.estande === 'number' ? `<span class="tag">Estande ${a.estande}</span>` : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}${a.janela ? `<span class="tag">${a.janela.ini}–${a.janela.fim}</span>` : ''}</span></span>
           <span class="cm-marca" aria-hidden="true">${sel ? '✓' : '+'}</span></button>
         <div class="cm-base"><button type="button" class="cm-fila${min >= 60 ? ' longa' : ''}" data-fila="${esc(a.slug)}" aria-label="Fila estimada de ${duracaoTexto(min)}. Tocar para mudar">⏱ ${duracaoTexto(min)}${min >= 60 ? ' · vá cedo' : ''}</button>
@@ -60,7 +60,7 @@ export function render(root, ctx) {
     const barra = root.querySelector('#barra-dia');
     barra.className = 'barra-dia' + (c.escolhidas ? (c.cabe ? ' ok' : ' passa') : ''); barra.hidden = !c.escolhidas;
     barra.innerHTML = c.escolhidas
-      ? `<div class="bd-txt"><b>${c.escolhidas} ${c.escolhidas === 1 ? 'escolhida' : 'escolhidas'}</b> · ~${duracaoTexto(c.minutos)}
+      ? `<div class="bd-txt"><b>${c.escolhidas} ${c.escolhidas === 1 ? "escolhida" : "escolhidas"}</b> <span class="bd-tempo">· ~${duracaoTexto(c.minutos)}</span>
           <span>${c.cabe ? `cabe em ${NOME_DIA[ctx.dia]} ✓` : `passa ${duracaoTexto(c.passa)} do horário`}</span></div>
          <button type="button" class="bd-ir" data-roteiro>Ver meu roteiro</button>`
       : `<div class="bd-txt">Escolha as ativações de ${NOME_DIA[ctx.dia]}</div>`;

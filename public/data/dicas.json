@@ -55,22 +55,26 @@
     {
       "tipo": "brinde",
       "estande": 86,
-      "texto": "The Blind Box: 10 brindes surpresa por dia para as 10 primeiras pessoas que passarem no estande."
+      "texto": "The Blind Box: 10 brindes surpresa por dia para as 10 primeiras pessoas que passarem no estande.",
+      "curto": "Brinde surpresa (10 primeiros do dia)"
     },
     {
       "tipo": "brinde",
       "estande": 66,
-      "texto": "Fandom Box: escaneie um QR code do estande, siga o Instagram e faça o cadastro para concorrer a 3 Fandoms."
+      "texto": "Fandom Box: escaneie um QR code do estande, siga o Instagram e faça o cadastro para concorrer a 3 Fandoms.",
+      "curto": "Chance de ganhar uma Fandom Box"
     },
     {
       "tipo": "brinde",
       "estande": 82,
-      "texto": "Piticas: moeda de Vingadores: Doutor Destino a cada R$ 199 em compras (6 modelos)."
+      "texto": "Piticas: moeda de Vingadores: Doutor Destino a cada R$ 199 em compras (6 modelos).",
+      "curto": "Moeda de Doutor Destino (a cada R$ 199)"
     },
     {
       "tipo": "brinde",
       "estande": 88,
-      "texto": "Zona Criativa: máquina de brindes da Marvel (canecas, garrafas, almofadas)."
+      "texto": "Zona Criativa: máquina de brindes da Marvel (canecas, garrafas, almofadas).",
+      "curto": "Brindes da Marvel na máquina"
     },
     {
       "tipo": "fila",
@@ -106,38 +110,44 @@
       "tipo": "brinde",
       "estande": 22,
       "texto": "Escape room de Resident Evil: o brinde deste ano é uma ecobag. Vai em grupo (cerca de 5 pessoas) e leva uns 5 minutos.",
-      "marca": "Capcom"
+      "marca": "Capcom",
+      "curto": "Ecobag"
     },
     {
       "tipo": "brinde",
       "estande": 60,
       "texto": "Duna: o copo de areia só sai quando toca a música no estande, umas 3 vezes por dia em hora aleatória. Não deixam ficar esperando lá dentro.",
-      "marca": "Warner"
+      "marca": "Warner",
+      "curto": "Copo de areia de Duna (quando toca a música)"
     },
     {
       "tipo": "brinde",
       "estande": 34,
       "texto": "Chaveiros dos Vingadores: preencha o cadastro do Jeep Avenger e mostre no estande (tire print do final).",
-      "marca": "Jeep"
+      "marca": "Jeep",
+      "curto": "Chaveiro dos Vingadores"
     },
     {
       "tipo": "brinde",
       "estande": 44,
       "texto": "Pelúcia: disputa de jogo de tabuleiro em dupla; só leva quem ganhar.",
-      "marca": "Redragon"
+      "marca": "Redragon",
+      "curto": "Pelúcia (dupla vencedora)"
     },
     {
       "tipo": "brinde",
       "estande": 58,
       "texto": "Boné: no jogo de esquiar (Descendo a Montanha), fique entre os 3 primeiros.",
-      "marca": "Paramount+"
+      "marca": "Paramount+",
+      "curto": "Boné (top 3 no esqui)"
     },
     {
       "tipo": "brinde",
       "estande": 82,
       "texto": "Sacolinha: 3 itens por R$ 60 (uma camiseta e 2 itens aleatórios).",
       "marca": "Piticas",
-      "compra": true
+      "compra": true,
+      "curto": "Sacolinha com 3 itens (R$ 60)"
     },
     {
       "tipo": "macete",
@@ -154,35 +164,40 @@
       "estande": 51,
       "marca": "TuzzyCards",
       "texto": "Complete as 4 ativações da Tuzzy (UNO Pokémon, quebra-cabeça de Lorcana, quiz e Encontre a Carta, em trio) e ganhe uma carta promo exclusiva de Lorcana.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Carta promo de Lorcana"
     },
     {
       "tipo": "brinde",
       "estande": 23,
       "marca": "CCG",
       "texto": "Faça a demo do Naruto Card Game e ganhe a Carta de Chakra CP-001 (Naruto e Sasuke).",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Carta de Chakra do Naruto"
     },
     {
       "tipo": "brinde",
       "estande": 87,
       "marca": "Topps",
       "texto": "Mais de 30 mil cards grátis nos 4 dias (Disney, Marvel, Star Wars), enquanto durar o estoque. Também tem card personalizado.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Cards de Disney, Marvel e Star Wars"
     },
     {
       "tipo": "brinde",
       "estande": 46,
       "marca": "Seara",
       "texto": "Leve uma carta de TCG original chamada Pepita e troque por uma porção de Chicken Supreme.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Porção de Chicken Supreme (troque a carta Pepita)"
     },
     {
       "tipo": "brinde",
       "estande": 46,
       "marca": "Seara",
       "texto": "Pebolim da G3X: quem vence o Gaules leva brinde exclusivo. No app Mundo Seara, os 3 melhores do dia ganham voucher iFood de R$ 100.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Brinde se vencer o Gaules"
     },
     {
       "tipo": "brinde",
@@ -190,7 +205,8 @@
       "marca": "Panini",
       "texto": "Card exclusivo do Pelé em qualquer compra de colecionável de esporte, enquanto durar.",
       "origem": "jovvi",
-      "compra": true
+      "compra": true,
+      "curto": "Card do Pelé (na compra)"
     },
     {
       "tipo": "brinde",
@@ -198,14 +214,16 @@
       "marca": "Panini",
       "texto": "Comprando 2 mangás (ex.: Hana-Kimi, Honey Lemon Soda) ganha ímãs surpresa. Mangás com 40% de desconto.",
       "origem": "jovvi",
-      "compra": true
+      "compra": true,
+      "curto": "Ímãs surpresa (na compra)"
     },
     {
       "tipo": "brinde",
       "estande": 62,
       "marca": "Big Head",
       "texto": "Card colecionável da turma de Harry Potter em versão patinho.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Card de Harry Potter patinho"
     },
     {
       "tipo": "macete",
@@ -227,35 +245,40 @@
       "marca": "Funko",
       "texto": "7 Funko Pop exclusivos da CCXP. Comprou 1: adesivos, botton e pin; 2 ou mais: também tote bag.",
       "origem": "jovvi",
-      "compra": true
+      "compra": true,
+      "curto": "Adesivos, botton e pin (na compra)"
     },
     {
       "tipo": "brinde",
       "estande": 37,
       "marca": "Mentos",
       "texto": "Jogou o Plinko gigante (Potinho), ganhou brinde garantido.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Brinde garantido no Plinko"
     },
     {
       "tipo": "brinde",
       "estande": 28,
       "marca": "Fanta",
       "texto": "Escape game de fábrica assombrada em grupo: dá tirante e copo exclusivo com LED.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Tirante e copo com LED"
     },
     {
       "tipo": "brinde",
       "estande": 39,
       "marca": "Pokémon GO",
       "texto": "Complete as atividades e ganhe uma jogada na garra (pôster de 10 anos).",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Jogada na garra (pôster de 10 anos)"
     },
     {
       "tipo": "brinde",
       "estande": 43,
       "marca": "Red Bull",
       "texto": "Campeonatos de EA FC 27 e Street Fighter 6 com controle de PS5 de prêmio.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Controle de PS5 (campeonatos)"
     },
     {
       "tipo": "brinde",
@@ -263,14 +286,16 @@
       "marca": "Red Bull",
       "texto": "Na compra de Red Bull: 1 lata = cordão, 2 = copo, 3 = copo metalizado.",
       "origem": "jovvi",
-      "compra": true
+      "compra": true,
+      "curto": "Cordão ou copo (na compra)"
     },
     {
       "tipo": "brinde",
       "estande": 32,
       "marca": "Lenovo",
       "texto": "Minigame de Fortnite da Lenovo: o 1º do dia leva notebook Legion; 2º e 3º levam impressora 3D Bambu Lab e kit Residiuum.",
-      "origem": "jovvi"
+      "origem": "jovvi",
+      "curto": "Notebook Legion (1º do dia)"
     },
     {
       "tipo": "fila",

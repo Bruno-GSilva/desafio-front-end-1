@@ -56,24 +56,24 @@ export function outrosBrindes(ativacoes, dicas) {
 const PALAVRA = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const VAZIAS = new Set(['para', 'com', 'sua', 'seu', 'dos', 'das', 'que', 'uma', 'experience', 'experiencia', 'desafio', 'games', 'game', 'antes', 'lancamento']);
 const chaves = a => PALAVRA(a.titulo || '').split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !VAZIAS.has(w));
-export function brindeNoEstande(a, dicas, ativacoes = []) {
+export function brindeNoEstande(a, dicas, ativacoes = [], curto = false) {
   if (a.brinde || typeof a.estande !== 'number') return null;
   const vizinhas = ativacoes.filter(x => x.estande === a.estande);
   const l = (dicas?.dicas || []).filter(x => x.tipo === 'brinde' && x.estande === a.estande).filter(x => {
     const t = PALAVRA(x.texto), cita = vizinhas.filter(v => chaves(v).some(w => t.includes(w)));
     return !cita.length || cita.some(v => v.slug === a.slug);
   });
-  return l.length ? l.map(x => x.texto).join(' ') : null;
+  return l.length ? l.map(x => (curto && x.curto) || x.texto).join(curto ? ' · ' : ' ') : null;
 }
 
 /** Prioridade sugerida quando a pessoa não escolheu: os concorridos primeiro.
- *  Alta: grandes estúdios/streamings, fila estimada de 1h+, agendamento obrigatório ou brinde que acaba.
+ *  Alta: grandes estúdios/streamings, escape rooms (grupos lentos), fila estimada de 1h+, agendamento obrigatório ou brinde que acaba.
  *  Baixa: fila curta, sem agendamento, sem senha e sem horário fixo (dá para fazer a qualquer hora). */
 const ESTUDIOS = /warner|hbo|prime video|amazon prime|paramount|disney|netflix|crunchyroll|globoplay|sony|marvel|nintendo/i;
 const ACABA = /primeir[oa]s|esgot|enquanto dur|limitad|vagas/i;
 export function sugerirPrioridade(a, filas = {}, dicas = null) {
   const f = filaEstimada(a, filas, dicas);
-  if (ESTUDIOS.test(a.marca) || f >= 60 || a.agendamento === 'app' || ACABA.test(a.brinde || '')) return 'alta';
+  if (ESTUDIOS.test(a.marca) || /escape room|escape game/i.test(a.titulo || '') || f >= 60 || a.agendamento === 'app' || ACABA.test(a.brinde || '')) return 'alta';
   if (f <= 20 && a.agendamento === 'nao' && !a.senha && !a.janela) return 'baixa';
   return 'media';
 }

@@ -42,7 +42,7 @@ export function render(root, ctx) {
         <button type="button" class="abrir" data-slug="${esc(a.slug)}">
           <div class="marca">${esc(a.marca)}</div><div class="t">${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, ctx.dados.mapa))}. ${dias(a)}${a.janela ? `, ${a.janela.ini} às ${a.janela.fim}` : ''}.</div>
-          ${(() => { const r = brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes); return a.brinde ? `<div class="gift">Brinde: ${esc(a.brinde)}</div>` : r ? `<div class="gift relato">Brinde (relato do grupo): ${esc(r)}</div>` : '<div class="gift sem">Brinde não informado pelo site</div>'; })()}
+          ${(() => { const r = brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes, true); return a.brinde ? `<div class="gift">Brinde: ${esc(a.brinde)}</div>` : r ? `<div class="gift relato">Brinde (grupo): ${esc(r)}</div>` : '<div class="gift sem">Brinde não informado pelo site</div>'; })()}
           ${tagBrinde(a)}${a.extra ? '<span class="tag extra">Fora do site oficial</span>' : ''}${s === 'quero' ? '<span class="tag quero">Quero fazer</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button></div>`;
     }).join('') : '<p class="vazio">Nenhuma ativação com esses filtros. Tire um filtro ou mude a busca.</p>');
     const pr = progressoBrindes(ctx.dados.ativacoes, st), pct = pr.total ? Math.round(pr.pegos * 100 / pr.total) : 0;
