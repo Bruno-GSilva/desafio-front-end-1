@@ -220,37 +220,6 @@
   "senha": true
  },
  {
-  "slug": "extra-fanta-escape",
-  "marca": "Fanta",
-  "titulo": "Escape game da Fanta",
-  "tipos": [
-   "Escape room"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Escape game de fábrica assombrada em grupo, com tirante e copo exclusivo com LED de brinde.",
-  "comoParticipar": "Fila por ordem de chegada no estande da Fanta.",
-  "restricoes": "",
-  "regras": "",
-  "brinde": "Tirante e copo exclusivo com LED",
-  "brinde_fonte": null,
-  "dias": [
-   "03",
-   "04",
-   "05",
-   "06"
-  ],
-  "dias_fonte": null,
-  "janela": null,
-  "janela_fonte": null,
-  "estande": 28,
-  "extra": true,
-  "compra": false,
-  "fonte": {
-   "rotulo": "Guia Jovvi (Conexão Pop)",
-   "url": "https://jovvitcg.com.br/ccxp2026"
-  }
- },
- {
   "slug": "duna-parte-tres-a-experiencia",
   "marca": "Warner Bros.",
   "titulo": "Duna Parte Três: A Experiência",

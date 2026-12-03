@@ -1,6 +1,6 @@
 {
-  "atualizado": "03/12, 16h20",
-  "processadoAte": "2026-12-03T19:04:00Z",
+  "atualizado": "03/12, 20h40",
+  "processadoAte": "2026-12-03T23:34:18Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -13,13 +13,13 @@
       "marca": "HBO Max (Harry Potter)",
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
-      "obs": "Horários abrem ao longo do dia e esgotam em minutos. Sem agendamento, a fila no local ficou entre 4h e 6h na quinta. O QR code dado na fila é só controle da equipe."
+      "obs": "Horários abrem ao longo do dia e esgotam em minutos. Na quinta à noite, com agendamento a espera era de ~1h; sem, 4h a 6h. Chamam 12 do agendamento, 10 sem e 6 PcD por vez."
     },
     {
       "marca": "Prime Video",
       "estande": 53,
       "url": "https://amazonprimenaccxp2026.com.br/tickets",
-      "obs": "O agendamento abre e esgota rápido (hoje abriu e acabou por volta das 9h). Quem tem conta Prime valida o e-mail no estande. Também há fila por ordem de chegada."
+      "obs": "O agendamento abre e esgota rápido (na quinta acabou por volta das 9h). Quem tem conta Prime valida o e-mail no estande e tira 2 fotos. Também há fila por ordem de chegada."
     },
     {
       "marca": "Crunchyroll",
@@ -37,7 +37,7 @@
       "marca": "Nintendo",
       "estande": 38,
       "url": null,
-      "obs": "Crie a conta Nintendo antes e gere o QR code da conta. Dois horários por dia para retirar a bolsa; só dá para ir uma vez."
+      "obs": "Crie a conta Nintendo antes e gere o QR code da conta. Dois horários por dia para retirar a sacochila (na quinta, um foi às 18h, quase sem fila); só dá para ir uma vez. Retirada no lado virado para o Omelete."
     },
     {
       "marca": "Jeep (chaveiros dos Vingadores)",
@@ -49,7 +49,7 @@
       "marca": "Paramount+ (fila virtual)",
       "estande": 58,
       "url": "https://www.paramountplusnaccxp.com.br/home",
-      "obs": "Fila virtual pelo site (chegou a 200 pessoas na frente; a internet do pavilhão trava). Algumas ativações conferem se você é assinante."
+      "obs": "Fila virtual pelo site (chegou a 200 pessoas na frente; a internet do pavilhão trava). Na Montanha não precisou ser assinante, e quem agendou ganhou meia na fila."
     }
   ],
   "dicas": [
@@ -67,7 +67,7 @@
     {
       "tipo": "brinde",
       "estande": 66,
-      "texto": "Fandom Box: escaneie um QR code do estande, siga o Instagram e faça o cadastro para concorrer a 3 Fandoms.",
+      "texto": "Fandom Box: escaneie um QR code do estande, siga o Instagram e faça o cadastro para concorrer a 3 Fandoms. A sacola surpresa (paga) acabou na quinta às 16h45; reposição prometida para o dia seguinte.",
       "curto": "Chance de ganhar uma Fandom Box"
     },
     {
@@ -98,6 +98,22 @@
       "texto": "Autógrafos do Brian Michael Bendis: a pré-venda esgotou, mas o Baú das HQs vende na hora, no estande da Chiaroscuro."
     },
     {
+      "tipo": "fila",
+      "estande": null,
+      "texto": "Filas longas em quase tudo (1h ou mais, até na preferencial). Quando lota, a equipe pausa e pede para voltar em 1h30–2h: tenha um plano B perto."
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Retirada de credencial: na quinta a fila chegou a 2h30 (esvaziou perto das 17h). Se for retirar por outra pessoa, leve foto do documento dela."
+    },
+    {
+      "tipo": "macete",
+      "estande": 47,
+      "marca": "Sebrae",
+      "texto": "Bateria acabando: o estande do Sebrae tem tomada."
+    },
+    {
       "tipo": "macete",
       "estande": null,
       "texto": "Revista: na Spoiler Night disseram que guarda-chuva não entra. Banquinho é \"proibido\", mas a revista deixou passar na fila; almofada é a alternativa segura."
@@ -117,7 +133,7 @@
     {
       "tipo": "brinde",
       "estande": 60,
-      "texto": "Duna: o copo de areia só sai quando toca a música no estande, umas 3 vezes por dia em hora aleatória. Não deixam ficar esperando lá dentro.",
+      "texto": "Duna: o copo de areia só sai quando toca a música no estande, umas 3 vezes por dia em hora aleatória. Na quinta a fila passou de 2h, até na preferencial.",
       "marca": "Warner",
       "curto": "Copo de areia de Duna (quando toca a música)"
     },
@@ -131,9 +147,9 @@
     {
       "tipo": "brinde",
       "estande": 58,
-      "texto": "Descendo a Montanha (esqui): quem joga ganha meia e quem fica entre os 3 primeiros leva boné. A fila anda rápido.",
+      "texto": "Descendo a Montanha (esqui): não precisa ser assinante. Quem agenda na fila virtual ganha meia (ex.: Dexter) na fila; os 3 primeiros do jogo levam boné. A fila anda rápido.",
       "marca": "Paramount+",
-      "curto": "Meia; boné no top 3 do esqui"
+      "curto": "Meia (com agendamento); boné no top 3"
     },
     {
       "tipo": "brinde",
@@ -163,7 +179,7 @@
     {
       "tipo": "brinde",
       "estande": 57,
-      "texto": "Harry Potter (HBO Max): brindes são pin de Harry Potter e tatuagem removível.",
+      "texto": "Harry Potter (HBO Max): brindes são pin de Harry Potter e tatuagem removível. Copo: na quinta à noite o estande disse que não tinha.",
       "marca": "HBO Max",
       "curto": "Pin de Harry Potter e tatuagem removível"
     },
@@ -177,9 +193,9 @@
     {
       "tipo": "brinde",
       "estande": 28,
-      "texto": "Escape room da Fanta: ganha um copo que brilha cheio de Fanta. Tem agendamento online de sessões.",
+      "texto": "Escape room da Fábrica Assombrada (grupo): dá tirante e copo com LED. Vagas online abrem 30 min antes de cada sessão; presenciais, 10 min antes no tablet do promotor. Fila chegou a ~2h.",
       "marca": "Fanta",
-      "curto": "Copo que brilha"
+      "curto": "Tirante e copo com LED"
     },
     {
       "tipo": "macete",
@@ -306,22 +322,6 @@
     },
     {
       "tipo": "brinde",
-      "estande": 37,
-      "marca": "Mentos",
-      "texto": "Jogou o Plinko gigante (Potinho), ganhou brinde garantido.",
-      "origem": "jovvi",
-      "curto": "Brinde garantido no Plinko"
-    },
-    {
-      "tipo": "brinde",
-      "estande": 28,
-      "marca": "Fanta",
-      "texto": "Escape game de fábrica assombrada em grupo: dá tirante e copo exclusivo com LED.",
-      "origem": "jovvi",
-      "curto": "Tirante e copo com LED"
-    },
-    {
-      "tipo": "brinde",
       "estande": 39,
       "marca": "Pokémon GO",
       "texto": "Complete as atividades e ganhe uma jogada na garra (pôster de 10 anos).",
@@ -403,9 +403,9 @@
       "tipo": "brinde",
       "estande": 37,
       "marca": "Mentos",
-      "texto": "Fresh Dive: disputa em dupla, 3 chances cada para acertar o alvo; os dois ganham brinde, independentemente do resultado. Por ordem de chegada.",
+      "texto": "Mentos: Plinko gigante e Fresh Dive (em dupla, 3 chances de acertar o alvo) dão brinde garantido, independentemente do resultado. Por ordem de chegada.",
       "origem": "imprensa",
-      "curto": "Brinde garantido (Fresh Dive)"
+      "curto": "Brinde garantido (Plinko e Fresh Dive)"
     },
     {
       "tipo": "brinde",
@@ -418,7 +418,9 @@
   ],
   "filas": {
     "57": 120,
-    "34": 120
+    "34": 120,
+    "60": 120,
+    "28": 120
   },
   "origens": {
     "jovvi": "Guia da CCXP 26 da Jovvi TCG (jovvitcg.com.br/ccxp2026), feito com notícias e posts das marcas. Não oficial.",

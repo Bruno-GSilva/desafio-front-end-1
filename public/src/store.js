@@ -2,6 +2,7 @@ const CHAVE = 'cacador-ccxp26-v1';
 const vazio = () => ({ status: {}, notas: {}, estrelas: {}, prefs: {}, filas: {}, prioridades: {} });
 // O site da CCXP trocou o endereço (slug) de algumas ativações; o progresso salvo acompanha.
 export const RENOMEADAS = {
+  'extra-fanta-escape': 'fabrica-assombrada-de-fanta',
   'chiaroscuro-studios-artistas-presentes-no-stand-quinta-feira': 'artistas-presentes-no-stand-quinta-feira',
   'chiaroscuro-studios-artistas-presentes-no-stand-sexta-feira': 'artistas-presentes-no-stand-sexta-feira',
   'chiaroscuro-studios-artistas-presentes-no-stand-sabado': 'artistas-presentes-no-stand-sabado',

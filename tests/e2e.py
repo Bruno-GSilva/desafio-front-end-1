@@ -1,5 +1,5 @@
 """Teste de ponta a ponta. Uso: python3 tests/e2e.py [url]  (padrão: serve public/ em :8765)"""
-import sys, subprocess, time, os
+import sys, subprocess, time, os, datetime
 from playwright.sync_api import sync_playwright
 
 URL = next((a for a in sys.argv[1:] if a.startswith('http')), None)
@@ -19,6 +19,8 @@ def fluxo_basico(p):
     pg = ctx.new_page(); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.on('console', lambda m: m.type == 'error' and erros.append(m.text))
+    # relógio fixo: depois do horário as paradas vão para um bloco recolhido
+    pg.clock.install(time=datetime.datetime(2026, 12, 3, 11, 0, tzinfo=datetime.timezone(datetime.timedelta(hours=-3))))
     pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')
     ok(pg.locator('[data-dia="03"][aria-pressed=true]').count() == 1, 'Hoje abre na quinta')
     primeiro = pg.locator('.parada .t').first.inner_text()
