@@ -577,3 +577,8 @@ button.link{background:none;border:0;padding:0;font:inherit;font-weight:700;text
 .placar{flex:none;white-space:nowrap;overflow:visible;text-overflow:clip;max-width:none;font-size:12.5px;padding:2px 6px}
 .topo-l .lado-d{gap:7px}
 @media (max-width:370px){.topo h1{font-size:16px}.placar{font-size:12px}}
+/* Fundo de folha de gibi: papel creme; os quadros continuam brancos por cima */
+:root{--papel:#f6edd5}
+html,body{background:var(--papel)}
+.topo,.abas,.busca,:is([data-view=caca],[data-view=montar],[data-view=palcos]) .busca{background:var(--papel)}
+.mapa-wrap,.mapa{background:var(--papel)}
