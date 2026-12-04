@@ -1,13 +1,13 @@
 {
-  "atualizado": "04/12, 00h20",
-  "processadoAte": "2026-12-04T03:18:00Z",
+  "atualizado": "04/12, 08h40",
+  "processadoAte": "2026-12-04T11:36:01Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
       "marca": "Warner (Godzilla e Kong, Duna)",
       "estande": 60,
       "url": "https://warnernaccxp.com.br/",
-      "obs": "Agendamento abre às 8h30, com horários de hora em hora, e esgota rápido. Também há QR code no estande."
+      "obs": "Agendamento abre às 8h30 e esgota em segundos (na sexta acabou antes das 8h35). Se cair por desistência ou bug, volta: vale atualizar de vez em quando. Também há QR code no estande."
     },
     {
       "marca": "HBO Max (Harry Potter)",
@@ -19,7 +19,7 @@
       "marca": "Prime Video",
       "estande": 53,
       "url": "https://amazonprimenaccxp2026.com.br/tickets",
-      "obs": "O agendamento abre e esgota rápido (na quinta acabou por volta das 9h). Quem tem conta Prime valida o e-mail no estande e tira 2 fotos. Também há fila por ordem de chegada. Assinantes estão agendando para dias seguintes, com pouquíssimas vagas: a equipe indica ir direto para a fila normal."
+      "obs": "Na sexta o agendamento do dia abriu à meia-noite e acabou de madrugada; só reabre com desistência. Quem tem conta Prime valida o e-mail no estande e tira 2 fotos. Sem horário, vá à fila por ordem de chegada (as ativações andam devagar)."
     },
     {
       "marca": "Crunchyroll",
@@ -62,7 +62,7 @@
     {
       "tipo": "agendamento",
       "estande": null,
-      "texto": "Os agendamentos abrem em lotes de manhã, à tarde e à noite. Um staff disse que o lote do dia abre às 12h. Seja rápido: esgota e a internet do pavilhão é ruim."
+      "texto": "Agendamentos abrem em lotes e esgotam em segundos (a internet do pavilhão é ruim). Alguns abrem de madrugada ou quando o evento abre; vagas voltam com desistências, então atualize de vez em quando."
     },
     {
       "tipo": "brinde",
@@ -111,7 +111,7 @@
     {
       "tipo": "macete",
       "estande": null,
-      "texto": "Retirada de credencial: na quinta a fila chegou a 2h30 (esvaziou perto das 17h). Se for retirar por outra pessoa, leve foto do documento dela."
+      "texto": "Retirada de credencial: na quinta chegou a 1h–2h30 (na saída costuma estar vazia). Se for retirar por outra pessoa, leve foto do documento dela."
     },
     {
       "tipo": "macete",
@@ -146,16 +146,16 @@
     {
       "tipo": "brinde",
       "estande": 34,
-      "texto": "Chaveiro dos Vingadores (escolhe entre 2 modelos): é só fila, mas levou 1h30–2h na quinta e a equipe pausa a fila quando lota. Foto com o Jeep imprime um pôster.",
+      "texto": "Chaveiro dos Vingadores (escolhe entre 2 modelos): cadastro e foto postada no feed; a fila levou 1h30–2h na quinta e é pausada quando lota. Foto com o Jeep imprime um pôster.",
       "marca": "Jeep",
       "curto": "Chaveiro dos Vingadores (+ pôster na foto)"
     },
     {
       "tipo": "brinde",
       "estande": 58,
-      "texto": "Descendo a Montanha (esqui): não precisa ser assinante. Quem agenda na fila virtual ganha meia (ex.: Dexter) na fila; os 3 primeiros do jogo levam boné. A fila anda rápido.",
+      "texto": "Descendo a Montanha (esqui) e outras ativações: escaneie o QR code e entre na fila virtual. Não precisa ser assinante. Quem agenda ganha meia (Dexter ou Avatar); os 3 primeiros do jogo levam boné.",
       "marca": "Paramount+",
-      "curto": "Meia (com agendamento); boné no top 3"
+      "curto": "Meia (fila virtual); boné no top 3"
     },
     {
       "tipo": "brinde",
@@ -178,7 +178,7 @@
     {
       "tipo": "brinde",
       "estande": 38,
-      "texto": "Nintendo: crie a conta Nintendo e mostre o QR code da conta. Brindes: adesivos de Zelda e sacochila.",
+      "texto": "Nintendo: crie a conta Nintendo e mostre o QR code da conta. Brindes: adesivos de Zelda e sacochila. A retirada fica de frente para o Palco Omelete e costuma ser tranquila.",
       "marca": "Nintendo",
       "curto": "Adesivos de Zelda e sacochila"
     },
@@ -212,15 +212,15 @@
       "tipo": "brinde",
       "estande": 44,
       "marca": "Redragon",
-      "texto": "Redragon: jogo de tabuleiro em grupo (4 por vez, 3 partes). No fim a pelúcia sai por sorteio no PC, com uma frase no fone: é mais sorte que jogo.",
+      "texto": "Redragon: uma ativação em 3 partes (achar teclas em caixas de isopor, jogo de mira no PC e mais uma). Quem vence a última vai para uma roleta virtual que pode dar a pelúcia: é mais sorte que jogo.",
       "curto": "Pelúcia (sorteio no fim)"
     },
     {
       "tipo": "brinde",
       "estande": 84,
       "marca": "Shein",
-      "texto": "Shein: qualquer ativação dá um leque; para ganhar, poste a foto no feed. A fila chama de 10 em 10 e anda rápido.",
-      "curto": "Leque (postando a foto)"
+      "texto": "Shein: leque para quem tira foto no estande e posta no feed; a fila (de 10 em 10, rápida) é só para a foto no cenário de Friends e a loja.",
+      "curto": "Leque (foto postada)"
     },
     {
       "tipo": "brinde",
@@ -228,14 +228,9 @@
       "texto": "Magicarket: tente puxar a espada da pedra; se ela sair, você ganha um copo."
     },
     {
-      "tipo": "brinde",
-      "estande": null,
-      "texto": "Asmodee: escaneie o QR code do estande, faça o cadastro e siga o Instagram deles para ganhar brinde."
-    },
-    {
       "tipo": "macete",
       "estande": null,
-      "texto": "Power bank grande está sendo mandado para o locker na revista; leve uma pequena."
+      "texto": "Revista varia de fiscal: power bank grande e aerossol podem ser barrados ou ir para o locker. Leve power bank pequeno."
     },
     {
       "tipo": "brinde",
@@ -246,13 +241,6 @@
     },
     {
       "tipo": "brinde",
-      "estande": 84,
-      "texto": "Shein: leque para quem tira foto no estande, sem precisar de fila. A fila é só para a foto no cenário de Friends e a loja.",
-      "marca": "Shein",
-      "curto": "Leque (foto no estande)"
-    },
-    {
-      "tipo": "brinde",
       "estande": 58,
       "texto": "Tulsa King: no bar dão pôster e guarda-pôster preto.",
       "marca": "Paramount+",
@@ -260,17 +248,10 @@
     },
     {
       "tipo": "brinde",
-      "estande": 58,
-      "texto": "Paramount+: meias de Dexter ou Avatar (sorteada). Escaneie o QR code no estande, entre na fila virtual e vá quando chegar sua vez.",
-      "marca": "Paramount+",
-      "curto": "Meia de Dexter ou Avatar (fila virtual)"
-    },
-    {
-      "tipo": "brinde",
       "estande": 53,
-      "texto": "Parade Vought: ganha pin só por participar.",
+      "texto": "Parade Vought: ganha pin e cartaz só por participar; é mais para foto.",
       "marca": "Amazon Prime",
-      "curto": "Pin (todo mundo leva)"
+      "curto": "Pin e cartaz (todo mundo leva)"
     },
     {
       "tipo": "brinde",
@@ -285,18 +266,6 @@
       "texto": "Honda e Kuromi: adesivo da Kuromi no estande (relato de participantes).",
       "marca": "Honda",
       "curto": "Adesivo da Kuromi"
-    },
-    {
-      "tipo": "fila",
-      "estande": 38,
-      "texto": "Nintendo: a sacochila é tranquila, basta o QR code da conta. A retirada fica de frente para o Palco Omelete.",
-      "marca": "Nintendo"
-    },
-    {
-      "tipo": "fila",
-      "estande": 34,
-      "texto": "Jeep: o chaveiro sai mesmo, com cadastro e foto postada no feed, mas a fila levou cerca de 2 horas.",
-      "marca": "Jeep"
     },
     {
       "tipo": "fila",
@@ -321,11 +290,6 @@
       "texto": "Pôster oficial da CCXP no Artists' Valley é boato: segundo o balcão de informações, ele aparece em lugares aleatórios."
     },
     {
-      "tipo": "macete",
-      "estande": null,
-      "texto": "A retirada de credencial chegou a levar 1–2 horas na quinta: retire o quanto antes (na saída costuma estar vazia)."
-    },
-    {
       "tipo": "brinde",
       "estande": 88,
       "texto": "Zona Criativa: jogo de bolinhas de Harry Potter em dupla; quem ganha leva balde de pipoca preto com o brasão de Hogwarts. Quem preencheu o formulário deles fura a fila.",
@@ -342,7 +306,7 @@
     {
       "tipo": "brinde",
       "estande": null,
-      "texto": "Asmodee (Magic Market, área medieval: entre, vire à direita e vá até o fim): faça o cadastro, siga no Instagram e jogue a bolinha; cada número dá um prêmio. Bem tranquilo.",
+      "texto": "Asmodee (Magic Market, área medieval, à direita no fundo): escaneie o QR code, cadastre-se, siga no Instagram e jogue a bolinha; cada número dá um prêmio (tem carta de Harry Potter).",
       "marca": "Asmodee"
     },
     {
@@ -355,11 +319,6 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Máquina de garra da Disney: R$ 30 por jogada, pelúcias originais."
-    },
-    {
-      "tipo": "fila",
-      "estande": null,
-      "texto": "Agendamentos (HBO e outros) abrem quando o evento abre para o Epic. Com horário marcado, a fila foi de no máximo 30 min."
     },
     {
       "tipo": "brinde",
@@ -544,6 +503,18 @@
       "texto": "DAN DA DAN: máquina de garras e máquina de soco por ordem de chegada; brindes são pin, sacola e chaveiro.",
       "origem": "imprensa",
       "curto": "Pin, sacola ou chaveiro"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 53,
+      "marca": "Amazon Prime",
+      "texto": "Voltron: jogo estilo Guitar Hero em 3 salas de 6 pessoas (cada um numa cor); o grupo que pontua mais ganha. O 2º lugar levou pin.",
+      "curto": "Pin (jogo em grupo de Voltron)"
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Thunder x Omelete: quem foi recomenda o Thunder (sentado, vê o conteúdo todo); ficar na grade do Omelete toma muito tempo."
     }
   ],
   "filas": {
