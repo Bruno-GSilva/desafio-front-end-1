@@ -389,6 +389,7 @@ function escolher(campo) {
   s.innerHTML = `<article class="detalhe escolher" role="dialog" aria-modal="true" aria-labelledby="esc-t"><button type="button" class="fechar" aria-label="Fechar">×</button>
     <h2 id="esc-t">${campo === 'de' ? 'Onde você está?' : 'Para onde vai?'}</h2>
     <input id="busca-ponto" type="search" placeholder="Nº do estande, marca ou palco" autocomplete="off" aria-label="Buscar lugar">
+    ${campo === 'para' ? '<div class="perto-ir" role="group" aria-label="O mais perto de você"><button type="button" data-perto="banheiro">🚻 Banheiro</button><button type="button" data-perto="hidratacao">💧 Água</button><button type="button" data-perto="alimentacao">🍴 Comida</button><button type="button" data-perto="brinde">🎁 Brinde</button></div>' : ''}
     <button type="button" class="tocar" data-tocar>Tocar no mapa</button><div class="pontos"></div></article>`;
   s.hidden = false;
   const lista = s.querySelector('.pontos'), inp = s.querySelector('#busca-ponto');
@@ -401,6 +402,7 @@ function escolher(campo) {
   s.querySelector('.fechar').onclick = () => { s.hidden = true; };
   s.onclick = ev => { if (ev.target === s) s.hidden = true; };
   s.querySelector('[data-tocar]').onclick = () => { s.hidden = true; st.modo = 'ir'; st.ir.tocando = campo; render(st.root, st.ctx); };
+  s.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => { s.hidden = true; if (st.modo !== 'ir') { st.modo = 'ir'; render(st.root, st.ctx); } acharPerto(b.dataset.perto); });
   setTimeout(() => inp.focus(), 50);
 }
 
@@ -430,15 +432,13 @@ function painelIr() {
     return;
   }
   info.innerHTML = `<div class="trajeto"><div class="campos">
-      <button type="button" class="campo" data-campo="de"><span>De</span>${esc(de ? de.nome : 'Escolher')}</button>
-      <button type="button" class="campo" data-campo="para"><span>Para</span>${esc(para ? para.nome : 'Toque no mapa ou escolha')}</button></div>
+      <div class="campo-l"><button type="button" class="campo" data-campo="de" title="${esc(de ? de.nome : '')}"><i class="pt de" aria-hidden="true"></i><span class="sr">De</span><b>${esc(de ? de.nome : 'Onde você está?')}</b></button></div>
+      <div class="campo-l"><button type="button" class="campo" data-campo="para" title="${esc(para ? para.nome : '')}"><i class="pt para" aria-hidden="true"></i><span class="sr">Para</span><b class="${para ? '' : 'vazio'}">${esc(para ? para.nome : 'Toque no mapa ou escolha')}</b></button>
+        ${para ? '<button type="button" class="limpar-x" data-limpar aria-label="Limpar destino">×</button>' : ''}</div></div>
       <button type="button" class="inverter" data-inverter aria-label="Inverter De e Para" ${de && para ? '' : 'disabled'}>⇅</button></div>
-    ${de && para ? '<div class="chips-ir"><button type="button" class="forte" data-passos>Passo a passo</button><button type="button" data-cheguei>Cheguei</button><button type="button" data-limpar aria-label="Limpar destino">Limpar</button></div>' : ''}
-    <div class="perto-ir" role="group" aria-label="Ir para o mais perto"><button type="button" data-perto="banheiro">Banheiro</button><button type="button" data-perto="hidratacao">Água</button><button type="button" data-perto="alimentacao">Comida</button><button type="button" data-perto="brinde">Brinde</button></div>`;
+    ${de && para ? '<button type="button" class="bt-passos" data-passos>Passo a passo</button>' : ''}`;
   info.querySelectorAll('[data-campo]').forEach(b => b.onclick = () => escolher(b.dataset.campo));
-  info.querySelectorAll('[data-perto]').forEach(b => b.onclick = () => acharPerto(b.dataset.perto));
   info.querySelector('[data-passos]')?.addEventListener('click', passoAPasso);
-  info.querySelector('[data-cheguei]')?.addEventListener('click', () => { const p = st.ir.para; st.ir.para = null; definir('de', p); st.ctx.toast('Pronto. Escolha o próximo destino.'); });
   info.querySelector('[data-inverter]')?.addEventListener('click', () => { const { de, para } = st.ir; st.ir.para = de; definir('de', para); });
   info.querySelector('[data-limpar]')?.addEventListener('click', () => { st.ir.para = null; desenharIr(false); painelIr(); });
 }
@@ -529,7 +529,13 @@ function pontosIr() {
   return [...pts, a.clone().setY(TOPO + 1.3), b.clone().setY(TOPO + 2.1)];
 }
 function enquadrarIr(ja = false) {
-  if (plano) {
+  const { de: d0, para: p0 } = st.ir;
+  // celular em pé: trajeto muito comprido vira um mapa minúsculo; mostra o começo, com letra legível, virado para o destino
+  if (!plano && !(st.d2 && st.ctx.dados.mapa.soRua) && st.cam.aspect < 1 && Math.abs(p0.x - d0.x) * W > 16) {
+    const lado = Math.sign(p0.x - d0.x) || 1, c = mundo(d0).add(new THREE.Vector3(lado * 6, 0, 0));
+    return enquadrar([c.clone().add(new THREE.Vector3(-8, 0, -2.5)), c.clone().add(new THREE.Vector3(8, 0, 2.5))], ja);
+  }
+  if (plano || (st.d2 && st.ctx.dados.mapa.soRua)) {
     const { de, para } = st.ir, k = caixaLegivel(0), xs = [de.x, para.x];
     if (Math.max(...xs) - Math.min(...xs) > k.meia * 2 * .9) {
       const lado = Math.sign(para.x - de.x) || 1, c = caixaLegivel(de.x + lado * (k.meia * .8));

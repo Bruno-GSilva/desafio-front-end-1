@@ -744,3 +744,19 @@ a.bt-hq,.grupo-dicas a.bt-hq,.bento a.bt-hq{text-decoration:none;color:var(--mv-
 .mapa-ctl .ic{flex:none}
 .mapa-ctl .ic .ic-txt{font-weight:900;font-size:15px;letter-spacing:.5px;color:var(--mv-preto)}
 .mapa-ctl .ic[aria-pressed=true] .ic-txt{color:#fff}
+/* Trajeto enxuto: De/Para com reticências, × no destino, um botão principal */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.trajeto .campo-l{position:relative;min-width:0}
+.trajeto .campo{display:flex;align-items:center;gap:10px;width:100%;min-width:0;min-height:44px;padding:0 12px;background:#fff}
+.trajeto .campo b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800}
+.trajeto .campo b.vazio{color:#6b6b6b;font-weight:700}
+.trajeto .campo .pt{flex:none;width:12px;height:12px;border-radius:50%;border:2px solid var(--mv-preto)}
+.trajeto .campo .pt.de{background:var(--mv-azul)}
+.trajeto .campo .pt.para{background:var(--mv-ouro)}
+.trajeto .campo-l:has(.limpar-x) .campo{padding-right:44px}
+.limpar-x{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:36px;height:36px;border:0;background:none;font-size:22px;font-weight:900;color:var(--mv-preto);cursor:pointer}
+.trajeto .inverter{background:#fff;border-radius:10px;font-size:18px;font-weight:900}
+.bt-passos{width:100%;min-height:46px;margin-top:8px;border:2.5px solid var(--mv-preto);border-radius:12px;background:var(--mv-preto);color:var(--mv-ouro);font:inherit;font-weight:900;font-size:16px;box-shadow:3px 3px 0 var(--mv-vermelho);cursor:pointer}
+.escolher .perto-ir{margin:10px 0 0}
+.escolher .perto-ir{grid-template-columns:1fr 1fr;margin-bottom:10px}
+.escolher .perto-ir button{font-size:14px;min-height:42px}
