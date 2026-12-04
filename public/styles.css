@@ -735,3 +735,12 @@ a.bt-hq,.grupo-dicas a.bt-hq,.bento a.bt-hq{text-decoration:none;color:var(--mv-
 .add-mais{display:flex;margin:10px 0 0}
 .todo{padding-bottom:0}
 [data-view=montar]{padding-bottom:150px}
+
+/* Mapa: uma barra só ("Para onde vai?") no lugar de Rota/Trajeto/Tudo */
+.mapa-busca{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:2.5px solid var(--mv-preto);border-radius:14px;background:#fff;box-shadow:3px 3px 0 var(--mv-preto);font:inherit;font-size:16px;font-weight:700;color:#6b6b6b;text-align:left;cursor:pointer}
+.mapa-busca svg{flex:none;width:20px;height:20px;fill:none;stroke:var(--mv-preto);stroke-width:2.6;stroke-linecap:round}
+.mapa-busca span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mapa-busca.voltar{color:var(--mv-preto);font-weight:900;flex:none}
+.mapa-ctl .ic{flex:none}
+.mapa-ctl .ic .ic-txt{font-weight:900;font-size:15px;letter-spacing:.5px;color:var(--mv-preto)}
+.mapa-ctl .ic[aria-pressed=true] .ic-txt{color:#fff}

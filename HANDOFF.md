@@ -124,3 +124,5 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 
 ## Próximo passo sugerido
 Esperar o retorno do Bruno sobre o trajeto no celular. Se não houver nada novo até quarta, rodar o passo 9 em 2/12 para atualizar a programação e as ativações, depois testar e publicar.
+
+- Mapa (04/12): sem Rota/Trajeto/Tudo. Topo tem uma barra "Para onde vai?" (abre o trajeto De→Para; no trajeto vira "‹ Voltar à minha rota") e o botão WC (serviços). Padrão é a rota da Minha lista; tocar num estande fora da rota abre a folha dele; tocar de novo na parada selecionada abre a folha. A camada "Tudo" (cartões por estande) fica sempre escondida.

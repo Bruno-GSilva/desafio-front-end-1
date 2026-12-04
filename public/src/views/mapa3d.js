@@ -21,6 +21,7 @@ const TOPO = 0.36;
 const ICONE = {
   pessoa: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="3"/><path d="M7 21v-6.5a5 5 0 0 1 10 0V21"/></svg>',
   centro: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>',
+  busca: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>',
   servicos: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9a5 5 0 0 1-10 0c0-2.5 2-5 5-9z"/></svg>',
 };
 
@@ -237,8 +238,8 @@ function criar(ctx) {
     if (serv) return folhaServico(serv);
     if (st.modo === 'rota') {
       const i = st.paradas.indexOf(perto(st.paradas, p => projetar(p.pos, 1.3), 44));
-      if (i >= 0) selecionar(i, false);
-      return;
+      if (i >= 0 && i === st.sel) return abrirGrupo(st.paradas[i], st.ctx);
+      if (i >= 0) return selecionar(i, false);
     }
     const m = perto(st.marcadores, m => projetar(m.g.position, .85), 18) || perto(st.marcadores.filter(m => m.lab.visible), m => projetar(m.g.position, .85), 40) || perto(st.marcadores, m => projetar(m.g.position, .1), 30);
     if (m) abrirEstande(m.e, st.ctx);
@@ -582,13 +583,12 @@ function atualizar(ctx) {
     m.lab.material.opacity = fechado ? .45 : 1;
   }
   montarRota(ctx); montarExtras(ctx);
-  st.tudo.visible = st.modo === 'tudo'; st.rota.visible = st.modo === 'rota'; st.irGrupo.visible = st.modo === 'ir';
+  st.tudo.visible = false; st.rota.visible = st.modo === 'rota'; st.irGrupo.visible = st.modo === 'ir';
   const info = st.wrap.querySelector('.mapa-info');
   if (st.modo === 'ir') { painelIr(); st.sujo = true; return; }
-  if (st.modo === 'tudo') { info.hidden = false; info.innerHTML = '<div class="dica">Toque num estande para ver o que tem lá. Toque num ícone de serviço para ir até ele.</div>'; }
-  else if (st.sel < 0 || !st.paradas[st.sel]) {
+  if (st.sel < 0 || !st.paradas[st.sel]) {
     if (st.paradas.length) selecionar(0, false);
-    else { info.hidden = false; info.innerHTML = `${diasMini(ctx)}<div class="dica">Nenhuma parada pendente neste dia.</div>`; ligarDias(); }
+    else { info.hidden = false; info.innerHTML = `${diasMini(ctx)}<div class="dica">Sua lista deste dia está vazia. Toque num estande para ver o que tem lá, ou adicione na <a href="#caca">Caça</a>.</div>`; ligarDias(); }
   }
   atualizarBotaoOnde();
   st.sujo = true;
@@ -621,8 +621,8 @@ export function render(root, ctx) {
   root.firstChild.appendChild(st.wrap);
   st.wrap.querySelector('.mapa-ctl')?.remove(); st.wrap.querySelector('.mapa-fab')?.remove();
   st.wrap.insertAdjacentHTML('beforeend', `<div class="mapa-ctl">
-      <div class="seg" role="group" aria-label="Mostrar"><button type="button" data-m="rota" aria-pressed="${st.modo === 'rota'}">Rota</button><button type="button" data-m="ir" aria-pressed="${st.modo === 'ir'}">Trajeto</button><button type="button" data-m="tudo" aria-pressed="${st.modo === 'tudo'}">Tudo</button></div>
-      <button type="button" class="ic" data-t="serv" aria-pressed="${st.servicos.visible}" aria-label="Mostrar serviços (banheiro, água, comida)" title="Serviços">${ICONE.servicos}</button></div>
+      ${st.modo === 'ir' ? '<button type="button" class="mapa-busca voltar" data-m="rota">‹ Voltar à minha rota</button>' : `<button type="button" class="mapa-busca" data-m="ir">${ICONE.busca}<span>Para onde vai?</span></button>`}
+      <button type="button" class="ic" data-t="serv" aria-pressed="${st.servicos.visible}" aria-label="Mostrar serviços (banheiro, água, comida)" title="Banheiro, água e comida"><b class="ic-txt">WC</b></button></div>
     <div class="mapa-fab">
       <button type="button" class="fab onde" data-t="onde">${ICONE.pessoa}</button>
  ${plano ? '' : `<button type="button" class="fab txt" data-t="d2" aria-pressed="${st.d2}" aria-label="${st.d2 ? 'Ver em 3D' : 'Ver de cima, em 2D'}">${st.d2 ? '3D' : '2D'}</button>`}
@@ -632,7 +632,7 @@ export function render(root, ctx) {
     const info = st.wrap.querySelector('.mapa-info');
     new ResizeObserver(() => st.wrap.style.setProperty('--painel', (info.hidden ? 0 : info.offsetHeight) + 'px')).observe(info);
   }
-  st.wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.sel = -1; st.ir.tocando = null; render(root, ctx); if (st.modo === 'tudo') visaoGeral(); });
+  st.wrap.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { st.modo = b.dataset.m; st.sel = -1; st.ir.tocando = null; render(root, ctx); if (st.modo === 'ir' && !st.ir.para) escolher('para'); });
   st.wrap.querySelector('[data-t=serv]').onclick = ev => { st.servicos.visible = !st.servicos.visible; ev.currentTarget.setAttribute('aria-pressed', st.servicos.visible); st.sujo = true; };
   st.wrap.querySelector('[data-t=onde]').onclick = () => escolher('de');
   const bt2d = st.wrap.querySelector('[data-t=d2]'); if (bt2d) bt2d.onclick = () => { st.d2 = !st.d2; aplicarModoCamera(); render(root, ctx); if (st.modo === 'ir' && st.ir.de && st.ir.para) enquadrarIr(); else visaoGeral(); };
@@ -644,7 +644,7 @@ export function render(root, ctx) {
     st.chaveRota = ''; montarRota(ctx);
     const i = st.paradas.findIndex(p => p.itens.some(x => x.a.slug === a?.slug));
     if (i >= 0) { st.modo = 'rota'; atualizar(ctx); selecionar(i); }
-    else if (a?.x !== undefined) { st.modo = 'tudo'; render(root, ctx); focar(mundo(a)); return; }
+    else if (a?.x !== undefined) { st.modo = 'rota'; atualizar(ctx); focar(mundo(a)); }
     else atualizar(ctx);
   } else atualizar(ctx);
   if (st.modo === 'ir') { desenharIr(voarIr || !st.iniciado); }
