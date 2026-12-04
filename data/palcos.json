@@ -2697,6 +2697,15 @@
   "ini": "15:55",
   "titulo": "Aly Muritiba apresenta: Nova Éden",
   "descricao": "O cineasta Aly Muritiba, de Deserto Particular e Cangaço Novo, chega ao Palco Omelete para apresentar Nova Éden, seu novo longa e um mergulho no terror folclórico brasileiro. Ao lado de Zahỳ Tentehar e Henrique dos Santos, ele conta os bastidores de uma história ambientada nos anos 1920: um padre chega a uma comunidade isolada e encontra muito mais do que hostilidade. No papo, os três falam do processo de criação, das filmagens no Paraná e de como o medo pode nascer das nossas próprias raízes. Prepare-se para conhecer um dos filmes de horror mais aguardados do cinema nacional.",
+  "fim": "16:20"
+ },
+ {
+  "id": "omelete-06-1620",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "16:20",
+  "titulo": "Petrobras apresenta: \"Marta, O Filme\"",
+  "descricao": "Alice Carvalho, Ieda Santana, o diretor Andrucha Waddington e Alessandra Teixeira, gerente de patrocínios da Petrobras, sobem ao Palco Omelete para falar de Marta, a cinebiografia da maior jogadora de futebol da história do Brasil. O painel traz bastidores da preparação das atrizes, o olhar do diretor sobre a trajetória da Rainha e o papel da Petrobras no cinema nacional e no futebol feminino. O filme estreia em 8 de abril de 2027.",
   "fim": "16:30"
  },
  {
@@ -4319,6 +4328,16 @@
   "ini": "15:00",
   "titulo": "Gabriel Arrais e Abel",
   "mesa": "8",
+  "descricao": "",
+  "fim": "16:00"
+ },
+ {
+  "id": "valley-06-1500-3",
+  "palco": "valley",
+  "dia": "06",
+  "ini": "15:00",
+  "titulo": "Torto arado HQ com Bennê Oliveira e Rafael Calça",
+  "mesa": "1",
   "descricao": "",
   "fim": "16:00"
  },

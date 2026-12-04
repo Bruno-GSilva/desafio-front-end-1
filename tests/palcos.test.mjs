@@ -21,7 +21,9 @@ test('horários coerentes e ids únicos', () => {
   assert.equal(new Set(l.map(s => s.id)).size, l.length);
 });
 test('Todd McFarlane no Thunder sexta 18h (site trocou com o Lloyd em 04/12)', () => {
-  const t = l.find(s => /Apresenta: Todd McFarlane/.test(s.titulo));
+  // depois das 18h de sexta o site esconde a sessão: confere no palcos.json publicado
+  const publicado = JSON.parse(readFileSync(new URL('../data/palcos.json', import.meta.url), 'utf8'));
+  const t = l.find(s => /Apresenta: Todd McFarlane/.test(s.titulo)) || publicado.find(s => /Apresenta: Todd McFarlane/.test(s.titulo));
   assert.deepEqual([t.palco, t.dia, t.ini, t.fim], ['thunder', '04', '18:00', '19:00']);
 });
 test('todas as seções da programação, sem a Spoiler Night (02/12)', () => {
