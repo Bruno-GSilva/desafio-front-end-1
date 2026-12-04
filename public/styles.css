@@ -695,3 +695,43 @@ a.bt-hq,.grupo-dicas a.bt-hq,.bento a.bt-hq{text-decoration:none;color:var(--mv-
 .barra-dia .bd-txt{white-space:normal}
 .barra-dia .bd-txt span.bd-tempo{display:inline;white-space:nowrap;font-size:15px;opacity:1;color:#fff;font-weight:400}
 [data-view=caca] .cartao .gift.sem{color:var(--cinza);font-weight:500}
+
+/* ===== Minha lista (to-do) e botão + Lista na Caça ===== */
+[data-view=caca] .cartao{position:relative;padding-bottom:58px}
+.add-lista{position:absolute;right:10px;bottom:10px;min-height:40px;padding:0 14px;border:2.5px solid var(--mv-preto);border-radius:10px;background:var(--mv-ouro);color:var(--mv-preto);font:inherit;font-weight:900;font-size:14px;box-shadow:2px 2px 0 var(--mv-preto);cursor:pointer}
+.add-lista.on{background:var(--mv-vermelho);color:#fff}
+.add-lista:active{transform:translate(2px,2px);box-shadow:none}
+.ordenar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:10px 0}
+.ordenar span{font-weight:900;font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.todo{list-style:none;padding:0 0 150px;margin:0;display:grid;gap:12px}
+.td{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:8px;align-items:center;background:#fff;border:var(--bt-borda);border-radius:14px;box-shadow:var(--bt-sombra);padding:10px 10px 0}
+.td-n{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--mv-preto);color:var(--mv-ouro);font-weight:900}
+.td:first-child .td-n{background:var(--mv-vermelho);color:#fff}
+.td-abrir{all:unset;cursor:pointer;display:flex;gap:10px;align-items:center;min-width:0}
+.td-logo{flex:none;width:48px;height:48px;border-radius:10px;border:2px solid var(--mv-preto);object-fit:contain;background:#fff}
+.td-logo{overflow:hidden;padding:4px;box-sizing:border-box}
+.td-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.td-logo.escuro{background:var(--mv-preto)}
+.td-logo.vazio{display:grid;place-items:center;background:var(--mv-vermelho);color:#fff;font-weight:900;font-size:18px}
+.td-txt{display:flex;flex-direction:column;min-width:0;line-height:1.25}
+.td-txt b{color:var(--mv-vermelho);font-size:12.5px;text-transform:uppercase;letter-spacing:.03em}
+.td-txt span{font-weight:800;font-size:15.5px}
+.td-txt small{font-size:13px;color:var(--cinza);font-weight:600}
+.td-txt .g{color:var(--mv-verde);font-style:normal}
+.td-acoes{display:flex;flex-direction:column;gap:6px}
+.td-bt{width:44px;height:40px;border:2.5px solid var(--mv-preto);border-radius:10px;background:#fff;font-size:16px;box-shadow:2px 2px 0 var(--mv-preto)}
+.td-bt:disabled{opacity:.3;box-shadow:none}
+.td-base{grid-column:1/-1;display:flex;margin:10px -10px 0;border-top:2.5px solid var(--mv-preto)}
+.td-base button{flex:1;min-height:44px;border:0;font:inherit;font-weight:800;font-size:14px;background:#fff}
+.td-base button+button{border-left:2.5px solid var(--mv-preto)}
+.td-fila{background:var(--mv-ouro)!important;border-radius:0 0 0 11px}
+.td-fila.longa{background:var(--mv-vermelho)!important;color:#fff}
+.td-feito{color:var(--mv-verde)}
+.td-tirar{color:var(--cinza);border-radius:0 0 11px 0;flex:.7!important}
+.feitas{margin:14px 0;border:2px solid var(--mv-preto);border-radius:12px;padding:0 12px;background:#fff}
+.feitas summary{min-height:44px;display:flex;align-items:center;font-weight:800}
+.feitas ul{padding:0;list-style:none}.feitas li{padding:6px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.td-desfazer{border:2px solid var(--mv-preto);border-radius:8px;background:#fff;min-height:36px;font-weight:700}
+.add-mais{display:flex;margin:10px 0 0}
+.todo{padding-bottom:0}
+[data-view=montar]{padding-bottom:150px}

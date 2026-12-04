@@ -2,7 +2,7 @@ import { infoPalco, filaPadrao } from '../sessoes.js';
 import { planejarDia } from '../roteiro.js';
 import { DIAS_BRUNO, NOME_DIA, emSP, minutos } from '../tempo.js';
 import { esc, local, tituloCurto } from '../util.js';
-import { duracaoDe, filaEstimada, duracaoTexto, sugerirPrioridade } from '../montar.js';
+import { duracaoDe, filaEstimada, duracaoTexto, sugerirPrioridade, ordemLista } from '../montar.js';
 import { acontecendoAgora, ics, marvel, destaquesDoDia } from '../guia.js';
 
 export const seletorDia = (dia, attr = 'data-dia') => `<div class="seg" role="group" aria-label="Dia">${DIAS_BRUNO.map(d =>
@@ -48,7 +48,8 @@ export const rotaSoQuero = (ctx) => ctx.store.get().prefs?.rota !== 'todas' && q
 export function roteiroDoDia(ctx) {
   const est = ctx.store.get();
   const prioridade = ctx.dia === '03' && est.prefs?.marvel ? new Set(marvel(ctx.dados.ativacoes, ctx.dados.palcos).ativacoes.map(a => a.slug)) : null;
-  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade, soQuero: rotaSoQuero(ctx), duracao: duracaoDe(est.filas || {}, ctx.dados.dicas), sugestao: a => sugerirPrioridade(a, est.filas || {}, ctx.dados.dicas) });
+  return planejarDia({ dia: ctx.dia, agora: new Date(), ativacoes: ctx.dados.ativacoes, palcos: ctx.dados.palcos, estado: est, mapa: ctx.dados.mapa, origem: origemAtual(ctx), prioridade, soQuero: rotaSoQuero(ctx), duracao: duracaoDe(est.filas || {}, ctx.dados.dicas), sugestao: a => sugerirPrioridade(a, est.filas || {}, ctx.dados.dicas),
+    posicao: rotaSoQuero(ctx) ? (m => a => m.has(a.slug) ? m.get(a.slug) : -1)(new Map(ordemLista(ctx.dados.ativacoes, est, ctx.dados.dicas).map((a, i) => [a.slug, i]))) : null });
 }
 
 // Quinta é Marvel Day: painéis da Marvel no Palco Omelete, ativações dos filmes e os lugares da Marvel.
@@ -158,7 +159,7 @@ export function render(root, ctx) {
       : `<p class="tile l2 vazio">Nada pendente para ${NOME_DIA[ctx.dia]}. Veja outras ativações na aba Caça.</p>`}
     <div class="tile perto-bento" role="group" aria-label="Achar perto de você"><h3>Achar perto</h3><div class="grade-perto">
       ${[['banheiro', 'banheiro', 'Banheiro'], ['hidratacao', 'agua', 'Água'], ['alimentacao', 'comida', 'Comida'], ['brinde', 'brinde', 'Brinde']].map(([k, i, n]) => `<button type="button" data-perto="${k}" class="p-${i}"><span class="bolha">${ic(ICO[i])}</span>${n}</button>`).join('')}</div></div>
-    <a class="tile montar-bento" href="#montar"><span class="bolha">${ic(ICO.agenda)}</span><h3>Montar meu dia</h3><span class="sub2">${nq ? `${nq} ${nq === 1 ? 'escolhida' : 'escolhidas'} · ajustar` : 'Escolha suas ativações e veja se cabe'}</span>${ic(ICO.seta, 'seta')}</a>
+    <a class="tile montar-bento" href="#montar"><span class="bolha">${ic(ICO.agenda)}</span><h3>Minha lista</h3><span class="sub2">${nq ? `${nq} na lista · ordenar` : 'Escolha na Caça com + Lista'}</span>${ic(ICO.seta, 'seta')}</a>
     ${ehMarvel ? `<button type="button" class="tile mini marvel-bento" data-abrir="marvel" aria-expanded="${aberto === 'marvel'}" aria-controls="painel-marvel"><span class="bolha">${ic(ICO.escudo)}</span><h3>Marvel Day</h3><span class="sub2">${conta} itens</span>${ic(ICO.seta, 'seta')}</button>` : ''}
     ${dados.dicas ? `<button type="button" class="tile mini dicas-bento${ehMarvel ? '' : ' l2'}" data-abrir="dicas" aria-expanded="${aberto === 'dicas'}" aria-controls="painel-dicas"><span class="bolha">${ic(ICO.ideia)}</span><h3>Dicas</h3><span class="sub2">Agendamentos, brindes e filas</span>${ic(ICO.seta, 'seta')}</button>` : ''}
     ${aberto === 'marvel' && ehMarvel ? cartaoMarvel(ctx) : ''}${aberto === 'dicas' ? cartaoGrupo(dados) : ''}
@@ -169,10 +170,10 @@ export function render(root, ctx) {
       ${nq ? `<div class="seg rota-modo" role="group" aria-label="Quais ativações entram na rota">
         <button type="button" data-rota-modo="minhas" aria-pressed="${rotaSoQuero(ctx)}">Minhas (${nq})</button>
         <button type="button" data-rota-modo="todas" aria-pressed="${!rotaSoQuero(ctx)}">Todas do dia</button></div>`
-        : '<p class="sub dica-quero">Quer uma rota só com as suas? Marque as ativações como <b>Quero</b> na aba Caça ou em Montar meu dia.</p>'}
+        : '<p class="sub dica-quero">Quer uma rota só com as suas? Toque em <b>+ Lista</b> nas ativações da aba Caça.</p>'}
       <ol class="rota">${cabe.map(parada).join('')}</ol>
       ${fora.length ? `<details class="fora-rota"><summary>Mais ${fora.length} ${fora.length === 1 ? 'ativação que não cabe' : 'ativações que não cabem'} hoje</summary>
-        <p class="sub">Passam do horário do evento se você fizer todas as de cima. Escolha as suas em Montar meu dia.</p><ol class="rota">${fora.map(parada).join('')}</ol></details>` : ''}
+        <p class="sub">Passam do horário do evento se você fizer todas as de cima. Monte a sua em Minha lista.</p><ol class="rota">${fora.map(parada).join('')}</ol></details>` : ''}
       <p class="sub rodape-rota">A rota sai de onde você está, parada mais perto primeiro, com os horários fixos encaixados. Toque no círculo quando terminar uma.</p>
     </div>
   </section>`;

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { filaEstimada, contaDoDia, PASSOS_FILA } from '../public/src/montar.js';
 import { planejarDia } from '../public/src/roteiro.js';
 
@@ -54,7 +55,7 @@ test('progresso: brindes pegos de todos e das escolhidas, só nos dias do evento
   assert.deepEqual(p, { pegos: 1, total: 2, quero: 1 });
 });
 
-test('outros brindes: só os do guia em estandes sem ativação com brinde', () => {
+test('outros brindes: guia e grupos (com marca) em estandes sem ativação', () => {
   const dicas = { dicas: [
     { tipo: 'brinde', estande: 87, origem: 'jovvi', marca: 'Topps', texto: 'cards' },
     { tipo: 'brinde', estande: 10, origem: 'jovvi', marca: 'X', texto: 'já tem' },
@@ -86,4 +87,29 @@ test('prioridade sugerida: estúdio, fila longa ou agendamento = alta; rápida e
   assert.equal(sugerirPrioridade(at('b', { marca: 'X', brinde: 'Recompensa (80 primeiros)' }), {}, null), 'alta');
   assert.equal(sugerirPrioridade(at('q', { marca: 'Mentos' }), {}, null), 'baixa');
   assert.equal(sugerirPrioridade(at('m', { marca: 'X', agendamento: 'misto' }), {}, null), 'media');
+});
+
+import { ordemLista, mover, ordenarPor } from '../public/src/montar.js';
+test('minha lista: segue a ordem salva e põe as novas no fim pela prioridade sugerida', () => {
+  const l = [at('a', { marca: 'X' }), at('b', { marca: 'Warner' }), at('c', { marca: 'Y' })];
+  const est = { status: { a: 'quero', b: 'quero', c: 'quero' }, prefs: { ordem: ['c'] }, filas: {} };
+  assert.deepEqual(ordemLista(l, est, null).map(a => a.slug), ['c', 'b', 'a']);
+});
+test('mover sobe e desce uma posição sem sair da lista', () => {
+  assert.deepEqual(mover(['a', 'b', 'c'], 'c', -1), ['a', 'c', 'b']);
+  assert.deepEqual(mover(['a', 'b', 'c'], 'a', -1), ['a', 'b', 'c']);
+  assert.deepEqual(mover(['a', 'b', 'c'], 'a', 1), ['b', 'a', 'c']);
+});
+test('ordenar por distância encadeia o mais perto a partir de onde a pessoa está', () => {
+  const l = [at('longe', { x: .9, y: .5 }), at('perto', { x: .2, y: .5 }), at('meio', { x: .5, y: .5 })];
+  assert.deepEqual(ordenarPor('distancia', l, { origem: { x: 0, y: .5 } }).map(a => a.slug), ['perto', 'meio', 'longe']);
+  const f = { filas: { } };
+  assert.deepEqual(ordenarPor('fila', [at('x', { agendamento: 'app' }), at('y', {})], f).map(a => a.slug), ['y', 'x']);
+});
+test('rota "Minhas" segue a ordem da lista', () => {
+  const ativacoes = [at('perto', { x: .79, y: .88 }), at('longe', { x: .1, y: .1 })];
+  const estado = { status: { perto: 'quero', longe: 'quero' }, estrelas: {}, prefs: { ordem: ['longe', 'perto'] } };
+  const mapa = JSON.parse(readFileSync(new URL('../public/data/mapa.json', import.meta.url)));
+  const r = planejarDia({ dia: '03', agora: null, ativacoes, palcos: [], estado, mapa, soQuero: true, posicao: a => estado.prefs.ordem.indexOf(a.slug) });
+  assert.deepEqual(r.map(i => i.ref.slug), ['longe', 'perto']);
 });

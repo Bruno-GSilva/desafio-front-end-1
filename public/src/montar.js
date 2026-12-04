@@ -47,8 +47,9 @@ export function progressoBrindes(ativacoes, status = {}) {
 
 /** Brindes do guia (dicas com origem) em estandes que não têm ativação com brinde no site. */
 export function outrosBrindes(ativacoes, dicas) {
-  const com = new Set(ativacoes.filter(a => a.brinde).map(a => a.estande));
-  return (dicas?.dicas || []).filter(x => x.origem && x.marca && x.tipo === 'brinde' && !com.has(x.estande));
+  // Estandes com ativação já mostram o brinde no próprio card (site ou brindeNoEstande).
+  const com = new Set(ativacoes.map(a => a.estande));
+  return (dicas?.dicas || []).filter(x => x.marca && x.tipo === 'brinde' && !com.has(x.estande));
 }
 
 /** Quando o site não diz o brinde: o que os grupos ou o guia Jovvi relataram no mesmo estande.
@@ -79,3 +80,33 @@ export function sugerirPrioridade(a, filas = {}, dicas = null) {
 }
 /** Prioridade que vale: a escolhida pela pessoa ou a sugerida. */
 export const prioridadeDe = (a, estado, dicas) => estado.prioridades?.[a.slug] || sugerirPrioridade(a, estado.filas || {}, dicas);
+
+// ---------- Minha lista (to-do das ativações escolhidas) ----------
+const RANK = { alta: 0, media: 1, baixa: 2 };
+/** Ativações escolhidas (Quero) na ordem da pessoa; as que ainda não têm lugar entram no fim, das mais concorridas para as mais tranquilas. */
+export function ordemLista(ativacoes, estado, dicas) {
+  const st = estado.status || {}, salva = estado.prefs?.ordem || [];
+  const quero = ativacoes.filter(a => st[a.slug] === 'quero'), pos = new Map(salva.map((s, i) => [s, i]));
+  const novas = quero.filter(a => !pos.has(a.slug)).sort((a, b) => RANK[prioridadeDe(a, estado, dicas)] - RANK[prioridadeDe(b, estado, dicas)]);
+  return [...quero.filter(a => pos.has(a.slug)).sort((a, b) => pos.get(a.slug) - pos.get(b.slug)), ...novas];
+}
+/** Sobe (-1) ou desce (+1) um item uma posição. */
+export function mover(ordem, slug, d) {
+  const l = [...ordem], i = l.indexOf(slug), j = i + d;
+  if (i < 0 || j < 0 || j >= l.length) return l;
+  [l[i], l[j]] = [l[j], l[i]]; return l;
+}
+/** Ordena a lista por um critério: distancia (encadeia o mais perto), fila (menor primeiro), brinde (com brinde primeiro), horario (horário fixo primeiro). */
+export function ordenarPor(criterio, lista, { origem = null, filas = {}, dicas = null, fatorY = 0.3 } = {}) {
+  const l = [...lista];
+  if (criterio === 'distancia') {
+    const d = (p, q) => Math.hypot(p.x - q.x, (p.y - q.y) * fatorY), saida = [];
+    let at = origem || l[0], resto = l.filter(a => a.x !== undefined); const sem = l.filter(a => a.x === undefined);
+    while (resto.length) { resto.sort((a, b) => d(at, a) - d(at, b)); at = resto.shift(); saida.push(at); }
+    return [...saida, ...sem];
+  }
+  if (criterio === 'fila') return l.sort((a, b) => filaEstimada(a, filas, dicas) - filaEstimada(b, filas, dicas));
+  if (criterio === 'brinde') return l.sort((a, b) => !!b.brinde - !!a.brinde);
+  if (criterio === 'horario') return l.sort((a, b) => (a.janela ? a.janela.ini : '99') .localeCompare(b.janela ? b.janela.ini : '99'));
+  return l;
+}

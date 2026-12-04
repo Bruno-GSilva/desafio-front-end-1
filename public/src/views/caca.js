@@ -20,7 +20,7 @@ const FILTROS = [
 export function render(root, ctx) {
   const f = ctx.filtros;
   root.innerHTML = `<section data-view="caca">
-    <a class="bt-montar" href="#montar"><b>Montar meu dia</b><span>Escolha as suas e veja se cabe no dia</span></a>
+    <a class="bt-montar" href="#montar"><b>Minha lista</b><span>Ordene suas ativações e veja se cabe no dia</span></a>
     <div class="progresso" id="progresso" role="status"></div>
     <div class="busca"><input id="busca" type="search" placeholder="Buscar marca, brinde ou atividade" value="${esc(ctx.busca || '')}" aria-label="Buscar ativações" autocomplete="off">
     <div class="chips" role="group" aria-label="Filtros">${FILTROS.map(([k, n]) => `<button type="button" class="chip" data-f="${k}" aria-pressed="${!!f[k]}">${n}</button>`).join('')}</div></div>
@@ -43,15 +43,23 @@ export function render(root, ctx) {
           <div class="marca">${esc(a.marca)}</div><div class="t">${esc(tituloCurto(a))}</div>
           <div class="onde">${esc(local(a, ctx.dados.mapa))}. ${dias(a)}${a.janela ? `, ${a.janela.ini} às ${a.janela.fim}` : ''}.</div>
           ${(() => { const r = brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes, true); return a.brinde ? `<div class="gift">Brinde: ${esc(a.brinde)}</div>` : r ? `<div class="gift relato">Brinde (grupo): ${esc(r)}</div>` : '<div class="gift sem">Brinde não informado pelo site</div>'; })()}
-          ${tagBrinde(a)}${a.extra ? '<span class="tag extra">Fora do site oficial</span>' : ''}${s === 'quero' ? '<span class="tag quero">Quero fazer</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button></div>`;
+          ${tagBrinde(a)}${a.extra ? '<span class="tag extra">Fora do site oficial</span>' : ''}${a.agendamento !== 'nao' ? '<span class="tag">Agendamento</span>' : ''}</button>
+        ${s !== 'feito' ? `<button type="button" class="add-lista${s === 'quero' ? ' on' : ''}" data-lista="${esc(a.slug)}" aria-pressed="${s === 'quero'}">${s === 'quero' ? '✓ Na lista' : '+ Lista'}</button>` : ''}</div>`;
     }).join('') : '<p class="vazio">Nenhuma ativação com esses filtros. Tire um filtro ou mude a busca.</p>');
     const pr = progressoBrindes(ctx.dados.ativacoes, st), pct = pr.total ? Math.round(pr.pegos * 100 / pr.total) : 0;
     root.querySelector('#progresso').innerHTML = `<div class="pr-txt"><b>Peguei ${pr.pegos} de ${pr.total} brindes</b><span>${pr.quero ? `faltam ${pr.quero} que você quer` : `${pct}%`}</span></div>
       <div class="pr-barra" aria-hidden="true"><i style="width:${pct}%"></i></div>`;
-    const ou = (q || f.pend || f.quero || f.feito || f.semag || f.marvel) ? [] : outrosBrindes(ctx.dados.ativacoes, ctx.dados.dicas).filter(x => !(f.gratis && x.compra));
-    root.querySelector('#outros').innerHTML = ou.length ? `<h3 class="outros-t">Outros brindes nos estandes</h3><p class="conta">Não estão na lista de ativações do site. Fonte: guia Jovvi, não oficial.</p>
+    const ou = (f.pend || f.quero || f.feito || f.semag || f.marvel) ? [] : outrosBrindes(ctx.dados.ativacoes, ctx.dados.dicas).filter(x => !(f.gratis && x.compra) && (!q || norm(`${x.marca} ${x.texto} ${x.curto || ''}`).includes(q)));
+    const vz = root.querySelector('#lista .vazio'); if (vz && ou.length) vz.textContent = 'Nenhuma ativação do site com essa busca. Veja os brindes de estande abaixo.';
+    root.querySelector('#outros').innerHTML = ou.length ? `<h3 class="outros-t">Outros brindes nos estandes</h3><p class="conta">Não estão na lista de ativações do site. Fonte: guia Jovvi e grupos, não oficial.</p>
       <ul class="outros">${ou.map(x => `<li><b>${esc(x.marca)}</b> · estande ${x.estande} ${x.compra ? '<span class="tag compra">Na compra</span>' : '<span class="tag gratis">Grátis</span>'}<br>${esc(x.texto)}</li>`).join('')}</ul>` : '';
     root.querySelectorAll('.cartao .abrir').forEach(c => c.onclick = () => ctx.abrirDetalhe(c.dataset.slug));
+    root.querySelectorAll('[data-lista]').forEach(b => b.onclick = () => {
+      const s = b.dataset.lista, ja = ctx.store.get().status[s] === 'quero';
+      ctx.store.setStatus(s, ja ? null : 'quero'); ctx.store.setPref('rota', null);
+      if (!ja) ctx.toast('Na sua lista. Ordene em Minha lista.');
+      desenhar();
+    });
     root.querySelectorAll('.cartao .check').forEach(c => c.onclick = () => {
       const slug = c.dataset.feito, agora = ctx.store.get().status[slug] === 'feito' ? null : 'feito';
       ctx.marcarFeito(slug, !!agora); desenhar();
