@@ -14,8 +14,9 @@
       "marca": "HBO Max (Harry Potter)",
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
-      "obs": "Horários abrem ao longo do dia e esgotam em minutos. Na quinta à noite, com agendamento a espera era de ~1h; sem, 4h a 6h. Chamam 12 do agendamento, 10 sem e 6 PcD por vez.",
-      "abre": "Sem horário fixo: lotes ao longo do dia (na quinta a staff falou em 12h)"
+      "obs": "Cadastro no webapp é obrigatório para todos, até para a fila física (mostre o QR code). 1 agendamento por dia, com 1 acompanhante; a fila do agendamento abre 10 min antes do horário. Sem agendamento, dá para ir pela fila física quantas vezes quiser. Entram cerca de 20 pessoas por sessão de 15 min; a fila geral chegou a 3–4 h.",
+      "abre": "Na abertura da CCXP de cada dia e em mais 3 lotes: manhã, tarde e noite",
+      "abre_fonte": "FAQ do site da HBO"
     },
     {
       "marca": "Prime Video",
@@ -521,6 +522,18 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Thunder x Omelete: quem foi recomenda o Thunder (sentado, vê o conteúdo todo); ficar na grade do Omelete toma muito tempo."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 38,
+      "curto": "Viseira (Switch Sports Resort)",
+      "texto": "Nintendo Switch Sports Resort: jogue arco e flecha, boliche ou guerra de polegares no espaço do jogo e ganhe uma viseira na saída. Fila fácil."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 44,
+      "curto": "Ecobag (distribuída fora do estande)",
+      "texto": "Redragon: estão distribuindo ecobag fora do estande, sem precisar jogar."
     }
   ],
   "filas": {
@@ -531,6 +544,57 @@
   },
   "origens": {
     "jovvi": "Guia da CCXP 26 da Jovvi TCG (jovvitcg.com.br/ccxp2026), feito com notícias e posts das marcas. Não oficial.",
-    "imprensa": "Matérias de sites de notícias (Estação Nerd, Olhar Digital, Suco de Mangá, Gamers & Games, Trambicast) sobre os estandes. Não oficial."
-  }
+    "imprensa": "Matérias de sites de notícias (Estação Nerd, Olhar Digital, Suco de Mangá, Gamers & Games, Trambicast) sobre os estandes. Não oficial.",
+    "fotos": "Fotos do guia Caçadores de Brindes (cacadoresdebrindes.marcosjunior.dev), enviadas por participantes."
+  },
+  "fotos": [
+    {
+      "estande": 38,
+      "nome": "Sacochila Nintendo Switch Sports Resort",
+      "ativacao": "Leitura do QR Code MyNintendo",
+      "url": "https://filescadadores.marcosjunior.dev/pend_1796264972699_rij8w.webp"
+    },
+    {
+      "estande": 53,
+      "nome": "Pin + Pôster",
+      "ativacao": "Vought Rising",
+      "url": "https://filescadadores.marcosjunior.dev/pend_1796266018013_uk6h0.jpg"
+    },
+    {
+      "estande": 38,
+      "nome": "Viseira Nintendo Switch Sports Resort",
+      "ativacao": "Nintendo Switch Sports Resort",
+      "url": "https://filescadadores.marcosjunior.dev/pend_1796267057277_npos0.jpg"
+    },
+    {
+      "estande": 44,
+      "nome": "Ecobag Reddragon",
+      "ativacao": "",
+      "url": "https://filescadadores.marcosjunior.dev/pend_1796267109391_tad3q.jpg"
+    },
+    {
+      "estande": 53,
+      "nome": "Medalha/ Moeda",
+      "ativacao": "Voltron",
+      "url": "https://filescadadores.marcosjunior.dev/pend_1796267238529_svv5k.jpg"
+    },
+    {
+      "estande": 44,
+      "nome": "Chaveiro, Button, Porta copo, Pelúcia, Keycap",
+      "ativacao": "Aventura na Caverna",
+      "url": "https://filescadadores.marcosjunior.dev/pend_1796269554393_5u8lw.webp"
+    },
+    {
+      "estande": 44,
+      "nome": "Pelúcia Redragon",
+      "ativacao": "Aventura na Caverna",
+      "url": "https://filescadadores.marcosjunior.dev/pend_1796272296537_b8bvp.webp"
+    },
+    {
+      "estande": 57,
+      "nome": "Pin e cartela de tatuagens",
+      "ativacao": "",
+      "url": "https://filescadadores.marcosjunior.dev/pend_1796301014121_cnacn.webp"
+    }
+  ]
 }

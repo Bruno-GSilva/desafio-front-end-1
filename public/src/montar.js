@@ -115,3 +115,11 @@ export function ordenarPor(criterio, lista, { origem = null, filas = {}, dicas =
   if (criterio === 'horario') return l.sort((a, b) => (a.janela ? a.janela.ini : '99') .localeCompare(b.janela ? b.janela.ini : '99'));
   return l;
 }
+
+/** Fotos de brinde (guia Caçadores de Brindes) desta ativação: as que citam o título dela, ou as gerais do estande. */
+export function fotosDaAtivacao(a, dicas, ativacoes = []) {
+  const doEst = (dicas?.fotos || []).filter(f => f.estande === a.estande);
+  const palavras = f => PALAVRA(f.ativacao || '').split(/[^a-z0-9]+/).filter(w => w.length >= 4);
+  const dona = f => { const p = palavras(f); if (!p.length) return null; return ativacoes.find(v => v.estande === a.estande && p.every(w => PALAVRA(v.titulo).includes(w))) || null; };
+  return doEst.filter(f => { const v = dona(f); return !v || v.slug === a.slug; });
+}

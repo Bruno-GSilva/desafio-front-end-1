@@ -113,3 +113,11 @@ test('rota "Minhas" segue a ordem da lista', () => {
   const r = planejarDia({ dia: '03', agora: null, ativacoes, palcos: [], estado, mapa, soQuero: true, posicao: a => estado.prefs.ordem.indexOf(a.slug) });
   assert.deepEqual(r.map(i => i.ref.slug), ['longe', 'perto']);
 });
+
+import { fotosDaAtivacao } from '../public/src/montar.js';
+test('fotos de brinde: a que cita o título vai só para essa ativação; sem citação vale para o estande', () => {
+  const at = [{ slug: 'p', estande: 53, titulo: 'Parade Vought A Origem' }, { slug: 'r', estande: 53, titulo: 'Um Herói por um Dia- Vought Rising' }];
+  const dicas = { fotos: [{ estande: 53, ativacao: 'Vought Rising', url: 'u1' }, { estande: 53, ativacao: '', url: 'u2' }, { estande: 53, ativacao: 'Coisa sem par', url: 'u3' }] };
+  assert.deepEqual(fotosDaAtivacao(at[1], dicas, at).map(f => f.url), ['u1', 'u2', 'u3']);
+  assert.deepEqual(fotosDaAtivacao(at[0], dicas, at).map(f => f.url), ['u2', 'u3']);
+});

@@ -1,5 +1,5 @@
 import { esc, md, local, logoDe, blocoLogo } from '../util.js';
-import { dicasDaAtivacao } from '../montar.js';
+import { dicasDaAtivacao, fotosDaAtivacao } from '../montar.js';
 import { semPrefixo } from '../dicas.js';
 import { NOME_DIA } from '../tempo.js';
 
@@ -34,6 +34,7 @@ export function abrirDetalhe(slug, ctx) {
     const ag = { nao: 'Não precisa: fila por ordem de chegada', app: `Só com agendamento, ${onde}`, misto: `Agendamento ${onde} ou fila no local` }[a.agendamento];
     const agEst = (ctx.dados.dicas?.agendamentos || []).find(x => x.estande === a.estande && !a.extra);
     const doGrupo = dicasDaAtivacao(a, ctx.dados.dicas, ctx.dados.ativacoes);
+    const fotos = fotosDaAtivacao(a, ctx.dados.dicas, ctx.dados.ativacoes);
     // brinde: o do site (ou da fonte do extra) e, sem ele, os resumos (curto) do que os grupos relataram
     const brGrupo = doGrupo.filter(x => x.tipo === 'brinde');
     const itensBrinde = a.brinde ? [a.brinde] : brGrupo.map(x => x.curto || x.texto);
@@ -47,13 +48,14 @@ export function abrirDetalhe(slug, ctx) {
         <button type="button" class="fechar" aria-label="Fechar">×</button></header>
       <div class="acoes" role="group" aria-label="Status">
         ${[['feito', '✓ Feito'], ['quero', '+ Quero'], ['pular', 'Pular']].map(([k, n]) => `<button type="button" data-st="${k}" aria-pressed="${st === k}">${n}</button>`).join('')}</div>
-      <section class="dt-brinde ${brinde ? '' : 'sem'}"><h3>${IC.brinde}Brinde</h3>
-        ${brinde ? `<ul>${itensBrinde.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="fonte">${fonteBrinde}</p>` : '<p>O site não informa brinde.</p>'}</section>
+      <section class="dt-brinde ${brinde || fotos.length ? '' : 'sem'}"><h3>${IC.brinde}Brinde</h3>
+        ${brinde ? `<ul>${itensBrinde.map(t => `<li>${esc(t)}</li>`).join('')}</ul><p class="fonte">${fonteBrinde}</p>` : (fotos.length ? '' : '<p>O site não informa brinde.</p>')}
+        ${fotos.length ? `<div class="dt-fotos">${fotos.map(f => `<figure><a href="${esc(f.url)}" target="_blank" rel="noopener"><img src="${esc(f.url)}" alt="${esc(f.nome)}" loading="lazy"></a><figcaption>${esc(f.nome)}</figcaption></figure>`).join('')}</div><p class="fonte">Fotos: <a href="https://cacadoresdebrindes.marcosjunior.dev" target="_blank" rel="noopener">guia Caçadores de Brindes</a>, enviadas por participantes.</p>` : ''}</section>
       <section class="dt-info">
         ${linha(IC.onde, 'Onde', esc(local(a, ctx.dados.mapa)), a.x !== undefined ? '<div class="lado"><button type="button" class="comochegar">Como chegar</button><button type="button" class="vermapa">Ver no mapa</button></div>' : '')}
         ${linha(IC.quando, 'Quando', `${dias}${a.janela ? `, das ${a.janela.ini} às ${a.janela.fim}` : ''}`)}
         ${a.extra ? linha(IC.agenda, 'Como participar', md(a.comoParticipar)) : linha(IC.agenda, 'Agendamento', `${a.agendamento === 'nao' && agEst ? 'Esta não pede agendamento: fila por ordem de chegada' : ag}${a.senha ? '. Senhas em horários fixos.' : ''}`,
-          agEst ? `<ul class="ag-fatos">${agEst.abre ? `<li><b>${a.agendamento === 'nao' ? 'Outras do estande abrem' : 'Abre'}:</b> ${esc(agEst.abre)}</li>` : ''}${agEst.obs && a.agendamento !== 'nao' ? `<li>${esc(agEst.obs)}</li>` : ''}</ul>${agEst.url && a.agendamento !== 'nao' ? `<a class="bt-hq" href="${esc(agEst.url)}" target="_blank" rel="noopener">Agendar no site da marca</a>` : ''}` : '')}
+          agEst ? `<ul class="ag-fatos">${agEst.abre ? `<li><b>${a.agendamento === 'nao' ? 'Outras do estande abrem' : 'Abre'}:</b> ${esc(agEst.abre)}${agEst.abre_fonte ? ` <span class="de">(${esc(agEst.abre_fonte)})</span>` : ''}</li>` : ''}${agEst.obs && a.agendamento !== 'nao' ? `<li>${esc(agEst.obs)}</li>` : ''}</ul>${agEst.url && a.agendamento !== 'nao' ? `<a class="bt-hq" href="${esc(agEst.url)}" target="_blank" rel="noopener">Agendar no site da marca</a>` : ''}` : '')}
         ${a.restricoes && !/^nenhuma\.?$/i.test(a.restricoes) ? linha(IC.alerta, 'Restrições', md(a.restricoes)) : ''}
       </section>
       ${blocoGrupo(doGrupo.filter(x => !(a.extra && (a.comoParticipar || '').includes(x.texto.slice(0, 40)))), a.marca, a.titulo)}
