@@ -7,25 +7,29 @@
       "marca": "Warner (Godzilla e Kong, Duna)",
       "estande": 60,
       "url": "https://warnernaccxp.com.br/",
-      "obs": "Agendamento abre às 8h30 e esgota em segundos (na sexta acabou antes das 8h35). Se cair por desistência ou bug, volta: vale atualizar de vez em quando. Também há QR code no estande."
+      "obs": "Agendamento abre às 8h30 e esgota em segundos (na sexta acabou antes das 8h35). Se cair por desistência ou bug, volta: vale atualizar de vez em quando. Também há QR code no estande.",
+      "abre": "8h30, com lotes extras ao longo do dia (relatos de 10h, 13h e 19h)"
     },
     {
       "marca": "HBO Max (Harry Potter)",
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
-      "obs": "Horários abrem ao longo do dia e esgotam em minutos. Na quinta à noite, com agendamento a espera era de ~1h; sem, 4h a 6h. Chamam 12 do agendamento, 10 sem e 6 PcD por vez."
+      "obs": "Horários abrem ao longo do dia e esgotam em minutos. Na quinta à noite, com agendamento a espera era de ~1h; sem, 4h a 6h. Chamam 12 do agendamento, 10 sem e 6 PcD por vez.",
+      "abre": "Sem horário fixo: lotes ao longo do dia (na quinta a staff falou em 12h)"
     },
     {
       "marca": "Prime Video",
       "estande": 53,
       "url": "https://amazonprimenaccxp2026.com.br/tickets",
-      "obs": "Na sexta o agendamento do dia abriu à meia-noite e acabou de madrugada; só reabre com desistência. Quem tem conta Prime valida o e-mail no estande e tira 2 fotos. Sem horário, vá à fila por ordem de chegada (as ativações andam devagar)."
+      "obs": "Na sexta o agendamento do dia abriu à meia-noite e acabou de madrugada; só reabre com desistência. Quem tem conta Prime valida o e-mail no estande e tira 2 fotos. Sem horário, vá à fila por ordem de chegada (as ativações andam devagar).",
+      "abre": "Meia-noite (00h) do próprio dia; depois só por desistência"
     },
     {
       "marca": "Crunchyroll",
       "estande": 55,
       "url": "https://www.crunchyrollnaccxp.com.br/agendamentos",
-      "obs": "Reserva antecipada só para assinantes, pelo Web App (QR code no estande). Horários abrem em lotes (na quinta, 12h30 e 14h30). Com agendamento, cerca de 30 min de fila."
+      "obs": "Reserva antecipada só para assinantes, pelo Web App (QR code no estande). Horários abrem em lotes (na quinta, 12h30 e 14h30). Com agendamento, cerca de 30 min de fila.",
+      "abre": "Em lotes, sem horário fixo (na quinta: 12h30 e 14h30)"
     },
     {
       "marca": "Seara",
@@ -37,7 +41,8 @@
       "marca": "Nintendo",
       "estande": 38,
       "url": null,
-      "obs": "Crie a conta Nintendo antes e gere o QR code da conta. Dois horários por dia para retirar a sacochila (na quinta, um foi às 18h, quase sem fila); só dá para ir uma vez. Retirada no lado virado para o Omelete."
+      "obs": "Crie a conta Nintendo antes e gere o QR code da conta. Dois horários por dia para retirar a sacochila (na quinta, um foi às 18h, quase sem fila); só dá para ir uma vez. Retirada no lado virado para o Omelete.",
+      "abre": "2 horários de retirada por dia (na quinta, um foi às 18h)"
     },
     {
       "marca": "Jeep (chaveiros dos Vingadores)",
@@ -49,7 +54,8 @@
       "marca": "Paramount+ (fila virtual)",
       "estande": 58,
       "url": "https://www.paramountplusnaccxp.com.br/home",
-      "obs": "Fila virtual pelo site (chegou a 200 pessoas na frente; a internet do pavilhão trava). Na Montanha não precisou ser assinante, e quem agendou ganhou meia na fila."
+      "obs": "Fila virtual pelo site (chegou a 200 pessoas na frente; a internet do pavilhão trava). Na Montanha não precisou ser assinante, e quem agendou ganhou meia na fila.",
+      "abre": "Fila virtual o dia todo; quando chegar sua vez, 15 min para ir à fila"
     },
     {
       "marca": "Pokémon GO (mural interativo)",

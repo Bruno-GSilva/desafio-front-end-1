@@ -833,3 +833,14 @@ a.bt-hq,.grupo-dicas a.bt-hq,.bento a.bt-hq{text-decoration:none;color:var(--mv-
 .dt-mais summary span{font-size:13.5px;font-weight:800;color:var(--mv-azul)}
 .dt-mais[open] summary span{display:none}
 .dt-mais p{margin-top:6px}
+/* Horário em que o agendamento abre (relatos dos grupos) */
+.grupo-dicas .horarios{background:#fff;border:2px solid var(--mv-preto);border-left:8px solid var(--mv-ouro);border-radius:12px;padding:10px 12px;margin:4px 0 10px}
+.grupo-dicas .horarios h4{margin:0 0 6px;font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.grupo-dicas .horarios ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.grupo-dicas .horarios li{display:grid;grid-template-columns:92px 1fr;gap:8px;margin:0;padding:6px 0 0;border:0;border-top:1.5px solid #e4dcc6;border-radius:0;background:none;font-size:14px;line-height:1.35}
+.grupo-dicas .horarios li:first-child{border-top:0;padding-top:0}
+.grupo-dicas .horarios li::before,.grupo-dicas .horarios li::after{display:none}
+.grupo-dicas .horarios li b{font-weight:900;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ag-item .abre{margin:0 0 4px;font-size:14.5px;line-height:1.4}
+.dt-linha .abre{display:block;margin-top:4px;font-size:14.5px}
+.grupo-dicas .horarios h4 small{font-weight:700;text-transform:none;letter-spacing:0;color:#6b6b6b}

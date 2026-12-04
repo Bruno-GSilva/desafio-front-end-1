@@ -54,7 +54,7 @@ export function abrirDetalhe(slug, ctx) {
       <section class="dt-info">
         ${linha(IC.onde, 'Onde', esc(local(a, ctx.dados.mapa)), a.x !== undefined ? '<div class="lado"><button type="button" class="comochegar">Como chegar</button><button type="button" class="vermapa">Ver no mapa</button></div>' : '')}
         ${linha(IC.quando, 'Quando', `${dias}${a.janela ? `, das ${a.janela.ini} às ${a.janela.fim}` : ''}`)}
-        ${a.extra ? linha(IC.agenda, 'Como participar', md(a.comoParticipar)) : linha(IC.agenda, 'Agendamento', `${ag}${a.senha ? '. Senhas em horários fixos.' : ''}`)}
+        ${a.extra ? linha(IC.agenda, 'Como participar', md(a.comoParticipar)) : linha(IC.agenda, 'Agendamento', `${ag}${a.senha ? '. Senhas em horários fixos.' : ''}${(x => x ? `<span class="abre"><b>Agendamento do estande abre:</b> ${esc(x.abre)}</span>` : '')((ctx.dados.dicas?.agendamentos || []).find(x => x.estande === a.estande && x.abre))}`)}
         ${a.restricoes && !/^nenhuma\.?$/i.test(a.restricoes) ? linha(IC.alerta, 'Restrições', md(a.restricoes)) : ''}
       </section>
       ${blocoGrupo(a, ctx.dados.dicas, ctx.dados.ativacoes)}

@@ -131,3 +131,4 @@ Esperar o retorno do Bruno sobre o trajeto no celular. Se não houver nada novo 
 - Dicas da Hoje (04/12): organizadas por estande/marca (`dicasPorMarca` em src/dicas.js): uma linha recolhida por marca com logo e tags Agendar/Brinde/Fila, busca no topo e "Dicas gerais do evento" no fim.
 - Bruno autorizou (04/12) publicar sempre sem pedir aprovação; se não gostar, ele pede para voltar.
 - Detalhe (04/12): cabeçalho em linha (logo + marca/título + ×), status logo abaixo, cartão de brinde em destaque (uma frase por linha, fonte embaixo), Onde/Quando/Agendamento/Restrições num cartão com ícones SVG, "O que é" longo recolhido. Fotos de brinde: a Maya só guarda texto e links (tabelas grupo_mensagens e brindes); imagens do WhatsApp não ficam salvas.
+- Agendamentos em dicas.json têm campo opcional `abre` (quando o agendamento libera, relato dos grupos): aparece no quadro "Quando abre o agendamento" das Dicas e na linha Agendamento do detalhe. Manter ao atualizar.
