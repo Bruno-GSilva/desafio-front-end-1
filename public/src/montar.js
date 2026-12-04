@@ -57,13 +57,18 @@ export function outrosBrindes(ativacoes, dicas) {
 const PALAVRA = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const VAZIAS = new Set(['para', 'com', 'sua', 'seu', 'dos', 'das', 'que', 'uma', 'experience', 'experiencia', 'desafio', 'games', 'game', 'antes', 'lancamento', 'king']);
 const chaves = a => PALAVRA(a.titulo || '').split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !VAZIAS.has(w));
-export function brindeNoEstande(a, dicas, ativacoes = [], curto = false) {
-  if (a.brinde || typeof a.estande !== 'number') return null;
+/** Dicas do estande que falam desta ativação (ou do estande em geral, sem citar outra ativação dele). */
+export function dicasDaAtivacao(a, dicas, ativacoes = []) {
+  if (typeof a.estande !== 'number') return [];
   const vizinhas = ativacoes.filter(x => x.estande === a.estande);
-  const l = (dicas?.dicas || []).filter(x => x.tipo === 'brinde' && x.estande === a.estande).filter(x => {
+  return (dicas?.dicas || []).filter(x => x.estande === a.estande).filter(x => {
     const t = PALAVRA(x.texto), cita = vizinhas.filter(v => chaves(v).some(w => t.includes(w)));
     return !cita.length || cita.some(v => v.slug === a.slug);
   });
+}
+export function brindeNoEstande(a, dicas, ativacoes = [], curto = false) {
+  if (a.brinde || typeof a.estande !== 'number') return null;
+  const l = dicasDaAtivacao(a, dicas, ativacoes).filter(x => x.tipo === 'brinde');
   return l.length ? l.map(x => (curto && x.curto) || x.texto).join(curto ? ' · ' : ' ') : null;
 }
 

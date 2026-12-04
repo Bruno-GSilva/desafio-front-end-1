@@ -161,7 +161,7 @@ export function render(root, ctx) {
       const nome = i.tipo === 'painel' ? `${i.ref.titulo} (${nomePalco(i.ref)})` : `${i.ref.marca}: ${tituloCurto(i.ref)}`;
       return `<div class="ag"><div class="quando">${i.estado === 'agora' ? `Agora, termina em ${duracaoTexto(i.minutos)}` : `Começa em ${duracaoTexto(i.minutos)}`}</div>
         <div class="t">${esc(nome)}</div><div class="bts"><button type="button" data-ag-ir="${k}">Como chegar</button><button type="button" data-lembrar="${k}">Lembrar</button></div></div>`; }).join('')}</div>` : ''}
-    ${antesDoEvento && agendar.length ? `<div class="tile l2 antes"><h3>Agende antes de ir</h3><p>Estas pedem horário marcado no app oficial da CCXP.</p>
+    ${antesDoEvento && agendar.length ? `<div class="tile l2 antes"><h3>Agende antes de ir</h3><p>Estas pedem horário marcado no site ou app da marca.</p>
       <ul>${agendar.map(a => `<li><a href="#" data-slug="${esc(a.slug)}">${esc(a.marca)}: ${esc(tituloCurto(a))}</a>${a.agendamento === 'misto' ? ' (ou fila no local)' : ''}</li>`).join('')}</ul></div>` : ''}
     ${depois ? `<div class="l2">${fimEvento(dados, estado)}</div>` : prox ? `<div class="tile l2 proxima"><div class="rot">${agoraSP.dia === ctx.dia ? 'Próxima parada' : `Primeira parada, ${NOME_DIA[ctx.dia]}`}</div>
       <div class="nome">${esc(prox.ref.marca)}: ${esc(tituloCurto(prox.ref))}</div><div class="onde">${ic(ICO.pino)}${esc(local(prox.ref, dados.mapa))}</div>

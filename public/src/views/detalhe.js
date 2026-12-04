@@ -1,5 +1,6 @@
 import { esc, md, local, logoDe, blocoLogo } from '../util.js';
-import { brindeNoEstande } from '../montar.js';
+import { dicasDaAtivacao } from '../montar.js';
+import { semPrefixo } from '../dicas.js';
 import { NOME_DIA } from '../tempo.js';
 
 const sv = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
@@ -12,19 +13,13 @@ const IC = {
 };
 const sheet = () => document.getElementById('sheet');
 
-// O que os grupos da CCXP no WhatsApp e o guia da Jovvi falaram deste estande (data/dicas.json). Não oficial.
-function blocoGrupo(a, d, ativacoes = []) {
-  if (!d || typeof a.estande !== 'number') return '';
-  const ag = d.agendamentos.filter(x => x.estande === a.estande), brinde = brindeNoEstande(a, d, ativacoes) || '', comoP = a.comoParticipar || '';
-  const di = d.dicas.filter(x => x.estande === a.estande && !(brinde && brinde.includes(x.texto)) && !(a.extra && comoP.includes(x.texto.slice(0, 40))));
-  const ags = a.extra ? [] : ag;
-  if (!ags.length && !di.length) return '';
-  const grupo = ags.length || di.some(x => !x.origem), guia = di.some(x => x.origem);
-  return `<div class="bloco grupo"><h3>${grupo && !guia ? 'Dica do grupo' : 'Dicas'}</h3>
-    ${ags.map(x => `<p>${x.obs ? esc(x.obs) : 'Tem agendamento no site da marca.'}${x.url ? ` <a href="${esc(x.url)}" target="_blank" rel="noopener">Abrir agendamento</a>` : ''}</p>`).join('')}
-    ${di.map(x => `<p>${x.compra ? '<span class="tag compra">Na compra</span> ' : ''}${esc(x.texto)}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</p>`).join('')}
-    ${grupo ? '<p class="fonte">Grupo: relato de participantes no WhatsApp, não oficial.</p>' : ''}
-    ${guia ? `<p class="fonte">Guia Jovvi: ${esc(d.origens?.jovvi || 'guia de fãs, não oficial.')}</p>` : ''}</div>`;
+const TIPO = { brinde: 'Como ganhar', fila: 'Fila', macete: 'Dica', agendamento: 'Agendamento' };
+// O que os grupos da CCXP no WhatsApp e o guia da Jovvi falaram desta ativação (data/dicas.json). Não oficial.
+function blocoGrupo(lista, ...nomes) {
+  if (!lista.length) return '';
+  const guia = lista.some(x => x.origem);
+  return `<section class="dt-dicas"><h3>Dicas dos grupos</h3><ul>${lista.map(x => `<li><span class="dc-tipo ${x.tipo}">${TIPO[x.tipo] || 'Dica'}</span><p>${esc(semPrefixo(x.texto, ...nomes))}${x.compra ? ' <i>Na compra.</i>' : ''}</p></li>`).join('')}</ul>
+    <p class="fonte">Relatos de participantes${guia ? ' e do guia Jovvi' : ''}, não oficiais.</p></section>`;
 }
 
 export function fecharDetalhe() { const s = sheet(); s.hidden = true; s.innerHTML = ''; }
@@ -35,12 +30,15 @@ export function abrirDetalhe(slug, ctx) {
   const desenhar = () => {
     const est = ctx.store.get(), st = est.status[slug];
     const dias = a.dias.length === 4 ? 'Todos os dias (3 a 6/12)' : a.dias.length ? a.dias.map(d => NOME_DIA[d]).join(', ') : 'Fora dos dias abertos ao público';
-    const ag = { nao: 'Não precisa: fila por ordem de chegada', app: 'Só com agendamento pelo app oficial da CCXP', misto: 'Agendamento pelo app ou fila no local' }[a.agendamento];
-    const grupoBrinde = !a.brinde && brindeNoEstande(a, ctx.dados.dicas, ctx.dados.ativacoes);
-    const brinde = a.brinde || grupoBrinde;
+    const onde = /app/i.test(a.agendamentoSite || '') ? 'pelo app da marca' : 'pelo site da marca';
+    const ag = { nao: 'Não precisa: fila por ordem de chegada', app: `Só com agendamento, ${onde}`, misto: `Agendamento ${onde} ou fila no local` }[a.agendamento];
+    const agEst = (ctx.dados.dicas?.agendamentos || []).find(x => x.estande === a.estande && !a.extra);
+    const doGrupo = dicasDaAtivacao(a, ctx.dados.dicas, ctx.dados.ativacoes);
+    // brinde: o do site (ou da fonte do extra) e, sem ele, os resumos (curto) do que os grupos relataram
+    const brGrupo = doGrupo.filter(x => x.tipo === 'brinde');
+    const itensBrinde = a.brinde ? [a.brinde] : brGrupo.map(x => x.curto || x.texto);
+    const brinde = itensBrinde.length > 0;
     const fonteBrinde = a.brinde ? (a.extra ? `${a.fonte.url ? `<a href="${esc(a.fonte.url)}" target="_blank" rel="noopener">${esc(a.fonte.rotulo)}</a>` : esc(a.fonte.rotulo)}` : 'Site oficial da CCXP') : 'Relato dos grupos de WhatsApp, não oficial';
-    // brinde dos grupos vem como frases soltas: uma por linha
-    const itensBrinde = String(brinde || '').split(/(?<=[.;])\s+(?=[A-ZÀ-Ú])/).map(t => t.trim()).filter(Boolean);
     const linha = (ic, rot, val, extra = '') => `<div class="dt-linha"><span class="dt-ic" aria-hidden="true">${ic}</span><div><small>${rot}</small><p>${val}</p>${extra}</div></div>`;
     const longo = (a.descricao || '').length > 260;
     s.innerHTML = `<article class="detalhe dt2" role="dialog" aria-modal="true" aria-labelledby="dt">
@@ -54,12 +52,13 @@ export function abrirDetalhe(slug, ctx) {
       <section class="dt-info">
         ${linha(IC.onde, 'Onde', esc(local(a, ctx.dados.mapa)), a.x !== undefined ? '<div class="lado"><button type="button" class="comochegar">Como chegar</button><button type="button" class="vermapa">Ver no mapa</button></div>' : '')}
         ${linha(IC.quando, 'Quando', `${dias}${a.janela ? `, das ${a.janela.ini} às ${a.janela.fim}` : ''}`)}
-        ${a.extra ? linha(IC.agenda, 'Como participar', md(a.comoParticipar)) : linha(IC.agenda, 'Agendamento', `${ag}${a.senha ? '. Senhas em horários fixos.' : ''}${(x => x ? `<span class="abre"><b>Agendamento do estande abre:</b> ${esc(x.abre)}</span>` : '')((ctx.dados.dicas?.agendamentos || []).find(x => x.estande === a.estande && x.abre))}`)}
+        ${a.extra ? linha(IC.agenda, 'Como participar', md(a.comoParticipar)) : linha(IC.agenda, 'Agendamento', `${a.agendamento === 'nao' && agEst ? 'Esta não pede agendamento: fila por ordem de chegada' : ag}${a.senha ? '. Senhas em horários fixos.' : ''}`,
+          agEst ? `<ul class="ag-fatos">${agEst.abre ? `<li><b>${a.agendamento === 'nao' ? 'Outras do estande abrem' : 'Abre'}:</b> ${esc(agEst.abre)}</li>` : ''}${agEst.obs && a.agendamento !== 'nao' ? `<li>${esc(agEst.obs)}</li>` : ''}</ul>${agEst.url && a.agendamento !== 'nao' ? `<a class="bt-hq" href="${esc(agEst.url)}" target="_blank" rel="noopener">Agendar no site da marca</a>` : ''}` : '')}
         ${a.restricoes && !/^nenhuma\.?$/i.test(a.restricoes) ? linha(IC.alerta, 'Restrições', md(a.restricoes)) : ''}
       </section>
-      ${blocoGrupo(a, ctx.dados.dicas, ctx.dados.ativacoes)}
+      ${blocoGrupo(doGrupo.filter(x => !(a.extra && (a.comoParticipar || '').includes(x.texto.slice(0, 40)))), a.marca, a.titulo)}
       ${a.extra ? '' : `<section class="bloco"><h3>Como participar</h3><p>${md(a.comoParticipar)}</p></section>`}
-      ${a.descricao ? (longo ? `<details class="bloco dt-mais"><summary><h3>O que é</h3><span>Ler tudo</span></summary><p>${md(a.descricao)}</p></details>` : `<section class="bloco"><h3>O que é</h3><p>${md(a.descricao)}</p></section>`) : ''}
+      ${a.descricao && !a.slug.startsWith('grupo-') ? (longo ? `<details class="bloco dt-mais"><summary><h3>O que é</h3><span>Ler tudo</span></summary><p>${md(a.descricao)}</p></details>` : `<section class="bloco"><h3>O que é</h3><p>${md(a.descricao)}</p></section>`) : ''}
       ${a.regras ? `<section class="bloco"><h3>Regras da Guilda</h3><p>${md(a.regras)}</p></section>` : ''}
       <section class="bloco"><h3>Sua nota</h3><textarea id="nota" placeholder="Ex.: fila de 20 min, pegou o pin azul">${esc(est.notas[slug] || '')}</textarea></section>
       <p class="aviso">Site da CCXP e relatos dos grupos. As marcas podem mudar brindes e horários durante o evento.</p>

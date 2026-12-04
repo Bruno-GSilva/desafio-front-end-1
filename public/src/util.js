@@ -1,7 +1,7 @@
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
 // Markdown mínimo do site: **negrito** e quebras de linha.
-export const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+export const md = s => esc(s).replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+)\)/g, (_, t, u) => `<a href="${u}" target="_blank" rel="noopener">${t.replace(/^https:\/\//, '').replace(/\/$/, '')}</a>`).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
 
 export const NOME_ICONE = {
   guilda: 'Guilda CCXP (dentro do Magic Market)', magic_market: 'Magic Market', palco_thunder: 'Palco Thunder', palco_omelete: 'Palco Omelete',

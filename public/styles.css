@@ -844,3 +844,17 @@ a.bt-hq,.grupo-dicas a.bt-hq,.bento a.bt-hq{text-decoration:none;color:var(--mv-
 .ag-item .abre{margin:0 0 4px;font-size:14.5px;line-height:1.4}
 .dt-linha .abre{display:block;margin-top:4px;font-size:14.5px}
 .grupo-dicas .horarios h4 small{font-weight:700;text-transform:none;letter-spacing:0;color:#6b6b6b}
+/* Detalhe: dicas dos grupos em lista, agendamento com fatos e botão */
+.ag-fatos{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px}
+.ag-fatos li{position:relative;padding-left:14px;font-size:14.5px;line-height:1.4}
+.ag-fatos li::before{content:"";position:absolute;left:2px;top:.55em;width:6px;height:6px;border-radius:50%;background:var(--mv-preto)}
+.dt-linha .bt-hq{display:inline-block;margin-top:10px}
+.dt-dicas{background:#fff;border:2px solid var(--mv-preto);border-radius:12px;padding:10px 12px;margin:0 0 14px}
+.dt-dicas h3{margin:0 0 6px;font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--mv-vermelho)}
+.dt-dicas ul{margin:0;padding:0;list-style:none}
+.dt-dicas li{padding:8px 0;border-top:1.5px solid #e4dcc6}
+.dt-dicas li:first-child{border-top:0;padding-top:2px}
+.dt-dicas li p{margin:2px 0 0;font-size:15px;line-height:1.45}
+.dt-dicas .fonte{margin-top:4px}
+.dt-linha a.bt-hq{display:inline-flex;align-items:center;min-height:44px;padding:0 16px}
+.dt-dicas .dc-tipo{display:inline-block}

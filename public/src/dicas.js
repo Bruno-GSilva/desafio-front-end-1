@@ -3,11 +3,11 @@ const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLow
 const PREFIXO = /^([^:]{2,32}):\s*/;
 
 /** Tira o "Marca:" do começo do texto quando ele repete o nome do grupo. */
-export function semPrefixo(texto, marca) {
-  if (!marca) return texto;
+export function semPrefixo(texto, ...nomes) {
   const m = String(texto).match(PREFIXO); if (!m) return texto;
-  const p = norm(m[1]).split(/[\s(]/)[0], g = norm(marca);
-  return p && (g.includes(p) || p.includes(g.split(/[\s(]/)[0])) ? texto.slice(m[0].length).replace(/^./, c => c.toUpperCase()) : texto;
+  const p = norm(m[1]).split(/[\s(]/)[0];
+  const bate = nomes.filter(Boolean).map(norm).some(g => p && (g.includes(p) || p.includes(g.split(/[\s(]/)[0])));
+  return bate ? texto.slice(m[0].length).replace(/^./, c => c.toUpperCase()) : texto;
 }
 
 /** { grupos: [{ chave, marca, estande, agendamentos, itens, brinde, fila }], gerais: [dica] } */
