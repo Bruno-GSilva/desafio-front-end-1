@@ -33,3 +33,16 @@ test('sem invenção: estande null não tem x/z', () => {
   for (const a of sem) { assert.equal(a.x, undefined); assert.equal(a.y, undefined); }
   const com = l.find(a => a.marca === 'KFC'); assert.equal(typeof com.x, 'number');
 });
+
+import { extrasDosGrupos } from '../scripts/build_data.mjs';
+test('brinde de grupo em estande sem ativação vira ativação extra', () => {
+  const mapa = { pinos: { 84: [{ x: 1, y: 2 }], 10: [{ x: 0, y: 0 }] }, nomes: { 84: { nome: 'Shein' } } };
+  const dicas = { dicas: [
+    { tipo: 'brinde', estande: 84, texto: 'leque', curto: 'Leque' },
+    { tipo: 'brinde', estande: 84, texto: 'leque 2', curto: 'Leque' },
+    { tipo: 'brinde', estande: 10, texto: 'já tem ativação' },
+    { tipo: 'fila', estande: 84, texto: 'x' }] };
+  const l = extrasDosGrupos(dicas, mapa, [{ estande: 10 }]);
+  assert.equal(l.length, 1);
+  assert.equal(l[0].marca, 'Shein'); assert.equal(l[0].brinde, 'Leque'); assert.equal(l[0].extra, true); assert.equal(l[0].x, 1);
+});

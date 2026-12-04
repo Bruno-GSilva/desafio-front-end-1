@@ -30,6 +30,26 @@ export function montarExtras(extras, mapa) {
   });
 }
 
+/** Brindes relatados nos grupos/guia em estandes sem nenhuma ativação viram uma ativação "fora do site" automática. */
+export function extrasDosGrupos(dicas, mapa, existentes) {
+  const tem = new Set(existentes.map(a => a.estande)), por = new Map();
+  for (const x of dicas?.dicas || []) {
+    if (x.tipo !== 'brinde' || typeof x.estande !== 'number' || tem.has(x.estande) || !mapa.pinos[String(x.estande)]?.[0]) continue;
+    if (!por.has(x.estande)) por.set(x.estande, []);
+    por.get(x.estande).push(x);
+  }
+  return [...por].map(([est, l]) => {
+    const n = mapa.nomes?.[String(est)] || {}, marca = l.find(x => x.marca)?.marca || n.nome || n.marca || `Estande ${est}`;
+    const curtos = [...new Set(l.map(x => x.curto || x.texto))];
+    const p = mapa.pinos[String(est)][0];
+    return { slug: `grupo-${est}`, marca, titulo: `Brinde no estande ${marca}`, tipos: ['Brinde'], agendamentoSite: 'Não',
+      descricao: l.map(x => x.texto).join(' '), comoParticipar: 'Passe no estande e pergunte pelo brinde.', restricoes: '', regras: '',
+      brinde: curtos.join(' · '), brinde_fonte: null, compra: l.every(x => x.compra), dias: ['03', '04', '05', '06'], dias_fonte: null,
+      janela: null, janela_fonte: null, estande: est, extra: true, fonte: { rotulo: 'Relato de participante (grupos ou guia Jovvi), não oficial', url: '' },
+      senha: false, agendamento: 'nao', x: p.x, y: p.y };
+  });
+}
+
 export function validar(lista, raw) {
   const erros = [];
   const porMarca = {};
@@ -59,6 +79,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const extras = montarExtras(ler('data/extras.json'), ler('data/mapa.json'));
   const slugs = new Set(l.map(a => a.slug));
   for (const e of extras) { if (slugs.has(e.slug)) { console.error('extra repetida', e.slug); process.exit(1); } l.push(e); }
+  const grupos = extrasDosGrupos(ler('public/data/dicas.json'), ler('data/mapa.json'), l);
+  l.push(...grupos);
   writeFileSync('public/data/ativacoes.json', JSON.stringify(l));
-  console.log(l.length, 'ativações ok (' + extras.length + ' fora do site),', l.filter(a => a.brinde).length, 'com brinde');
+  console.log(l.length, 'ativações ok (' + (extras.length + grupos.length) + ' fora do site, ' + grupos.length + ' automáticas dos grupos),', l.filter(a => a.brinde).length, 'com brinde');
 }
