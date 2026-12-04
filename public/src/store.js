@@ -14,7 +14,8 @@ export const RENOMEADAS = {
   'patties-burger': 'encontro-de-fas-kadu-nasmar-e-gab-vaccaro',
 };
 // sessões que mudaram de horário no site (o id é palco-dia-hora)
-export const SESSOES_MOVIDAS = { 'omelete-06-1510': 'omelete-06-1515', 'omelete-03-1550': 'omelete-03-1545', 'omelete-03-1615': 'omelete-03-1600' };
+export const SESSOES_MOVIDAS = { 'omelete-06-1510': 'omelete-06-1515', 'omelete-03-1550': 'omelete-03-1545', 'omelete-03-1615': 'omelete-03-1600',
+  'omelete-04-1350': 'omelete-04-1345', 'omelete-04-1405': 'omelete-04-1400', 'blast-04-1930': 'blast-04-1845' };
 function migrar(e) {
   for (const [velho, novo] of Object.entries(SESSOES_MOVIDAS)) if (velho in e.estrelas) { if (!(novo in e.estrelas)) e.estrelas[novo] = e.estrelas[velho]; delete e.estrelas[velho]; }
   for (const campo of ['status', 'notas']) for (const [velho, novo] of Object.entries(RENOMEADAS))

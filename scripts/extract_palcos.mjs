@@ -59,7 +59,11 @@ export function extrairPalcos(texto) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const l = extrairPalcos(readFileSync(process.argv[2] || 'sources/palcos/prog_text.txt', 'utf8'));
+  const novo = extrairPalcos(readFileSync(process.argv[2] || 'sources/palcos/prog_text.txt', 'utf8'));
+  // o site tira os dias que já passaram: mantém do arquivo atual os dias que não vieram no texto novo
+  const dias = new Set(novo.map(s => s.dia));
+  let antigo = []; try { antigo = JSON.parse(readFileSync('data/palcos.json', 'utf8')); } catch {}
+  const l = [...antigo.filter(s => !dias.has(s.dia)), ...novo];
   writeFileSync('data/palcos.json', JSON.stringify(l, null, 1));
   writeFileSync('public/data/palcos.json', JSON.stringify(l));
   console.log(l.length, 'sessões');

@@ -39,7 +39,7 @@ As respostas ao Bruno são em português, escaneáveis: títulos curtos em negri
 9. Atualizar dados do site:
    - render: `python3 scripts/render_pagina.py https://ccxp.com.br/programacao /tmp/prog`
    - copiar `/tmp/prog.txt` para `sources/palcos/prog_text.txt`
-   - extrair: `node scripts/extract_palcos.mjs`
+   - extrair: `node scripts/extract_palcos.mjs` (desde 04/12 mantém de `data/palcos.json` os dias que o site já tirou)
    - as ativações vêm de `scripts/extract_ativacoes.mjs` e `scripts/build_data.mjs`
 10. Grade de ruas do mapa: `python3 scripts/build_andar.py` (grava `andar` em `data/` e em `public/data/mapa.json`).
 11. Auditoria com fotos: `python3 tools/auditoria2.py`. As fotos saem em `/tmp/aud2`.
@@ -134,3 +134,4 @@ Esperar o retorno do Bruno sobre o trajeto no celular. Se não houver nada novo 
 - Agendamentos em dicas.json têm campo opcional `abre` (quando o agendamento libera, relato dos grupos): aparece no quadro "Quando abre o agendamento" das Dicas e na linha Agendamento do detalhe. Manter ao atualizar.
 - Detalhe (04/12 tarde): agendamento nunca diz "app oficial da CCXP" (site diz 'via site'/'via APP' da marca); linha Agendamento traz Abre + obs + botão 'Agendar no site da marca' (dicas.agendamentos do estande). Dicas dos grupos viram lista com rótulo (Como ganhar/Fila/Dica), sem repetir o nome da marca (`dicasDaAtivacao` em montar.js). md() agora vira links [t](https://...).
 - dicas.json ganhou `fotos` [{estande, nome, ativacao, url}] (guia Caçadores de Brindes: https://filescadadores.marcosjunior.dev/brindes.json, imagens linkadas do servidor deles com crédito) e `abre_fonte` nos agendamentos. HBO (FAQ oficial): vagas na abertura do dia + 1 lote manhã, 1 tarde, 1 noite; cadastro no webapp obrigatório até para fila física.
+- Palcos (04/12): sem o aviso de "tema também em outro palco" (fica igual ao site oficial; `espelhos` em guia.js não é mais usado na tela). Sessões de sexta re-extraídas às 11h30; ids que mudaram de horário vão em SESSOES_MOVIDAS.

@@ -63,6 +63,925 @@
   "fim": "20:00"
  },
  {
+  "id": "chiaroscuro-03-1200",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "12:00",
+  "titulo": "Campeonato Mortal Valley",
+  "descricao": "No palco do estande Chiaroscuro Studios, 16 artistas se enfrentam em uma eletrizante Batalha de Desenho: o Campeonato Mortal Valley! Em cada duelo, dois artistas criam ilustrações ao vivo a partir de um tema pré-definido ou sorteado na hora. O público decide quem vence e avança para a próxima fase, até restar apenas um — o grande campeão do Mortal Valley da Chiaroscuro Studios!",
+  "fim": "12:20"
+ },
+ {
+  "id": "chiaroscuro-03-1220",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "12:20",
+  "titulo": "Overpower – Como Jogar",
+  "descricao": "Conheça o universo de Overpower! Nesta ativação, o público poderá aprender as regras do jogo, conhecer suas mecânicas e descobrir como montar estratégias para enfrentar seus adversários. Uma oportunidade para novos jogadores conhecerem o game e para fãs relembrarem suas habilidades!",
+  "fim": "13:00"
+ },
+ {
+  "id": "chiaroscuro-03-1300",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "13:00",
+  "titulo": "Personalizando Produtos – Evolukit",
+  "descricao": "Criatividade em cada detalhe! Nesta ativação, artistas da Chiaroscuro Studios irão personalizar produtos da Evolukit ao vivo, transformando cada peça em uma criação exclusiva e mostrando diferentes possibilidades de expressão artística.",
+  "fim": "13:40"
+ },
+ {
+  "id": "chiaroscuro-03-1340",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "13:40",
+  "titulo": "Personalizando Produtos – Jet",
+  "descricao": "Transforme produtos em peças únicas! Nesta ativação, artistas da Chiaroscuro Studios personalizam produtos da Jet ao vivo, criando desenhos exclusivos e mostrando como a arte pode transformar objetos do dia a dia em itens especiais.",
+  "fim": "14:00"
+ },
+ {
+  "id": "chiaroscuro-03-1400",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Campeonato Mortal Valley",
+  "descricao": "No palco do estande Chiaroscuro Studios, 16 artistas se enfrentam em uma eletrizante Batalha de Desenho: o Campeonato Mortal Valley! Em cada duelo, dois artistas criam ilustrações ao vivo a partir de um tema pré-definido ou sorteado na hora. O público decide quem vence e avança para a próxima fase, até restar apenas um — o grande campeão do Mortal Valley da Chiaroscuro Studios!",
+  "fim": "14:20"
+ },
+ {
+  "id": "chiaroscuro-03-1420",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "14:20",
+  "titulo": "Personalizando Produtos – Macrotoys",
+  "descricao": "A arte encontra o universo dos colecionáveis! Acompanhe artistas da Chiaroscuro Studios personalizando produtos da Macrotoys ao vivo, dando um toque artístico e exclusivo a cada peça.",
+  "fim": "15:00"
+ },
+ {
+  "id": "chiaroscuro-03-1500",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Overpower – Com Desenho ao Vivo",
+  "descricao": "Overpower ganha vida através da arte! Acompanhe um artista criando uma ilustração ao vivo, celebrando os personagens e o universo do jogo. Uma oportunidade de conferir de perto o processo criativo e ver a arte ganhar forma diante do público.",
+  "fim": "15:40"
+ },
+ {
+  "id": "chiaroscuro-03-1540",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "15:40",
+  "titulo": "Personalizando Produtos – Jet",
+  "descricao": "Transforme produtos em peças únicas! Nesta ativação, artistas da Chiaroscuro Studios personalizam produtos da Jet ao vivo, criando desenhos exclusivos e mostrando como a arte pode transformar objetos do dia a dia em itens especiais.",
+  "fim": "16:00"
+ },
+ {
+  "id": "chiaroscuro-03-1600",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "Campeonato Mortal Valley",
+  "descricao": "No palco do estande Chiaroscuro Studios, 16 artistas se enfrentam em uma eletrizante Batalha de Desenho: o Campeonato Mortal Valley! Em cada duelo, dois artistas criam ilustrações ao vivo a partir de um tema pré-definido ou sorteado na hora. O público decide quem vence e avança para a próxima fase, até restar apenas um — o grande campeão do Mortal Valley da Chiaroscuro Studios!",
+  "fim": "16:20"
+ },
+ {
+  "id": "chiaroscuro-03-1620",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "16:20",
+  "titulo": "Personalizando Produtos – Tinco",
+  "descricao": "Produtos ganham uma identidade própria através da arte! Acompanhe artistas da Chiaroscuro Studios personalizando produtos da Tinco ao vivo e descubra como ilustrações e criatividade podem transformar cada peça em algo único.",
+  "fim": "17:00"
+ },
+ {
+  "id": "chiaroscuro-03-1700",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "Desenhando com Residiuum",
+  "descricao": "Em uma performance artística exclusiva, os artistas da Chiaroscuro Studios e os desenhistas do universo de Residiuum exploram esse mundo através do desenho ao vivo. Traços e cores ganham vida no papel, unindo narrativa, arte e emoção em uma experiência imersiva e inspiradora.",
+  "fim": "17:40"
+ },
+ {
+  "id": "chiaroscuro-03-1740",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "17:40",
+  "titulo": "Personalizando Produtos – Macrotoys",
+  "descricao": "A arte encontra o universo dos colecionáveis! Acompanhe artistas da Chiaroscuro Studios personalizando produtos da Macrotoys ao vivo, dando um toque artístico e exclusivo a cada peça.",
+  "fim": "18:00"
+ },
+ {
+  "id": "chiaroscuro-03-1800",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "18:00",
+  "titulo": "Campeonato Mortal Valley",
+  "descricao": "No palco do estande Chiaroscuro Studios, 16 artistas se enfrentam em uma eletrizante Batalha de Desenho: o Campeonato Mortal Valley! Em cada duelo, dois artistas criam ilustrações ao vivo a partir de um tema pré-definido ou sorteado na hora. O público decide quem vence e avança para a próxima fase, até restar apenas um — o grande campeão do Mortal Valley da Chiaroscuro Studios!",
+  "fim": "18:20"
+ },
+ {
+  "id": "chiaroscuro-03-1820",
+  "palco": "chiaroscuro",
+  "dia": "03",
+  "ini": "18:20",
+  "titulo": "Personalizando Produtos – Evolukit",
+  "descricao": "Criatividade em cada detalhe! Nesta ativação, artistas da Chiaroscuro Studios irão personalizar produtos da Evolukit ao vivo, transformando cada peça em uma criação exclusiva e mostrando diferentes possibilidades de expressão artística.",
+  "fim": "19:20"
+ },
+ {
+  "id": "creators-03-1500",
+  "palco": "creators",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Nick @nickbgg",
+  "descricao": "",
+  "fim": "16:00"
+ },
+ {
+  "id": "creators-03-1600",
+  "palco": "creators",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "Cosplay Prof. Xavier Com @machadinho_br",
+  "descricao": "",
+  "fim": "17:00"
+ },
+ {
+  "id": "creators-03-1700",
+  "palco": "creators",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "Gustavo Mendes",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "creators-03-1800",
+  "palco": "creators",
+  "dia": "03",
+  "ini": "18:00",
+  "titulo": "Cosplayers X-men, Wolverine @the.redan, Ciclope @reggiocos, Gambit @dilucos, Psylocke @amanda_calabria e Vampira @samslordello",
+  "descricao": "",
+  "fim": "19:00"
+ },
+ {
+  "id": "creators-03-1900",
+  "palco": "creators",
+  "dia": "03",
+  "ini": "19:00",
+  "titulo": "Marcos castro e Luciana D'aulizio",
+  "descricao": "",
+  "fim": "20:00"
+ },
+ {
+  "id": "fa-03-1300",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "13:00",
+  "titulo": "John Rhys-Davies | Sessão de Autógrafo",
+  "convidado": "John Rhys-Davies",
+  "preco": "R$ 300,00",
+  "descricao": "",
+  "fim": "14:00"
+ },
+ {
+  "id": "fa-03-1300-2",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "13:00",
+  "titulo": "Elijah Wood | Sessão de Autógrafo",
+  "convidado": "Elijah Wood",
+  "preco": "R$ 440,00",
+  "descricao": "",
+  "fim": "14:00"
+ },
+ {
+  "id": "fa-03-1400",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Elijah Wood | Sessão de Foto individual",
+  "convidado": "Elijah Wood",
+  "preco": "R$ 500,00",
+  "descricao": "",
+  "fim": "15:00"
+ },
+ {
+  "id": "fa-03-1400-2",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Dominic Monaghan | Sessão de Foto individual",
+  "convidado": "Dominic Monaghan",
+  "preco": "R$ 410,00",
+  "descricao": "",
+  "fim": "15:00"
+ },
+ {
+  "id": "fa-03-1400-3",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Billy Boyd | Sessão de Autógrafo",
+  "convidado": "Billy Boyd",
+  "preco": "R$ 300,00",
+  "descricao": "",
+  "fim": "15:00"
+ },
+ {
+  "id": "fa-03-1530",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "15:30",
+  "titulo": "Elijah Wood | Sessão de Foto individual",
+  "convidado": "Elijah Wood",
+  "preco": "R$ 500,00",
+  "descricao": "",
+  "fim": "16:30"
+ },
+ {
+  "id": "fa-03-1600",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "Dominic Monaghan | Sessão de Autógrafo",
+  "convidado": "Dominic Monaghan",
+  "preco": "R$ 300,00",
+  "descricao": "",
+  "fim": "17:00"
+ },
+ {
+  "id": "fa-03-1600-2",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "Billy Boyd | Sessão de Foto individual",
+  "convidado": "Billy Boyd",
+  "preco": "R$ 410,00",
+  "descricao": "",
+  "fim": "17:00"
+ },
+ {
+  "id": "fa-03-1800",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "18:00",
+  "titulo": "John Rhys-Davies | Sessão de Foto individual",
+  "convidado": "John Rhys-Davies",
+  "preco": "R$ 360,00",
+  "descricao": "",
+  "fim": "19:00"
+ },
+ {
+  "id": "fa-03-1830",
+  "palco": "fa",
+  "dia": "03",
+  "ini": "18:30",
+  "titulo": "Elijah Wood | Sessão de Foto individual",
+  "convidado": "Elijah Wood",
+  "preco": "R$ 500,00",
+  "descricao": "",
+  "fim": "19:30"
+ },
+ {
+  "id": "magic-03-1315",
+  "palco": "magic",
+  "dia": "03",
+  "ini": "13:15",
+  "titulo": "Abertura do Palco - Rafael Studart e Didi Braguinha",
+  "descricao": "",
+  "fim": "13:30"
+ },
+ {
+  "id": "magic-03-1330",
+  "palco": "magic",
+  "dia": "03",
+  "ini": "13:30",
+  "titulo": "Oaklore",
+  "descricao": "Criaturas, preparem asas e escamas! Todos os dias no Palco Magic, a banda residente Oaklore embala a celebração Fellowship Forever com um show inspirado em O Senhor dos Anéis. Ao som de grandes trilhas de fantasia, sinta-se numa verdadeira taverna da Terra-média. Venha dançar e brindar!",
+  "fim": "14:50"
+ },
+ {
+  "id": "magic-03-1450",
+  "palco": "magic",
+  "dia": "03",
+  "ini": "14:50",
+  "titulo": "Imagem & Dragão",
+  "descricao": "No Palco Magic, Rafa Studart e Didi Braguinha apresentam o Imagem & Dragão! No comando das lousas, Edu Souza e Rafael Loureiro, artistas da Chiaroscuro, formam duplas com pessoas escolhidas na plateia. A missão: adivinhar criaturas em 60s só com desenhos ou mímicas (sem falar!). Em 3 rodadas, quem pontuar mais vence e leva prêmios!",
+  "fim": "15:20"
+ },
+ {
+  "id": "magic-03-1520",
+  "palco": "magic",
+  "dia": "03",
+  "ini": "15:20",
+  "titulo": "Nerdsbonde em RPG Marvel: superpoderes, superproblemas",
+  "descricao": "E se você tivesse o poder do seu herói favorito, mas com um defeito escolhido pelo público? Cada jogador escolhe um superpoder da Marvel. A plateia decide, ao vivo, qual será a limitação absurda daquele poder. A partir daí, o mestre cria uma cena onde o grupo precisa salvar o dia usando esses poderes bugados. 100% improvisado, interativo e hilário. O público não só assiste, ele cria o desafio.",
+  "fim": "16:30"
+ },
+ {
+  "id": "magic-03-1630",
+  "palco": "magic",
+  "dia": "03",
+  "ini": "16:30",
+  "titulo": "Combates Medievais",
+  "descricao": "A Companhia Espada de Prata chega com tudo ao Magic Market: espadas, armaduras e um torneio de combate digno das lendas medievais. Os competidores lutarão com a fúria das feras místicas em duelos que só terminam quando restar apenas um campeão de pé.",
+  "fim": "17:45"
+ },
+ {
+  "id": "magic-03-1745",
+  "palco": "magic",
+  "dia": "03",
+  "ini": "17:45",
+  "titulo": "Desafio dos Fandoms - Criaturas da Marvel",
+  "descricao": "Queremos saber quem são os maiores conhecedores das criaturas fantásticas e monstros do universo da Marvel, e contamos com você. Participe dos desafios, mostre que você sabe lidar com qualquer fera,desde um perigoso Flerken até os dragões lendários, teste seus conhecimentos e concorra a vários prêmios.",
+  "fim": "18:45"
+ },
+ {
+  "id": "magic-03-1845",
+  "palco": "magic",
+  "dia": "03",
+  "ini": "18:45",
+  "titulo": "Sinfonia Épica: Trilhas Inesquecíveis",
+  "descricao": "O Palco Magic recebe a violinista Cammy para sua estreia épica na CCXP! Com a cultura geek no sangue, ela transforma grandes trilhas sonoras de games, filmes e séries em pura magia musical. Prepare-se para uma apresentação cheia de emoção e nostalgia que vai encantar todas as criaturas. Venha se emocionar com os feitiços sonoros do seu violino!",
+  "fim": "19:45"
+ },
+ {
+  "id": "omelete-03-1330",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "13:30",
+  "titulo": "Artists' Valley apresenta Brian Michael Bendis",
+  "descricao": "Um dos maiores nomes dos quadrinhos contemporâneos, Brian Michael Bendis sobe ao Palco Omelete by BB Visa para uma entrevista especial na CCXP26! Criador de Miles Morales e responsável por histórias marcantes da Marvel  o roteirista revisita sua trajetória, compartilha bastidores de suas obras mais icônicas e fala sobre o futuro de suas criações.",
+  "fim": "14:00"
+ },
+ {
+  "id": "omelete-03-1400",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Os Brasileiros na Marvel Comics",
+  "descricao": "O talento brasileiro conquistou seu espaço no universo da Marvel Comics.  O RB Silva sobe ao Palco Omelete by BB Visa para uma conversa especial sobre criatividade, quadrinhos e a força dos artistas brasileiros no mercado internacional.",
+  "fim": "14:30"
+ },
+ {
+  "id": "omelete-03-1430",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "14:30",
+  "titulo": "O DESTINO DA MARVEL com PeeWee",
+  "descricao": "Qual será o futuro do Universo Cinematográfico da Marvel? Leo e Miguel, do PeeWee, recebem convidados especiais para revisitar os grandes momentos do MCU, discutir seus desafios e imaginar os próximos capítulos dessa história. Entre previsões, escolhas difíceis e muita diversão, os participantes vão decidir quais heróis merecem novos filmes, quem deve se aposentar e quais serão os próximos grandes vilões da Marvel!",
+  "fim": "15:50"
+ },
+ {
+  "id": "omelete-03-1550",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "15:50",
+  "titulo": "MEGA PAINEL DOS COLECIONÁVEIS - ESPECIAL CCXP MARVEL DAY",
+  "descricao": "Os colecionáveis Marvel tomam o Palco Omelete. Hasbro, Iron Studios e McFarlane Toys se reúnem para apresentar novidades e lançamentos do universo Marvel, com convidados das três marcas e revelações feitas para quem coleciona.",
+  "fim": "16:15"
+ },
+ {
+  "id": "omelete-03-1615",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "16:15",
+  "titulo": "De Quinta Podcast",
+  "descricao": "Um dos maiores podcasts de cultura pop do Brasil, o De Quinta reúne um grupo especial de convidados para celebrarem o Marvel Day e disputarem com os apresentadores, Thiago Romariz e Guilherme Jacobs, o posto de maior conhecedor do MCU. O desafio é simples: montar a melhor equipe para desafiar o Doutor Destino. O vencedor, você escolhe!",
+  "fim": "17:45"
+ },
+ {
+  "id": "omelete-03-1745",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "17:45",
+  "titulo": "O Julgamento de Steve Rogers com Guilda CCXPe Miguel Lokia",
+  "descricao": "Steve Rogers, o Capitão América, está no banco dos réus! A Guilda CCXP, programa que conecta a CCXP às comunidades de fãs, recebe Miguel Lokia para um julgamento especial de um dos maiores heróis da Marvel. Entre decisões controversas, dilemas morais e momentos icônicos do MCU, os participantes vão debater se o Capitão América é realmente o herói que todos acreditam. E a plateia terá voz nesse veredito!",
+  "fim": "19:15"
+ },
+ {
+  "id": "omelete-03-2000",
+  "palco": "omelete",
+  "dia": "03",
+  "ini": "20:00",
+  "titulo": "MARVEL STUDIOS APRESENTA: VINGADORES – DOUTOR DESTINO",
+  "descricao": "",
+  "fim": "21:00"
+ },
+ {
+  "id": "omni-03-1300",
+  "palco": "omni",
+  "dia": "03",
+  "ini": "13:00",
+  "titulo": "MPEG 2027: Novos Caminhos, Novos Mangás",
+  "descricao": "Mercado digital, investimento em mangakás nacionais e, claro, novos títulos! A MPEG chega a 2027 com grandes novidades e novos caminhos a explorar. Neste painel, a editora apresenta seus principais lançamentos, projetos e iniciativas para o próximo ano, além de compartilhar seus planos de expansão, fortalecimento de parcerias e valorização da produção nacional. Descubra o que vem por aí e como a MPEG pretende consolidar ainda mais sua presença no mercado brasileiro de mangás!",
+  "fim": "14:00"
+ },
+ {
+  "id": "omni-03-1400",
+  "palco": "omni",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Painel Guilda CCXP | Colecionar também é contar histórias: nostalgia, identidade e conexão",
+  "descricao": "Um bate-papo sobre como o colecionismo vai muito além das peças: é sobre memórias, identidade, comunidade e as histórias que cada coleção ajuda a contar.",
+  "fim": "15:00"
+ },
+ {
+  "id": "omni-03-1500",
+  "palco": "omni",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Painel Guilda CCXP | Como começar a ler quadrinhos?",
+  "descricao": "Todo fã lembra de uma primeira HQ ou mangá. O painel discute como bibliotecas, gibitecas e projetos comunitários podem ser essa porta de entrada para novos leitores.",
+  "fim": "16:00"
+ },
+ {
+  "id": "omni-03-1600",
+  "palco": "omni",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "O ÁRABE DO FUTURO, SHINTARO KAGO E OUTRAS HQS INTERNACIONAIS",
+  "descricao": "A editora Tábula irá revelar seus próximos lançamentos internacionais e parcerias com grandes artistas e franquias consolidadas pelas quais os fãs brasileiros são apaixonados. Em um painel especial focado na comunidade geek, a equipe editorial trará todos os detalhes dos bastidores de produção, revelando os processos de tradução, os cuidados minuciosos com o design gráfico e os grandes diferenciais que tornam as edições brasileiras itens bem indispensáveis na coleção de todo e qualquer bom leitor.",
+  "fim": "17:00"
+ },
+ {
+  "id": "omni-03-1700",
+  "palco": "omni",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "Poptopia 2027: Por Dentro de Hyde Street e Novos Projetos",
+  "descricao": "A Editora Poptopia sobe ao palco da CCXP para  celebrar um ano de forte expansão no mercado editorial brasileiro e apresentar um catálogo ambicioso para 2027. Consolidada como uma das casas independentes mais atuantes na curadoria de quadrinhos e obras sobre a nona arte, a editora conduzirá um painel especial que une retrospectiva de grandes lançamentos, convidados internacionais de peso e revelações inéditas para os leitores.",
+  "fim": "18:00"
+ },
+ {
+  "id": "omni-03-1800",
+  "palco": "omni",
+  "dia": "03",
+  "ini": "18:00",
+  "titulo": "Entre Mestres e Novos Mundos: A Cyberpulp Comix em 2027",
+  "descricao": "A Cyberpulp Comix apresenta seus destaques para 2027 em um painel que une grandes mestres e novos mundos. Miguel Paiva abre a sessão com o resgate do grande Ed Mort. Felipe Sobreiro assume o palco para discutir processos visuais e sua carreira internacional. O painel termina com anúncios exclusivos de títulos que trazem mais mestres dos quadrinhos, mangá, terror contemporâneo e obras com forte influência cinematográfica. Uma prévia completa da próxima fase da Cyberpulp Comix.",
+  "fim": "19:00"
+ },
+ {
+  "id": "omni-03-1900",
+  "palco": "omni",
+  "dia": "03",
+  "ini": "19:00",
+  "titulo": "De volta ao Mundo POP da Companhia das Letras",
+  "descricao": "O universo POP da Companhia das Letras está de volta à CCXP! Os selos Suma, Seguinte, Quadrinhos na Cia., Companhia das Letrinhas, Paralela, Bloom Brasil e JBC se reúnem para apresentar os lançamentos que prometem conquistar os leitores nesta edição do evento. Entre mangás, quadrinhos, romances e histórias para todos os gostos, nossos editores e convidados vão compartilhar os destaques que já estão disponíveis na CCXP, revelar curiosidades dos bastidores e dar um gostinho das novidades que vêm por aí.",
+  "fim": "20:00"
+ },
+ {
+  "id": "omni-03-2000",
+  "palco": "omni",
+  "dia": "03",
+  "ini": "20:00",
+  "titulo": "Mythos revela novidades com a participação de Howard Chaykin",
+  "descricao": "Howard Chaykin, lenda dos quadrinhos, vem à CCXP falar dos seus títulos na Mythos! O painel traz ainda anúncios de continuidades e lançamentos de Bonelli, Pulps, Heróis, Franco-belgas e muitas surpresas, com os editores da casa. Venha descobrir o que a Mythos prepara e saia com a lista de desejos pronta!",
+  "fim": "21:00"
+ },
+ {
+  "id": "rpg-03-1300",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "13:00",
+  "titulo": "Mesa 2 - D&D Marvel",
+  "mesa": "2",
+  "mestre": "Ban",
+  "descricao": "",
+  "fim": "15:00"
+ },
+ {
+  "id": "rpg-03-1300-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "13:00",
+  "titulo": "Mesa 1 - Koboa",
+  "mesa": "1",
+  "mestre": "Manchae",
+  "descricao": "",
+  "fim": "15:00"
+ },
+ {
+  "id": "rpg-03-1330",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "13:30",
+  "titulo": "Mesa 4 - Daggerheart",
+  "mesa": "4",
+  "mestre": "Nadja",
+  "descricao": "",
+  "fim": "15:30"
+ },
+ {
+  "id": "rpg-03-1330-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "13:30",
+  "titulo": "Mesa 3 - MMRPG",
+  "mesa": "3",
+  "mestre": "Sancho",
+  "descricao": "",
+  "fim": "15:30"
+ },
+ {
+  "id": "rpg-03-1430",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "14:30",
+  "titulo": "Mesa 2 - Dragonbane",
+  "mesa": "2",
+  "mestre": "Diabo Selvagem",
+  "descricao": "",
+  "fim": "16:30"
+ },
+ {
+  "id": "rpg-03-1430-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "14:30",
+  "titulo": "Mesa 1 - Perigos & Princesas",
+  "mesa": "1",
+  "mestre": "Clara",
+  "descricao": "",
+  "fim": "16:30"
+ },
+ {
+  "id": "rpg-03-1500",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Mesa 4 - Lobisomem",
+  "mesa": "4",
+  "mestre": "Zenon",
+  "descricao": "",
+  "fim": "17:00"
+ },
+ {
+  "id": "rpg-03-1500-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Mesa 3 - D&D Marvel",
+  "mesa": "3",
+  "mestre": "Panda",
+  "descricao": "",
+  "fim": "17:00"
+ },
+ {
+  "id": "rpg-03-1600",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "Mesa 2 - Koboa",
+  "mesa": "2",
+  "mestre": "Manchae",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "rpg-03-1600-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "Mesa 1 - Malditos Goblins",
+  "mesa": "1",
+  "mestre": "Rubi",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "rpg-03-1630",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "16:30",
+  "titulo": "Mesa 4 - D&D",
+  "mesa": "4",
+  "mestre": "Malka",
+  "descricao": "",
+  "fim": "18:30"
+ },
+ {
+  "id": "rpg-03-1630-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "16:30",
+  "titulo": "Mesa 3 - Malditos Goblins",
+  "mesa": "3",
+  "mestre": "Ban",
+  "descricao": "",
+  "fim": "18:30"
+ },
+ {
+  "id": "rpg-03-1730",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "17:30",
+  "titulo": "Mesa 2 - Vampiro",
+  "mesa": "2",
+  "mestre": "Clara",
+  "descricao": "",
+  "fim": "19:30"
+ },
+ {
+  "id": "rpg-03-1730-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "17:30",
+  "titulo": "Mesa 1 - MMRPG",
+  "mesa": "1",
+  "mestre": "Pingu",
+  "descricao": "",
+  "fim": "19:30"
+ },
+ {
+  "id": "rpg-03-1800",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "18:00",
+  "titulo": "Mesa 4 - Dragonbane",
+  "mesa": "4",
+  "mestre": "Diabo Selvagem",
+  "descricao": "",
+  "fim": "20:00"
+ },
+ {
+  "id": "rpg-03-1800-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "18:00",
+  "titulo": "Mesa 3 - MMRPG",
+  "mesa": "3",
+  "mestre": "Sancho",
+  "descricao": "",
+  "fim": "20:00"
+ },
+ {
+  "id": "rpg-03-1900",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "19:00",
+  "titulo": "Mesa 2 - Daggerheart",
+  "mesa": "2",
+  "mestre": "Byel",
+  "descricao": "",
+  "fim": "21:00"
+ },
+ {
+  "id": "rpg-03-1900-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "19:00",
+  "titulo": "Mesa 1 - Vampiro",
+  "mesa": "1",
+  "mestre": "Esdras",
+  "descricao": "",
+  "fim": "21:00"
+ },
+ {
+  "id": "rpg-03-1930",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "19:30",
+  "titulo": "Mesa 4 - STALKER",
+  "mesa": "4",
+  "mestre": "Rod Sousa",
+  "descricao": "",
+  "fim": "21:30"
+ },
+ {
+  "id": "rpg-03-1930-2",
+  "palco": "rpg",
+  "dia": "03",
+  "ini": "19:30",
+  "titulo": "Mesa 3 - Lobisomem",
+  "mesa": "3",
+  "mestre": "Zenon",
+  "descricao": "",
+  "fim": "21:30"
+ },
+ {
+  "id": "thunder-03-1230",
+  "palco": "thunder",
+  "dia": "03",
+  "ini": "12:30",
+  "titulo": "Screening Especial - Vingadores: Ultimato Encore",
+  "descricao": "Uma exibição especial na programação do Marvel Day no Palco Thunder! Venha conferir nas telonas Vingadores: Ultimato Encore e sinta de novo toda a energia desse clássico épico ao lado de milhares de fãs!",
+  "fim": "14:00"
+ },
+ {
+  "id": "thunder-03-1600",
+  "palco": "thunder",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "ASSEMBLE! CCXP Live Talk Show",
+  "descricao": "O Assemble! CCXP Live Talk Show chega ao Palco Thunder com um encontro especial que celebra diferentes facetas do universo Marvel, reunindo artistas e talentos que fazem parte da história que a gente tanto ama. Apresentado pelo rei do spoiler, João Jedi, e pela maravilhosa Isa Pagliari, Assemble! CCXP Live Talk show é um programa pra quem ama quadrinhos, as vozes por trás dos heróis e tudo que faz esse universo ser tão épico. Já prepara o coração e vem viver esse encontro com a gente no CCXPMarvelDay da CCXP26!",
+  "fim": "17:30"
+ },
+ {
+  "id": "thunder-03-1900",
+  "palco": "thunder",
+  "dia": "03",
+  "ini": "19:00",
+  "titulo": "MARVEL STUDIOS APRESENTA: VINGADORES – DOUTOR DESTINO",
+  "descricao": "Encerrando de forma épica o nosso CCXP Marvel Day no Palco Thunder, o painel do lançamento mais aguardado pelos fãs de Marvel - Vingadores: Doutor Destino! E não vamos falar mais nada por aqui, sem spoilers!",
+  "fim": "20:00"
+ },
+ {
+  "id": "universe-03-1300",
+  "palco": "universe",
+  "dia": "03",
+  "ini": "13:00",
+  "titulo": "Huntrix, As Lendas do K-POP - Por Estrelando Produções",
+  "descricao": "Conteúdo para crianças. Por trás dos palcos, elas são ídolos globais. Por trás das luzes, elas são caçadoras! Prepare-se para uma performance eletrizante inspirada no grande sucesso das telas, prestando uma homenagem imperdível às icônicas personagens que conquistaram o mundo. Rumi, Mira e Zoey dão vida às Huntrix no Palco Universe, trazendo toda a energia, o talento e a vibração das maiores guerreiras da música. Venha vibrar com este espetáculo único onde a paixão pelo K-Pop e a magia dos palcos se encontram!",
+  "fim": "14:00"
+ },
+ {
+  "id": "universe-03-1400",
+  "palco": "universe",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "MARVEL: O MULTIVERSO DAS VOZES",
+  "descricao": "Já imaginou conhecer as vozes brasileiras por trás dos seus heróis favoritos? O Marvel Day na CCXP reúne um time lendário da dublagem nacional: Sérgio Cantú (diretor e voz do Aranha de Andrew Garfield), Marco Ribeiro (Homem de Ferro), Mauro Horta (Thor), Raphael Rossatto (Senhor das Estrelas), Manolo Rey (Aranha de Tobey Maguire) e Felipe Grinnan (Aranha Ultimate). Prepare-se para bastidores, histórias de estúdio e muita nostalgia sobre quem dá alma ao MCU!",
+  "fim": "15:00"
+ },
+ {
+  "id": "universe-03-1500",
+  "palco": "universe",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Desfile Cosplay & Marvel: Cosplayers, Assemble!",
+  "descricao": "Nos Desfiles Diários do Palco Universe by Universidade Cruzeiro do Sul, qualquer cosplayer tem a chance de brilhar ao vivo, mostrar todo o seu amor pelo personagem e transformar minutos de apresentação em uma memória inesquecível! E o melhor: se a energia da galera e os aplausos no final já valem a experiência, os destaques do dia ainda levam prêmios exclusivos para casa. E não pára por aí! O Palco Universe by Universidade Cruzeiro do Sul, não poderia ficar de fora do Marvel Day e para celebrarmos juntos com os nossos cosplayers organizamos o Marvel: Cosplayers, Assemble!, onde convidamos todos os cosplayers que estarão de qualquer personagem da Marvel para subirem ao palco para registrarmos esse momento de forma muito especial! Venha fazer parte desse momento! Basta fazer a sua inscrição conosco até 1hr antes do Desfile! (sujeito à lotação). Venha fazer parte do espetáculo!",
+  "fim": "16:00"
+ },
+ {
+  "id": "universe-03-1600",
+  "palco": "universe",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "Standup - Mr. Geek By GAMESCOM LATAM",
+  "descricao": "Quem é o mais nerd de todos? Marco Ribeiro e Manolo Rey vão descobrir em uma disputa hilária que mistura game show, humor e cultura geek! Em um desafio eletrizante sobre filmes, séries, games e quadrinhos, os dois competem pelo título de Mr. Geek. Mas a vitória não depende só deles: o público tem voz ativa para ajudar, responder e decidir quem leva a coroa. Prepare-se para muita diversão, interação e surpresas neste palco!",
+  "fim": "17:00"
+ },
+ {
+  "id": "universe-03-1700",
+  "palco": "universe",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "Banzai JBC - O Brasil encontra o Japão em novas histórias",
+  "descricao": "Prepare-se para uma viagem sem escalas entre o Brasil e o Japão! A Editora JBC convoca autores e editores para um bate-papo imperdível sobre os grandes lançamentos e as novidades que desembarcam na CCXP 2026. Venha descobrir os bastidores, as inspirações e os universos criativos por trás de novas vozes nacionais e títulos inéditos vindos direto do Japão. Um encontro exclusivo para celebrar a paixão pelos mangás, repleto de interações, novidades fresquinhas e brindes especiais para quem estiver com a gente!",
+  "fim": "18:00"
+ },
+ {
+  "id": "universe-03-1800",
+  "palco": "universe",
+  "dia": "03",
+  "ini": "18:00",
+  "titulo": "TORNEIO COSPLAY UNIVERSE BY HONDA | ELIMINATÓRIA QUINTA-FEIRA",
+  "descricao": "O palco mais épico da cultura pop vai tremer! O Torneio Cosplay Universe by Honda traz 60 cosplayers selecionados para se enfrentarem ao vivo durante todos os dias da CCXP26. Prepare-se para ver muita técnica, inventividade, performances inesquecíveis e toneladas de cola quente em ação nas eliminatórias de quinta a sábado. E a tensão máxima chega no domingo com a grande final que vai coroar os melhores da edição! Venha torcer de perto e celebrar a arte do cosplay em grande estilo.",
+  "fim": "19:00"
+ },
+ {
+  "id": "universe-03-1900",
+  "palco": "universe",
+  "dia": "03",
+  "ini": "19:00",
+  "titulo": "SHOW - Banda Miura JAM",
+  "descricao": "Miura Jam é um canal dedicado a músicas de Animes e Games que já conta com quase 500 mil inscritos no YouTube e 1 milhão de ouvintes no Spotify! O projeto foi criado pelo músico Daniel Miura e traz diversas colaborações especiais (JAM). O nome J.A.M. não representa apenas a ideia de jam sessions, mas também Japanese Anime Music! Além de covers, o projeto gravou músicas autorais para projetos como BAGDEX, Sense Life(Animation), Pocket Bravery, XDragoon, A Lenda de Bóia entre outros A banda promete um show repleto dos maiores sucessos do canal, além de surpresas especiais!",
+  "fim": "20:00"
+ },
+ {
+  "id": "valley-03-1400",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Chico Barney, Danilo Beyruth e Andrei Bressan",
+  "mesa": "5",
+  "descricao": "",
+  "fim": "15:00"
+ },
+ {
+  "id": "valley-03-1400-2",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Rafael Albuquerque",
+  "mesa": "1",
+  "descricao": "",
+  "fim": "15:00"
+ },
+ {
+  "id": "valley-03-1400-3",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "14:00",
+  "titulo": "Marcatti",
+  "mesa": "8",
+  "descricao": "",
+  "fim": "15:00"
+ },
+ {
+  "id": "valley-03-1500",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Ian SBF e Tobias",
+  "mesa": "7",
+  "descricao": "",
+  "fim": "16:00"
+ },
+ {
+  "id": "valley-03-1500-2",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Gabriel Arrais e Abel",
+  "mesa": "8",
+  "descricao": "",
+  "fim": "16:00"
+ },
+ {
+  "id": "valley-03-1500-3",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Timm Smoke",
+  "mesa": "7",
+  "descricao": "",
+  "fim": "16:00"
+ },
+ {
+  "id": "valley-03-1500-4",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Rafael de Latorre",
+  "mesa": "4",
+  "descricao": "",
+  "fim": "16:00"
+ },
+ {
+  "id": "valley-03-1500-5",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Historia em quadrinhos - Battle Porn",
+  "mesa": "6",
+  "descricao": "De Danilo Beyruth e Chico Barney, editora Comix Zone.",
+  "fim": "16:00"
+ },
+ {
+  "id": "valley-03-1500-6",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "15:00",
+  "titulo": "Historia em quadrinhos - Battle Porn",
+  "mesa": "5",
+  "descricao": "De Danilo Beyruth e Chico Barney, editora Comix Zone.",
+  "fim": "16:00"
+ },
+ {
+  "id": "valley-03-1600",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "16:00",
+  "titulo": "KÁTIA FLÁVIA E AS MULHERES DE FAUSTO",
+  "mesa": "1",
+  "descricao": "Hq que adapta as mais famosas músicas de Fausto Fawcett para os quadrinhos, com o roteiro de Nikki Nixon e várias artistas. A coletânea tem capa de Luiza Lemos e várias artistas, onde 4 das 6 autoras estarão presentes na sessão de autógrafos da Chiaroscuro.",
+  "fim": "17:00"
+ },
+ {
+  "id": "valley-03-1700",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "Guilherme Freitas (Brush Rush)",
+  "mesa": "2",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-03-1700-2",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "Glitch Tellend",
+  "mesa": "1",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "valley-03-1700-3",
+  "palco": "valley",
+  "dia": "03",
+  "ini": "17:00",
+  "titulo": "Rafael Bittencourt",
+  "mesa": "3",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
   "id": "blast-04-1200",
   "palco": "blast",
   "dia": "04",
@@ -139,9 +1058,18 @@
   "palco": "blast",
   "dia": "04",
   "ini": "17:15",
-  "titulo": "MEGA PAINEL DOS COLECIONÁVEIS",
-  "descricao": "Todd McFarlane, criador de Spawn, abre um bloco de revelações de colecionáveis no Palco Blast! Em seguida, Hasbro e Iron Studios mostram novidades de G.I. Joe, Marvel, Star Wars e Disney. Com apresentação de Analu Pimenta.",
+  "titulo": "Iron Studios, Hasbro e McFarlane Toys com a presença de Todd McFarlane!",
+  "descricao": "Todd McFarlane, criador de Spawn, abre um bloco de revelações de colecionáveis no Palco Blast! by Seara. Em seguida, Hasbro e Iron Studios mostram novidades de G.I. Joe, Marvel, Star Wars e Disney. Com apresentação de Analu Pimenta.",
   "fim": "18:45"
+ },
+ {
+  "id": "blast-04-1845",
+  "palco": "blast",
+  "dia": "04",
+  "ini": "18:45",
+  "titulo": "Piano Blast! com Eddy Norole",
+  "descricao": "Um respiro musical entre os painéis: no Piano Blast!, Eddy Norole senta ao piano para um pocket show de 15 minutos com canções da cultura pop, ao vivo no Palco Blast!",
+  "fim": "19:00"
  },
  {
   "id": "blast-04-1900",
@@ -150,15 +1078,6 @@
   "ini": "19:00",
   "titulo": "RENT 30 ANOS – O fenômeno da Broadway de volta ao Brasil",
   "descricao": "RENT completa 30 anos e volta ao Brasil! Kleber Montanheiro, Gui Leal e Mariana Elisabetsky sobem ao Palco Blast! para apresentar a nova montagem do musical que revolucionou a Broadway.",
-  "fim": "19:30"
- },
- {
-  "id": "blast-04-1930",
-  "palco": "blast",
-  "dia": "04",
-  "ini": "19:30",
-  "titulo": "Piano Blast! com Eddy Norole",
-  "descricao": "Um respiro musical entre os painéis: no Piano Blast!, Eddy Norole senta ao piano para um pocket show de 15 minutos com canções da cultura pop, ao vivo no Palco Blast!",
   "fim": "19:45"
  },
  {
@@ -376,132 +1295,6 @@
   "titulo": "Rafael Bittencourt homenageia Raul Seixas: o protogeek brasileiro",
   "descricao": "Rafael Bittencourt, guitarrista do Angra, presta homenagem a Raul Seixas, o protogeek brasileiro, no Palco Blast! Música, histórias e o lado ficção científica e místico de um dos maiores nomes do rock nacional.",
   "fim": "20:10"
- },
- {
-  "id": "chiaroscuro-03-1200",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "12:00",
-  "titulo": "Campeonato Mortal Valley",
-  "descricao": "No palco do estande Chiaroscuro Studios, 16 artistas se enfrentam em uma eletrizante Batalha de Desenho: o Campeonato Mortal Valley! Em cada duelo, dois artistas criam ilustrações ao vivo a partir de um tema pré-definido ou sorteado na hora. O público decide quem vence e avança para a próxima fase, até restar apenas um — o grande campeão do Mortal Valley da Chiaroscuro Studios!",
-  "fim": "12:20"
- },
- {
-  "id": "chiaroscuro-03-1220",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "12:20",
-  "titulo": "Overpower – Como Jogar",
-  "descricao": "Conheça o universo de Overpower! Nesta ativação, o público poderá aprender as regras do jogo, conhecer suas mecânicas e descobrir como montar estratégias para enfrentar seus adversários. Uma oportunidade para novos jogadores conhecerem o game e para fãs relembrarem suas habilidades!",
-  "fim": "13:00"
- },
- {
-  "id": "chiaroscuro-03-1300",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "13:00",
-  "titulo": "Personalizando Produtos – Evolukit",
-  "descricao": "Criatividade em cada detalhe! Nesta ativação, artistas da Chiaroscuro Studios irão personalizar produtos da Evolukit ao vivo, transformando cada peça em uma criação exclusiva e mostrando diferentes possibilidades de expressão artística.",
-  "fim": "13:40"
- },
- {
-  "id": "chiaroscuro-03-1340",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "13:40",
-  "titulo": "Personalizando Produtos – Jet",
-  "descricao": "Transforme produtos em peças únicas! Nesta ativação, artistas da Chiaroscuro Studios personalizam produtos da Jet ao vivo, criando desenhos exclusivos e mostrando como a arte pode transformar objetos do dia a dia em itens especiais.",
-  "fim": "14:00"
- },
- {
-  "id": "chiaroscuro-03-1400",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Campeonato Mortal Valley",
-  "descricao": "No palco do estande Chiaroscuro Studios, 16 artistas se enfrentam em uma eletrizante Batalha de Desenho: o Campeonato Mortal Valley! Em cada duelo, dois artistas criam ilustrações ao vivo a partir de um tema pré-definido ou sorteado na hora. O público decide quem vence e avança para a próxima fase, até restar apenas um — o grande campeão do Mortal Valley da Chiaroscuro Studios!",
-  "fim": "14:20"
- },
- {
-  "id": "chiaroscuro-03-1420",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "14:20",
-  "titulo": "Personalizando Produtos – Macrotoys",
-  "descricao": "A arte encontra o universo dos colecionáveis! Acompanhe artistas da Chiaroscuro Studios personalizando produtos da Macrotoys ao vivo, dando um toque artístico e exclusivo a cada peça.",
-  "fim": "15:00"
- },
- {
-  "id": "chiaroscuro-03-1500",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Overpower – Com Desenho ao Vivo",
-  "descricao": "Overpower ganha vida através da arte! Acompanhe um artista criando uma ilustração ao vivo, celebrando os personagens e o universo do jogo. Uma oportunidade de conferir de perto o processo criativo e ver a arte ganhar forma diante do público.",
-  "fim": "15:40"
- },
- {
-  "id": "chiaroscuro-03-1540",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "15:40",
-  "titulo": "Personalizando Produtos – Jet",
-  "descricao": "Transforme produtos em peças únicas! Nesta ativação, artistas da Chiaroscuro Studios personalizam produtos da Jet ao vivo, criando desenhos exclusivos e mostrando como a arte pode transformar objetos do dia a dia em itens especiais.",
-  "fim": "16:00"
- },
- {
-  "id": "chiaroscuro-03-1600",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "Campeonato Mortal Valley",
-  "descricao": "No palco do estande Chiaroscuro Studios, 16 artistas se enfrentam em uma eletrizante Batalha de Desenho: o Campeonato Mortal Valley! Em cada duelo, dois artistas criam ilustrações ao vivo a partir de um tema pré-definido ou sorteado na hora. O público decide quem vence e avança para a próxima fase, até restar apenas um — o grande campeão do Mortal Valley da Chiaroscuro Studios!",
-  "fim": "16:20"
- },
- {
-  "id": "chiaroscuro-03-1620",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "16:20",
-  "titulo": "Personalizando Produtos – Tinco",
-  "descricao": "Produtos ganham uma identidade própria através da arte! Acompanhe artistas da Chiaroscuro Studios personalizando produtos da Tinco ao vivo e descubra como ilustrações e criatividade podem transformar cada peça em algo único.",
-  "fim": "17:00"
- },
- {
-  "id": "chiaroscuro-03-1700",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "17:00",
-  "titulo": "Desenhando com Residiuum",
-  "descricao": "Em uma performance artística exclusiva, os artistas da Chiaroscuro Studios e os desenhistas do universo de Residiuum exploram esse mundo através do desenho ao vivo. Traços e cores ganham vida no papel, unindo narrativa, arte e emoção em uma experiência imersiva e inspiradora.",
-  "fim": "17:40"
- },
- {
-  "id": "chiaroscuro-03-1740",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "17:40",
-  "titulo": "Personalizando Produtos – Macrotoys",
-  "descricao": "A arte encontra o universo dos colecionáveis! Acompanhe artistas da Chiaroscuro Studios personalizando produtos da Macrotoys ao vivo, dando um toque artístico e exclusivo a cada peça.",
-  "fim": "18:00"
- },
- {
-  "id": "chiaroscuro-03-1800",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "18:00",
-  "titulo": "Campeonato Mortal Valley",
-  "descricao": "No palco do estande Chiaroscuro Studios, 16 artistas se enfrentam em uma eletrizante Batalha de Desenho: o Campeonato Mortal Valley! Em cada duelo, dois artistas criam ilustrações ao vivo a partir de um tema pré-definido ou sorteado na hora. O público decide quem vence e avança para a próxima fase, até restar apenas um — o grande campeão do Mortal Valley da Chiaroscuro Studios!",
-  "fim": "18:20"
- },
- {
-  "id": "chiaroscuro-03-1820",
-  "palco": "chiaroscuro",
-  "dia": "03",
-  "ini": "18:20",
-  "titulo": "Personalizando Produtos – Evolukit",
-  "descricao": "Criatividade em cada detalhe! Nesta ativação, artistas da Chiaroscuro Studios irão personalizar produtos da Evolukit ao vivo, transformando cada peça em uma criação exclusiva e mostrando diferentes possibilidades de expressão artística.",
-  "fim": "19:20"
  },
  {
   "id": "chiaroscuro-04-1200",
@@ -900,51 +1693,6 @@
   "fim": "19:00"
  },
  {
-  "id": "creators-03-1500",
-  "palco": "creators",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Nick @nickbgg",
-  "descricao": "",
-  "fim": "16:00"
- },
- {
-  "id": "creators-03-1600",
-  "palco": "creators",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "Cosplay Prof. Xavier Com @machadinho_br",
-  "descricao": "",
-  "fim": "17:00"
- },
- {
-  "id": "creators-03-1700",
-  "palco": "creators",
-  "dia": "03",
-  "ini": "17:00",
-  "titulo": "Gustavo Mendes",
-  "descricao": "",
-  "fim": "18:00"
- },
- {
-  "id": "creators-03-1800",
-  "palco": "creators",
-  "dia": "03",
-  "ini": "18:00",
-  "titulo": "Cosplayers X-men, Wolverine @the.redan, Ciclope @reggiocos, Gambit @dilucos, Psylocke @amanda_calabria e Vampira @samslordello",
-  "descricao": "",
-  "fim": "19:00"
- },
- {
-  "id": "creators-03-1900",
-  "palco": "creators",
-  "dia": "03",
-  "ini": "19:00",
-  "titulo": "Marcos castro e Luciana D'aulizio",
-  "descricao": "",
-  "fim": "20:00"
- },
- {
   "id": "creators-04-1300",
   "palco": "creators",
   "dia": "04",
@@ -1141,116 +1889,6 @@
   "titulo": "Gaveta",
   "descricao": "",
   "fim": "20:00"
- },
- {
-  "id": "fa-03-1300",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "13:00",
-  "titulo": "John Rhys-Davies | Sessão de Autógrafo",
-  "convidado": "John Rhys-Davies",
-  "preco": "R$ 300,00",
-  "descricao": "",
-  "fim": "14:00"
- },
- {
-  "id": "fa-03-1300-2",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "13:00",
-  "titulo": "Elijah Wood | Sessão de Autógrafo",
-  "convidado": "Elijah Wood",
-  "preco": "R$ 440,00",
-  "descricao": "",
-  "fim": "14:00"
- },
- {
-  "id": "fa-03-1400",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Elijah Wood | Sessão de Foto individual",
-  "convidado": "Elijah Wood",
-  "preco": "R$ 500,00",
-  "descricao": "",
-  "fim": "15:00"
- },
- {
-  "id": "fa-03-1400-2",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Dominic Monaghan | Sessão de Foto individual",
-  "convidado": "Dominic Monaghan",
-  "preco": "R$ 410,00",
-  "descricao": "",
-  "fim": "15:00"
- },
- {
-  "id": "fa-03-1400-3",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Billy Boyd | Sessão de Autógrafo",
-  "convidado": "Billy Boyd",
-  "preco": "R$ 300,00",
-  "descricao": "",
-  "fim": "15:00"
- },
- {
-  "id": "fa-03-1530",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "15:30",
-  "titulo": "Elijah Wood | Sessão de Foto individual",
-  "convidado": "Elijah Wood",
-  "preco": "R$ 500,00",
-  "descricao": "",
-  "fim": "16:30"
- },
- {
-  "id": "fa-03-1600",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "Dominic Monaghan | Sessão de Autógrafo",
-  "convidado": "Dominic Monaghan",
-  "preco": "R$ 300,00",
-  "descricao": "",
-  "fim": "17:00"
- },
- {
-  "id": "fa-03-1600-2",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "Billy Boyd | Sessão de Foto individual",
-  "convidado": "Billy Boyd",
-  "preco": "R$ 410,00",
-  "descricao": "",
-  "fim": "17:00"
- },
- {
-  "id": "fa-03-1800",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "18:00",
-  "titulo": "John Rhys-Davies | Sessão de Foto individual",
-  "convidado": "John Rhys-Davies",
-  "preco": "R$ 360,00",
-  "descricao": "",
-  "fim": "19:00"
- },
- {
-  "id": "fa-03-1830",
-  "palco": "fa",
-  "dia": "03",
-  "ini": "18:30",
-  "titulo": "Elijah Wood | Sessão de Foto individual",
-  "convidado": "Elijah Wood",
-  "preco": "R$ 500,00",
-  "descricao": "",
-  "fim": "19:30"
  },
  {
   "id": "fa-04-1300",
@@ -1495,69 +2133,6 @@
   "fim": "17:00"
  },
  {
-  "id": "magic-03-1315",
-  "palco": "magic",
-  "dia": "03",
-  "ini": "13:15",
-  "titulo": "Abertura do Palco - Rafael Studart e Didi Braguinha",
-  "descricao": "",
-  "fim": "13:30"
- },
- {
-  "id": "magic-03-1330",
-  "palco": "magic",
-  "dia": "03",
-  "ini": "13:30",
-  "titulo": "Oaklore",
-  "descricao": "Criaturas, preparem asas e escamas! Todos os dias no Palco Magic, a banda residente Oaklore embala a celebração Fellowship Forever com um show inspirado em O Senhor dos Anéis. Ao som de grandes trilhas de fantasia, sinta-se numa verdadeira taverna da Terra-média. Venha dançar e brindar!",
-  "fim": "14:50"
- },
- {
-  "id": "magic-03-1450",
-  "palco": "magic",
-  "dia": "03",
-  "ini": "14:50",
-  "titulo": "Imagem & Dragão",
-  "descricao": "No Palco Magic, Rafa Studart e Didi Braguinha apresentam o Imagem & Dragão! No comando das lousas, Edu Souza e Rafael Loureiro, artistas da Chiaroscuro, formam duplas com pessoas escolhidas na plateia. A missão: adivinhar criaturas em 60s só com desenhos ou mímicas (sem falar!). Em 3 rodadas, quem pontuar mais vence e leva prêmios!",
-  "fim": "15:20"
- },
- {
-  "id": "magic-03-1520",
-  "palco": "magic",
-  "dia": "03",
-  "ini": "15:20",
-  "titulo": "Nerdsbonde em RPG Marvel: superpoderes, superproblemas",
-  "descricao": "E se você tivesse o poder do seu herói favorito, mas com um defeito escolhido pelo público? Cada jogador escolhe um superpoder da Marvel. A plateia decide, ao vivo, qual será a limitação absurda daquele poder. A partir daí, o mestre cria uma cena onde o grupo precisa salvar o dia usando esses poderes bugados. 100% improvisado, interativo e hilário. O público não só assiste, ele cria o desafio.",
-  "fim": "16:30"
- },
- {
-  "id": "magic-03-1630",
-  "palco": "magic",
-  "dia": "03",
-  "ini": "16:30",
-  "titulo": "Combates Medievais",
-  "descricao": "A Companhia Espada de Prata chega com tudo ao Magic Market: espadas, armaduras e um torneio de combate digno das lendas medievais. Os competidores lutarão com a fúria das feras místicas em duelos que só terminam quando restar apenas um campeão de pé.",
-  "fim": "17:45"
- },
- {
-  "id": "magic-03-1745",
-  "palco": "magic",
-  "dia": "03",
-  "ini": "17:45",
-  "titulo": "Desafio dos Fandoms - Criaturas da Marvel",
-  "descricao": "Queremos saber quem são os maiores conhecedores das criaturas fantásticas e monstros do universo da Marvel, e contamos com você. Participe dos desafios, mostre que você sabe lidar com qualquer fera,desde um perigoso Flerken até os dragões lendários, teste seus conhecimentos e concorra a vários prêmios.",
-  "fim": "18:45"
- },
- {
-  "id": "magic-03-1845",
-  "palco": "magic",
-  "dia": "03",
-  "ini": "18:45",
-  "titulo": "Sinfonia Épica: Trilhas Inesquecíveis",
-  "descricao": "O Palco Magic recebe a violinista Cammy para sua estreia épica na CCXP! Com a cultura geek no sangue, ela transforma grandes trilhas sonoras de games, filmes e séries em pura magia musical. Prepare-se para uma apresentação cheia de emoção e nostalgia que vai encantar todas as criaturas. Venha se emocionar com os feitiços sonoros do seu violino!",
-  "fim": "19:45"
- },
- {
   "id": "magic-04-1315",
   "palco": "magic",
   "dia": "04",
@@ -1765,112 +2340,13 @@
   "fim": "19:45"
  },
  {
-  "id": "omelete-03-1330",
+  "id": "omelete-04-1230",
   "palco": "omelete",
-  "dia": "03",
-  "ini": "13:30",
-  "titulo": "Artists' Valley apresenta Brian Michael Bendis",
-  "descricao": "Um dos maiores nomes dos quadrinhos contemporâneos, Brian Michael Bendis sobe ao Palco Omelete by BB Visa para uma entrevista especial na CCXP26! Criador de Miles Morales e responsável por histórias marcantes da Marvel  o roteirista revisita sua trajetória, compartilha bastidores de suas obras mais icônicas e fala sobre o futuro de suas criações.",
-  "fim": "14:00"
- },
- {
-  "id": "omelete-03-1400",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Os Brasileiros na Marvel Comics",
-  "descricao": "O talento brasileiro conquistou seu espaço no universo da Marvel Comics.  O RB Silva sobe ao Palco Omelete by BB Visa para uma conversa especial sobre criatividade, quadrinhos e a força dos artistas brasileiros no mercado internacional.",
-  "fim": "14:30"
- },
- {
-  "id": "omelete-03-1430",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "14:30",
-  "titulo": "O DESTINO DA MARVEL com PeeWee",
-  "descricao": "Qual será o futuro do Universo Cinematográfico da Marvel? Leo e Miguel, do PeeWee, recebem convidados especiais para revisitar os grandes momentos do MCU, discutir seus desafios e imaginar os próximos capítulos dessa história. Entre previsões, escolhas difíceis e muita diversão, os participantes vão decidir quais heróis merecem novos filmes, quem deve se aposentar e quais serão os próximos grandes vilões da Marvel!",
-  "fim": "15:45"
- },
- {
-  "id": "omelete-03-1545",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "15:45",
-  "titulo": "MEGA PAINEL DOS COLECIONÁVEIS - ESPECIAL CCXP MARVEL DAY",
-  "descricao": "Os colecionáveis Marvel tomam o Palco Omelete. Hasbro, Iron Studios e McFarlane Toys se reúnem para apresentar novidades e lançamentos do universo Marvel, com convidados das três marcas e revelações feitas para quem coleciona.",
-  "fim": "16:00"
- },
- {
-  "id": "omelete-03-1600",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "De Quinta Podcast",
-  "descricao": "Um dos maiores podcasts de cultura pop do Brasil, o De Quinta reúne um grupo especial de convidados para celebrarem o Marvel Day e disputarem com os apresentadores, Thiago Romariz e Guilherme Jacobs, o posto de maior conhecedor do MCU. O desafio é simples: montar a melhor equipe para desafiar o Doutor Destino. O vencedor, você escolhe!",
-  "fim": "16:45"
- },
- {
-  "id": "omelete-03-1645",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "16:45",
-  "titulo": "Estamos no Hype de: Marvel Talkshow",
+  "dia": "04",
+  "ini": "12:30",
+  "titulo": "FanFabulous High School Musical",
   "descricao": "",
-  "fim": "17:00"
- },
- {
-  "id": "omelete-03-1700",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "17:00",
-  "titulo": "As vozes da Marvel",
-  "descricao": "",
-  "fim": "17:15"
- },
- {
-  "id": "omelete-03-1715",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "17:15",
-  "titulo": "Rogers: O Musical by Marvel",
-  "descricao": "",
-  "fim": "17:45"
- },
- {
-  "id": "omelete-03-1745",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "17:45",
-  "titulo": "O Julgamento de Steve Rogers com Guilda CCXP e Miguel Lokia",
-  "descricao": "Steve Rogers, o Capitão América, está no banco dos réus! A Guilda CCXP, programa que conecta a CCXP às comunidades de fãs, recebe Miguel Lokia para um julgamento especial de um dos maiores heróis da Marvel. Entre decisões controversas, dilemas morais e momentos icônicos do MCU, os participantes vão debater se o Capitão América é realmente o herói que todos acreditam. E a plateia terá voz nesse veredito!",
-  "fim": "18:30"
- },
- {
-  "id": "omelete-03-1830",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "18:30",
-  "titulo": "CCXP TalkShow: Homem-Aranha",
-  "descricao": "",
-  "fim": "19:00"
- },
- {
-  "id": "omelete-03-1900",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "19:00",
-  "titulo": "Estamos no Hype de: Doomsday",
-  "descricao": "",
-  "fim": "20:00"
- },
- {
-  "id": "omelete-03-2000",
-  "palco": "omelete",
-  "dia": "03",
-  "ini": "20:00",
-  "titulo": "MARVEL STUDIOS APRESENTA: VINGADORES – DOUTOR DESTINO",
-  "descricao": "",
-  "fim": "21:00"
+  "fim": "13:00"
  },
  {
   "id": "omelete-04-1300",
@@ -1888,24 +2364,24 @@
   "ini": "13:15",
   "titulo": "Canal Brasil apresenta: Amora",
   "descricao": "O Canal Brasil chega à CCXP para um bate-papo especial sobre Amora, sua nova série original. Com a presença da diretora Juliana Rojas e das atrizes Thainá Duarte e Bruna Linzmeyer, o painel promete revelar detalhes dos bastidores, curiosidades da produção e os desafios de dar vida a essa história. Uma oportunidade para conhecer mais sobre a série e mergulhar no universo de Amora antes de sua estreia!",
-  "fim": "13:50"
+  "fim": "13:45"
  },
  {
-  "id": "omelete-04-1350",
+  "id": "omelete-04-1345",
   "palco": "omelete",
   "dia": "04",
-  "ini": "13:50",
+  "ini": "13:45",
   "titulo": "Gaveta apresenta MCU - METAL Cinematic Universe",
   "descricao": "Gaveta sobe ao Palco Omelete da CCXP26 para uma entrevista especial sobre seu mais novo projeto musical: a banda MCU – Metal Cinematic Universe! Conhecido por sua criatividade e humor, ele vai compartilhar os bastidores da formação da banda, suas inspirações e a proposta de unir música, metal e cultura pop. Um bate-papo sobre essa nova fase de sua carreira e o que os fãs podem esperar do projeto!",
-  "fim": "14:05"
+  "fim": "14:00"
  },
  {
-  "id": "omelete-04-1405",
+  "id": "omelete-04-1400",
   "palco": "omelete",
   "dia": "04",
-  "ini": "14:05",
+  "ini": "14:00",
   "titulo": "BBB + ROBLOX: O BIG FONE VAI TOCAR NA CCXP!",
-  "descricao": "",
+  "descricao": "O Big Fone vai tocar na CCXP! O Big Brother Brasil e Roblox se encontram em uma experiência inédita que leva um dos maiores fenômenos da cultura pop brasileira para o universo dos games. Com apresentação de Breno, do Omelete, o painel reúne convidados especiais para revelar os bastidores da parceria e do jogo Mistério BBB, explorar o encontro entre o reality e a comunidade gamer e apresentar as próximas novidades dessa parceria que chegam em janeiro. Uma conversa sobre entretenimento, games, criatividade e novas formas de viver o BBB.",
   "fim": "14:50"
  },
  {
@@ -1924,6 +2400,15 @@
   "ini": "15:20",
   "titulo": "Miraculous - O Show Oficial da LadyBug",
   "descricao": "Os heróis de Paris saem das telas e sobem ao Palco Omelete by BB Visa.",
+  "fim": "15:25"
+ },
+ {
+  "id": "omelete-04-1525",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "15:25",
+  "titulo": "FanFabulous High School Musical",
+  "descricao": "",
   "fim": "15:45"
  },
  {
@@ -1978,7 +2463,16 @@
   "ini": "19:00",
   "titulo": "CCXP Studios apresenta: FELLOWSHIP FOREVER",
   "descricao": "",
-  "fim": "20:00"
+  "fim": "19:35"
+ },
+ {
+  "id": "omelete-04-1935",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "19:35",
+  "titulo": "Iron Studios, Hasbro e McFarlane Toys com a presença de Todd McFarlane!",
+  "descricao": "Todd McFarlane, criador de Spawn, abre um bloco de revelações de colecionáveis no Palco Omelete by BB Visa! Em seguida, Hasbro e Iron Studios mostram novidades de G.I. Joe, Marvel, Star Wars e Disney. Com apresentação de João Jedi e Bruna Nóbrega.",
+  "fim": "20:35"
  },
  {
   "id": "omelete-05-1300",
@@ -2224,78 +2718,6 @@
   "fim": "19:30"
  },
  {
-  "id": "omni-03-1300",
-  "palco": "omni",
-  "dia": "03",
-  "ini": "13:00",
-  "titulo": "MPEG 2027: Novos Caminhos, Novos Mangás",
-  "descricao": "Mercado digital, investimento em mangakás nacionais e, claro, novos títulos! A MPEG chega a 2027 com grandes novidades e novos caminhos a explorar. Neste painel, a editora apresenta seus principais lançamentos, projetos e iniciativas para o próximo ano, além de compartilhar seus planos de expansão, fortalecimento de parcerias e valorização da produção nacional. Descubra o que vem por aí e como a MPEG pretende consolidar ainda mais sua presença no mercado brasileiro de mangás!",
-  "fim": "14:00"
- },
- {
-  "id": "omni-03-1400",
-  "palco": "omni",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Painel Guilda CCXP | Colecionar também é contar histórias: nostalgia, identidade e conexão",
-  "descricao": "Um bate-papo sobre como o colecionismo vai muito além das peças: é sobre memórias, identidade, comunidade e as histórias que cada coleção ajuda a contar.",
-  "fim": "15:00"
- },
- {
-  "id": "omni-03-1500",
-  "palco": "omni",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Painel Guilda CCXP | Como começar a ler quadrinhos?",
-  "descricao": "Todo fã lembra de uma primeira HQ ou mangá. O painel discute como bibliotecas, gibitecas e projetos comunitários podem ser essa porta de entrada para novos leitores.",
-  "fim": "16:00"
- },
- {
-  "id": "omni-03-1600",
-  "palco": "omni",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "O ÁRABE DO FUTURO, SHINTARO KAGO E OUTRAS HQS INTERNACIONAIS",
-  "descricao": "A editora Tábula irá revelar seus próximos lançamentos internacionais e parcerias com grandes artistas e franquias consolidadas pelas quais os fãs brasileiros são apaixonados. Em um painel especial focado na comunidade geek, a equipe editorial trará todos os detalhes dos bastidores de produção, revelando os processos de tradução, os cuidados minuciosos com o design gráfico e os grandes diferenciais que tornam as edições brasileiras itens bem indispensáveis na coleção de todo e qualquer bom leitor.",
-  "fim": "17:00"
- },
- {
-  "id": "omni-03-1700",
-  "palco": "omni",
-  "dia": "03",
-  "ini": "17:00",
-  "titulo": "Poptopia 2027: Por Dentro de Hyde Street e Novos Projetos",
-  "descricao": "A Editora Poptopia sobe ao palco da CCXP para  celebrar um ano de forte expansão no mercado editorial brasileiro e apresentar um catálogo ambicioso para 2027. Consolidada como uma das casas independentes mais atuantes na curadoria de quadrinhos e obras sobre a nona arte, a editora conduzirá um painel especial que une retrospectiva de grandes lançamentos, convidados internacionais de peso e revelações inéditas para os leitores.",
-  "fim": "18:00"
- },
- {
-  "id": "omni-03-1800",
-  "palco": "omni",
-  "dia": "03",
-  "ini": "18:00",
-  "titulo": "Entre Mestres e Novos Mundos: A Cyberpulp Comix em 2027",
-  "descricao": "A Cyberpulp Comix apresenta seus destaques para 2027 em um painel que une grandes mestres e novos mundos. Miguel Paiva abre a sessão com o resgate do grande Ed Mort. Felipe Sobreiro assume o palco para discutir processos visuais e sua carreira internacional. O painel termina com anúncios exclusivos de títulos que trazem mais mestres dos quadrinhos, mangá, terror contemporâneo e obras com forte influência cinematográfica. Uma prévia completa da próxima fase da Cyberpulp Comix.",
-  "fim": "19:00"
- },
- {
-  "id": "omni-03-1900",
-  "palco": "omni",
-  "dia": "03",
-  "ini": "19:00",
-  "titulo": "De volta ao Mundo POP da Companhia das Letras",
-  "descricao": "O universo POP da Companhia das Letras está de volta à CCXP! Os selos Suma, Seguinte, Quadrinhos na Cia., Companhia das Letrinhas, Paralela, Bloom Brasil e JBC se reúnem para apresentar os lançamentos que prometem conquistar os leitores nesta edição do evento. Entre mangás, quadrinhos, romances e histórias para todos os gostos, nossos editores e convidados vão compartilhar os destaques que já estão disponíveis na CCXP, revelar curiosidades dos bastidores e dar um gostinho das novidades que vêm por aí.",
-  "fim": "20:00"
- },
- {
-  "id": "omni-03-2000",
-  "palco": "omni",
-  "dia": "03",
-  "ini": "20:00",
-  "titulo": "Mythos revela novidades com a participação de Howard Chaykin",
-  "descricao": "Howard Chaykin, lenda dos quadrinhos, vem à CCXP falar dos seus títulos na Mythos! O painel traz ainda anúncios de continuidades e lançamentos de Bonelli, Pulps, Heróis, Franco-belgas e muitas surpresas, com os editores da casa. Venha descobrir o que a Mythos prepara e saia com a lista de desejos pronta!",
-  "fim": "21:00"
- },
- {
   "id": "omni-04-1300",
   "palco": "omni",
   "dia": "04",
@@ -2519,226 +2941,6 @@
   "titulo": "EDEXS 2027: Speed Racer 60 anos e a revelação do selo ÍCONES",
   "descricao": "Speed Racer faz 60 anos, e a EDEXS revela o selo ÍCONES na CCXP! Em parceria oficial com a Tatsunoko, a editora apresenta a Edição Suprema dos quadrinhos de Speed Racer, que abre oficialmente as comemorações mundiais da franquia. O painel também revela ÍCONES, a nova linha de quadrinhos em parceria com a Warner Bros., com títulos de Warner Bros. Animation, Cartoon Network e Hanna-Barbera, e apresenta uma prévia dos lançamentos da EDEXS para 2027.",
   "fim": "20:00"
- },
- {
-  "id": "rpg-03-1300",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "13:00",
-  "titulo": "Mesa 2 - D&D Marvel",
-  "mesa": "2",
-  "mestre": "Ban",
-  "descricao": "",
-  "fim": "15:00"
- },
- {
-  "id": "rpg-03-1300-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "13:00",
-  "titulo": "Mesa 1 - Koboa",
-  "mesa": "1",
-  "mestre": "Manchae",
-  "descricao": "",
-  "fim": "15:00"
- },
- {
-  "id": "rpg-03-1330",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "13:30",
-  "titulo": "Mesa 4 - Daggerheart",
-  "mesa": "4",
-  "mestre": "Nadja",
-  "descricao": "",
-  "fim": "15:30"
- },
- {
-  "id": "rpg-03-1330-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "13:30",
-  "titulo": "Mesa 3 - MMRPG",
-  "mesa": "3",
-  "mestre": "Sancho",
-  "descricao": "",
-  "fim": "15:30"
- },
- {
-  "id": "rpg-03-1430",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "14:30",
-  "titulo": "Mesa 2 - Dragonbane",
-  "mesa": "2",
-  "mestre": "Diabo Selvagem",
-  "descricao": "",
-  "fim": "16:30"
- },
- {
-  "id": "rpg-03-1430-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "14:30",
-  "titulo": "Mesa 1 - Perigos & Princesas",
-  "mesa": "1",
-  "mestre": "Clara",
-  "descricao": "",
-  "fim": "16:30"
- },
- {
-  "id": "rpg-03-1500",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Mesa 4 - Lobisomem",
-  "mesa": "4",
-  "mestre": "Zenon",
-  "descricao": "",
-  "fim": "17:00"
- },
- {
-  "id": "rpg-03-1500-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Mesa 3 - D&D Marvel",
-  "mesa": "3",
-  "mestre": "Panda",
-  "descricao": "",
-  "fim": "17:00"
- },
- {
-  "id": "rpg-03-1600",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "Mesa 2 - Koboa",
-  "mesa": "2",
-  "mestre": "Manchae",
-  "descricao": "",
-  "fim": "18:00"
- },
- {
-  "id": "rpg-03-1600-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "Mesa 1 - Malditos Goblins",
-  "mesa": "1",
-  "mestre": "Rubi",
-  "descricao": "",
-  "fim": "18:00"
- },
- {
-  "id": "rpg-03-1630",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "16:30",
-  "titulo": "Mesa 4 - D&D",
-  "mesa": "4",
-  "mestre": "Malka",
-  "descricao": "",
-  "fim": "18:30"
- },
- {
-  "id": "rpg-03-1630-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "16:30",
-  "titulo": "Mesa 3 - Malditos Goblins",
-  "mesa": "3",
-  "mestre": "Ban",
-  "descricao": "",
-  "fim": "18:30"
- },
- {
-  "id": "rpg-03-1730",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "17:30",
-  "titulo": "Mesa 2 - Vampiro",
-  "mesa": "2",
-  "mestre": "Clara",
-  "descricao": "",
-  "fim": "19:30"
- },
- {
-  "id": "rpg-03-1730-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "17:30",
-  "titulo": "Mesa 1 - MMRPG",
-  "mesa": "1",
-  "mestre": "Pingu",
-  "descricao": "",
-  "fim": "19:30"
- },
- {
-  "id": "rpg-03-1800",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "18:00",
-  "titulo": "Mesa 4 - Dragonbane",
-  "mesa": "4",
-  "mestre": "Diabo Selvagem",
-  "descricao": "",
-  "fim": "20:00"
- },
- {
-  "id": "rpg-03-1800-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "18:00",
-  "titulo": "Mesa 3 - MMRPG",
-  "mesa": "3",
-  "mestre": "Sancho",
-  "descricao": "",
-  "fim": "20:00"
- },
- {
-  "id": "rpg-03-1900",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "19:00",
-  "titulo": "Mesa 2 - Daggerheart",
-  "mesa": "2",
-  "mestre": "Byel",
-  "descricao": "",
-  "fim": "21:00"
- },
- {
-  "id": "rpg-03-1900-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "19:00",
-  "titulo": "Mesa 1 - Vampiro",
-  "mesa": "1",
-  "mestre": "Esdras",
-  "descricao": "",
-  "fim": "21:00"
- },
- {
-  "id": "rpg-03-1930",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "19:30",
-  "titulo": "Mesa 4 - STALKER",
-  "mesa": "4",
-  "mestre": "Rod Sousa",
-  "descricao": "",
-  "fim": "21:30"
- },
- {
-  "id": "rpg-03-1930-2",
-  "palco": "rpg",
-  "dia": "03",
-  "ini": "19:30",
-  "titulo": "Mesa 3 - Lobisomem",
-  "mesa": "3",
-  "mestre": "Zenon",
-  "descricao": "",
-  "fim": "21:30"
  },
  {
   "id": "rpg-04-1300",
@@ -3412,33 +3614,6 @@
   "fim": "20:30"
  },
  {
-  "id": "thunder-03-1230",
-  "palco": "thunder",
-  "dia": "03",
-  "ini": "12:30",
-  "titulo": "Screening Especial - Vingadores: Ultimato Encore",
-  "descricao": "Uma exibição especial na programação do Marvel Day no Palco Thunder! Venha conferir nas telonas Vingadores: Ultimato Encore e sinta de novo toda a energia desse clássico épico ao lado de milhares de fãs!",
-  "fim": "14:00"
- },
- {
-  "id": "thunder-03-1600",
-  "palco": "thunder",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "ASSEMBLE! CCXP Live Talk Show",
-  "descricao": "O Assemble! CCXP Live Talk Show chega ao Palco Thunder com um encontro especial que celebra diferentes facetas do universo Marvel, reunindo artistas e talentos que fazem parte da história que a gente tanto ama. Apresentado pelo rei do spoiler, João Jedi, e pela maravilhosa Isa Pagliari, Assemble! CCXP Live Talk show é um programa pra quem ama quadrinhos, as vozes por trás dos heróis e tudo que faz esse universo ser tão épico. Já prepara o coração e vem viver esse encontro com a gente no CCXPMarvelDay da CCXP26!",
-  "fim": "17:30"
- },
- {
-  "id": "thunder-03-1900",
-  "palco": "thunder",
-  "dia": "03",
-  "ini": "19:00",
-  "titulo": "MARVEL STUDIOS APRESENTA: VINGADORES – DOUTOR DESTINO",
-  "descricao": "Encerrando de forma épica o nosso CCXP Marvel Day no Palco Thunder, o painel do lançamento mais aguardado pelos fãs de Marvel - Vingadores: Doutor Destino! E não vamos falar mais nada por aqui, sem spoilers!",
-  "fim": "20:00"
- },
- {
   "id": "thunder-04-1345",
   "palco": "thunder",
   "dia": "04",
@@ -3581,69 +3756,6 @@
   "titulo": "HBO Max apresenta: Harry Potter e a Pedra Filosofal",
   "descricao": "A HBO Max traz a magia de Hogwarts pela primeira vez à CCXP! Um dos lançamentos mais aguardados do ano, a série Harry Potter e a Pedra Filosofal desembarca da plataforma 9 ¾ rumo ao Palco Thunder para oferecer aos fãs um olhar exclusivo sobre os bastidores da produção Original HBO. O painel recebe a showrunner Francesca Gardiner e os atores Nick Frost e Daniel Rigby para um encontro especial repleto de histórias inéditas, revelações e magia.",
   "fim": "19:30"
- },
- {
-  "id": "universe-03-1300",
-  "palco": "universe",
-  "dia": "03",
-  "ini": "13:00",
-  "titulo": "Huntrix, As Lendas do K-POP - Por Estrelando Produções",
-  "descricao": "Conteúdo para crianças. Por trás dos palcos, elas são ídolos globais. Por trás das luzes, elas são caçadoras! Prepare-se para uma performance eletrizante inspirada no grande sucesso das telas, prestando uma homenagem imperdível às icônicas personagens que conquistaram o mundo. Rumi, Mira e Zoey dão vida às Huntrix no Palco Universe, trazendo toda a energia, o talento e a vibração das maiores guerreiras da música. Venha vibrar com este espetáculo único onde a paixão pelo K-Pop e a magia dos palcos se encontram!",
-  "fim": "14:00"
- },
- {
-  "id": "universe-03-1400",
-  "palco": "universe",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "MARVEL: O MULTIVERSO DAS VOZES",
-  "descricao": "Já imaginou conhecer as vozes brasileiras por trás dos seus heróis favoritos? O Marvel Day na CCXP reúne um time lendário da dublagem nacional: Sérgio Cantú (diretor e voz do Aranha de Andrew Garfield), Marco Ribeiro (Homem de Ferro), Mauro Horta (Thor), Raphael Rossatto (Senhor das Estrelas), Manolo Rey (Aranha de Tobey Maguire) e Felipe Grinnan (Aranha Ultimate). Prepare-se para bastidores, histórias de estúdio e muita nostalgia sobre quem dá alma ao MCU!",
-  "fim": "15:00"
- },
- {
-  "id": "universe-03-1500",
-  "palco": "universe",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Desfile Cosplay & Marvel: Cosplayers, Assemble!",
-  "descricao": "Nos Desfiles Diários do Palco Universe by Universidade Cruzeiro do Sul, qualquer cosplayer tem a chance de brilhar ao vivo, mostrar todo o seu amor pelo personagem e transformar minutos de apresentação em uma memória inesquecível! E o melhor: se a energia da galera e os aplausos no final já valem a experiência, os destaques do dia ainda levam prêmios exclusivos para casa. E não pára por aí! O Palco Universe by Universidade Cruzeiro do Sul, não poderia ficar de fora do Marvel Day e para celebrarmos juntos com os nossos cosplayers organizamos o Marvel: Cosplayers, Assemble!, onde convidamos todos os cosplayers que estarão de qualquer personagem da Marvel para subirem ao palco para registrarmos esse momento de forma muito especial! Venha fazer parte desse momento! Basta fazer a sua inscrição conosco até 1hr antes do Desfile! (sujeito à lotação). Venha fazer parte do espetáculo!",
-  "fim": "16:00"
- },
- {
-  "id": "universe-03-1600",
-  "palco": "universe",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "Standup - Mr. Geek By GAMESCOM LATAM",
-  "descricao": "Quem é o mais nerd de todos? Marco Ribeiro e Manolo Rey vão descobrir em uma disputa hilária que mistura game show, humor e cultura geek! Em um desafio eletrizante sobre filmes, séries, games e quadrinhos, os dois competem pelo título de Mr. Geek. Mas a vitória não depende só deles: o público tem voz ativa para ajudar, responder e decidir quem leva a coroa. Prepare-se para muita diversão, interação e surpresas neste palco!",
-  "fim": "17:00"
- },
- {
-  "id": "universe-03-1700",
-  "palco": "universe",
-  "dia": "03",
-  "ini": "17:00",
-  "titulo": "Banzai JBC - O Brasil encontra o Japão em novas histórias",
-  "descricao": "Prepare-se para uma viagem sem escalas entre o Brasil e o Japão! A Editora JBC convoca autores e editores para um bate-papo imperdível sobre os grandes lançamentos e as novidades que desembarcam na CCXP 2026. Venha descobrir os bastidores, as inspirações e os universos criativos por trás de novas vozes nacionais e títulos inéditos vindos direto do Japão. Um encontro exclusivo para celebrar a paixão pelos mangás, repleto de interações, novidades fresquinhas e brindes especiais para quem estiver com a gente!",
-  "fim": "18:00"
- },
- {
-  "id": "universe-03-1800",
-  "palco": "universe",
-  "dia": "03",
-  "ini": "18:00",
-  "titulo": "TORNEIO COSPLAY UNIVERSE BY HONDA | ELIMINATÓRIA QUINTA-FEIRA",
-  "descricao": "O palco mais épico da cultura pop vai tremer! O Torneio Cosplay Universe by Honda traz 60 cosplayers selecionados para se enfrentarem ao vivo durante todos os dias da CCXP26. Prepare-se para ver muita técnica, inventividade, performances inesquecíveis e toneladas de cola quente em ação nas eliminatórias de quinta a sábado. E a tensão máxima chega no domingo com a grande final que vai coroar os melhores da edição! Venha torcer de perto e celebrar a arte do cosplay em grande estilo.",
-  "fim": "19:00"
- },
- {
-  "id": "universe-03-1900",
-  "palco": "universe",
-  "dia": "03",
-  "ini": "19:00",
-  "titulo": "SHOW - Banda Miura JAM",
-  "descricao": "Miura Jam é um canal dedicado a músicas de Animes e Games que já conta com quase 500 mil inscritos no YouTube e 1 milhão de ouvintes no Spotify! O projeto foi criado pelo músico Daniel Miura e traz diversas colaborações especiais (JAM). O nome J.A.M. não representa apenas a ideia de jam sessions, mas também Japanese Anime Music! Além de covers, o projeto gravou músicas autorais para projetos como BAGDEX, Sense Life(Animation), Pocket Bravery, XDragoon, A Lenda de Bóia entre outros A banda promete um show repleto dos maiores sucessos do canal, além de surpresas especiais!",
-  "fim": "20:00"
  },
  {
   "id": "universe-04-1300",
@@ -3842,136 +3954,6 @@
   "titulo": "Show do grupo Mayday",
   "descricao": "Formado em São Paulo em 2023, o MAYDAY é um grupo pop que une talento, criatividade e uma presença de palco arrebatadora. Em uma apresentação imperdível e exclusiva para o encerramento do Palco Universe by Cruzeiro do Sul, o quarteto traz uma performance eletrizante que mistura canto e dança ao vivo. Prepare-se para uma viagem sonora única que conecta o melhor do K-Pop, trilhas clássicas de animes e faixas autorais, tudo isso com a energia e o talento incomparáveis que só um artista brasileiro leva para o palco.",
   "fim": "20:30"
- },
- {
-  "id": "valley-03-1400",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Chico Barney, Danilo Beyruth e Andrei Bressan",
-  "mesa": "5",
-  "descricao": "",
-  "fim": "15:00"
- },
- {
-  "id": "valley-03-1400-2",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Rafael Albuquerque",
-  "mesa": "1",
-  "descricao": "",
-  "fim": "15:00"
- },
- {
-  "id": "valley-03-1400-3",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "14:00",
-  "titulo": "Marcatti",
-  "mesa": "8",
-  "descricao": "",
-  "fim": "15:00"
- },
- {
-  "id": "valley-03-1500",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Ian SBF e Tobias",
-  "mesa": "7",
-  "descricao": "",
-  "fim": "16:00"
- },
- {
-  "id": "valley-03-1500-2",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Gabriel Arrais e Abel",
-  "mesa": "8",
-  "descricao": "",
-  "fim": "16:00"
- },
- {
-  "id": "valley-03-1500-3",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Timm Smoke",
-  "mesa": "7",
-  "descricao": "",
-  "fim": "16:00"
- },
- {
-  "id": "valley-03-1500-4",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Rafael de Latorre",
-  "mesa": "4",
-  "descricao": "",
-  "fim": "16:00"
- },
- {
-  "id": "valley-03-1500-5",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Historia em quadrinhos - Battle Porn",
-  "mesa": "6",
-  "descricao": "De Danilo Beyruth e Chico Barney, editora Comix Zone.",
-  "fim": "16:00"
- },
- {
-  "id": "valley-03-1500-6",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "15:00",
-  "titulo": "Historia em quadrinhos - Battle Porn",
-  "mesa": "5",
-  "descricao": "De Danilo Beyruth e Chico Barney, editora Comix Zone.",
-  "fim": "16:00"
- },
- {
-  "id": "valley-03-1600",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "16:00",
-  "titulo": "KÁTIA FLÁVIA E AS MULHERES DE FAUSTO",
-  "mesa": "1",
-  "descricao": "Hq que adapta as mais famosas músicas de Fausto Fawcett para os quadrinhos, com o roteiro de Nikki Nixon e várias artistas. A coletânea tem capa de Luiza Lemos e várias artistas, onde 4 das 6 autoras estarão presentes na sessão de autógrafos da Chiaroscuro.",
-  "fim": "17:00"
- },
- {
-  "id": "valley-03-1700",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "17:00",
-  "titulo": "Guilherme Freitas (Brush Rush)",
-  "mesa": "2",
-  "descricao": "",
-  "fim": "18:00"
- },
- {
-  "id": "valley-03-1700-2",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "17:00",
-  "titulo": "Glitch Tellend",
-  "mesa": "1",
-  "descricao": "",
-  "fim": "18:00"
- },
- {
-  "id": "valley-03-1700-3",
-  "palco": "valley",
-  "dia": "03",
-  "ini": "17:00",
-  "titulo": "Rafael Bittencourt",
-  "mesa": "3",
-  "descricao": "",
-  "fim": "18:00"
  },
  {
   "id": "valley-04-1400",

@@ -21,7 +21,7 @@ test('horários coerentes e ids únicos', () => {
   assert.equal(new Set(l.map(s => s.id)).size, l.length);
 });
 test('Todd McFarlane no Thunder sexta 19h', () => {
-  const t = l.find(s => /Todd McFarlane/.test(s.titulo));
+  const t = l.find(s => /Apresenta: Todd McFarlane/.test(s.titulo));
   assert.deepEqual([t.palco, t.dia, t.ini, t.fim], ['thunder', '04', '19:00', '20:00']);
 });
 test('todas as seções da programação, sem a Spoiler Night (02/12)', () => {

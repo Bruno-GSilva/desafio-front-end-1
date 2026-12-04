@@ -1,5 +1,4 @@
 import { esc } from '../util.js';
-import { espelhos } from '../guia.js';
 import { PALCOS, infoPalco, buscarSessoes, filaPadrao } from '../sessoes.js';
 import { NOME_DIA } from '../tempo.js';
 import { seletorDia } from './hoje.js';
@@ -11,11 +10,10 @@ const DICA = {
   rpg: 'Vagas nas mesas por ordem de chegada.',
 };
 
-function linha(p, estrelas, espelho, mostrarPalco) {
-  const e = estrelas[p.id], breve = /^Em breve/.test(p.titulo), t = espelho.get(p.id), info = infoPalco(p.palco);
+function linha(p, estrelas, mostrarPalco) {
+  const e = estrelas[p.id], breve = /^Em breve/.test(p.titulo), info = infoPalco(p.palco);
   const extra = [p.mesa && `Mesa ${p.mesa}`, p.mestre && `mestre ${esc(p.mestre)}`, p.preco && `${p.preco} na Mundo Ticket`].filter(Boolean).join(', ');
-  const desc = t ? `<div class="d espelho">No site oficial, esse tema também está no <b>${infoPalco(t.palco).nome} às ${t.ini}</b>. Os horários não batem: confira no app oficial onde ficam os convidados antes de pegar fila. <button type="button" class="link" data-alvo="${t.id}">Ver no ${infoPalco(t.palco).curto}</button></div>`
-    : p.descricao ? `<div class="d">${esc(p.descricao)}</div>` : '';
+  const desc = p.descricao ? `<div class="d">${esc(p.descricao)}</div>` : '';
   return `<div class="sessao${breve ? ' breve' : ''}" id="s-${p.id}"><div class="hora">${p.ini}${info.paralelo ? '' : `<small>até ~${p.fim}</small>`}</div>
     <div>${mostrarPalco ? `<div class="onde-s">${NOME_DIA[p.dia] || p.dia}, ${esc(info.nome)}</div>` : ''}<div class="t">${esc(p.titulo)}</div>${extra ? `<div class="extra">${extra}</div>` : ''}${desc}</div>
     <button type="button" class="estrela" data-id="${p.id}" aria-pressed="${!!e}" aria-label="Estrela em ${esc(p.titulo)}">${e ? '★' : '☆'}</button>
@@ -29,7 +27,7 @@ function linha(p, estrelas, espelho, mostrarPalco) {
 export function render(root, ctx) {
   if (ctx.palcoAlvo) { const p = ctx.dados.palcos.find(x => x.id === ctx.palcoAlvo); if (p) { ctx.dia = p.dia; ctx.palco = p.palco; ctx.buscaPalco = ''; } }
   if (!PALCOS[ctx.palco]) ctx.palco = 'thunder';
-  const estrelas = ctx.store.get().estrelas, espelho = espelhos(ctx.dados.palcos), info = infoPalco(ctx.palco);
+  const estrelas = ctx.store.get().estrelas, info = infoPalco(ctx.palco);
   const lista = ctx.dados.palcos.filter(p => p.dia === ctx.dia && p.palco === ctx.palco);
   const comSessao = new Set(ctx.dados.palcos.filter(p => p.dia === ctx.dia).map(p => p.palco));
   root.innerHTML = `<section data-view="palcos">
@@ -41,7 +39,7 @@ export function render(root, ctx) {
       `<button type="button" class="chip" data-palco="${k}" aria-pressed="${ctx.palco === k}"${comSessao.has(k) ? '' : ' disabled'}>${v.curto}</button>`).join('')}</div>
     <div class="cab-palco"><h2>${esc(info.nome)}</h2><button type="button" class="link" data-mapa="${info.ponto}">Como chegar</button></div>
     ${DICA[ctx.palco] ? `<p class="dica-palco">${DICA[ctx.palco]}</p>` : ctx.palco === 'thunder' ? '<p class="sub">Dê estrela no que vocês querem ver. <b>Garantir</b> reserva o tempo de fila no roteiro; <b>Se der</b> só lembra o horário.</p>' : ''}
-    <div>${lista.map(p => linha(p, estrelas, espelho, false)).join('') || '<p class="vazio">Nada publicado aqui nesse dia.</p>'}</div>
+    <div>${lista.map(p => linha(p, estrelas, false)).join('') || '<p class="vazio">Nada publicado aqui nesse dia.</p>'}</div>
     </div>
     <p class="aviso">Programação do site da CCXP (atualizada em 29/11). Nos palcos, o fim de cada painel é estimado pelo início do seguinte.</p>
   </section>`;
@@ -51,7 +49,7 @@ export function render(root, ctx) {
     const achados = q.trim().length >= 2 ? buscarSessoes(ctx.dados.palcos, q) : null;
     prog.hidden = !!achados;
     res.innerHTML = !achados ? '' : achados.length
-      ? `<p class="sub">${achados.length === 1 ? '1 sessão' : `${achados.length} sessões`} com "${esc(q.trim())}"</p>${achados.slice(0, 60).map(p => linha(p, estrelas, espelho, true)).join('')}`
+      ? `<p class="sub">${achados.length === 1 ? '1 sessão' : `${achados.length} sessões`} com "${esc(q.trim())}"</p>${achados.slice(0, 60).map(p => linha(p, estrelas, true)).join('')}`
       : `<p class="vazio">Nada com "${esc(q.trim())}" na programação. Convidados de estúdio às vezes só aparecem na descrição do painel: tente o nome do filme ou da série.</p>`;
     ligar(res);
   };
