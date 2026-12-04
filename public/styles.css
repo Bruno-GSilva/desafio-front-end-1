@@ -795,3 +795,41 @@ a.bt-hq,.grupo-dicas a.bt-hq,.bento a.bt-hq{text-decoration:none;color:var(--mv-
 .dc-corpo .ag-item{flex-direction:column;align-items:stretch;gap:8px}
 .dc-corpo .ag-item small{color:var(--mv-preto);font-size:14px;line-height:1.4}
 .dc-corpo .ag-item .bt-hq{align-self:flex-start}
+/* Detalhe enxuto: cabeçalho em linha, brinde em destaque, Onde/Quando/Agendamento num cartão só */
+.dt2 .dt-topo{display:flex;align-items:center;gap:12px;margin:4px 0 12px}
+.dt2 .dt-logo{flex:none;width:64px;height:64px;border-radius:12px;border:2.5px solid var(--mv-preto);background:#fff;overflow:hidden;padding:6px;box-sizing:border-box}
+.dt2 .dt-logo img{display:block;width:100%;height:100%;object-fit:contain}
+.dt2 .dt-logo.escuro{background:var(--mv-preto)}
+.dt2 .dt-tit{flex:1;min-width:0}
+.dt2 .dt-tit h2{margin:0;font-size:20px;line-height:1.2}
+.dt2 .fechar{float:none;flex:none;align-self:flex-start}
+.dt2 .fechar:focus{border-color:var(--mv-preto)}
+.dt2 .acoes{margin:0 0 14px}
+.dt2 .acoes button[data-st=feito][aria-pressed=true]{background:var(--brinde);color:#fff}
+.dt-brinde{background:#fff;border:2.5px solid var(--mv-preto);border-left:8px solid var(--brinde);border-radius:12px;padding:10px 12px;margin:0 0 14px;box-shadow:3px 3px 0 var(--mv-preto)}
+.dt-brinde.sem{border-left-color:#bdb6a3;box-shadow:none}
+.dt-brinde h3{margin:0 0 6px;font-size:12.5px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:var(--brinde)}
+.dt-brinde.sem h3{color:#6b6b6b}
+.dt-brinde ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.dt-brinde li{position:relative;padding-left:16px;font-weight:700;font-size:16px;line-height:1.4;color:var(--mv-preto)}
+.dt-brinde li::before{content:"";position:absolute;left:2px;top:.55em;width:7px;height:7px;border-radius:50%;background:var(--brinde)}
+.dt-brinde p{margin:0}
+.dt-brinde .fonte{margin-top:8px}
+.dt-info{background:#fff;border:2px solid var(--mv-preto);border-radius:12px;margin:0 0 14px}
+.dt-linha{display:flex;gap:10px;padding:10px 12px;border-top:1.5px solid #e4dcc6}
+.dt-linha:first-child{border-top:0}
+.dt-ic{flex:none;width:24px;padding-top:1px}
+.dt-ic svg,.dt-brinde h3 svg{display:block;width:22px;height:22px;fill:none;stroke:var(--mv-preto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dt-brinde h3{display:flex;align-items:center;gap:6px}
+.dt-brinde h3 svg{width:18px;height:18px;stroke:var(--brinde)}
+.dt-linha div{flex:1;min-width:0}
+.dt-linha small{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.04em;color:#6b6b6b}
+.dt-linha p{margin:1px 0 0;font-size:15.5px;line-height:1.4}
+.dt-linha .lado{margin-top:8px}
+.dt2 .bloco{margin:0 0 14px}
+.dt-mais summary{display:flex;justify-content:space-between;align-items:center;list-style:none;cursor:pointer}
+.dt-mais summary::-webkit-details-marker{display:none}
+.dt-mais summary h3{margin:0}
+.dt-mais summary span{font-size:13.5px;font-weight:800;color:var(--mv-azul)}
+.dt-mais[open] summary span{display:none}
+.dt-mais p{margin-top:6px}
