@@ -2434,7 +2434,7 @@
   "palco": "omelete",
   "dia": "04",
   "ini": "17:00",
-  "titulo": "Artists' Valley apresenta Marcatti",
+  "titulo": "Meta apresenta: o Muse, nova IA da Meta",
   "descricao": "",
   "fim": "17:15"
  },
@@ -2445,15 +2445,42 @@
   "ini": "17:15",
   "titulo": "Fellowship Forever: As Vozes do Condado",
   "descricao": "",
-  "fim": "18:05"
+  "fim": "17:30"
  },
  {
-  "id": "omelete-04-1805",
+  "id": "omelete-04-1730",
   "palco": "omelete",
   "dia": "04",
-  "ini": "18:05",
+  "ini": "17:30",
+  "titulo": "Estamos no Hype de: Aranhaverso",
+  "descricao": "",
+  "fim": "17:45"
+ },
+ {
+  "id": "omelete-04-1745",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "17:45",
+  "titulo": "Além do Aranhaverso by Sony Pictures",
+  "descricao": "",
+  "fim": "18:00"
+ },
+ {
+  "id": "omelete-04-1800",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "18:00",
   "titulo": "O Senhor dos Anéis — Tribunal da Terra-Média",
   "descricao": "A Terra-Média vai virar palco de um julgamento épico! Leo e Miguel, do PeeWee, recebem Jovem Nerd, Azaghal, Gaveta e Hessel para celebrar a trilogia de Peter Jackson e colocar seus conhecimentos à prova. Em uma disputa entre duplas, os convidados vão defender suas escolhas sobre os melhores personagens, batalhas e momentos da saga. E quem ajuda a dar o veredito final é a plateia!",
+  "fim": "18:45"
+ },
+ {
+  "id": "omelete-04-1845",
+  "palco": "omelete",
+  "dia": "04",
+  "ini": "18:45",
+  "titulo": "Hype Especial - Olho de Sauron",
+  "descricao": "",
   "fim": "19:00"
  },
  {
@@ -2463,16 +2490,16 @@
   "ini": "19:00",
   "titulo": "CCXP Studios apresenta: FELLOWSHIP FOREVER",
   "descricao": "",
-  "fim": "19:35"
+  "fim": "19:30"
  },
  {
-  "id": "omelete-04-1935",
+  "id": "omelete-04-1930",
   "palco": "omelete",
   "dia": "04",
-  "ini": "19:35",
+  "ini": "19:30",
   "titulo": "Iron Studios, Hasbro e McFarlane Toys com a presença de Todd McFarlane!",
   "descricao": "Todd McFarlane, criador de Spawn, abre um bloco de revelações de colecionáveis no Palco Omelete by BB Visa! Em seguida, Hasbro e Iron Studios mostram novidades de G.I. Joe, Marvel, Star Wars e Disney. Com apresentação de João Jedi e Bruna Nóbrega.",
-  "fim": "20:35"
+  "fim": "20:30"
  },
  {
   "id": "omelete-05-1300",
@@ -2579,7 +2606,7 @@
   "dia": "05",
   "ini": "20:45",
   "titulo": "A Corte do Rei",
-  "descricao": "O Paramount+ traz as estrelas lendárias Sylvester Stallone e Samuel L. Jackson ao Thunder Stage da CCXP para um painel exclusivo sobre Tulsa King e Frisco King!",
+  "descricao": "O Paramount+ traz a estrela lendária Samuel L. Jackson ao Thunder Stage da CCXP para um painel exclusivo sobre Tulsa King e Frisco King!",
   "fim": "21:45"
  },
  {
@@ -3700,7 +3727,7 @@
   "dia": "05",
   "ini": "20:00",
   "titulo": "A Corte do Rei",
-  "descricao": "O Paramount+ traz as estrelas lendárias Sylvester Stallone e Samuel L. Jackson ao Thunder Stage da CCXP para um painel exclusivo sobre Tulsa King e Frisco King! 🔥 Não perca esse painel incrível! Tulsa King: Dwight enfrenta uma perda pessoal devastadora enquanto luta para legitimar seu império e proteger seus aliados de antigos e novos inimigos. Frisco King: Lee Washington chega a Frisco, no Texas, e descobre um território de trapaças e oportunismo escondido sob a fachada impecável de um subúrbio americano. Frisco ainda não sabe, mas seu novo rei acaba de chegar.",
+  "descricao": "O Paramount+ traz a estrela Samuel L. Jackson ao Thunder Stage da CCXP para um painel exclusivo sobre Tulsa King e Frisco King! 🔥 Não perca esse painel incrível! Tulsa King: Dwight enfrenta uma perda pessoal devastadora enquanto luta para legitimar seu império e proteger seus aliados de antigos e novos inimigos. Frisco King: Lee Washington chega a Frisco, no Texas, e descobre um território de trapaças e oportunismo escondido sob a fachada impecável de um subúrbio americano. Frisco ainda não sabe, mas seu novo rei acaba de chegar.",
   "fim": "21:00"
  },
  {
