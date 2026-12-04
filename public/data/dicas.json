@@ -1,6 +1,6 @@
 {
-  "atualizado": "04/12, 15h40",
-  "processadoAte": "2026-12-04T18:36:16Z",
+  "atualizado": "04/12, 17h10",
+  "processadoAte": "2026-12-04T20:05:32Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -98,7 +98,7 @@
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Na quinta lotou por volta das 9h; depois só entra se liberar lugar."
+      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Na quinta lotou por volta das 9h. Na sexta à tarde (16h) a fila estava vazia e deu para entrar direto."
     },
     {
       "tipo": "fila",
@@ -544,7 +544,12 @@
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Fotos & Autógrafos (perto do Omelete): uma fila única para todos os artistas e horários, bem confusa. Chegue antes do seu horário e pergunte ao staff."
+      "texto": "Fotos & Autógrafos (perto do Omelete): uma fila única para todos, confusa. À tarde chamam pelo horário aos gritos, quase sem fila. Com 2 sessões em horários próximos, fique dentro da grade."
+    },
+    {
+      "tipo": "fila",
+      "estande": null,
+      "texto": "Loja oficial de O Senhor dos Anéis: a fila chegou a 2h na sexta à tarde."
     }
   ],
   "filas": {

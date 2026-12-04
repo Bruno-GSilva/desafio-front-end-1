@@ -20,9 +20,9 @@ test('horários coerentes e ids únicos', () => {
   for (const s of l) { assert.match(s.ini, /^\d\d:\d\d$/); assert.ok(s.ini < s.fim, s.id); }
   assert.equal(new Set(l.map(s => s.id)).size, l.length);
 });
-test('Todd McFarlane no Thunder sexta 19h', () => {
+test('Todd McFarlane no Thunder sexta 18h (site trocou com o Lloyd em 04/12)', () => {
   const t = l.find(s => /Apresenta: Todd McFarlane/.test(s.titulo));
-  assert.deepEqual([t.palco, t.dia, t.ini, t.fim], ['thunder', '04', '19:00', '20:00']);
+  assert.deepEqual([t.palco, t.dia, t.ini, t.fim], ['thunder', '04', '18:00', '19:00']);
 });
 test('todas as seções da programação, sem a Spoiler Night (02/12)', () => {
   assert.deepEqual([...new Set(l.map(s => s.palco))].sort(),
