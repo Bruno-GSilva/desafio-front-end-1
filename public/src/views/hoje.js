@@ -1,7 +1,8 @@
 import { infoPalco, filaPadrao } from '../sessoes.js';
 import { planejarDia } from '../roteiro.js';
 import { DIAS_BRUNO, NOME_DIA, emSP, minutos } from '../tempo.js';
-import { esc, local, tituloCurto } from '../util.js';
+import { esc, local, tituloCurto, logoDe, blocoLogo } from '../util.js';
+import { dicasPorMarca, semPrefixo } from '../dicas.js';
 import { duracaoDe, filaEstimada, duracaoTexto, sugerirPrioridade, ordemLista } from '../montar.js';
 import { acontecendoAgora, ics, marvel, destaquesDoDia } from '../guia.js';
 
@@ -81,13 +82,24 @@ function falta(item, agoraSP, dia) {
   return '';
 }
 
-// Dicas dos grupos de WhatsApp (data/dicas.json): links de agendamento e dicas, recolhido por padrão.
+// Dicas dos grupos de WhatsApp (data/dicas.json), organizadas por estande/marca, recolhidas por padrão.
 const ROTULO = { agendamento: 'Agendamento', brinde: 'Brinde', fila: 'Fila', macete: 'Dica' };
+const semAcento = t => String(t).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+const iniciaisDe = m => String(m).split(/\s+/).filter(Boolean).slice(0, 2).map(w => w[0]).join('').toUpperCase();
 function cartaoGrupo(dados) {
   const d = dados.dicas; if (!d) return '';
-  return `<div class="tile l2 painel-aberto grupo-dicas" id="painel-dicas"><h3>Dicas: agendamentos e brindes</h3>
-    <h4 class="grupo-t">Links de agendamento</h4><div class="ag-lista">${d.agendamentos.map(a => `<div class="ag-item"><div class="ih-txt"><b>${esc(a.marca)}</b>${a.obs ? `<small>${esc(a.obs)}</small>` : ''}</div>${a.url ? `<a class="bt-hq" href="${esc(a.url)}" target="_blank" rel="noopener">Agendar</a>` : ''}</div>`).join('')}</div>
-    <h4 class="grupo-t">Brindes, filas e dicas</h4><ul class="baloes">${d.dicas.map(x => `<li><b>${ROTULO[x.tipo]}${x.marca ? ` · ${esc(x.marca)}${typeof x.estande === 'number' ? ` (${x.estande})` : ''}` : ''}:</b> ${esc(x.texto)}${x.compra ? ' <i>Na compra.</i>' : ''}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</li>`).join('')}</ul>
+  const { grupos, gerais } = dicasPorMarca(d, dados.mapa);
+  const item = (x, marca) => `<li><span class="dc-tipo ${x.tipo}">${ROTULO[x.tipo]}</span> ${esc(semPrefixo(x.texto, marca))}${x.compra ? ' <i>Na compra.</i>' : ''}${x.origem ? ' <span class="de">(guia Jovvi)</span>' : ''}</li>`;
+  const linha = g => `<details class="dc" data-busca="${esc(semAcento(g.marca + ' ' + g.itens.map(x => x.texto).join(' ')))}">
+      <summary>${(typeof g.estande === 'number' && blocoLogo(logoDe(g.estande, dados.mapa), 'dc-logo')) || `<span class="dc-logo vazio" aria-hidden="true">${esc(iniciaisDe(g.marca))}</span>`}
+        <span class="dc-t"><b>${esc(g.marca)}</b><span class="dc-sub"><small>${g.estande != null ? `Estande ${g.estande}` : 'Sem estande fixo'}</small>${g.agendamentos.some(a => a.url) ? '<span class="tag ag">Agendar</span>' : ''}${g.brinde ? '<span class="tag gratis">Brinde</span>' : ''}${g.fila ? '<span class="tag">Fila</span>' : ''}</span></span></summary>
+      <div class="dc-corpo">${g.agendamentos.map(a => `<div class="ag-item"><div class="ih-txt">${a.obs ? `<small>${esc(a.obs)}</small>` : '<small>Agendamento</small>'}</div>${a.url ? `<a class="bt-hq" href="${esc(a.url)}" target="_blank" rel="noopener">Agendar</a>` : ''}</div>`).join('')}
+        ${g.itens.length ? `<ul class="dc-itens">${g.itens.map(x => item(x, g.marca)).join('')}</ul>` : ''}</div></details>`;
+  return `<div class="tile l2 painel-aberto grupo-dicas" id="painel-dicas"><h3>Dicas por estande</h3>
+    <input class="busca-dicas" type="search" placeholder="Buscar marca ou brinde" aria-label="Buscar nas dicas" autocomplete="off">
+    <div class="dc-lista">${grupos.map(linha).join('')}<p class="vazio dc-nada" hidden>Nada com esse nome.</p></div>
+    ${gerais.length ? `<details class="dc geral"><summary><span class="dc-logo vazio" aria-hidden="true">!</span><span class="dc-t"><b>Dicas gerais do evento</b><span class="dc-sub"><small>Credencial, revista, filas<span class="sep">·</span>${gerais.length}</small></span></span></summary>
+      <div class="dc-corpo"><ul class="dc-itens">${gerais.map(x => item(x, '')).join('')}</ul></div></details>` : ''}
     <p class="aviso">Relatos de participantes nos grupos da CCXP (${esc(d.atualizado)}), não oficiais.${d.origens?.jovvi ? ` Os marcados (guia Jovvi) vêm do ${esc(d.origens.jovvi)}` : ''}</p></div>`;
 }
 // o mesmo brinde da mesma marca (ex.: a Guilda em vários horários) aparece uma vez, com a contagem
@@ -159,7 +171,7 @@ export function render(root, ctx) {
       : `<p class="tile l2 vazio">Nada pendente para ${NOME_DIA[ctx.dia]}. Veja outras ativações na aba Caça.</p>`}
     <div class="tile perto-bento" role="group" aria-label="Achar perto de você"><h3>Achar perto</h3><div class="grade-perto">
       ${[['banheiro', 'banheiro', 'Banheiro'], ['hidratacao', 'agua', 'Água'], ['alimentacao', 'comida', 'Comida'], ['brinde', 'brinde', 'Brinde']].map(([k, i, n]) => `<button type="button" data-perto="${k}" class="p-${i}"><span class="bolha">${ic(ICO[i])}</span>${n}</button>`).join('')}</div></div>
-    <a class="tile montar-bento" href="#montar"><span class="bolha">${ic(ICO.agenda)}</span><h3>Minha lista</h3><span class="sub2">${nq ? `${nq} na lista · ordenar` : 'Escolha na Caça com + Lista'}</span>${ic(ICO.seta, 'seta')}</a>
+    <a class="tile montar-bento" href="#montar"><span class="bolha">${ic(ICO.agenda)}</span><h3>Minha lista</h3><span class="sub2">${nq ? `${nq} na lista<span class="sep">·</span>ordenar` : 'Escolha na Caça com + Lista'}</span>${ic(ICO.seta, 'seta')}</a>
     ${ehMarvel ? `<button type="button" class="tile mini marvel-bento" data-abrir="marvel" aria-expanded="${aberto === 'marvel'}" aria-controls="painel-marvel"><span class="bolha">${ic(ICO.escudo)}</span><h3>Marvel Day</h3><span class="sub2">${conta} itens</span>${ic(ICO.seta, 'seta')}</button>` : ''}
     ${dados.dicas ? `<button type="button" class="tile mini dicas-bento${ehMarvel ? '' : ' l2'}" data-abrir="dicas" aria-expanded="${aberto === 'dicas'}" aria-controls="painel-dicas"><span class="bolha">${ic(ICO.ideia)}</span><h3>Dicas</h3><span class="sub2">Agendamentos, brindes e filas</span>${ic(ICO.seta, 'seta')}</button>` : ''}
     ${aberto === 'marvel' && ehMarvel ? cartaoMarvel(ctx) : ''}${aberto === 'dicas' ? cartaoGrupo(dados) : ''}
@@ -193,6 +205,10 @@ export function render(root, ctx) {
     const y = scrollY; render(root, ctx); scrollTo(0, y);
   });
   root.querySelectorAll('[data-ponto]').forEach(b => b.onclick = () => { ctx.irParaPonto = b.dataset.ponto; location.hash = '#mapa'; });
+  const bd = root.querySelector('.busca-dicas');
+  if (bd) bd.oninput = () => { const q = semAcento(bd.value.trim()); let n = 0;
+    root.querySelectorAll('.dc-lista .dc').forEach(el => { const v = !q || el.dataset.busca.includes(q); el.hidden = !v; if (v) n++; if (q && v) el.open = true; });
+    root.querySelector('.dc-nada').hidden = n > 0; };
   root.querySelectorAll('[data-abrir]').forEach(b => b.onclick = () => { ctx.hojeAberto = ctx.hojeAberto === b.dataset.abrir ? null : b.dataset.abrir; const y = scrollY; render(root, ctx); scrollTo(0, y); });
   root.querySelectorAll('[data-rota-modo]').forEach(b => b.onclick = () => { store.setPref('rota', b.dataset.rotaModo === 'todas' ? 'todas' : null); const y = scrollY; render(root, ctx); scrollTo(0, y); });
   if (ctx.focoRota) { ctx.focoRota = false; requestAnimationFrame(() => root.querySelector('#rota-titulo')?.scrollIntoView({ block: 'start' })); }

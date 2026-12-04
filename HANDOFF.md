@@ -127,3 +127,5 @@ Esperar o retorno do Bruno sobre o trajeto no celular. Se não houver nada novo 
 
 - Mapa (04/12): sem Rota/Trajeto/Tudo. Topo tem uma barra "Para onde vai?" (abre o trajeto De→Para; no trajeto vira "‹ Voltar à minha rota") e o botão WC (serviços). Padrão é a rota da Minha lista; tocar num estande fora da rota abre a folha dele; tocar de novo na parada selecionada abre a folha. A camada "Tudo" (cartões por estande) fica sempre escondida.
 - Trajeto (04/12): painel só com De/Para (reticências, × no destino), ⇅ e "Passo a passo". Banheiro/Água/Comida/Brinde foram para a folha "Para onde vai?". "Cheguei" fica no último passo. Celular em pé no 3D: trajeto longo enquadra o começo legível em vez do pavilhão inteiro.
+- Dicas da Hoje (04/12): organizadas por estande/marca (`dicasPorMarca` em src/dicas.js): uma linha recolhida por marca com logo e tags Agendar/Brinde/Fila, busca no topo e "Dicas gerais do evento" no fim.
+- Bruno autorizou (04/12) publicar sempre sem pedir aprovação; se não gostar, ele pede para voltar.
