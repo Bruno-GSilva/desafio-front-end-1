@@ -1,6 +1,6 @@
 {
-  "atualizado": "03/12, 22h30",
-  "processadoAte": "2026-12-04T01:26:00Z",
+  "atualizado": "04/12, 00h20",
+  "processadoAte": "2026-12-04T03:18:00Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -261,9 +261,9 @@
     {
       "tipo": "brinde",
       "estande": 58,
-      "texto": "Paramount+: tem meia de brinde no estande (onde fica o logo).",
+      "texto": "Paramount+: meias de Dexter ou Avatar (sorteada). Escaneie o QR code no estande, entre na fila virtual e vá quando chegar sua vez.",
       "marca": "Paramount+",
-      "curto": "Meia"
+      "curto": "Meia de Dexter ou Avatar (fila virtual)"
     },
     {
       "tipo": "brinde",
@@ -282,9 +282,9 @@
     {
       "tipo": "brinde",
       "estande": 30,
-      "texto": "Honda e Kuromi: tem brinde da Kuromi no estande (relato de participante).",
+      "texto": "Honda e Kuromi: adesivo da Kuromi no estande (relato de participantes).",
       "marca": "Honda",
-      "curto": "Brinde da Kuromi"
+      "curto": "Adesivo da Kuromi"
     },
     {
       "tipo": "fila",
@@ -324,6 +324,42 @@
       "tipo": "macete",
       "estande": null,
       "texto": "A retirada de credencial chegou a levar 1–2 horas na quinta: retire o quanto antes (na saída costuma estar vazia)."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 88,
+      "texto": "Zona Criativa: jogo de bolinhas de Harry Potter em dupla; quem ganha leva balde de pipoca preto com o brasão de Hogwarts. Quem preencheu o formulário deles fura a fila.",
+      "marca": "Zona Criativa",
+      "curto": "Balde de pipoca de Hogwarts (quem vence)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 33,
+      "texto": "JBL: jogando Mortal Kombat ou cantando no karaokê ganha ecobag e pins.",
+      "marca": "JBL",
+      "curto": "Ecobag e pins (Mortal Kombat ou karaokê)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": null,
+      "texto": "Asmodee (Magic Market, área medieval: entre, vire à direita e vá até o fim): faça o cadastro, siga no Instagram e jogue a bolinha; cada número dá um prêmio. Bem tranquilo.",
+      "marca": "Asmodee"
+    },
+    {
+      "tipo": "brinde",
+      "estande": null,
+      "texto": "Oral-B: promotores sem estande (perto da entrada do Magic Market e no Palco Omelete) sorteiam bloquinho do Stitch, escova ou pasta.",
+      "marca": "Oral-B"
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Máquina de garra da Disney: R$ 30 por jogada, pelúcias originais."
+    },
+    {
+      "tipo": "fila",
+      "estande": null,
+      "texto": "Agendamentos (HBO e outros) abrem quando o evento abre para o Epic. Com horário marcado, a fila foi de no máximo 30 min."
     },
     {
       "tipo": "brinde",
