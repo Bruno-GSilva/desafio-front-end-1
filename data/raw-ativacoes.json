@@ -14,27 +14,31 @@
   "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
  },
  {
-  "slug": "naruto-card-game-aprenda-a-jogar",
-  "marca": "CCG",
-  "titulo": "Naruto Card Game - Aprenda a Jogar",
+  "slug": "artistas-presentes-no-stand-domingo",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Artistas presentes no Stand - Domingo",
   "tipos": [
-   "Card Games"
+   "Foto Épica",
+   "Meet & Greet",
+   "Sessão de Autógrafos"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Aprenda a jogar o Naruto Card Game em um tutorial guiado pelos nossos monitores e garanta um card promocional exclusivo ao final da partida!",
-  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
-  "restricoes": "Material apenas em inglês.",
+  "descricao": "Encontre os artistas da Chiaroscuro Studios no estande, conheça seus trabalhos e aproveite a oportunidade de conversar e interagir com os talentos do nosso time!\n\nNa domingo, estarão presentes os seguintes artistas:\n\n10h - 12h\nBruno Büll\nMarcio Abreu\nEdu Souza\nCris Bolson\n\n12h - 14h\nLucas Meyer\nFelipe Watanabe\nIg Guara\nPJ Kaiowá\n\n14h - 16h\nAbel\nMauro Fodra\nWilton Santos\nMagenta King\n\n16h - 18h\nOvelha\nJonas Trindade\nPriscilla Petraites\nRapha Lobosco\n\n18h - 20h\nRafael Loureiro\nManny Clark\nRonan Cliquet\nLeonardo Romero",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
   "regras": ""
  },
  {
-  "slug": "avengers-doomsday-balde-kfc-doutor-destino",
-  "marca": "KFC",
-  "titulo": "Avengers: Doomsday - Balde KFC Doutor Destino",
+  "slug": "uma-viagem-epica-pelo-universo-tokusatsu",
+  "marca": "Sato Company",
+  "titulo": "Uma viagem épica pelo universo Tokusatsu",
   "tipos": [
+   "Imersão",
+   "Foto Épica",
    "Exposição"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Exposição do balde promocional KFC, fruto da parceria entre a marca e a Disney, promovendo o filme Avengers Doomsday.",
+  "descricao": "Uma viagem épica pelo universo Tokusatsu espera por você na CCXP26! \n\nA Sato Company preparou uma experiência inesquecível em seu estande. Venha ver de perto as armaduras originais, vindas diretamente do Japão, de lendas como Jaspion, Jiban, Jiraiya, Gavan Infinity e Kamen Rider Zeztz. Aproveite também para tirar fotos incríveis com o Godzilla Minus Zero!\n\nAlém disso, mergulhe nos bastidores da criação em uma exposição exclusiva com desenhos originais e inéditos do Jaspion, criados pelo lendário designer japonês Katsushi Murakami — o mestre visionário por trás do visual icônico do herói e de grandes clássicos como Jiraiya, Changeman e Os Cavaleiros do Zodíaco, que nos deixou em julho deste ano. \n\nNão fique de fora desse encontro histórico!",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
   "regras": ""
@@ -54,794 +58,14 @@
   "regras": ""
  },
  {
-  "slug": "esquadrao-626",
-  "marca": "Oral-B",
-  "titulo": "Esquadrão 626",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Promotores com roleta de brindes andando pelo pavilhão abordando/sendo abordados por pessoas vestidas de azul/Stitch para participar da brincadeira.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "crunchyroll-station",
-  "marca": "Crunchyroll",
-  "titulo": "Crunchyroll Station",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Misto (Agendamento ou Chegada)",
-  "descricao": "A jornada pelo estande termina na Crunchyroll Station. A cada ativação concluída, o participante recebe uma ficha vale-brinde. Ao reunir duas fichas válidas, ganha uma tentativa na máquina de garra. Se retirar uma bolinha, leva-a ao balcão para trocar pelo brinde correspondente: tote bag, cartela de adesivos, pins, posters ou mangás",
-  "comoParticipar": "Fila por ordem de chegada ou agendamento via App. O participante precisa reunir duas fichas recebidas nas ativações do estande. As fichas são validadas no guichê e liberam uma tentativa na fila da máquina de garra.",
-  "restricoes": "Sem restrição de idade. A atividade envolve operar os comandos de uma máquina de garra.",
-  "regras": ""
- },
- {
-  "slug": "os-4-desafios",
-  "marca": "TUZZYCARDS",
-  "titulo": "Os 4 Desafios",
-  "tipos": [
-   "Gincana interativa",
-   "Infantil"
-  ],
-  "agendamentoSite": "Sim, via APP",
-  "descricao": "Prepare-se para quatro desafios que vão testar sua estratégia, agilidade e conhecimento! A cada mesa, seis participantes se dividem em dois times de três para disputar uma nova atividade.\n\n- UNO Pokémon: desafie seus adversários em uma partida de UNO Pokémon, use suas melhores cartas e, quando sobrar apenas uma, não se esqueça de gritar TUZZY!\n\n- Quebra-cabeça Disney Lorcana: reúna as peças com seu time e descubra quem consegue montar primeiro a imagem inspirada no universo mágico de Disney Lorcana.\n\n- Quiz Pokémon: será que você sabe mais sobre Pokémon do que seus adversários? Responda às perguntas do nosso especialista e coloque seus conhecimentos à prova!\n\n- Encontre a Carta: entre diversas cartas, seja rápido e encontre as que forem solicitadas antes do time adversário!\n\nComplete os quatro desafios e garanta seu prêmio, independentemente do resultado das disputas!",
-  "comoParticipar": "Vamos disponibilizar um QR code com nosso gestor da fila no estande que levará a plataforma de agendamento.\n\nA fila online enche com 24 pessoas para a ativação, as próximas 24 que chegarem serão fila online, e assim sucessivamente. Toda vez que tivermos preenchido a ativação dos 4 desafios a próxima fila pra ele será via aplicativo.",
-  "restricoes": "Não recomendado para pessoas com deficiência visual. Se acompanhado de um amigo pode-se participar, mas as tarefas como uno e quebra-cabeças dependem da visão.",
-  "regras": ""
- },
- {
-  "slug": "macro-toys-by-chiaroscuro-studios",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Macro Toys By Chiaroscuro Studios",
-  "tipos": [
-   "Customização de itens"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Passe no espaço da Macrotoys, dentro do estande da Chiaroscuro Studios, para garantir colecionáveis exclusivos e personalizar os produtos adquiridos na hora. Arte, exclusividade e colecionismo em um só lugar!",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "harry-potter-plataforma-9-3-4",
-  "marca": "3 Corações",
-  "titulo": "Harry Potter -  Plataforma 9 3/4",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Um espaço totalmente instagramável recriando a famosa Plataforma 9 3/4. Posicione o carrinho de bagagens na parede de tijolos e garanta a foto clássica da sua viagem rumo a Hogwarts.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "parade-vought-a-origem",
-  "marca": "Amazon Prime",
-  "titulo": "Parade Vought A Origem",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Que tal ser super-herói por um dia? A Parade do Prime Video leva o universo de The Boys aos corredores da CCXP com uma apresentação itinerante inspirada em Vought Rising. Uma banda marcial toca ao vivo enquanto acrobatas e artistas caracterizados desfilam com estandartes.",
-  "comoParticipar": "Quando ouvir a banda, venha acompanhar o desfile e torcer pelos Supes!",
-  "restricoes": "Nenhuma",
-  "regras": ""
- },
- {
-  "slug": "tulsa-king-bred-2-buck",
-  "marca": "Paramount +",
-  "titulo": "Tulsa King — Bred 2 Buck",
-  "tipos": [
-   "Gincana interativa",
-   "Imersão"
-  ],
-  "agendamentoSite": "Misto (Agendamento ou Chegada)",
-  "descricao": "Entre no Bred 2 Buck, o icônico bar do universo de Tulsa King, e descubra como são feitos os negócios do General! Em uma experiência imersiva, você poderá participar do Whiskey Toss, um desafio de habilidade em que deverá deslizar seu copo pela mesa para conquistar a maior pontuação. Aproveite também apresentações musicais, um desafio de dardos e a oportunidade de registrar sua visita no trono de Tulsa King.",
-  "comoParticipar": "Fila por ordem de chegada e  por fila virtual para assinantes Paramount+.\n\nDiariamente, na abertura do evento, serão disponibilizadas vagas na fila virtual exclusiva para assinantes Paramount+. Novas vagas poderão ser liberadas ao longo do dia, conforme disponibilidade.\n\nPara acessar a fila virtual, basta escanear o QR Code disponível na entrada da fila de cada ativação.",
-  "restricoes": "FAIXA ETÁRIA: Menores de 18 anos somente acompanhados de responsável legal, mediante assinatura do Termo de Responsabilidade.",
-  "regras": ""
- },
- {
-  "slug": "dan-da-dan-maquina-de-soco",
-  "marca": "DAN DA DAN",
-  "titulo": "DAN DA DAN - Máquina de soco",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Mostre a sua força na máquina de soco! Encare o desafio de peso do Peeny Weeny, solte o seu melhor golpe e prove que você está pronto para encarar qualquer alienígena de DAN DA DAN. No final, você ainda ganha um brinde exclusivo!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Não recomendado para pessoas com deficiência visual.",
-  "regras": ""
- },
- {
-  "slug": "encontro-de-fas-kadu-nasmar-e-gab-vaccaro",
-  "marca": "Patties Burger",
-  "titulo": "Encontro de Fãs - Kadu Nasmar e Gab Vaccaro",
-  "tipos": [
-   "Meet & Greet"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Temos na nossa marca dois embaixadores, os influenciadores Kadu Nasmar e Gabriel Vaccaro, conhecidos pelos caras do TI e alguns outros personagens de humor. Eles estarão no nosso stand durante uma hora pra tirar foto com os fãs e conversar um pouco com eles.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "06-12-16-00-as-17-00-guilda-otaku-and-k-content",
-  "marca": "GUILDA CCXP",
-  "titulo": "06/12 | 16:00 às 17:00 | Guilda Otaku & K-Content",
-  "tipos": [
-   "Gincana interativa",
-   "Guilda Missões"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Explore a CCXP pelos universos do K-Content e da cultura otaku! Escolha 3 entre 6 desafios, registre sua jornada pelo evento e compete a missão para conquistar sua recompensa.",
-  "comoParticipar": "**Passo a passo:**\n\n**1.** No início do dia, os 6 desafios são divulgados:\n\n• Foto com cosplay de anime, game, manhwa, webtoon ou K-Content.\n\n• Encontrar uma arte relacionada a esses universos no Artists’ Valley.\n\n• Foto na ativação dos balões de One Piece.\n\n• Selfie com sua party na Árvore de Manlar.\n\n• Registrar um produto de alguma loja ou estandes relacionado a K-drama, K-pop, anime ou mangá encontrado pelo evento.\n\n• Encontrar outro participante do mesmo fandom.\n\n**2.** Registre pelo menos 3 desafios com fotos ou vídeos.\n\n**3.** Durante a janela de validação de 1 hora (16:00 às 17:00), vá ao ponto de encontro da Guilda CCXP K-Content no Magic Market e apresente os registros.\n\n**4.** Após a validação, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.\n\nA missão só pode ser realizada e validada no dia 06/12.",
-  "restricoes": "",
-  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
- },
- {
-  "slug": "artistas-presentes-no-stand-sabado",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Artistas presentes no Stand - Sábado",
-  "tipos": [
-   "Foto Épica",
-   "Meet & Greet",
-   "Sessão de Autógrafos"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Encontre os artistas da Chiaroscuro Studios no estande, conheça seus trabalhos e aproveite a oportunidade de conversar e interagir com os talentos do nosso time!\n\nNa sábado, estarão presentes os seguintes artistas:\n\n10h - 12h\t\nRafael Loureiro\nManny Clark\nOvelha \nJonas Trindade\n\n12h - 14h\nGreg Tocchini\nFelipe Watanabe\nIg Guara\nPJ Kaiowá\n\n14h - 16h\nAbel\nMauro Fodra\nLucas Meyer\nMagenta King\n\n16h - 18h\nCamilo Solano\nPriscilla Petraites\nWilton Santos\nEduardo Pansica\n\n18h - 20h\nBruno Büll\nMarcio Abreu\nEdu Souza\nCris Bolson",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "voltron-voltron",
-  "marca": "Amazon Prime",
-  "titulo": "Voltron - Voltron",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Voltron: De Estranhos a Voltron\n\nCinco fãs entram. Um time sai.\n\nNa ativação de Voltron, você não assiste à história, você pilota. Ao entrar, a boca do Leão te escolhe: as luzes correm pelas cinco cores e param em uma, que define qual Leão é o seu. Daí em diante, você não está mais sozinho.\n\nDentro da sala do jogo, cinco pilotos que não se conheciam têm uma missão só: sincronizar. Cada um comanda o seu Leão, e nenhum vence sozinho. Quando a sintonia chega ao ponto, a tela se abre e vocês assistem à formação do Voltron, exatamente como no filme.\n\nNa saída, o corredor conta a história da franquia desde 1984, e o photo op coloca você diante da Face do Defensor, com a cabeça do Voltron à altura dos seus olhos.\n\nToda a experiência dura seis minutos. Você sai com um brinde e, se o time for bom o bastante, com algo a mais.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "05-12-17-45-as-18-45-guilda-colecionadores-colecionadores-de-memorias",
-  "marca": "GUILDA CCXP",
-  "titulo": "05/12 | 17:45 às 18:45 | Guilda Colecionadores | Colecionadores de Memórias",
-  "tipos": [
-   "Gincana interativa",
-   "Guilda Missões"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Colecionar é só o começo! Participe da missão da Guilda, mostre sua paixão pelo hobby e viva uma experiência épica ao lado de outros colecionadores!",
-  "comoParticipar": "Cumpra 2 desafios rápidos durante a CCXP.\n\n**Passo a passo:**\n\n**1.** Escolha um dos desafios:\n\n• Foto Oficial da Guilda CCXP Colecionadores: encontre a Guilda, reúna-se com outros participantes e registre a experiência em uma foto no local. Para achar nossa Guilda, procure o stand de um grande fabricante de brinquedos!!!\n\n• Mostre seu Colecionável: leve um item de sua coleção (pode ser qualquer coisa), apresente-o ao pessoal da Guilda, compartilhando sua paixão pelo hobby.\n\n**2.** Durante a janela de validação de 1 hora (17:45 às 18:45), vá ao ponto de encontro da Guilda CCXP Colecionadores no Magic Market e apresente o desafio realizado.\n\n**3.** Após a validação, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.\n\nA missão só pode ser realizada e validada no dia 05/12.",
-  "restricoes": "",
-  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
- },
- {
-  "slug": "desafio-pro-player",
-  "marca": "TUZZYCARDS",
-  "titulo": "Desafio Pro Player",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Você tem o que é preciso para derrotar um mestre?\n\nPrepare seu deck de Pokémon TCG ou Disney Lorcana e entre na arena para enfrentar um jogador profissional em uma batalha épica de estratégia, habilidade e conhecimento.\n\nCada carta pode mudar o destino da partida. Cada jogada pode ser decisiva. Mostre seu domínio do jogo, supere seu adversário e conquiste prêmios incríveis!\n\nMais do que uma partida, esta é a sua oportunidade de desafiar os melhores, testar seus limites e provar que você também pode ser um verdadeiro Pro Player.\n\nO desafio está lançado. Você aceita?",
-  "comoParticipar": "Distribuição de senha em horários pré-determinados. Sorteio dentre vários números pra seleção de um dentre os inscritos.",
-  "restricoes": "Não recomendado para pessoas com deficiência visual.",
-  "regras": ""
- },
- {
-  "slug": "godzilla-e-kong-supernova",
-  "marca": "Warner Bros.",
-  "titulo": "Godzilla e Kong: Supernova",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Misto (Agendamento ou Chegada)",
-  "descricao": "Em celebração ao novo filme de Godzilla e Kong: Supernova, que estreia em Março de 2027 nos cinemas, os participantes terão a oportunidade de atravessar uma jornada como agente Monarch, onde desvendarão o mistério de uma ameaça de outro planeta, ganhando seus crachás de agente, além de terem acesso a uma pista exclusiva aos participantes da CCXP 2026.",
-  "comoParticipar": "Fila por ordem de chegada ou Agendamento via App. \n\nNo agendamento via APP serão liberados slots por hora, no link [https://warnernaccxp.com.br/](https://warnernaccxp.com.br/) e QR codes de agendamento  dispiníveis no estande.",
-  "restricoes": "Classificação Godzilla e Kong: Supernova: 12 anos,",
-  "regras": ""
- },
- {
-  "slug": "model-kit-bandai-workshop",
-  "marca": "Iron Studios",
-  "titulo": "Model Kit - Bandai Workshop",
-  "tipos": [
-   "Customização de itens"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "O Model Kit – Bandai Workshop é uma atividade interativa que oferece ao público a oportunidade de aprender a montar seus Model Kits, proporcionando uma experiência prática e imersiva no universo do colecionismo.\n\nDurante o workshop, os participantes poderão conhecer melhor o processo de montagem, explorar os detalhes das peças e desenvolver suas habilidades de maneira divertida e acessível.",
-  "comoParticipar": "Fila por ordem de chegada, com distribuição de senha em horários pré-determinados.\n\nDistribuição de senhas: das 11h às 13h.\n\nHorários dos workshops: 14h, 16h, 18h e 20h.\n\nOs participantes serão organizados em grupos conforme os horários disponíveis.\n\nCada pessoa poderá participar apenas uma vez por dia de feira, permitindo que mais visitantes tenham a oportunidade de aproveitar a experiência.",
-  "restricoes": "Cada pessoa poderá participar apenas uma vez por dia de feira, permitindo que mais visitantes tenham a oportunidade de aproveitar a experiência.",
-  "regras": ""
- },
- {
-  "slug": "mentos-potinho",
-  "marca": "Mentos",
-  "titulo": "MENTOS POTINHO",
-  "tipos": [
-   "Gincana interativa",
-   "Infantil"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "O potinho tão famoso de Mentos vai virar uma brincadeira gigante que mistura sorte, diversão e muita expectativa!\nPrepare-se para testar sua sorte em uma parede repleta de pinos, que funcionam como obstáculos e mudam a direção da bolinha a cada impacto. Seu desafio é acompanhar o percurso até ela encontrar uma das casas de pontuação na parte inferior. Você tem direito a três jogadas e, a cada lançamento, uma nova surpresa pode mudar o resultado!\nAo final das três jogadas, seus pontos são somados e definem qual brinde você vai levar para casa. Quanto maior sua pontuação, melhor o prêmio!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Idade: Não há restrição de idade, porém crianças poderão precisar do auxílio dos pais, responsáveis ou promotores disponíveis no stand para acionar a alavanca.\n\nMobilidade reduzida: Pessoas com limitações motoras que impeçam o uso de uma das mãos ou braços poderão precisar de auxílio no acionamento da alavanca. Sempre que possível, a equipe deverá avaliar alternativas para viabilizar a participação.\n\nVisual: Pessoas com deficiência visual ou baixa visão poderão realizar a atividade com o auxílio de descrição verbal do percurso das bolinhas, orientando sobre a dinâmica e informando a pontuação ao final das jogadas.\n\nIntelectual: Dependendo do nível de compreensão do participante, poderá ser necessário o auxílio do promotor ou responsável para explicar e acompanhar a dinâmica.",
-  "regras": ""
- },
- {
-  "slug": "dimensao-renda-desafios-empreendedores",
-  "marca": "Sebrae Nacional",
-  "titulo": "Dimensão Renda – Desafios Empreendedores",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Prepare-se para enfrentar os desafios do empreendedorismo em um game cheio de ação! Na Dimensão Renda, os participantes precisam superar obstáculos, conquistar pontos e utilizar recursos estratégicos para avançar no jogo. A experiência apresenta a Trilha Games PRO do Sebrae e mostra, de forma divertida, os desafios e as oportunidades de desenvolver um negócio no mercado de games.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Atividade não recomendada para pessoas com deficiência visual, devido à utilização de recursos visuais e interfaces digitais interativas durante a experiência.",
-  "regras": ""
- },
- {
-  "slug": "dimensao-projeto-crie-seu-paper-toy",
-  "marca": "Sebrae Nacional",
-  "titulo": "Dimensão Projeto – Crie seu Paper Toy",
-  "tipos": [
-   "Customização de itens"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Que tal criar um personagem inspirado em você? Na Dimensão Projeto, os visitantes poderão personalizar seu próprio Paper Toy, escolhendo características, roupas e acessórios em uma experiência interativa. Durante a atividade, conhecerão a Trilha Games Starter do Sebrae, que apresenta caminhos para transformar uma ideia em um projeto no universo dos games.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "04-12-16-00-as-17-00-guilda-fantasia-fotos-para-todos-premiar",
-  "marca": "GUILDA CCXP",
-  "titulo": "04/12 | 16:00 às 17:00 | Guilda Fantasia | Fotos para Todos Premiar",
-  "tipos": [
-   "Guilda Missões",
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Tire 3 fotos para celebrar o Fellowship Forever e garanta um prêmio secreto e colecionável! \n\nPrepare sua melhor pose e viva o que a Terra-média tem de melhor da CCP26!",
-  "comoParticipar": "**Passo a passo:**\n\n**1.** Tire 3 fotos com cosplayers, artefatos e/ou espaços da CCXP relacionados a Tolkien e à Terra-média.\n\n**2.** Publique as fotos em uma rede social.\n\n**3.** Durante a janela de validação de 1 hora (16:00 às 17:00), vá ao ponto de encontro da Guilda CCXP Fantasia no Magic Market e mostre a publicação.\n\n**4.** Após a validação, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.\n\nO uso das hashtags #FellowshipForever e #CCXP26 é bem-vindo, mas não obrigatório. A missão só pode ser realizada e validada no dia 04/12.",
-  "restricoes": "",
-  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
- },
- {
-  "slug": "t-zombii-zona-de-descanso-pos-apocaliptica",
-  "marca": "Audible",
-  "titulo": "T-Zombii: Zona de Descanso Pós-Apocalíptica",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Para celebrar o lançamento de T-Zombii: Depois dos Mortos, a Audible transforma a área de descanso da CCXP no seu universo pós-apocalíptico - um espaço equipado com carregadores de celular e estações de escuta com audiosséries e audiolivros para você ouvir enquanto recupera o fôlego.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "instituto-ayrton-senna-na-corrida-pela-educacao",
-  "marca": "Instituto Ayrton Senna",
-  "titulo": "Instituto Ayrton Senna na corrida pela educação",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Conheça a história do Instituto Ayrton Senna e descubra como apoiar a educação pública de qualidade sem nenhum custo, por meio do cadastro do Instituto como entidade beneficiária na Nota Fiscal Paulista.\n\nPara participar, cada visitante deverá realizar o cadastro pelo próprio celular, seguindo o passo a passo disponível em https://institutoayrtonsenna.org.br/quero-apoiar/cpf-na-nota/. A equipe do estande estará disponível para ajudar quem precisar.\n\nApós concluir o cadastro e apresentar a confirmação à equipe, o visitante poderá girar a roleta e descobrir qual brinde irá receber!",
-  "comoParticipar": "Fila por ordem de chegada.\n\nA atividade requer acesso ao site da Nota Fiscal Paulista pelo celular, com login via gov.br, e é destinada a pessoas com CPF brasileiro. É especialmente relevante para residentes do estado de São Paulo, mas pessoas de outros estados também podem participar, solicitando a inclusão do CPF nas compras realizadas em estabelecimentos paulistas. A equipe do estande estará disponível para orientar os visitantes durante o cadastro e auxiliar em caso de dúvidas. Como o procedimento depende de uma plataforma externa, não é possível garantir suporte a todas as necessidades de acessibilidade.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "sessao-de-autografos-chris-borges-ilustrador-grok-games",
-  "marca": "Grok Games",
-  "titulo": "SESSÃO DE AUTÓGRAFOS CHRIS BORGES - ILUSTRADOR GROK GAMES",
-  "tipos": [
-   "Sessão de Autógrafos"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "DIA 05/12 - SÁBADO - 16h às 17h\n\nDesde 2003, o ilustrador Chris Borges transforma ideias em arte, criando mundos e personagens que marcam presença em diferentes universos da ilustração.\nHoje, como parte do time criativo do Estúdio Grok Games, Chris dá vida às cartas, tabuleiros, caixas e histórias que fazem dos jogos experiências únicas.\nVenha conhecer um dos artistas por trás das artes da Grok, garantir sua cópia autografada e celebrar o talento que transforma jogos em obras de arte.\n\nSujeito à lotação.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "dimensao-negocio-seu-multiverso-empreendedor",
-  "marca": "Sebrae Nacional",
-  "titulo": "Dimensão Negócio – Seu Multiverso Empreendedor",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Já imaginou visualizar seu futuro como empreendedor? Na Dimensão Negócio, a inteligência artificial transforma suas ideias e aspirações em um universo digital personalizado. Em uma experiência imersiva, os visitantes poderão visualizar seu próprio multiverso empreendedor e receber um vídeo exclusivo para compartilhar nas redes sociais.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "tuzzy-battle-championship-a-batalha-dos-campeoes",
-  "marca": "TUZZYCARDS",
-  "titulo": "Tuzzy Battle Championship – A Batalha dos Campeões",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "A glória, a honra e prêmios incríveis aguardam os grandes treinadores na CCXP!\n\nPrepare seu deck de Pokémon TCG e entre em uma competição épica, onde estratégia, habilidade e determinação serão fundamentais para conquistar a vitória.\n\nAo longo do campeonato, os participantes enfrentarão adversários em batalhas eletrizantes, disputando uma vaga na grande final, que contará com transmissão ao vivo no palco, permitindo que o público acompanhe cada jogada e torça por seus favoritos.\n\nAo final da competição, os melhores jogadores serão recompensados com diversos prêmios especiais da Tuzzy, celebrando suas conquistas e seu desempenho no campeonato.\n\nGrandes batalhas. Prêmios incríveis. Glória eterna.\n\nVocê está pronto para escrever seu nome na história da Tuzzy e conquistar o título de campeão?",
-  "comoParticipar": "Fila física com distribuição de senha em horários pré-determinados. Venha nos visitar para se inscrever! VAGAS LIMITADAS!",
-  "restricoes": "Nenhuma",
-  "regras": ""
- },
- {
-  "slug": "fabrica-assombrada-de-fanta",
-  "marca": "FANTA",
-  "titulo": "FABRICA ASSOMBRADA DE FANTA",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Misto (Agendamento ou Chegada)",
-  "descricao": "Os Haunted Icons tomaram a Fábrica Assombrada de Fanta e transformaram cada setor em território de caos. Agora, os visitantes da CCXP têm uma missão: entrar na fábrica, enfrentar os desafios dos monstros e recuperar as Fantas antes que seja tarde.\n\nEm formato de escape, teremos uma sala de briefing (Sala de Segurança) e ao entrar mais 4 salas para encarrarem desafios relacionados aos monstros da Fanta.",
-  "comoParticipar": "Abertura das vagas: \n- Online: as sessões online são abertas ao mesmo tempo, sempre 30 minutos antes do início.\n- Presencial: cada sessão presencial é aberta 10 minutos antes do seu início, somente pelo tablet do promotor.",
-  "restricoes": "Idade mínima: 13 anos I Não recomendado para pessoas com deficiência visual",
-  "regras": ""
- },
- {
-  "slug": "blue-relic-by-chiaroscuro-studios",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Blue Relic by Chiaroscuro Studios",
-  "tipos": [
-   "Customização de itens",
-   "Exposição"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Passe no espaço da Blue Relic, dentro do estande da Chiaroscuro Studios, para conferir de perto estátuas e colecionáveis de alto padrão com acabamento artesanal e detalhes impressionantes. Arte, fidelidade e colecionismo em um só lugar!",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "ivan-reis-and-ghost-machine-by-chiaroscuro-studios",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Ivan Reis & Ghost Machine by Chiaroscuro Studios",
-  "tipos": [
-   "Sessão de Autógrafos",
-   "Meet & Greet",
-   "Foto Épica"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "O artista Ivan Reis estará no estande durante todo do dia.",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "teste-sua-forca-autobot",
-  "marca": "Hasbro",
-  "titulo": "Teste sua Força Autobot!",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Hora de testar sua força e atingir o topo do ranking! Cada participante terá uma chance de testar sua força com o Martelo Autobot no melhor estilo dos parques de diversão.",
-  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
-  "restricoes": "Não recomendado para pessoas com deficiência visual.",
-  "regras": ""
- },
- {
-  "slug": "trono-do-cobra-commander",
-  "marca": "Hasbro",
-  "titulo": "Trono do Cobra Commander",
-  "tipos": [
-   "Foto Épica"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Sente-se no Trono do Comandante Cobra e registre uma foto épica como líder dos vilões de G.I. Joe!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "qual-e-o-seu-favorito-experience",
-  "marca": "The Pokemon Company International",
-  "titulo": "Qual é o seu favorito? Experience",
-  "tipos": [
-   "Imersão",
-   "Foto Épica",
-   "Meet & Greet"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Em comemoração aos 30 anos de Pokémon, o público da CCXP Brasil poderá visitar o estande da experiência “Qual é o seu preferido?” e compartilhar seu amor por Pokémon com outros Treinadores.\n\n\nDurante a experiência, os visitantes poderão conhecer Pikachu ou Eevee, tirar fotos com pelúcias dos Pokémon favoritos dos fãs, participar de um quiz temático de “Qual é o seu preferido?”, receber adesivos para adicionar ao mural interativo do estande e procurar Ditto em um painel de colagem inspirado no Pokémon Pokopia.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "games-para-testar-antes-do-lancamento",
-  "marca": "CAPCOM",
-  "titulo": "Games para testar antes do lançamento!",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Oportunidade para você testar games selecionados da Capcom antes do lançamento.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Esta atividade consiste em estações de videogame disponíveis para jogar. \n\nPortanto, aplicam-se as mesmas exigências visuais, cognitivas e motoras da prática tradicional de videogame.",
-  "regras": ""
- },
- {
-  "slug": "xppen-by-chiaroscuro-studios",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "XPPEN by Chiaroscuro Studios",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Passe no espaço da XPPen, dentro do estande da Chiaroscuro Studios, para testar e garantir mesas digitalizadoras e displays interativos com tecnologia de ponta para arte digital. Precisão, inovação e criatividade em um só lugar",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "escape-room-resident-evil",
-  "marca": "CAPCOM",
-  "titulo": "Escape Room - Resident Evil",
-  "tipos": [
-   "Gincana interativa",
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Chame seus amigos e viva uma experiência inspirada no universo de Resident Evil! Nesta atividade, o grupo deve unir forças - e raciocínio rápido - para solucionar intrigantes enigmas e escapar. Quais segredos essa sala esconde?",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Classificação Indicativa: A18 (18 anos)\n\nAtividade na qual um grupo de pessoas será confinado em uma pequena sala decorada com base em temas de horror de sobrevivência onde poderão passar por situações que podem provocar sustos e gerar tensão, como falta de iluminação, ruídos e estampidos altos, e sensação de pressão psicológica pela necessidade de solucionar quebra-cabeças com limite de tempo. \n\nLogo, não é recomendada para menores de 18 anos, pessoas com claustrofobia, pessoas com necessidades específicas que possam dificultar a participação na atividade, bem como pessoas sensíveis a experiências do tipo suspense/horror.",
-  "regras": ""
- },
- {
-  "slug": "sketch-robot",
-  "marca": "Prefeitura de São Paulo - Sketch Robot",
-  "titulo": "Sketch Robot",
-  "tipos": [
-   "Foto Épica"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Uma ação onde o participante é fotografado, uma IA o transforma em sketch e um braço robo faz o desenho em papel em tempo real.",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "Nenhuma",
-  "regras": ""
- },
- {
-  "slug": "dan-da-dan-maquina-de-garras",
-  "marca": "DAN DA DAN",
-  "titulo": "DAN DA DAN - Máquina de garras",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Teste as suas habilidades na máquina de garras e ajude o Okarun a encontrar a bola dourada perdida. No final, você ainda ganha um brinde exclusivo de DAN DA DAN!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Não recomendado para pessoas com deficiência visual.",
-  "regras": ""
- },
- {
-  "slug": "witch-hat-atelier",
-  "marca": "Crunchyroll",
-  "titulo": "Witch Hat Atelier",
-  "tipos": [
-   "Imersão",
-   "Customização de itens"
-  ],
-  "agendamentoSite": "Sim, via APP",
-  "descricao": "Cinco participantes entram no atelier como aprendizes e recebem o mesmo feitiço. Cada pessoa segue o desenho iluminado e completa seu círculo mágico. Quanto mais preciso o círculo, mais forte a magia se manifesta. Quando os cinco terminam, o grupo lança um feitiço coletivo, e cada participante leva seu desenho para casa.",
-  "comoParticipar": "Agendamento via App. Vamos disponibilizar um QR code no estande que direciona para o link de agendamento.",
-  "restricoes": "Esta experiência imersiva envolve estímulos visuais e sonoros e pode causar tontura, vertigem, náusea ou mal-estar em pessoas predispostas. A ativação não é recomendada para pessoas com condições de saúde que possam ser agravadas por estes estímulos, como problemas cardíacos, epilepsia, labirintite, foto sensibilidade ou outras condições que possam ser afetadas por estímulos visuais e sonoros. Em caso de desconforto, interrompa imediatamente a atividade.",
-  "regras": ""
- },
- {
-  "slug": "rolou-uma-aventura-caotica-adult-animation-prime-video",
-  "marca": "Amazon Prime",
-  "titulo": "Rolou! Uma Aventura Caótica - Adult Animation Prime Video",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Quatro duplas. Cem casas. Quatro mundos. E nenhuma regra sobre jogar limpo.\n\nROLOU! é um jogo de tabuleiro gigante em LED, onde quatro duplas disputam ao mesmo tempo, sem turnos. Você rola o dado na sua estação, avança pelo tabuleiro e cai em casas que te impulsionam ou te derrubam. E, quando pega uma carta, decide quem vai sofrer.\n\nO percurso atravessa quatro universos: você começa no inferno de Hazbin Hotel e Helluva Boss, sobe para a Gotham de Caped Crusader, cruza Exandria com Vox Machina e Mighty Nein, e termina em Talescria com Invincible. Cada mundo tem seus próprios efeitos, com os personagens que você conhece.\n\nTudo acontece na tela, na frente de quem está passando. Cada sabotagem aparece com o nome de quem atacou e quem levou, e o apresentador narra ao vivo. A regra é simples: quem está na frente vira alvo.\n\nQuatro minutos. A dupla vencedora leva um baralho exclusivo. Todo mundo leva botton e adesivo.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Idade mínima: 12 anos.",
-  "regras": ""
- },
- {
-  "slug": "seara-missao-air-fryer-lendaria",
+  "slug": "pebolim-da-g3-x",
   "marca": "SEARA",
-  "titulo": "Seara: Missão Air Fryer Lendária",
-  "tipos": [
-   "Imersão",
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Por meio de um QR Code, o participante acessará o webapp e utilizará óculos de realidade virtual para viver uma aventura no universo Seara. Como super-herói, escolherá 4 produtos para combater monstros com poderes especiais e avançar até a Air Fryer lendária. Cada inimigo derrotado gera pontos, que serão somados ao ranking final.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Ativação não recomendada para menores de 7 anos.",
-  "regras": ""
- },
- {
-  "slug": "sessao-de-autografos-daniel-griza-ilustrador-grok-games",
-  "marca": "Grok Games",
-  "titulo": "SESSÃO DE AUTÓGRAFOS DANIEL GRIZA - ILUSTRADOR GROK GAMES",
-  "tipos": [
-   "Sessão de Autógrafos"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "DIA 04/12 - SEXTA - 16h às 17h\n\nTatuando e ilustrando há 15 anos, Daniel Griza leva para os jogos o mesmo traço que já marcou a pele de muita gente.\nNa Grok Games, seu traço marcante ganha vida nas cartas, caixas e tabuleiros, dando personalidade e identidade a cada jogo.\nVenha conhecer o artista, bater um papo sobre seu processo criativo, garantir sua cópia autografada e descobrir de perto como nasce a arte de um jogo!\n\nSujeito à lotação.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "artista-presentes-no-stand-quarta-feira",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Artistas Presentes no Stand - Quarta-feira",
-  "tipos": [
-   "Foto Épica",
-   "Sessão de Autógrafos",
-   "Meet & Greet"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Encontre os artistas da Chiaroscuro Studios no estande, conheça seus trabalhos e aproveite a oportunidade de conversar e interagir com os talentos do nosso time!\n\nNa quarta-feira, estarão presentes os seguintes artistas:\nAbel\nBruno Büll\nCris Bolson\nEdu Souza\nIvan Reis\nJonas Trindade\nMagenta\nManny Clark\nMarcio Abreu\nMauro Fodra\nRafael Loureiro\nRapha Lobosco\nRodrigo Ovelha\nWilton Santos",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "meet-and-greet-encontro-atraves-do-tempo",
-  "marca": "Hello Kitty And Friends",
-  "titulo": "Meet & Greet - Encontro através do tempo",
-  "tipos": [
-   "Meet & Greet"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Os visitantes serão convidados a embarcar em uma viagem no tempo, celebrando a nostalgia, a amizade e as histórias que atravessam gerações. Para tornar esse encontro ainda mais especial, Hello Kitty surgirá de uma cápsula do tempo com um look futurista, mostrando que, independentemente da época, a amizade e o carinho continuam conectando pessoas ao redor do mundo. Um momento único para interagir com a personagem e registrar uma foto especial que une memórias, presente e futuro.",
-  "comoParticipar": "Distribuição de senha em horários pré-determinados. \n\nDistribuição de senha acontece sempre 1 hora antes da sessão;\nTempo 30 minutos de M&G 2 vezes ao dia.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "epico-matrimonio",
-  "marca": "CCXP",
-  "titulo": "Épico Matrimônio",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Os casamentos estão de volta! É no Épico Matrimônio que a magnânima Rainha Valen sela a união de dois geeks apaixonados no maior festival de cultura pop do mundo.",
-  "comoParticipar": "As filas para inscrições presenciais abrem todos os dias às 12h e às 17h. Para colocar seu nome, procure um staff CCXP no púlpito em frente à igreja do Magic Market.\n\nVagas limitadas.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "harry-potter-e-a-pedra-filosofal-hbo-max",
-  "marca": "HBO Max",
-  "titulo": "Harry Potter e a Pedra Filosofal - HBO Max",
-  "tipos": [
-   "Gincana interativa",
-   "Exposição"
-  ],
-  "agendamentoSite": "Sim, via site",
-  "descricao": "A HBO Max leva a magia de Harry Potter e a Pedra Filosofal, nova série original da HBO, à CCXP26 com uma experiência imersiva que convida os fãs a celebrar o Natal em Hogwarts. Em uma jornada por ambientes inspirados no icônico castelo, os visitantes serão desafiados a desvendar mistérios, explorar cenários que se transformam magicamente e descobrir easter eggs espalhados pelo percurso.",
-  "comoParticipar": "Fila por ordem de chegada, Agendamento via Site.\n\nVagas disponíveis serão preenchidas pelas pessoas que aguardarem na fila, por ordem de chegada, e pelas que realizarem o agendamento prévio pelo site no link [https://hbomaxnaccxp.com.br/](https://hbomaxnaccxp.com.br/)",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "sampa-sky-360-a-cidade-das-pessoas",
-  "marca": "Prefeitura de São Paulo - Sampa Sky",
-  "titulo": "Sampa Sky 360° — A Cidade das Pessoas",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Que tal sobrevoar São Paulo e sentir a energia de quem faz a cidade acontecer? No estande da Prefeitura de São Paulo, coloque os óculos de realidade virtual e embarque no Sampa Sky 360° — A Cidade das Pessoas. Apresentado por André Vasco, o novo filme traz imagens captadas em 8K 360° com a GoPro Max 2 e convida você a descobrir a cidade por sua diversidade cultural, suas festas e a vida nas ruas.\nO passeio passa pela 25 de Março, pelo Mercadão e pelo centro histórico, e leva você para perto da emoção do Ano Novo Chinês na Liberdade, da São Silvestre na Paulista, do carnaval de rua e dos desfiles no Sambódromo. Uma viagem imersiva pela cidade que se encontra, celebra e ocupa seus espaços. Mano do céu!",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "Visual: A experiência não é recomendada para pessoas com labirintite ou sensibilidade a movimentos em realidade virtual, pois pode provocar tontura, enjoo e desconforto. Caso sinta algum desses sintomas durante a atividade, interrompa o uso dos óculos e avise a equipe.",
-  "regras": ""
- },
- {
-  "slug": "artistas-presentes-no-stand-sexta-feira",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Artistas presentes no Stand - Sexta-feira",
-  "tipos": [
-   "Foto Épica",
-   "Sessão de Autógrafos",
-   "Meet & Greet"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Encontre os artistas da Chiaroscuro Studios no estande, conheça seus trabalhos e aproveite a oportunidade de conversar e interagir com os talentos do nosso time!\n\nNa sexta-feira, estarão presentes os seguintes artistas:\n\n11h - 13h\t\nMagenta King\nJonas Trindade\nMauro Fodra\nRapha Lobosco\n\n13h - 15h\t\nBruno Büll\nMarcio Abreu\nEdu Souza\nCris Bolson\n\n15h - 17h\t\nEduardo Pansica\nAbel\nRafael Loureiro\nOvelha\n\n17h - 19h\t\nPriscilla Petraites\nManny Clark\nWilton Santos\nRonan Cliquet",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "overpower-by-chiaroscuro-studios",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Overpower by Chiaroscuro Studios",
-  "tipos": [
-   "Exposição",
-   "Sessão de Autógrafos",
-   "Meet & Greet"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Passe no Espaço OverPower, dentro do estande da Chiaroscuro Studios, para conhecer de perto o retorno do clássico card game com partidas demonstrativas e cartas ilustradas por grandes nomes dos quadrinhos. Estratégia, arte original e colecionismo em um só lugar!",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "sessao-de-autografos-robert-coelho-game-designer-grok-games",
-  "marca": "Grok Games",
-  "titulo": "SESSÃO DE AUTÓGRAFOS ROBERT COELHO - GAME DESIGNER GROK GAMES",
-  "tipos": [
-   "Sessão de Autógrafos"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "DIA 06/12 - DOMINGO - 16h às 17h\n\nGame designer e Gerente de Desenvolvimento da Grok Games, Robert Coelho está por trás de jogos que transformam boas ideias em experiências divertidas, estratégicas e cheias de personalidade.\nEntre seus trabalhos estão Stonks, Shakespeare - Sonhos de um Bardo e Stitch 626, além de outros títulos publicados no Brasil e no exterior.\nVenha conhecer o designer, trocar uma ideia sobre criação de jogos, garantir sua cópia autografada e descobrir um pouco dos bastidores por trás dos jogos da Grok Games!\n\nSujeito à lotação.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "05-12-19-30-as-20-30-guilda-rpg-and-board-trilha-do-heroi-dia-3-heroi-cativante",
-  "marca": "GUILDA CCXP",
-  "titulo": "05/12 | 19:30 às 20:30 | Guilda RPG & Board | Trilha do Herói – Dia 3: Herói Cativante",
-  "tipos": [
-   "Gincana interativa",
-   "Guilda Missões"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Liderar multidões, costurar acordos, envolver públicos: prove que sua lábia é épica! Cumpra as tarefas da trilha e conquiste a insíguinia do Herói Cativante!",
-  "comoParticipar": "Complete a trilha do Herói Cativante: valide pelo menos 3 das 5 tarefas com um membro da Guilda CCXP RPG & Board.\n\n**Tarefas:**\n\n**1.** Fotografar você com um cosplay de alguém bom de lábia.\n\n**2.** Recomendar a um membro da Guilda 3 personagens cativantes de séries ou animes.\n\n**3.** Convencer alguém que você admira a tirar uma foto com você.\n\n**4.** Fotografar 3 itens do evento que só conseguiria com um nível épico de lábia ou negociação.\n\n**5.** Trazer outro fã e demonstrar sua melhor cantada para um membro da Guilda.\n\n**Passo a passo:**\n\n**1.** Realize pelo menos 3 das 5 tarefas.\n\n**2.** No horário definido (19:30 às 20:30), apresente as tarefas a um membro da Guilda.\n\n**3.** Com 3 tarefas validadas, retire sua ribbon (insígnia).\n\nO estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação. A missão só pode ser realizada e validada no dia 05/12.",
-  "restricoes": "",
-  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
- },
- {
-  "slug": "disney-apresenta-ambulancia-grey-s-anatomy",
-  "marca": "Disney+",
-  "titulo": "Disney+ Apresenta: Ambulância Grey's Anatomy",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "É um belo dia pra salvar colunas! O Disney+ apresenta uma experiência imersiva inspirada no universo de Grey's Anatomy, com uma ambulância cenográfica, que funciona como uma estação de relaxamento e quick massage para o fã exausto.",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "Proibido para menores de 18 anos.\n\nObrigatória a apresentação de documento oficial com foto.\n\nNão recomendado para gestantes.\n\nNão recomendado para pessoas que tenham passado por cirurgias recentemente.\n\nNão recomendado para pessoas com pressão alta ou problemas cardíacos.\n\nNão recomendado para pessoas com dores ou lesões no pescoço, ombros ou costas.\n\nNão recomendado para pessoas com histórico de trombose ou problemas circulatórios importantes.\n\nNão recomendado para pessoas com febre, infecções, feridas ou alterações de pele na região da massagem.\n\nNão recomendado para pessoas que estejam sentindo tontura, falta de ar ou qualquer outro tipo de mal-estar.\nA decisão final sobre a realização da massagem é sempre do profissional habilitado.",
-  "regras": ""
- },
- {
-  "slug": "jet-by-chiaroscuro-studios",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Jet by Chiaroscuro Studios",
-  "tipos": [
-   "Customização de itens"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Passe no espaço da JET, dentro do estande da Chiaroscuro Studios, para alugar o seu powerbank na hora e manter o celular sempre carregado. Praticidade e energia para você aproveitar o evento sem pausas!",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "arte-colaborativa-viloes-da-dc",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "Arte colaborativa: Vilões da DC",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Quarenta quadrinistas se reúnem para criar uma ilustração com os maiores vilões da DC Comics. Acompanhe, ao vivo, a criação dessa arte incrível e gigante no estande da Chiaroscuro Studios durante a CCXP26. A ilustração final estará disponível para download gratuito após o evento.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "estudio-de-dublagem",
-  "marca": "Crunchyroll",
-  "titulo": "Estúdio de Dublagem",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Sim, via APP",
-  "descricao": "O participante escolhe uma cena de anime enquanto aguarda na fila e entra em uma cabine para gravá-la com orientação ao vivo de um dublador. Ao final, recebe um QR Code para acessar o vídeo da própria participação.",
-  "comoParticipar": "Agendamento via App. Vamos disponibilizar um QR code no estande que direciona para o link de agendamento",
-  "restricoes": "Sem restrição de idade. A experiência envolve ouvir orientações e gravar a própria voz.",
-  "regras": ""
- },
- {
-  "slug": "05-12-16-00-as-17-00-guilda-quadrinhos-caca-as-artes-multiverso-dos-quadrinhos",
-  "marca": "GUILDA CCXP",
-  "titulo": "05/12 | 16:00 às 17:00 | Guilda Quadrinhos | Caça às Artes: Multiverso dos Quadrinhos",
-  "tipos": [
-   "Guilda Missões",
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Explore o Artists' Valley e encontre 3 artes: uma de Senhor dos Anéis, uma do Universo Absoluto da DC e uma obra autoral. \n\nTire fotos das artes para validar a missão e garantir a sua recompensa!",
-  "comoParticipar": "**Passo a passo:**\n\n**1.** No início do dia, a missão é divulgada aos participantes.\n\n**2.** Encontre no Artists’ Valley 3 artes: 1 com tema de Senhor dos Anéis, 1 do Universo Absoluto da DC e 1 obra autoral de qualquer artista.\n\n**3.** Ao encontrar cada arte, tire uma foto que permita identificá-la e validá-la.\n\n**4.** Durante a janela de validação de 1 hora (16:00 às 17:00), vá ao ponto de encontro da Guilda CCXP Quadrinhos no Magic Market e apresente as 3 fotos.\n\n**5.** Se os requisitos forem cumpridos, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.\n\nA missão só pode ser realizada e validada no dia 05/12.",
-  "restricoes": "",
-  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
- },
- {
-  "slug": "esteira-virtual",
-  "marca": "Red Bull",
-  "titulo": "Esteira Virtual",
-  "tipos": [
-   "Imersão"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Desvie dos obstáculos virtuais usando uma bola real.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Não recomendado para pessoas com mobilidade reduzida.",
-  "regras": ""
- },
- {
-  "slug": "mentos-fresh-dive-se-joga",
-  "marca": "Mentos",
-  "titulo": "MENTOS FRESH DIVE | SE JOGA",
-  "tipos": [
-   "Gincana interativa",
-   "Infantil"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Prepare-se para rir, torcer e, claro, se jogar na diversão com o novo Mentos Fresh Dive!\nNo Mentos Fresh Dive, o desafio é em dupla: enquanto uma pessoa se prepara para acertar o alvo com uma bola, a outra fica no assento, bem perto de uma piscina de bolinhas. Se um participante acertar o alvo, o mecanismo é acionado e quem está no assento cai direto na piscina de bolinhas.\nVocês têm três chances para acertar o alvo. E não precisa vir acompanhado: se estiver sozinho, é só formar dupla com alguém da fila e entrar na brincadeira!\nE o melhor: ninguém nunca sai de mãos vazias! Ao final do desafio, os dois participantes ganham brindes Mentos, independentemente do resultado.\nVai encarar o desafio? Então, SE JOGA!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "● Idade mínima: 6 anos\n● Altura mínima: 1,20 m\n● Peso máximo: 160kg (equipamento reforçado)\n\nNÃO RECOMENDADO / RESTRIÇÕES DE SAÚDE: Por razões de segurança e devido ao impacto repentino da queda, é proibida ou não recomendada a participação de:\n● Gestantes\n● Pessoas com problemas cardíacos ou circulatórios\n● Pessoas com lesões ou histórico de dores na coluna, pescoço e articulações\n● Pessoas com labirintite, tonturas ou distúrbios de equilíbrio\n● Pessoas com mobilidade reduzida ou sem autonomia para sair da piscina de bolinhas\n● Pessoas com deficiência visual ou auditiva severa (sem acompanhante/orientação prévia)\n● Pessoas autistas ou com hipersensibilidade sensorial a sustos/ruídos fortes\n● Pessoas com histórico de crises epilépticas ou convulsões",
-  "regras": ""
- },
- {
-  "slug": "red-bull-wings-cup",
-  "marca": "Red Bull",
-  "titulo": "Red Bull Wings Cup",
+  "titulo": "Pebolim da G3X",
   "tipos": [
    "Gincana interativa"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Gameplay de EA FC 27 em um telão de 4m x 3m.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "vingadores-doutor-destino-um-avenger-a-mais",
-  "marca": "JEEP",
-  "titulo": "Vingadores: Doutor Destino  - Um Avenger a Mais",
-  "tipos": [
-   "Foto Épica"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Pronto para se juntar aos Vingadores? Faça sua foto e ganhe uma arte personalizada inspirada em Vingadores: Doutor Destino, com você e o Novo Jeep Avenger como protagonistas.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "red-bull-kumite-gameplay",
-  "marca": "Red Bull",
-  "titulo": "Red Bull Kumite: Gameplay",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Estações de Gameplay de Street Fighter 6.",
+  "descricao": "Mesas de pebolim customizadas vão transportar os fãs da G3X para dentro da arena do time. Com o mesmo número de jogadores do Fut7 e regras especiais para deixar as partidas ainda mais divertidas.",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
   "regras": ""
@@ -860,124 +84,43 @@
   "regras": ""
  },
  {
-  "slug": "artistas-presentes-no-stand-domingo",
+  "slug": "jet-by-chiaroscuro-studios",
   "marca": "Chiaroscuro Studios",
-  "titulo": "Artistas presentes no Stand - Domingo",
+  "titulo": "Jet by Chiaroscuro Studios",
   "tipos": [
-   "Foto Épica",
-   "Meet & Greet",
-   "Sessão de Autógrafos"
+   "Customização de itens"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Encontre os artistas da Chiaroscuro Studios no estande, conheça seus trabalhos e aproveite a oportunidade de conversar e interagir com os talentos do nosso time!\n\nNa domingo, estarão presentes os seguintes artistas:\n\n10h - 12h\nBruno Büll\nMarcio Abreu\nEdu Souza\nCris Bolson\n\n12h - 14h\nLucas Meyer\nFelipe Watanabe\nIg Guara\nPJ Kaiowá\n\n14h - 16h\nAbel\nMauro Fodra\nWilton Santos\nMagenta King\n\n16h - 18h\nOvelha\nJonas Trindade\nPriscilla Petraites\nRapha Lobosco\n\n18h - 20h\nRafael Loureiro\nManny Clark\nRonan Cliquet\nLeonardo Romero",
+  "descricao": "Passe no espaço da JET, dentro do estande da Chiaroscuro Studios, para alugar o seu powerbank na hora e manter o celular sempre carregado. Praticidade e energia para você aproveitar o evento sem pausas!",
   "comoParticipar": "Fila por ordem de chegada",
   "restricoes": "",
   "regras": ""
  },
  {
-  "slug": "black-clover",
-  "marca": "Crunchyroll",
-  "titulo": "Black Clover",
-  "tipos": [
-   "Gincana interativa",
-   "Imersão"
-  ],
-  "agendamentoSite": "Sim, via APP",
-  "descricao": "Dentro de um castelo gigante inspirado em Black Clover, os fãs formam equipes de três, recebem grimórios que revelam atributos mágicos atribuídos aleatoriamente para o jogo e escolhem secretamente a ordem em que cada magia será usada. Na batalha final, as escolhas dos dois grupos são comparadas em uma disputa melhor de três. O desafio não é escolher o poder perfeito, mas decidir o momento certo de usá-lo.",
-  "comoParticipar": "Agendamento via App.  Vamos disponibilizar um QR code no estande que direciona para o link de agendamento.",
-  "restricoes": "Esta experiência imersiva envolve estímulos visuais e sonoros e pode causar tontura, vertigem, náusea ou mal-estar em pessoas predispostas. A ativação não é recomendada para pessoas com condições de saúde que possam ser agravadas por estes estímulos, como problemas cardíacos, epilepsia, labirintite, foto sensibilidade ou outras condições que possam ser afetadas por estímulos visuais e sonoros. Em caso de desconforto, interrompa imediatamente a atividade.",
-  "regras": ""
- },
- {
-  "slug": "pac-man-do-shopito",
-  "marca": "Shopee",
-  "titulo": "Pac-Man do Shopito",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Uma experiência exclusiva protagonizada pelo Shopito, mascote da Shopee, em um jogo inspirado no clássico Pac-Man. A dinâmica será realizada em formato de competição entre dois participantes, que disputarão a maior pontuação, criando um momento de diversão, interação e competitividade para o público.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "bb-visa-fandom-quest",
-  "marca": "BB | VISA",
-  "titulo": "BB | VISA - FANDOM QUEST",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Na CCXP, Banco do Brasil e Visa transformarão você no herói da sua própria aventura com o desafio Fandom Quest. Muito mais que um estande, um portal onde você e seu grupo percorrem diferentes universos, superam provas em equipe e vivem uma jornada épica! Você aceita essa missão?",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "um-heroi-por-um-dia-vought-rising",
-  "marca": "Amazon Prime",
-  "titulo": "Um Herói por um Dia- Vought Rising",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Nos anos 1950, a Vought American fabricava heróis. Agora é a sua vez de entrar na linha de produção.\n\nVocê atravessa a porta de um prédio corporativo da Vought e é recebido como mais um contratado do dia. Na recepção, tira a foto oficial, responde cinco perguntas e recebe uma missão impressa que define para onde você vai.\n\nNo estúdio, três cenários montados como sets de gravação da época: uma cozinha de comercial saturada demais para ser real, um cenário de guerra falsificado em estúdio, e um palanque de comício. Um ator te conduz, um fotógrafo registra, e em trinta segundos você vira propaganda.\n\nNa saída, você passa pelo beco dos fundos, onde a imprensa esperava os Supes escaparem, e suas fotos aparecem na parede de TVs da fachada, para quem estiver passando ver.\n\nVocê leva para casa um pin e um pôster. E no celular, o seu retrato como Supe, gerado a partir da foto da entrada.\n\nSeis minutos para descobrir qual herói existe dentro de você.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Idade mínina: 12 anos.",
-  "regras": ""
- },
- {
-  "slug": "06-12-18-30-as-19-30-guilda-rpg-and-board-trilha-do-heroi-dia-4-heroi-devoto",
+  "slug": "05-12-17-45-as-18-45-guilda-colecionadores-colecionadores-de-memorias",
   "marca": "GUILDA CCXP",
-  "titulo": "06/12 | 18:30 às 19:30 | Guilda RPG & Board | Trilha do Herói – Dia 4: Herói Devoto",
+  "titulo": "05/12 | 17:45 às 18:45 | Guilda Colecionadores | Colecionadores de Memórias",
   "tipos": [
    "Gincana interativa",
    "Guilda Missões"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Devoto a um ideal ou a uma divindade, o herói luta por algo maior que ele mesmo! Prove seu valor na tarefas da trilha e conquiste a insíginia do Herói Devoto!",
-  "comoParticipar": "Complete a trilha do Herói Devoto: valide pelo menos 3 das 5 tarefas com um membro da Guilda CCXP RPG & Board.\n\n**Tarefas:**\n\n**1.** Fotografar você com um cosplay de alguém fiel a um ideal maior.\n\n**2.** Recomendar a um membro da Guilda 3 séries ou animes com um personagem devotado a um ideal.\n\n**3.** Fotografar uma relíquia sagrada no evento.\n\n**4.** Fotografar 3 personagens com uma missão sagrada pelo evento.\n\n**5.** Trazer outro fã e declamar sua lealdade (ou professar sua fé).\n**\nPasso a passo:**\n\n**1.** Realize pelo menos 3 das 5 tarefas.\n\n**2.** No horário definido (18:30 às 19:30), apresente as tarefas a um membro da Guilda.\n\n**3.** Com 3 tarefas validadas, retire sua ribbon (insígnia).\n\nO estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação. A missão só pode ser realizada e validada no dia 06/12.",
+  "descricao": "Colecionar é só o começo! Participe da missão da Guilda, mostre sua paixão pelo hobby e viva uma experiência épica ao lado de outros colecionadores!",
+  "comoParticipar": "Cumpra 2 desafios rápidos durante a CCXP.\n\n**Passo a passo:**\n\n**1.** Escolha um dos desafios:\n\n• Foto Oficial da Guilda CCXP Colecionadores: encontre a Guilda, reúna-se com outros participantes e registre a experiência em uma foto no local. Para achar nossa Guilda, procure o stand de um grande fabricante de brinquedos!!!\n\n• Mostre seu Colecionável: leve um item de sua coleção (pode ser qualquer coisa), apresente-o ao pessoal da Guilda, compartilhando sua paixão pelo hobby.\n\n**2.** Durante a janela de validação de 1 hora (17:45 às 18:45), vá ao ponto de encontro da Guilda CCXP Colecionadores no Magic Market e apresente o desafio realizado.\n\n**3.** Após a validação, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.\n\nA missão só pode ser realizada e validada no dia 05/12.",
   "restricoes": "",
   "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
  },
  {
-  "slug": "pebolim-da-g3-x",
-  "marca": "SEARA",
-  "titulo": "Pebolim da G3X",
+  "slug": "epico-matrimonio",
+  "marca": "CCXP",
+  "titulo": "Épico Matrimônio",
   "tipos": [
-   "Gincana interativa"
+   "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Mesas de pebolim customizadas vão transportar os fãs da G3X para dentro da arena do time. Com o mesmo número de jogadores do Fut7 e regras especiais para deixar as partidas ainda mais divertidas.",
-  "comoParticipar": "Fila por ordem de chegada.",
+  "descricao": "Os casamentos estão de volta! É no Épico Matrimônio que a magnânima Rainha Valen sela a união de dois geeks apaixonados no maior festival de cultura pop do mundo.",
+  "comoParticipar": "As filas para inscrições presenciais abrem todos os dias às 12h e às 17h. Para colocar seu nome, procure um staff CCXP no púlpito em frente à igreja do Magic Market.\n\nVagas limitadas.",
   "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "sala-da-conquista",
-  "marca": "TUZZYCARDS",
-  "titulo": "Sala da Conquista",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Misto (Agendamento ou Chegada)",
-  "descricao": "Um cofre misterioso guarda um prêmio INCRÍVEL, e você pode ser o próximo a conquistá-lo!\n\nAo entrar no Salão da Conquista, acompanhado por um de nossos monitores, você deverá escolher três Pokébolas. Dentro de cada uma delas, uma senha que poderá abrir o cofre.\n\nVocê terá apenas 1 minuto e 3 chances para desvendar o segredo e conquistar um prêmio de tirar o fôlego!\n\nEscolha suas Pokébolas, confie na sua sorte e prepare-se para uma conquista épica!\n\nO prêmio está lá dentro. Será que você tem a sorte de um verdadeiro mestre Pokémon?",
-  "comoParticipar": "A fila será física e via app, a física tem espaço para 24 pessoas por rodada, a ativação dura no máximo 2 minutos. \n\nVamos disponibilizar um QR code no estande que direciona para o link de agendamento.",
-  "restricoes": "Nenhuma",
-  "regras": ""
- },
- {
-  "slug": "street-fighter-desafie-seu-amigo",
-  "marca": "CAPCOM",
-  "titulo": "Street Fighter – desafie seu amigo!",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Convide um amigo para jogar Street Fighter! Se vocês não sabem jogar, nossos apresentadores ensinarão alguns golpes para vocês se divertirem em uma partida “melhor de 3”!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Classificação Indicativa do jogo Street Fighter 6: 12 anos\n\nEsta atividade é uma partida do jogo Street Fighter 6, portanto aplicam-se as mesmas exigências visuais, cognitivas e motoras da prática tradicional de video-game. \n\nAdicionalmente, a atividade é desenvolvida em um palco onde pode ser vista por outros visitantes; logo, essa atividade não é recomendada para pessoas com sensibilidade a esse tipo de exposição.",
   "regras": ""
  },
  {
@@ -994,149 +137,124 @@
   "regras": ""
  },
  {
-  "slug": "voce-e-o-seu-tcg",
-  "marca": "SEARA",
-  "titulo": "Você é o Seu TCG",
+  "slug": "artistas-presentes-no-stand-sabado",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Artistas presentes no Stand - Sábado",
   "tipos": [
    "Foto Épica",
-   "Customização de itens"
+   "Meet & Greet",
+   "Sessão de Autógrafos"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Um totem interativo vai transformar os fãs de TCG e Seara em suas próprias cartas colecionáveis. A criação será disponibilizada em formato digital, como um brinde exclusivo do nosso estande.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
+  "descricao": "Encontre os artistas da Chiaroscuro Studios no estande, conheça seus trabalhos e aproveite a oportunidade de conversar e interagir com os talentos do nosso time!\n\nNa sábado, estarão presentes os seguintes artistas:\n\n10h - 12h\t\nRafael Loureiro\nManny Clark\nOvelha \nJonas Trindade\n\n12h - 14h\nGreg Tocchini\nFelipe Watanabe\nIg Guara\nPJ Kaiowá\n\n14h - 16h\nAbel\nMauro Fodra\nLucas Meyer\nMagenta King\n\n16h - 18h\nCamilo Solano\nPriscilla Petraites\nWilton Santos\nEduardo Pansica\n\n18h - 20h\nBruno Büll\nMarcio Abreu\nEdu Souza\nCris Bolson",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
   "regras": ""
  },
  {
-  "slug": "plutoke",
-  "marca": "Pluto TV",
-  "titulo": "Plutokê",
-  "tipos": [
-   "Gincana interativa",
-   "Karaokê"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "A caminho da CCXP, o show é por sua conta! 🎶 Embarque no Plutokê, o karaokê gratuito da Pluto TV que vai transformar seu trajeto em uma viagem cheia de música, nostalgia e diversão!\n\nSolte a voz com hits que marcaram gerações, temas de desenhos animados, filmes, séries e clássicos da cultura pop. Prepare o gogó, escolha seu hit favorito e venha cantar com a gente!\n\nPorque a diversão começa antes mesmo de chegar à CCXP! 🚀",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "residiuum-role-o-dado",
-  "marca": "Iron Studios",
-  "titulo": "Residiuum - Role o Dado",
+  "slug": "dimensao-renda-desafios-empreendedores",
+  "marca": "Sebrae Nacional",
+  "titulo": "Dimensão Renda – Desafios Empreendedores",
   "tipos": [
    "Gincana interativa"
   ],
   "agendamentoSite": "Não",
-  "descricao": "O Residiuum – Role o Dado é uma atividade interativa que convida o público a testar a sorte e participar de uma experiência divertida e cheia de surpresas.\n\nDurante a dinâmica, cada participante terá a oportunidade de rolar o dado temático de Residiuum, que apresenta diferentes símbolos. Dependendo do símbolo sorteado, o participante poderá ganhar um prêmio, receber uma segunda chance para rolar o dado ou perder a vez.",
-  "comoParticipar": "Fila por ordem de chegada.\n\n\nInício da atividade: A partir das 14h. Com pausas de 1h: 14h, 16h, 18h e 20h.\n\nParticipação: Por ordem de chegada, mediante formação de fila.\n\nCada participante terá a oportunidade de rolar o dado e descobrir seu resultado.\n\nOs prêmios e as possibilidades de uma nova jogada serão determinados pelo símbolo sorteado.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "smile-cam",
-  "marca": "Oral-B",
-  "titulo": "Smile Cam",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Camêra de sorrisos no Palco Omelete.",
-  "comoParticipar": "Quem estiver presente no Palco Omelete by BB Visa no momento da ação tem a chance de participar.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "aprenda-a-jogar-magic-the-gathering",
-  "marca": "Hasbro",
-  "titulo": "Aprenda a Jogar Magic: The Gathering",
-  "tipos": [
-   "Card Games"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Aprenda a jogar Magic: The Gathering com os instrutores no estande da Hasbro. Receba um deck de boas vindas e aprenda jogando!",
-  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
-  "restricoes": "Não recomendado para pessoas com deficiência visual.",
-  "regras": ""
- },
- {
-  "slug": "faca-parte-dessa-mudanca",
-  "marca": "SOS Mata Atlântica",
-  "titulo": "Faça parte dessa mudança",
-  "tipos": [
-   "Exposição"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Faça parte dessa mudança! Adicione seu nome à bandeira da SOS Mata Atlântica e acompanhe o Woodstock levando sua participação até o telão. Cada novo nome fortalece essa mobilização e ajuda a revelar conteúdos especiais da campanha.",
-  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "mentos-reflex",
-  "marca": "Mentos",
-  "titulo": "MENTOS REFLEX",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Prepare-se para testar seus reflexos e mostrar toda a sua agilidade!\nNa ativação MENTOS REFLEX, o desafio é pegar o maior número possível de Mentos antes que eles cheguem ao chão. Parece fácil? Então, prepare-se e fique de olho, porque é preciso ser rápido para não deixar nenhum escapar!\nAo final da brincadeira, a quantidade de Mentos capturados define o brinde que você vai levar para casa. Quanto mais pegar, melhor o prêmio!\nSerá que seus reflexos dão conta desse desafio?",
+  "descricao": "Prepare-se para enfrentar os desafios do empreendedorismo em um game cheio de ação! Na Dimensão Renda, os participantes precisam superar obstáculos, conquistar pontos e utilizar recursos estratégicos para avançar no jogo. A experiência apresenta a Trilha Games PRO do Sebrae e mostra, de forma divertida, os desafios e as oportunidades de desenvolver um negócio no mercado de games.",
   "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "● Idade mínima: 5 anos\n● Altura mínima: 1,10 m\n\nRESTRIÇÕES DE SAÚDE E ACESSIBILIDADE: Por envolver estímulos luminosos, sonoros e reação rápida, a participação exige atenção e orientação especial para:\n● Epilepsia fotossensível ou sensibilidade a luzes piscantes: O equipamento possui iluminação LED e sinais luminosos que podem desencadear crises em pessoas predispostas.\n● Mobilidade reduzida em membros superiores (braços e mãos): A atividade exige agilidade e preensão manual para segurar os bastões em queda livre.\n● Deficiência visual severa: Impede a percepção do momento de queda e da indicação luminosa do bastão.\n● Deficiência auditiva severa: Pode dificultar a percepção dos sinais sonoros de início e contagem do jogo.\n● Labirintite ou tontura ativa: Os estímulos luminosos dinâmicos podem provocar desconforto ou desorientação rápida.",
+  "restricoes": "Atividade não recomendada para pessoas com deficiência visual, devido à utilização de recursos visuais e interfaces digitais interativas durante a experiência.",
   "regras": ""
  },
  {
-  "slug": "avatar-meus-repolhos",
-  "marca": "Paramount +",
-  "titulo": "Avatar — Meus Repolhos!",
-  "tipos": [
-   "Gincana interativa",
-   "Foto Épica"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Meus repolhos! Um dos personagens mais queridos do universo de Avatar precisa da sua ajuda. Encontre o icônico Vendedor de Repolhos e participe de um divertido desafio de arremessos. Você terá que acertar o maior número de repolhos na cesta antes que o tempo acabe. Mostre sua habilidade e conquiste brindes inspirados no universo de Avatar!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "bb-visa-spending",
-  "marca": "BB | VISA",
-  "titulo": "BB | VISA - SPENDING",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Comprou com cartão Banco do Brasil e Visa na CCXP26? Para as compras a partir de R$ 800,00 você pode ganhar uma pelúcia do Caramelo da Silva! Mas corre porque a quantidade é limitada. Passe no estande com o seu comprovante e garanta o seu Caramelo.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "tuzzy-cosplay-showdown",
-  "marca": "TUZZYCARDS",
-  "titulo": "Tuzzy Cosplay Showdown",
-  "tipos": [
-   "Concurso Cosplay"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Tuzzy Cosplay Showdown – O Despertar dos Personagens\n\nA magia dos universos Pokémon e Disney Lorcana ganha vida na CCXP!\n\nVista-se como seu personagem favorito e prepare-se para uma competição épica que celebra a criatividade, o talento e a paixão pelo universo geek.\n\nDurante todos os dias da CCXP, a Tuzzy realizará concursos de cosplay dedicados aos universos Pokémon e Disney Lorcana, nos quais os participantes poderão apresentar suas caracterizações, impressionar o público e demonstrar toda a sua criatividade e habilidade.\n\nOs grandes vencedores de cada dia serão recompensados com prêmios incríveis da Tuzzy, celebrando seu talento, dedicação e originalidade.\n\nPersonagens lendários. Figurinos extraordinários. Premiações épicas.\n\nDê vida ao seu personagem favorito, conquiste o público e prepare-se para brilhar no universo Tuzzy!",
-  "comoParticipar": "Distribuição de senha em horários pré-determinados. Incrição no estande para os horarios de concurso, só serão aceitas incrições até 1 hora antes do inicio da ativação.",
-  "restricoes": "Nenhuma",
-  "regras": ""
- },
- {
-  "slug": "kawaii-mission",
-  "marca": "Hello Kitty And Friends",
-  "titulo": "Kawaii Mission",
+  "slug": "xppen-by-chiaroscuro-studios",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "XPPEN by Chiaroscuro Studios",
   "tipos": [
    "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Um jogo controlado por movimentos das mãos, com desafios e personagens do universo Sanrio. O futuro está em suas mãos! Em Missão: Futuro, os visitantes escolhem entre a Hello Kitty e seus amigos para participar de um jogo interativo controlado pelos movimentos das mãos. Durante o percurso, será preciso desviar de obstáculos, coletar elementos do universo Sanrio e trabalhar em conjunto para superar desafios. Uma experiência tecnológica e divertida que celebra a amizade, a colaboração e a ideia de que o futuro avança quando estamos juntos.",
-  "comoParticipar": "A distribuição das senhas para participar da atividade acontecem na abertura do evento para as sessões até as 14:30 e a partir das 15:00 para as demais sessões.",
+  "descricao": "Passe no espaço da XPPen, dentro do estande da Chiaroscuro Studios, para testar e garantir mesas digitalizadoras e displays interativos com tecnologia de ponta para arte digital. Precisão, inovação e criatividade em um só lugar",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
+  "regras": ""
+ },
+ {
+  "slug": "seara-missao-air-fryer-lendaria",
+  "marca": "SEARA",
+  "titulo": "Seara: Missão Air Fryer Lendária",
+  "tipos": [
+   "Imersão",
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Por meio de um QR Code, o participante acessará o webapp e utilizará óculos de realidade virtual para viver uma aventura no universo Seara. Como super-herói, escolherá 4 produtos para combater monstros com poderes especiais e avançar até a Air Fryer lendária. Cada inimigo derrotado gera pontos, que serão somados ao ranking final.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Ativação não recomendada para menores de 7 anos.",
+  "regras": ""
+ },
+ {
+  "slug": "witch-hat-atelier",
+  "marca": "Crunchyroll",
+  "titulo": "Witch Hat Atelier",
+  "tipos": [
+   "Imersão",
+   "Customização de itens"
+  ],
+  "agendamentoSite": "Sim, via APP",
+  "descricao": "Cinco participantes entram no atelier como aprendizes e recebem o mesmo feitiço. Cada pessoa segue o desenho iluminado e completa seu círculo mágico. Quanto mais preciso o círculo, mais forte a magia se manifesta. Quando os cinco terminam, o grupo lança um feitiço coletivo, e cada participante leva seu desenho para casa.",
+  "comoParticipar": "Agendamento via App. Vamos disponibilizar um QR code no estande que direciona para o link de agendamento.",
+  "restricoes": "Esta experiência imersiva envolve estímulos visuais e sonoros e pode causar tontura, vertigem, náusea ou mal-estar em pessoas predispostas. A ativação não é recomendada para pessoas com condições de saúde que possam ser agravadas por estes estímulos, como problemas cardíacos, epilepsia, labirintite, foto sensibilidade ou outras condições que possam ser afetadas por estímulos visuais e sonoros. Em caso de desconforto, interrompa imediatamente a atividade.",
+  "regras": ""
+ },
+ {
+  "slug": "trono-do-cobra-commander",
+  "marca": "Hasbro",
+  "titulo": "Trono do Cobra Commander",
+  "tipos": [
+   "Foto Épica"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Sente-se no Trono do Comandante Cobra e registre uma foto épica como líder dos vilões de G.I. Joe!",
+  "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "games-para-testar-antes-do-lancamento",
+  "marca": "CAPCOM",
+  "titulo": "Games para testar antes do lançamento!",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Oportunidade para você testar games selecionados da Capcom antes do lançamento.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Esta atividade consiste em estações de videogame disponíveis para jogar. \n\nPortanto, aplicam-se as mesmas exigências visuais, cognitivas e motoras da prática tradicional de videogame.",
+  "regras": ""
+ },
+ {
+  "slug": "godzilla-e-kong-supernova",
+  "marca": "Warner Bros.",
+  "titulo": "Godzilla e Kong: Supernova",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Misto (Agendamento ou Chegada)",
+  "descricao": "Em celebração ao novo filme de Godzilla e Kong: Supernova, que estreia em Março de 2027 nos cinemas, os participantes terão a oportunidade de atravessar uma jornada como agente Monarch, onde desvendarão o mistério de uma ameaça de outro planeta, ganhando seus crachás de agente, além de terem acesso a uma pista exclusiva aos participantes da CCXP 2026.",
+  "comoParticipar": "Fila por ordem de chegada ou Agendamento via App. \n\nNo agendamento via APP serão liberados slots por hora, no link [https://warnernaccxp.com.br/](https://warnernaccxp.com.br/) e QR codes de agendamento  dispiníveis no estande.",
+  "restricoes": "Classificação Godzilla e Kong: Supernova: 12 anos,",
+  "regras": ""
+ },
+ {
+  "slug": "rolou-uma-aventura-caotica-adult-animation-prime-video",
+  "marca": "Amazon Prime",
+  "titulo": "Rolou! Uma Aventura Caótica - Adult Animation Prime Video",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Quatro duplas. Cem casas. Quatro mundos. E nenhuma regra sobre jogar limpo.\n\nROLOU! é um jogo de tabuleiro gigante em LED, onde quatro duplas disputam ao mesmo tempo, sem turnos. Você rola o dado na sua estação, avança pelo tabuleiro e cai em casas que te impulsionam ou te derrubam. E, quando pega uma carta, decide quem vai sofrer.\n\nO percurso atravessa quatro universos: você começa no inferno de Hazbin Hotel e Helluva Boss, sobe para a Gotham de Caped Crusader, cruza Exandria com Vox Machina e Mighty Nein, e termina em Talescria com Invincible. Cada mundo tem seus próprios efeitos, com os personagens que você conhece.\n\nTudo acontece na tela, na frente de quem está passando. Cada sabotagem aparece com o nome de quem atacou e quem levou, e o apresentador narra ao vivo. A regra é simples: quem está na frente vira alvo.\n\nQuatro minutos. A dupla vencedora leva um baralho exclusivo. Todo mundo leva botton e adesivo.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Idade mínima: 12 anos.",
   "regras": ""
  },
  {
@@ -1154,28 +272,152 @@
   "regras": ""
  },
  {
-  "slug": "alem-do-invisivel-uma-experiencia-que-transforma",
-  "marca": "SP Invisível",
-  "titulo": "Além do Invisível: Uma Experiência que Transforma",
+  "slug": "mythos-by-chiaroscuro-studios",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Mythos by Chiaroscuro Studios",
   "tipos": [
    "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Você já imaginou enxergar São Paulo pelos olhos de quem vive nas ruas? No estande da SP Invisível, uma experiência imersiva convida você a conhecer histórias reais, descobrir diferentes realidades e refletir sobre o poder da empatia. Venha viver uma experiência que pode transformar a sua forma de enxergar o mundo!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "A experiência utiliza óculos de realidade virtual e conteúdos predominantemente visuais, o que pode limitar a participação de pessoas com deficiência visual, dependendo do grau de deficiência.",
+  "descricao": "Passe no espaço da Mythos Editora, dentro do estande da Chiaroscuro Studios, para garantir grandes clássicos dos quadrinhos, lançamentos e edições especiais de personagens icônicos. Tradição, aventura e colecionismo em um só lugar!",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
   "regras": ""
  },
  {
-  "slug": "red-bull-motorsports",
-  "marca": "Red Bull",
-  "titulo": "Red Bull Motorsports",
+  "slug": "tuzzy-cosplay-showdown",
+  "marca": "TUZZYCARDS",
+  "titulo": "Tuzzy Cosplay Showdown",
+  "tipos": [
+   "Concurso Cosplay"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Tuzzy Cosplay Showdown – O Despertar dos Personagens\n\nA magia dos universos Pokémon e Disney Lorcana ganha vida na CCXP!\n\nVista-se como seu personagem favorito e prepare-se para uma competição épica que celebra a criatividade, o talento e a paixão pelo universo geek.\n\nDurante todos os dias da CCXP, a Tuzzy realizará concursos de cosplay dedicados aos universos Pokémon e Disney Lorcana, nos quais os participantes poderão apresentar suas caracterizações, impressionar o público e demonstrar toda a sua criatividade e habilidade.\n\nOs grandes vencedores de cada dia serão recompensados com prêmios incríveis da Tuzzy, celebrando seu talento, dedicação e originalidade.\n\nPersonagens lendários. Figurinos extraordinários. Premiações épicas.\n\nDê vida ao seu personagem favorito, conquiste o público e prepare-se para brilhar no universo Tuzzy!",
+  "comoParticipar": "Distribuição de senha em horários pré-determinados. Incrição no estande para os horarios de concurso, só serão aceitas incrições até 1 hora antes do inicio da ativação.",
+  "restricoes": "Nenhuma",
+  "regras": ""
+ },
+ {
+  "slug": "t-zombii-zona-de-descanso-pos-apocaliptica",
+  "marca": "Audible",
+  "titulo": "T-Zombii: Zona de Descanso Pós-Apocalíptica",
   "tipos": [
    "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Simuladores de corrida com o jogo F1 25 e simuladores de moto.",
+  "descricao": "Para celebrar o lançamento de T-Zombii: Depois dos Mortos, a Audible transforma a área de descanso da CCXP no seu universo pós-apocalíptico - um espaço equipado com carregadores de celular e estações de escuta com audiosséries e audiolivros para você ouvir enquanto recupera o fôlego.",
   "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "macro-toys-by-chiaroscuro-studios",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Macro Toys By Chiaroscuro Studios",
+  "tipos": [
+   "Customização de itens"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Passe no espaço da Macrotoys, dentro do estande da Chiaroscuro Studios, para garantir colecionáveis exclusivos e personalizar os produtos adquiridos na hora. Arte, exclusividade e colecionismo em um só lugar!",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
+  "regras": ""
+ },
+ {
+  "slug": "crunchyroll-station",
+  "marca": "Crunchyroll",
+  "titulo": "Crunchyroll Station",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Misto (Agendamento ou Chegada)",
+  "descricao": "A jornada pelo estande termina na Crunchyroll Station. A cada ativação concluída, o participante recebe uma ficha vale-brinde. Ao reunir duas fichas válidas, ganha uma tentativa na máquina de garra. Se retirar uma bolinha, leva-a ao balcão para trocar pelo brinde correspondente: tote bag, cartela de adesivos, pins, posters ou mangás",
+  "comoParticipar": "Fila por ordem de chegada ou agendamento via App. O participante precisa reunir duas fichas recebidas nas ativações do estande. As fichas são validadas no guichê e liberam uma tentativa na fila da máquina de garra.",
+  "restricoes": "Sem restrição de idade. A atividade envolve operar os comandos de uma máquina de garra.",
+  "regras": ""
+ },
+ {
+  "slug": "prefeitura-de-sao-paulo-rede-ronaldo-games",
+  "marca": "PREFEITURA DE SÃO PAULO - REDE RONALDO GAMES",
+  "titulo": "PREFEITURA DE SÃO PAULO - REDE RONALDO GAMES",
+  "tipos": [
+   "Gincana interativa",
+   "Imersão",
+   "Trivia",
+   "Exposição",
+   "Foto Épica",
+   "Meet & Greet"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "A Rede Ronaldo Games, em parceria com a Prefeitura de São Paulo, apresenta um espaço que conecta games, esports, futebol, cultura pop e entretenimento, proporcionando experiências interativas e imersivas ao público da CCXP.\nDurante os dias de evento, os visitantes poderão participar de diversas atividades, incluindo:\nFree Play: estações de computadores e consoles para experiências no GTA VI.\nArena Gamer: campeonatos, desafios, showmatches e partidas entre o público, influenciadores e jogadores profissionais.\nTrivia Gamer: quizzes interativos sobre personagens, trilhas sonoras, games e cultura pop.\nBoss Battle: desafios contra influenciadores ou de superação de pontuações, com possibilidade de conquistar brindes.\nExperiência Fenômeno: espaço expositivo e instagramável que conecta a trajetória de Ronaldo Fenômeno no futebol ao universo dos games.\nSão Paulo Game Hub: espaço de valorização dos desenvolvedores locais, jogos independentes e oportunidades na indústria gamer.\nMeet & Greet: encontros com influenciadores, criadores de conteúdo e jogadores profissionais.\nPainéis e bate-papos: conversas com convidados sobre esports, criação de conteúdo, desenvolvimento de jogos, futebol e oportunidades profissionais.\nA programação contará com temáticas diferentes a cada dia, incentivando o retorno dos visitantes ao estande e promovendo a interação entre o público, os convidados e a indústria de games.",
+  "comoParticipar": "Fila por ordem de chegada, Distribuição de senha em horários pré-determinados.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "kawaii-mission",
+  "marca": "Hello Kitty And Friends",
+  "titulo": "Kawaii Mission",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Um jogo controlado por movimentos das mãos, com desafios e personagens do universo Sanrio. O futuro está em suas mãos! Em Missão: Futuro, os visitantes escolhem entre a Hello Kitty e seus amigos para participar de um jogo interativo controlado pelos movimentos das mãos. Durante o percurso, será preciso desviar de obstáculos, coletar elementos do universo Sanrio e trabalhar em conjunto para superar desafios. Uma experiência tecnológica e divertida que celebra a amizade, a colaboração e a ideia de que o futuro avança quando estamos juntos.",
+  "comoParticipar": "A distribuição das senhas para participar da atividade acontecem na abertura do evento para as sessões até as 14:30 e a partir das 15:00 para as demais sessões.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "naruto-card-game-aprenda-a-jogar",
+  "marca": "CCG",
+  "titulo": "Naruto Card Game - Aprenda a Jogar",
+  "tipos": [
+   "Card Games"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Aprenda a jogar o Naruto Card Game em um tutorial guiado pelos nossos monitores e garanta um card promocional exclusivo ao final da partida!",
+  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
+  "restricoes": "Material apenas em inglês.",
+  "regras": ""
+ },
+ {
+  "slug": "meet-and-greet-encontro-atraves-do-tempo",
+  "marca": "Hello Kitty And Friends",
+  "titulo": "Meet & Greet - Encontro através do tempo",
+  "tipos": [
+   "Meet & Greet"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Os visitantes serão convidados a embarcar em uma viagem no tempo, celebrando a nostalgia, a amizade e as histórias que atravessam gerações. Para tornar esse encontro ainda mais especial, Hello Kitty surgirá de uma cápsula do tempo com um look futurista, mostrando que, independentemente da época, a amizade e o carinho continuam conectando pessoas ao redor do mundo. Um momento único para interagir com a personagem e registrar uma foto especial que une memórias, presente e futuro.",
+  "comoParticipar": "Distribuição de senha em horários pré-determinados. \n\nDistribuição de senha acontece sempre 1 hora antes da sessão;\nTempo 30 minutos de M&G 2 vezes ao dia.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "artistas-presentes-no-stand-sexta-feira",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Artistas presentes no Stand - Sexta-feira",
+  "tipos": [
+   "Foto Épica",
+   "Sessão de Autógrafos",
+   "Meet & Greet"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Encontre os artistas da Chiaroscuro Studios no estande, conheça seus trabalhos e aproveite a oportunidade de conversar e interagir com os talentos do nosso time!\n\nNa sexta-feira, estarão presentes os seguintes artistas:\n\n11h - 13h\t\nMagenta King\nJonas Trindade\nMauro Fodra\nRapha Lobosco\n\n13h - 15h\t\nBruno Büll\nMarcio Abreu\nEdu Souza\nCris Bolson\n\n15h - 17h\t\nEduardo Pansica\nAbel\nRafael Loureiro\nOvelha\n\n17h - 19h\t\nPriscilla Petraites\nManny Clark\nWilton Santos\nRonan Cliquet",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
+  "regras": ""
+ },
+ {
+  "slug": "smile-cam",
+  "marca": "Oral-B",
+  "titulo": "Smile Cam",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Camêra de sorrisos no Palco Omelete.",
+  "comoParticipar": "Quem estiver presente no Palco Omelete by BB Visa no momento da ação tem a chance de participar.",
   "restricoes": "Nenhuma.",
   "regras": ""
  },
@@ -1193,43 +435,82 @@
   "regras": ""
  },
  {
-  "slug": "free-fire-daybreak-capsula-imersiva-de-experimentos",
-  "marca": "Free Fire",
-  "titulo": "Free Fire: Daybreak | Cápsula Imersiva de Experimentos",
-  "tipos": [
-   "Imersão",
-   "Foto Épica"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Entre na Cápsula de Experimentos e faça parte do mundo de Free Fire: Daybreak!\n\nRegistre o seu momento nessa experiência fotográfica inspirada no anime de Free Fire e leve para casa um photocard personalizado frente e verso. Na frente, a sua foto é o destaque; no verso, aparece um dos personagens de Free Fire: Daybreak. Qual será o seu? Vire o card e descubra o seu personagem de Daybreak!\n\nE a experiência não termina aí: retire o seu card impresso para ganhar 1 token e vá até a máquina de brindes do estande para trocá-lo por um brinde exclusivo. Leve para casa o seu momento Daybreak e um mimo extra!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Idade mínima: 12 anos\nAltura mínima: 1,40 m\nNão recomendado para pessoas com mobilidade reduzida\nNão recomendado para pessoas autistas\nNão recomendado para pessoas com deficiência visual",
-  "regras": ""
- },
- {
-  "slug": "multiverso-do-empreendedorismo",
-  "marca": "SEBRAE",
-  "titulo": "Multiverso do Empreendedorismo",
+  "slug": "red-bull-kumite-gameplay",
+  "marca": "Red Bull",
+  "titulo": "Red Bull Kumite: Gameplay",
   "tipos": [
    "Gincana interativa"
   ],
   "agendamentoSite": "Não",
-  "descricao": "O estande recebe a ativação Multiverso do Empreendedorismo: seu negócio em outra dimensão. O espaço inteiro vira um labirinto inspirado no universo gamer, em que cada estação apresenta uma solução do Sebrae para quem quer empreender no mercado criativo e de games. O labirinto também camufla a fila e espalha o público pelo estande. Entrada | Portal. O acesso ao estande é feito por rampa, já que o piso tem 10 cm de altura. \n\nO visitante cruza um portal cenográfico e ouve a marca sonora do Sebrae. Ao lado, um totem explica a experiência e traz um QR Code para o cadastro no celular, que leva menos de um minuto. Dimensão Talento. Um totem touch traz um minigame de combinar peças que apresenta o Desafio Liga Jovem. O visitante joga direto na tela ou escaneia o QR Code e joga no próprio celular. Dimensão Renda. Um segundo totem touch, também com QR Code, traz um minigame de sobreviver a hordas que apresenta a Trilha Games PRO. Os pontos dos dois games vão para o Ranking do Dia, exibido em tempo real numa TV de 98\". Dimensão Projeto. Numa bancada com tablets, o visitante tira uma foto e monta o próprio paper toy: rosto, roupa e acessórios. Enquanto monta, conhece a Trilha Games Starter. No fim, o boneco vai para impressão. Dimensão Negócio. No fim do labirinto, o visitante responde três perguntas num tablet (quem é, o que quer criar e como se vê no futuro), e uma IA gera o multiverso dele. Na área instagramável, tela de LED e piso interativo criam uma experiência imersiva com esse cenário. Na saída, um QR Code leva ao endereço do vídeo.Saída | Dimensão Recap.\n\nÁrea de descompressão com puffs e carregadores de celular. Com o CPF, o visitante responde uma pesquisa rápida, retira o paper toy impresso e recebe os links das soluções. Circulação. O labirinto tem um sentido principal: a Dimensão Negócio fica no fim, e só se chega a ela depois de passar pelas estações. As estações Talento, Renda e Projeto podem ser feitas em qualquer ordem. Essa flexibilidade distribui o público e permite mais gente interagindo ao mesmo tempo. Atendimento. Promotores em todas as etapas (detalhe no item 3). Um creator convidado circula pelo labirinto, conversa com o público e grava conteúdo com os visitantes. Capacidade máxima: 30 pessoas ao mesmo tempo dentro do estande.",
+  "descricao": "Estações de Gameplay de Street Fighter 6.",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
   "regras": ""
  },
  {
-  "slug": "mythos-by-chiaroscuro-studios",
+  "slug": "arte-colaborativa-viloes-da-dc",
   "marca": "Chiaroscuro Studios",
-  "titulo": "Mythos by Chiaroscuro Studios",
+  "titulo": "Arte colaborativa: Vilões da DC",
   "tipos": [
    "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Passe no espaço da Mythos Editora, dentro do estande da Chiaroscuro Studios, para garantir grandes clássicos dos quadrinhos, lançamentos e edições especiais de personagens icônicos. Tradição, aventura e colecionismo em um só lugar!",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
+  "descricao": "Quarenta quadrinistas se reúnem para criar uma ilustração com os maiores vilões da DC Comics. Acompanhe, ao vivo, a criação dessa arte incrível e gigante no estande da Chiaroscuro Studios durante a CCXP26. A ilustração final estará disponível para download gratuito após o evento.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "vingadores-doutor-destino-um-avenger-a-mais",
+  "marca": "JEEP",
+  "titulo": "Vingadores: Doutor Destino  - Um Avenger a Mais",
+  "tipos": [
+   "Foto Épica"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Pronto para se juntar aos Vingadores? Faça sua foto e ganhe uma arte personalizada inspirada em Vingadores: Doutor Destino, com você e o Novo Jeep Avenger como protagonistas.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "mentos-reflex",
+  "marca": "Mentos",
+  "titulo": "MENTOS REFLEX",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Prepare-se para testar seus reflexos e mostrar toda a sua agilidade!\nNa ativação MENTOS REFLEX, o desafio é pegar o maior número possível de Mentos antes que eles cheguem ao chão. Parece fácil? Então, prepare-se e fique de olho, porque é preciso ser rápido para não deixar nenhum escapar!\nAo final da brincadeira, a quantidade de Mentos capturados define o brinde que você vai levar para casa. Quanto mais pegar, melhor o prêmio!\nSerá que seus reflexos dão conta desse desafio?",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "● Idade mínima: 5 anos\n● Altura mínima: 1,10 m\n\nRESTRIÇÕES DE SAÚDE E ACESSIBILIDADE: Por envolver estímulos luminosos, sonoros e reação rápida, a participação exige atenção e orientação especial para:\n● Epilepsia fotossensível ou sensibilidade a luzes piscantes: O equipamento possui iluminação LED e sinais luminosos que podem desencadear crises em pessoas predispostas.\n● Mobilidade reduzida em membros superiores (braços e mãos): A atividade exige agilidade e preensão manual para segurar os bastões em queda livre.\n● Deficiência visual severa: Impede a percepção do momento de queda e da indicação luminosa do bastão.\n● Deficiência auditiva severa: Pode dificultar a percepção dos sinais sonoros de início e contagem do jogo.\n● Labirintite ou tontura ativa: Os estímulos luminosos dinâmicos podem provocar desconforto ou desorientação rápida.",
+  "regras": ""
+ },
+ {
+  "slug": "os-4-desafios",
+  "marca": "TUZZYCARDS",
+  "titulo": "Os 4 Desafios",
+  "tipos": [
+   "Gincana interativa",
+   "Infantil"
+  ],
+  "agendamentoSite": "Sim, via APP",
+  "descricao": "Prepare-se para quatro desafios que vão testar sua estratégia, agilidade e conhecimento! A cada mesa, seis participantes se dividem em dois times de três para disputar uma nova atividade.\n\n- UNO Pokémon: desafie seus adversários em uma partida de UNO Pokémon, use suas melhores cartas e, quando sobrar apenas uma, não se esqueça de gritar TUZZY!\n\n- Quebra-cabeça Disney Lorcana: reúna as peças com seu time e descubra quem consegue montar primeiro a imagem inspirada no universo mágico de Disney Lorcana.\n\n- Quiz Pokémon: será que você sabe mais sobre Pokémon do que seus adversários? Responda às perguntas do nosso especialista e coloque seus conhecimentos à prova!\n\n- Encontre a Carta: entre diversas cartas, seja rápido e encontre as que forem solicitadas antes do time adversário!\n\nComplete os quatro desafios e garanta seu prêmio, independentemente do resultado das disputas!",
+  "comoParticipar": "Vamos disponibilizar um QR code com nosso gestor da fila no estande que levará a plataforma de agendamento.\n\nA fila online enche com 24 pessoas para a ativação, as próximas 24 que chegarem serão fila online, e assim sucessivamente. Toda vez que tivermos preenchido a ativação dos 4 desafios a próxima fila pra ele será via aplicativo.",
+  "restricoes": "Não recomendado para pessoas com deficiência visual. Se acompanhado de um amigo pode-se participar, mas as tarefas como uno e quebra-cabeças dependem da visão.",
+  "regras": ""
+ },
+ {
+  "slug": "parade-vought-a-origem",
+  "marca": "Amazon Prime",
+  "titulo": "Parade Vought A Origem",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Que tal ser super-herói por um dia? A Parade do Prime Video leva o universo de The Boys aos corredores da CCXP com uma apresentação itinerante inspirada em Vought Rising. Uma banda marcial toca ao vivo enquanto acrobatas e artistas caracterizados desfilam com estandartes.",
+  "comoParticipar": "Quando ouvir a banda, venha acompanhar o desfile e torcer pelos Supes!",
+  "restricoes": "Nenhuma",
   "regras": ""
  },
  {
@@ -1261,150 +542,176 @@
   "regras": ""
  },
  {
-  "slug": "bb-visa-desconto-ccxp-store",
-  "marca": "BB | VISA",
-  "titulo": "BB | VISA - DESCONTO CCXP STORE",
+  "slug": "tulsa-king-bred-2-buck",
+  "marca": "Paramount +",
+  "titulo": "Tulsa King — Bred 2 Buck",
   "tipos": [
-   "Descontos"
+   "Gincana interativa",
+   "Imersão"
   ],
-  "agendamentoSite": "Não",
-  "descricao": "Clientes dos cartões do Banco do Brasil e Visa têm desconto de 10% na loja oficial da CCXP26. Essa vantagem é exclusiva para você!  \n\nNão perca a oportunidade de levar para casa o mimo que você merece. Compre com cartão Banco do Brasil e Visa e aproveite!",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Nenhuma.",
+  "agendamentoSite": "Misto (Agendamento ou Chegada)",
+  "descricao": "Entre no Bred 2 Buck, o icônico bar do universo de Tulsa King, e descubra como são feitos os negócios do General! Em uma experiência imersiva, você poderá participar do Whiskey Toss, um desafio de habilidade em que deverá deslizar seu copo pela mesa para conquistar a maior pontuação. Aproveite também apresentações musicais, um desafio de dardos e a oportunidade de registrar sua visita no trono de Tulsa King.",
+  "comoParticipar": "Fila por ordem de chegada e  por fila virtual para assinantes Paramount+.\n\nDiariamente, na abertura do evento, serão disponibilizadas vagas na fila virtual exclusiva para assinantes Paramount+. Novas vagas poderão ser liberadas ao longo do dia, conforme disponibilidade.\n\nPara acessar a fila virtual, basta escanear o QR Code disponível na entrada da fila de cada ativação.",
+  "restricoes": "FAIXA ETÁRIA: Menores de 18 anos somente acompanhados de responsável legal, mediante assinatura do Termo de Responsabilidade.",
   "regras": ""
  },
  {
-  "slug": "pokemon-go-celebracao-de-10-anos",
-  "marca": "Pokémon GO",
-  "titulo": "Pokémon GO - Celebração de 10 anos",
+  "slug": "free-fire-daybreak-capsula-imersiva-de-experimentos",
+  "marca": "Free Fire",
+  "titulo": "Free Fire: Daybreak | Cápsula Imersiva de Experimentos",
   "tipos": [
-   "Gincana interativa",
-   "Exposição",
+   "Imersão",
    "Foto Épica"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Venham celebrar conosco o Aniversário de 10 anos do Pokémon GO! Façam uma viagem no tempo com a mini-exposição de artes de carregamento, tirem fotos com os líderes de Times e com o Professor Willow e gravem um vídeo com um Pokémon em realidade aumentada!",
-  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
+  "descricao": "Entre na Cápsula de Experimentos e faça parte do mundo de Free Fire: Daybreak!\n\nRegistre o seu momento nessa experiência fotográfica inspirada no anime de Free Fire e leve para casa um photocard personalizado frente e verso. Na frente, a sua foto é o destaque; no verso, aparece um dos personagens de Free Fire: Daybreak. Qual será o seu? Vire o card e descubra o seu personagem de Daybreak!\n\nE a experiência não termina aí: retire o seu card impresso para ganhar 1 token e vá até a máquina de brindes do estande para trocá-lo por um brinde exclusivo. Leve para casa o seu momento Daybreak e um mimo extra!",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Idade mínima: 12 anos\nAltura mínima: 1,40 m\nNão recomendado para pessoas com mobilidade reduzida\nNão recomendado para pessoas autistas\nNão recomendado para pessoas com deficiência visual",
+  "regras": ""
+ },
+ {
+  "slug": "esquadrao-626",
+  "marca": "Oral-B",
+  "titulo": "Esquadrão 626",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Promotores com roleta de brindes andando pelo pavilhão abordando/sendo abordados por pessoas vestidas de azul/Stitch para participar da brincadeira.",
+  "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
   "regras": ""
  },
  {
-  "slug": "mpeg-by-chiaroscuro-studios",
-  "marca": "Chiaroscuro Studios",
-  "titulo": "MPEG by Chiaroscuro Studios",
+  "slug": "esteira-virtual",
+  "marca": "Red Bull",
+  "titulo": "Esteira Virtual",
   "tipos": [
    "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Passe no espaço da Editora MPEG, dentro do estande da Chiaroscuro Studios, para garantir grandes lançamentos de mangás e edições especiais com acabamento editorial impecável. Histórias envolventes, arte e colecionismo em um só lugar!",
-  "comoParticipar": "Fila por ordem de chegada",
-  "restricoes": "",
-  "regras": ""
- },
- {
-  "slug": "03-12-18-00-as-19-00-guilda-fantasia-do-trono-ao-anel",
-  "marca": "GUILDA CCXP",
-  "titulo": "03/12 | 18:00 às 19:00 | Guilda Fantasia | Do Trono ao Anel",
-  "tipos": [
-   "Guilda Missões",
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Três fotos, diferentes mundos de fantasia e uma recompensa secreta e colecionável! \n\nDe Westeros à Terra Média, prepare sua melhor pose e explore a magia da CCXP26 com a Guilda CCXP Fantasia!",
-  "comoParticipar": "**Passo a passo:**\n\n**1.** Tire 3 fotos com cosplayers, artefatos e/ou espaços da CCXP relacionados a qualquer universo de fantasia: Game of Thrones, O Senhor dos Anéis, Nárnia, Harry Potter, The Witcher, Percy Jackson, Dungeons & Dragons, A Roda do Tempo e muitos outros. As fotos podem ser do mesmo universo ou de universos diferentes.\n\n**2.** Publique as fotos em uma rede social.\n\n**3.** Durante a janela de validação de 1 hora (18:00 às 19:00), vá ao ponto de encontro da Guilda CCXP Fantasia no Magic Market e mostre a publicação aos membros da Guilda.\n\n**4.** Após a validação, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação das duas etapas.\nO uso da hashtag #CCXP26 é bem-vindo, mas não obrigatório. A missão só pode ser realizada e validada no dia 03/12.",
-  "restricoes": "",
-  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
- },
- {
-  "slug": "dimensao-talento-desafio-liga-jovem",
-  "marca": "Sebrae Nacional",
-  "titulo": "Dimensão Talento – Desafio Liga Jovem",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Descubra o seu potencial empreendedor na Dimensão Talento! Participe de um jogo interativo inspirado no universo dos games, combine elementos e avance pelas etapas de criação de uma ideia inovadora. Conheça o Desafio Liga Jovem, uma iniciativa do Sebrae que incentiva jovens a transformar ideias em soluções e oportunidades.",
+  "descricao": "Desvie dos obstáculos virtuais usando uma bola real.",
   "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Atividade não recomendada para pessoas com deficiência visual, devido à utilização de recursos visuais e interfaces digitais interativas durante a experiência.",
+  "restricoes": "Não recomendado para pessoas com mobilidade reduzida.",
   "regras": ""
  },
  {
-  "slug": "sesi-80-anos",
-  "marca": "SESI",
-  "titulo": "Sesi 80 anos",
+  "slug": "dan-da-dan-maquina-de-soco",
+  "marca": "DAN DA DAN",
+  "titulo": "DAN DA DAN - Máquina de soco",
   "tipos": [
-   "Gincana interativa",
-   "Trivia"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Escape Room \nUma sala no qual um grupo de participantes terá o desafio de vencer o caos causado pelo custo Brasil através de enigmas e desafios de conhecimento e lógica enquanto correm contra o relógio.\n\n2x2 Pedal contra o Custo \nMini game inspirado no clássico Pac Man jogado em duplas, no qual uma pessoa da dupla controla a direção para qual o personagem principal andar enquanto a segunda pessoa controla a velocidade do personagem através da pedalada. Com isso o objetivo da duplar é pontuar mais que a dupla rival enquanto os monstros do custo brasil estão a solta no mapa. \nSimulador de VR\nSimulador de pilotagem de drone com desafios que ganham dificuldade conforme o custo Brasil traz mais complicações aos trajetos.\n\nMáquina de Garra;\nClássica máquina de garra com brindes personalizados e colecionáveis inspirados nos monstrinhos do custo Brasil.",
-  "comoParticipar": "Fila por ordem de chegada.",
-  "restricoes": "Escape Room \nIdade mínima: N/A\nAltura mínima: N/A\nPeso máximo: N/A\nNão recomendado para pessoas com claustrofobia\n\nPedal Contra o Custo \nIdade mínima: N/A\nAltura mínima: N/A\nPeso máximo: 180kg\nNão recomendado para pessoas com mobilidade reduzida\nNão recomendado para pessoas com deficiência visual (Parcial)\n\nSimulador de VR\nIdade mínima: N/A\nAltura mínima: N/A\nPeso máximo: N/A\nNão recomendado para pessoas que sofrem de labirintite\nNão recomendado para pessoas com deficiência visual\n\nMáquina de Garra\nIdade mínima: N/A\nAltura mínima: N/A\nPeso máximo: N/A",
-  "regras": ""
- },
- {
-  "slug": "ciberland",
-  "marca": "Fundación Mapfre",
-  "titulo": "Ciberland",
-  "tipos": [
-   "Gincana interativa",
    "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "O Ciberland é uma experiência educativa e gamificada desenvolvida pela Fundación Mapfre que une diversão, tecnologia e aprendizado. Por meio de uma dinâmica de escape room, os participantes são convidados a refletir sobre os riscos do ambiente digital e a adotar hábitos mais seguros e responsáveis no uso da internet e das novas tecnologias.",
+  "descricao": "Mostre a sua força na máquina de soco! Encare o desafio de peso do Peeny Weeny, solte o seu melhor golpe e prove que você está pronto para encarar qualquer alienígena de DAN DA DAN. No final, você ainda ganha um brinde exclusivo!",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Não recomendado para pessoas com deficiência visual.",
   "regras": ""
  },
  {
-  "slug": "marcio-hum-sessao-de-autografos",
-  "marca": "Iron Studios",
-  "titulo": "Marcio Hum - Sessão de Autógrafos",
-  "tipos": [
-   "Sessão de Autógrafos"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "A Sessão de Autógrafos com Marcio Hum é uma oportunidade especial para os fãs e colecionadores conhecerem o artista e garantirem uma assinatura exclusiva em seus colecionáveis favoritos.\n\nDurante todos os dias da CCXP, os visitantes poderão participar da sessão de autógrafos, trazendo seu MiniCo favorito para ser autografado ou adquirindo um novo diretamente no estande da Iron Studios.",
-  "comoParticipar": "Fila por ordem de chegada\n\nDisponibilidade: Todos os dias da CCXP.\n\nParticipação: Por ordem de chegada, mediante formação de fila.\n\nOs visitantes poderão trazer seus próprios MiniCos ou adquirir um diretamente no estande da Iron Studios para receber o autógrafo.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "04-12-18-00-as-19-00-guilda-rpg-and-board-trilha-do-heroi-dia-2-heroi-encantado",
+  "slug": "06-12-18-30-as-19-30-guilda-rpg-and-board-trilha-do-heroi-dia-4-heroi-devoto",
   "marca": "GUILDA CCXP",
-  "titulo": "04/12 | 18:00 às 19:00 | Guilda RPG & Board | Trilha do Herói – Dia 2: Herói Encantado",
+  "titulo": "06/12 | 18:30 às 19:30 | Guilda RPG & Board | Trilha do Herói – Dia 4: Herói Devoto",
   "tipos": [
-   "Guilda Missões",
-   "Gincana interativa"
+   "Gincana interativa",
+   "Guilda Missões"
   ],
   "agendamentoSite": "Não",
-  "descricao": "A magia altera a realidade! Você consegue transformar o mundo com talento e força de vontade?",
-  "comoParticipar": "Complete a trilha do Herói Encantado: valide pelo menos 3 das 5 tarefas com um membro da Guilda CCXP RPG & Board.\n\n**Tarefas:**\n\n**1.** Fotografar você com um cosplay de alguém versado em magia.\n\n**2.** Recomendar a um membro da Guilda 3 séries ou animes em que a magia seja importante.\n\n**3.** Fotografar um artefato mágico que esteja no evento.\n\n**4.** Fotografar 3 encantamentos ou efeitos mágicos pelo evento (vale em desenho!).\n\n**5.** Trazer outro fã e fazer uma coreografia de invocação para um membro da Guilda.\n\n**Passo a passo:**\n\n**1.** Realize pelo menos 3 das 5 tarefas.\n\n**2.** No horário definido (18:00 às 19:00), apresente as tarefas a um membro da Guilda.\n\n**3.** Com 3 tarefas validadas, retire sua ribbon (insígnia).\n\nO estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.  A missão só pode ser realizada e validada no dia 04/12.",
+  "descricao": "Devoto a um ideal ou a uma divindade, o herói luta por algo maior que ele mesmo! Prove seu valor na tarefas da trilha e conquiste a insíginia do Herói Devoto!",
+  "comoParticipar": "Complete a trilha do Herói Devoto: valide pelo menos 3 das 5 tarefas com um membro da Guilda CCXP RPG & Board.\n\n**Tarefas:**\n\n**1.** Fotografar você com um cosplay de alguém fiel a um ideal maior.\n\n**2.** Recomendar a um membro da Guilda 3 séries ou animes com um personagem devotado a um ideal.\n\n**3.** Fotografar uma relíquia sagrada no evento.\n\n**4.** Fotografar 3 personagens com uma missão sagrada pelo evento.\n\n**5.** Trazer outro fã e declamar sua lealdade (ou professar sua fé).\n**\nPasso a passo:**\n\n**1.** Realize pelo menos 3 das 5 tarefas.\n\n**2.** No horário definido (18:30 às 19:30), apresente as tarefas a um membro da Guilda.\n\n**3.** Com 3 tarefas validadas, retire sua ribbon (insígnia).\n\nO estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação. A missão só pode ser realizada e validada no dia 06/12.",
   "restricoes": "",
   "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
  },
  {
-  "slug": "mundo-seara",
-  "marca": "SEARA",
-  "titulo": "Mundo Seara",
+  "slug": "sessao-de-autografos-robert-coelho-game-designer-grok-games",
+  "marca": "Grok Games",
+  "titulo": "SESSÃO DE AUTÓGRAFOS ROBERT COELHO - GAME DESIGNER GROK GAMES",
   "tipos": [
-   "Gincana interativa"
+   "Sessão de Autógrafos"
   ],
   "agendamentoSite": "Não",
-  "descricao": "O Mundo Seara é uma ativação gamificada que conecta a marca ao universo geek. Por meio de um web app, o participante realiza um pré-cadastro e gera uma imagem personalizada, transformando-se em um personagem empanado inspirado nos universos de anime, cinema, música e cultura pop.",
+  "descricao": "DIA 06/12 - DOMINGO - 16h às 17h\n\nGame designer e Gerente de Desenvolvimento da Grok Games, Robert Coelho está por trás de jogos que transformam boas ideias em experiências divertidas, estratégicas e cheias de personalidade.\nEntre seus trabalhos estão Stonks, Shakespeare - Sonhos de um Bardo e Stitch 626, além de outros títulos publicados no Brasil e no exterior.\nVenha conhecer o designer, trocar uma ideia sobre criação de jogos, garantir sua cópia autografada e descobrir um pouco dos bastidores por trás dos jogos da Grok Games!\n\nSujeito à lotação.",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
   "regras": ""
  },
  {
-  "slug": "bb-visa-emissao-de-cartao",
-  "marca": "BB | VISA",
-  "titulo": "BB | VISA - EMISSÃO DE CARTÃO",
+  "slug": "05-12-19-30-as-20-30-guilda-rpg-and-board-trilha-do-heroi-dia-3-heroi-cativante",
+  "marca": "GUILDA CCXP",
+  "titulo": "05/12 | 19:30 às 20:30 | Guilda RPG & Board | Trilha do Herói – Dia 3: Herói Cativante",
   "tipos": [
-   "Emissão de Cartão"
+   "Gincana interativa",
+   "Guilda Missões"
   ],
   "agendamentoSite": "Não",
-  "descricao": "É apenas no estande de Banco do Brasil e Visa que você consegue garantir o seu cartão exclusivo da CCXP26! Venha conferir essa edição limitada que tem como protagonista o Caramelo da Silva, o nosso ídolo brasileiro!",
+  "descricao": "Liderar multidões, costurar acordos, envolver públicos: prove que sua lábia é épica! Cumpra as tarefas da trilha e conquiste a insíguinia do Herói Cativante!",
+  "comoParticipar": "Complete a trilha do Herói Cativante: valide pelo menos 3 das 5 tarefas com um membro da Guilda CCXP RPG & Board.\n\n**Tarefas:**\n\n**1.** Fotografar você com um cosplay de alguém bom de lábia.\n\n**2.** Recomendar a um membro da Guilda 3 personagens cativantes de séries ou animes.\n\n**3.** Convencer alguém que você admira a tirar uma foto com você.\n\n**4.** Fotografar 3 itens do evento que só conseguiria com um nível épico de lábia ou negociação.\n\n**5.** Trazer outro fã e demonstrar sua melhor cantada para um membro da Guilda.\n\n**Passo a passo:**\n\n**1.** Realize pelo menos 3 das 5 tarefas.\n\n**2.** No horário definido (19:30 às 20:30), apresente as tarefas a um membro da Guilda.\n\n**3.** Com 3 tarefas validadas, retire sua ribbon (insígnia).\n\nO estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação. A missão só pode ser realizada e validada no dia 05/12.",
+  "restricoes": "",
+  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
+ },
+ {
+  "slug": "alem-do-invisivel-uma-experiencia-que-transforma",
+  "marca": "SP Invisível",
+  "titulo": "Além do Invisível: Uma Experiência que Transforma",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Você já imaginou enxergar São Paulo pelos olhos de quem vive nas ruas? No estande da SP Invisível, uma experiência imersiva convida você a conhecer histórias reais, descobrir diferentes realidades e refletir sobre o poder da empatia. Venha viver uma experiência que pode transformar a sua forma de enxergar o mundo!",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "A experiência utiliza óculos de realidade virtual e conteúdos predominantemente visuais, o que pode limitar a participação de pessoas com deficiência visual, dependendo do grau de deficiência.",
+  "regras": ""
+ },
+ {
+  "slug": "pac-man-do-shopito",
+  "marca": "Shopee",
+  "titulo": "Pac-Man do Shopito",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Uma experiência exclusiva protagonizada pelo Shopito, mascote da Shopee, em um jogo inspirado no clássico Pac-Man. A dinâmica será realizada em formato de competição entre dois participantes, que disputarão a maior pontuação, criando um momento de diversão, interação e competitividade para o público.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "t-zombii-audiolivros-para-ouvir-no-fim-do-mundo",
+  "marca": "Audible",
+  "titulo": "T-Zombii: Audiolivros para ouvir no fim do mundo",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Na CCXP, a Audible apresenta a Zombie Free Zone, um refúgio imersivo inspirado no universo de T-Zombii, Audible Original de duas temporadas. Em meio à atmosfera do apocalipse zumbi, o espaço convida os visitantes a fazer uma pausa da agitação do evento, relaxar em uma área de descanso, recarregar seus dispositivos e mergulhar em experiências de escuta com conteúdos que transportam para outra realidade. Um convite para viver o fim do mundo de um jeito diferente: com conforto, imaginação e boas histórias.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "escape-room-resident-evil",
+  "marca": "CAPCOM",
+  "titulo": "Escape Room - Resident Evil",
+  "tipos": [
+   "Gincana interativa",
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Chame seus amigos e viva uma experiência inspirada no universo de Resident Evil! Nesta atividade, o grupo deve unir forças - e raciocínio rápido - para solucionar intrigantes enigmas e escapar. Quais segredos essa sala esconde?",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Classificação Indicativa: A18 (18 anos)\n\nAtividade na qual um grupo de pessoas será confinado em uma pequena sala decorada com base em temas de horror de sobrevivência onde poderão passar por situações que podem provocar sustos e gerar tensão, como falta de iluminação, ruídos e estampidos altos, e sensação de pressão psicológica pela necessidade de solucionar quebra-cabeças com limite de tempo. \n\nLogo, não é recomendada para menores de 18 anos, pessoas com claustrofobia, pessoas com necessidades específicas que possam dificultar a participação na atividade, bem como pessoas sensíveis a experiências do tipo suspense/horror.",
+  "regras": ""
+ },
+ {
+  "slug": "avatar-meus-repolhos",
+  "marca": "Paramount +",
+  "titulo": "Avatar — Meus Repolhos!",
+  "tipos": [
+   "Gincana interativa",
+   "Foto Épica"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Meus repolhos! Um dos personagens mais queridos do universo de Avatar precisa da sua ajuda. Encontre o icônico Vendedor de Repolhos e participe de um divertido desafio de arremessos. Você terá que acertar o maior número de repolhos na cesta antes que o tempo acabe. Mostre sua habilidade e conquiste brindes inspirados no universo de Avatar!",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
   "regras": ""
@@ -1426,30 +733,448 @@
   "regras": ""
  },
  {
-  "slug": "03-12-16-00-as-17-00-guilda-filmes-and-series-a-senha-esta-na-cena",
+  "slug": "blue-relic-by-chiaroscuro-studios",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Blue Relic by Chiaroscuro Studios",
+  "tipos": [
+   "Customização de itens",
+   "Exposição"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Passe no espaço da Blue Relic, dentro do estande da Chiaroscuro Studios, para conferir de perto estátuas e colecionáveis de alto padrão com acabamento artesanal e detalhes impressionantes. Arte, fidelidade e colecionismo em um só lugar!",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
+  "regras": ""
+ },
+ {
+  "slug": "street-fighter-desafie-seu-amigo",
+  "marca": "CAPCOM",
+  "titulo": "Street Fighter – desafie seu amigo!",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Convide um amigo para jogar Street Fighter! Se vocês não sabem jogar, nossos apresentadores ensinarão alguns golpes para vocês se divertirem em uma partida “melhor de 3”!",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Classificação Indicativa do jogo Street Fighter 6: 12 anos\n\nEsta atividade é uma partida do jogo Street Fighter 6, portanto aplicam-se as mesmas exigências visuais, cognitivas e motoras da prática tradicional de video-game. \n\nAdicionalmente, a atividade é desenvolvida em um palco onde pode ser vista por outros visitantes; logo, essa atividade não é recomendada para pessoas com sensibilidade a esse tipo de exposição.",
+  "regras": ""
+ },
+ {
+  "slug": "sessao-de-autografos-daniel-griza-ilustrador-grok-games",
+  "marca": "Grok Games",
+  "titulo": "SESSÃO DE AUTÓGRAFOS DANIEL GRIZA - ILUSTRADOR GROK GAMES",
+  "tipos": [
+   "Sessão de Autógrafos"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "DIA 04/12 - SEXTA - 16h às 17h\n\nTatuando e ilustrando há 15 anos, Daniel Griza leva para os jogos o mesmo traço que já marcou a pele de muita gente.\nNa Grok Games, seu traço marcante ganha vida nas cartas, caixas e tabuleiros, dando personalidade e identidade a cada jogo.\nVenha conhecer o artista, bater um papo sobre seu processo criativo, garantir sua cópia autografada e descobrir de perto como nasce a arte de um jogo!\n\nSujeito à lotação.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "desafio-pro-player",
+  "marca": "TUZZYCARDS",
+  "titulo": "Desafio Pro Player",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Você tem o que é preciso para derrotar um mestre?\n\nPrepare seu deck de Pokémon TCG ou Disney Lorcana e entre na arena para enfrentar um jogador profissional em uma batalha épica de estratégia, habilidade e conhecimento.\n\nCada carta pode mudar o destino da partida. Cada jogada pode ser decisiva. Mostre seu domínio do jogo, supere seu adversário e conquiste prêmios incríveis!\n\nMais do que uma partida, esta é a sua oportunidade de desafiar os melhores, testar seus limites e provar que você também pode ser um verdadeiro Pro Player.\n\nO desafio está lançado. Você aceita?",
+  "comoParticipar": "Distribuição de senha em horários pré-determinados. Sorteio dentre vários números pra seleção de um dentre os inscritos.",
+  "restricoes": "Não recomendado para pessoas com deficiência visual.",
+  "regras": ""
+ },
+ {
+  "slug": "red-bull-wings-cup",
+  "marca": "Red Bull",
+  "titulo": "Red Bull Wings Cup",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Gameplay de EA FC 27 em um telão de 4m x 3m.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "fabrica-assombrada-de-fanta",
+  "marca": "FANTA",
+  "titulo": "FABRICA ASSOMBRADA DE FANTA",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Misto (Agendamento ou Chegada)",
+  "descricao": "Os Haunted Icons tomaram a Fábrica Assombrada de Fanta e transformaram cada setor em território de caos. Agora, os visitantes da CCXP têm uma missão: entrar na fábrica, enfrentar os desafios dos monstros e recuperar as Fantas antes que seja tarde.\n\nEm formato de escape, teremos uma sala de briefing (Sala de Segurança) e ao entrar mais 4 salas para encarrarem desafios relacionados aos monstros da Fanta.",
+  "comoParticipar": "Abertura das vagas: \n- Online: as sessões online são abertas ao mesmo tempo, sempre 30 minutos antes do início.\n- Presencial: cada sessão presencial é aberta 10 minutos antes do seu início, somente pelo tablet do promotor.",
+  "restricoes": "Idade mínima: 13 anos I Não recomendado para pessoas com deficiência visual",
+  "regras": ""
+ },
+ {
+  "slug": "overpower-by-chiaroscuro-studios",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Overpower by Chiaroscuro Studios",
+  "tipos": [
+   "Exposição",
+   "Sessão de Autógrafos",
+   "Meet & Greet"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Passe no Espaço OverPower, dentro do estande da Chiaroscuro Studios, para conhecer de perto o retorno do clássico card game com partidas demonstrativas e cartas ilustradas por grandes nomes dos quadrinhos. Estratégia, arte original e colecionismo em um só lugar!",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
+  "regras": ""
+ },
+ {
+  "slug": "ivan-reis-and-ghost-machine-by-chiaroscuro-studios",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Ivan Reis & Ghost Machine by Chiaroscuro Studios",
+  "tipos": [
+   "Sessão de Autógrafos",
+   "Meet & Greet",
+   "Foto Épica"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "O artista Ivan Reis estará no estande durante todo do dia.",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
+  "regras": ""
+ },
+ {
+  "slug": "03-12-19-30-as-20-30-guilda-rpg-and-board-trilha-do-heroi-dia-1-heroi-guerreiro",
   "marca": "GUILDA CCXP",
-  "titulo": "03/12 | 16:00 às 17:00 | Guilda Filmes & Séries | A Senha Está na Cena",
+  "titulo": "03/12 | 19:30 às 20:30 | Guilda RPG & Board | Trilha do Herói – Dia 1: Herói Guerreiro",
   "tipos": [
    "Guilda Missões",
    "Gincana interativa"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Encontre cenas. tire fotos e teste sua memória de filmes e séries! \n\nExplore o Magic Market e complete o desafio: os 80 primeiros a acertar a etapa final ganham uma recompensa.",
-  "comoParticipar": "**Passo a passo:**\n\n**1.** Cinco imagens de filmes e séries estão espalhadas pelo Magic Market, identificadas com o símbolo da Guilda CCXP Filmes & Séries.\n**2.** Tire uma foto sua com pelo menos 2 delas.\n**3.** Vá ao ponto de encontro da Guilda e mostre as fotos a um membro da Guilda.\n**4.** Etapa final: observe uma carta com uma referência visual e descubra o nome do filme ou da série. Se não reconhecer, você recebe uma dica para tentar novamente.\n**5.** Acertando, com ou sem dica, retire sua recompensa.\n\nA recompensa é destinada às 80 primeiras pessoas que cumprirem as duas etapas. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação. A missão só pode ser realizada e validada no dia 03/12.",
+  "descricao": "O Herói Guerreiro enfrenta injustiças na base da porrada! Mostre sua técnica e força bruta, cumpra as tarefas da trilha e conquiste a insíginia do Herói Guerreiro!",
+  "comoParticipar": "Complete a trilha do Herói Guerreiro: valide pelo menos 3 das 5 tarefas com um membro da Guilda CCXP RPG & Board.\n\n**Tarefas:**\n\n**1.** Fotografar você com um cosplay de alguém bom de porrada.\n\n**2.** Recomendar a um membro da Guilda 3 séries ou animes com uma porradaria de respeito.\n\n**3.** Fotografar a arma de sua escolha entre as que estão pelo evento.\n\n**4.** Fotografar 3 versões de um mesmo porradeiro de respeito pelo evento.\n\n**5.** Trazer outro fã e fazer uma pose de herói em dupla para um membro da Guilda.\n\n**Passo a passo:**\n\n**1.** Realize pelo menos 3 das 5 tarefas.\n\n**2**. No horário definido (19:30 às 20:30), apresente as tarefas a um membro da Guilda.\n\n**3.** Com 3 tarefas validadas, retire sua ribbon (insígnia).\n\nO estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação. A missão só pode ser realizada e validada no dia 03/12.",
   "restricoes": "",
   "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
  },
  {
-  "slug": "t-zombii-audiolivros-para-ouvir-no-fim-do-mundo",
-  "marca": "Audible",
-  "titulo": "T-Zombii: Audiolivros para ouvir no fim do mundo",
+  "slug": "sampa-sky-360-a-cidade-das-pessoas",
+  "marca": "Prefeitura de São Paulo - Sampa Sky",
+  "titulo": "Sampa Sky 360° — A Cidade das Pessoas",
   "tipos": [
    "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Na CCXP, a Audible apresenta a Zombie Free Zone, um refúgio imersivo inspirado no universo de T-Zombii, Audible Original de duas temporadas. Em meio à atmosfera do apocalipse zumbi, o espaço convida os visitantes a fazer uma pausa da agitação do evento, relaxar em uma área de descanso, recarregar seus dispositivos e mergulhar em experiências de escuta com conteúdos que transportam para outra realidade. Um convite para viver o fim do mundo de um jeito diferente: com conforto, imaginação e boas histórias.",
+  "descricao": "Que tal sobrevoar São Paulo e sentir a energia de quem faz a cidade acontecer? No estande da Prefeitura de São Paulo, coloque os óculos de realidade virtual e embarque no Sampa Sky 360° — A Cidade das Pessoas. Apresentado por André Vasco, o novo filme traz imagens captadas em 8K 360° com a GoPro Max 2 e convida você a descobrir a cidade por sua diversidade cultural, suas festas e a vida nas ruas.\nO passeio passa pela 25 de Março, pelo Mercadão e pelo centro histórico, e leva você para perto da emoção do Ano Novo Chinês na Liberdade, da São Silvestre na Paulista, do carnaval de rua e dos desfiles no Sambódromo. Uma viagem imersiva pela cidade que se encontra, celebra e ocupa seus espaços. Mano do céu!",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "Visual: A experiência não é recomendada para pessoas com labirintite ou sensibilidade a movimentos em realidade virtual, pois pode provocar tontura, enjoo e desconforto. Caso sinta algum desses sintomas durante a atividade, interrompa o uso dos óculos e avise a equipe.",
+  "regras": ""
+ },
+ {
+  "slug": "ciberland",
+  "marca": "Fundación Mapfre",
+  "titulo": "Ciberland",
+  "tipos": [
+   "Gincana interativa",
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "O Ciberland é uma experiência educativa e gamificada desenvolvida pela Fundación Mapfre que une diversão, tecnologia e aprendizado. Por meio de uma dinâmica de escape room, os participantes são convidados a refletir sobre os riscos do ambiente digital e a adotar hábitos mais seguros e responsáveis no uso da internet e das novas tecnologias.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Não recomendado para pessoas com deficiência visual.",
+  "regras": ""
+ },
+ {
+  "slug": "bb-visa-spending",
+  "marca": "BB | VISA",
+  "titulo": "BB | VISA - SPENDING",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Comprou com cartão Banco do Brasil e Visa na CCXP26? Para as compras a partir de R$ 800,00 você pode ganhar uma pelúcia do Caramelo da Silva! Mas corre porque a quantidade é limitada. Passe no estande com o seu comprovante e garanta o seu Caramelo.",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "voce-e-o-seu-tcg",
+  "marca": "SEARA",
+  "titulo": "Você é o Seu TCG",
+  "tipos": [
+   "Foto Épica",
+   "Customização de itens"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Um totem interativo vai transformar os fãs de TCG e Seara em suas próprias cartas colecionáveis. A criação será disponibilizada em formato digital, como um brinde exclusivo do nosso estande.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "mentos-potinho",
+  "marca": "Mentos",
+  "titulo": "MENTOS POTINHO",
+  "tipos": [
+   "Gincana interativa",
+   "Infantil"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "O potinho tão famoso de Mentos vai virar uma brincadeira gigante que mistura sorte, diversão e muita expectativa!\nPrepare-se para testar sua sorte em uma parede repleta de pinos, que funcionam como obstáculos e mudam a direção da bolinha a cada impacto. Seu desafio é acompanhar o percurso até ela encontrar uma das casas de pontuação na parte inferior. Você tem direito a três jogadas e, a cada lançamento, uma nova surpresa pode mudar o resultado!\nAo final das três jogadas, seus pontos são somados e definem qual brinde você vai levar para casa. Quanto maior sua pontuação, melhor o prêmio!",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Idade: Não há restrição de idade, porém crianças poderão precisar do auxílio dos pais, responsáveis ou promotores disponíveis no stand para acionar a alavanca.\n\nMobilidade reduzida: Pessoas com limitações motoras que impeçam o uso de uma das mãos ou braços poderão precisar de auxílio no acionamento da alavanca. Sempre que possível, a equipe deverá avaliar alternativas para viabilizar a participação.\n\nVisual: Pessoas com deficiência visual ou baixa visão poderão realizar a atividade com o auxílio de descrição verbal do percurso das bolinhas, orientando sobre a dinâmica e informando a pontuação ao final das jogadas.\n\nIntelectual: Dependendo do nível de compreensão do participante, poderá ser necessário o auxílio do promotor ou responsável para explicar e acompanhar a dinâmica.",
+  "regras": ""
+ },
+ {
+  "slug": "um-heroi-por-um-dia-vought-rising",
+  "marca": "Amazon Prime",
+  "titulo": "Um Herói por um Dia- Vought Rising",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Nos anos 1950, a Vought American fabricava heróis. Agora é a sua vez de entrar na linha de produção.\n\nVocê atravessa a porta de um prédio corporativo da Vought e é recebido como mais um contratado do dia. Na recepção, tira a foto oficial, responde cinco perguntas e recebe uma missão impressa que define para onde você vai.\n\nNo estúdio, três cenários montados como sets de gravação da época: uma cozinha de comercial saturada demais para ser real, um cenário de guerra falsificado em estúdio, e um palanque de comício. Um ator te conduz, um fotógrafo registra, e em trinta segundos você vira propaganda.\n\nNa saída, você passa pelo beco dos fundos, onde a imprensa esperava os Supes escaparem, e suas fotos aparecem na parede de TVs da fachada, para quem estiver passando ver.\n\nVocê leva para casa um pin e um pôster. E no celular, o seu retrato como Supe, gerado a partir da foto da entrada.\n\nSeis minutos para descobrir qual herói existe dentro de você.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Idade mínina: 12 anos.",
+  "regras": ""
+ },
+ {
+  "slug": "harry-potter-e-a-pedra-filosofal-hbo-max",
+  "marca": "HBO Max",
+  "titulo": "Harry Potter e a Pedra Filosofal - HBO Max",
+  "tipos": [
+   "Gincana interativa",
+   "Exposição"
+  ],
+  "agendamentoSite": "Sim, via site",
+  "descricao": "A HBO Max leva a magia de Harry Potter e a Pedra Filosofal, nova série original da HBO, à CCXP26 com uma experiência imersiva que convida os fãs a celebrar o Natal em Hogwarts. Em uma jornada por ambientes inspirados no icônico castelo, os visitantes serão desafiados a desvendar mistérios, explorar cenários que se transformam magicamente e descobrir easter eggs espalhados pelo percurso.",
+  "comoParticipar": "Fila por ordem de chegada, Agendamento via Site.\n\nVagas disponíveis serão preenchidas pelas pessoas que aguardarem na fila, por ordem de chegada, e pelas que realizarem o agendamento prévio pelo site no link [https://hbomaxnaccxp.com.br/](https://hbomaxnaccxp.com.br/)",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "harry-potter-plataforma-9-3-4",
+  "marca": "3 Corações",
+  "titulo": "Harry Potter -  Plataforma 9 3/4",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Um espaço totalmente instagramável recriando a famosa Plataforma 9 3/4. Posicione o carrinho de bagagens na parede de tijolos e garanta a foto clássica da sua viagem rumo a Hogwarts.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "mentos-fresh-dive-se-joga",
+  "marca": "Mentos",
+  "titulo": "MENTOS FRESH DIVE | SE JOGA",
+  "tipos": [
+   "Gincana interativa",
+   "Infantil"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Prepare-se para rir, torcer e, claro, se jogar na diversão com o novo Mentos Fresh Dive!\nNo Mentos Fresh Dive, o desafio é em dupla: enquanto uma pessoa se prepara para acertar o alvo com uma bola, a outra fica no assento, bem perto de uma piscina de bolinhas. Se um participante acertar o alvo, o mecanismo é acionado e quem está no assento cai direto na piscina de bolinhas.\nVocês têm três chances para acertar o alvo. E não precisa vir acompanhado: se estiver sozinho, é só formar dupla com alguém da fila e entrar na brincadeira!\nE o melhor: ninguém nunca sai de mãos vazias! Ao final do desafio, os dois participantes ganham brindes Mentos, independentemente do resultado.\nVai encarar o desafio? Então, SE JOGA!",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "● Idade mínima: 6 anos\n● Altura mínima: 1,20 m\n● Peso máximo: 160kg (equipamento reforçado)\n\nNÃO RECOMENDADO / RESTRIÇÕES DE SAÚDE: Por razões de segurança e devido ao impacto repentino da queda, é proibida ou não recomendada a participação de:\n● Gestantes\n● Pessoas com problemas cardíacos ou circulatórios\n● Pessoas com lesões ou histórico de dores na coluna, pescoço e articulações\n● Pessoas com labirintite, tonturas ou distúrbios de equilíbrio\n● Pessoas com mobilidade reduzida ou sem autonomia para sair da piscina de bolinhas\n● Pessoas com deficiência visual ou auditiva severa (sem acompanhante/orientação prévia)\n● Pessoas autistas ou com hipersensibilidade sensorial a sustos/ruídos fortes\n● Pessoas com histórico de crises epilépticas ou convulsões",
+  "regras": ""
+ },
+ {
+  "slug": "dimensao-projeto-crie-seu-paper-toy",
+  "marca": "Sebrae Nacional",
+  "titulo": "Dimensão Projeto – Crie seu Paper Toy",
+  "tipos": [
+   "Customização de itens"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Que tal criar um personagem inspirado em você? Na Dimensão Projeto, os visitantes poderão personalizar seu próprio Paper Toy, escolhendo características, roupas e acessórios em uma experiência interativa. Durante a atividade, conhecerão a Trilha Games Starter do Sebrae, que apresenta caminhos para transformar uma ideia em um projeto no universo dos games.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "qual-e-o-seu-favorito-experience",
+  "marca": "The Pokemon Company International",
+  "titulo": "Qual é o seu favorito? Experience",
+  "tipos": [
+   "Imersão",
+   "Foto Épica",
+   "Meet & Greet"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Em comemoração aos 30 anos de Pokémon, o público da CCXP Brasil poderá visitar o estande da experiência “Qual é o seu preferido?” e compartilhar seu amor por Pokémon com outros Treinadores.\n\n\nDurante a experiência, os visitantes poderão conhecer Pikachu ou Eevee, tirar fotos com pelúcias dos Pokémon favoritos dos fãs, participar de um quiz temático de “Qual é o seu preferido?”, receber adesivos para adicionar ao mural interativo do estande e procurar Ditto em um painel de colagem inspirado no Pokémon Pokopia.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "red-bull-motorsports",
+  "marca": "Red Bull",
+  "titulo": "Red Bull Motorsports",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Simuladores de corrida com o jogo F1 25 e simuladores de moto.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "sketch-robot",
+  "marca": "Prefeitura de São Paulo - Sketch Robot",
+  "titulo": "Sketch Robot",
+  "tipos": [
+   "Foto Épica"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Uma ação onde o participante é fotografado, uma IA o transforma em sketch e um braço robo faz o desenho em papel em tempo real.",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "Nenhuma",
+  "regras": ""
+ },
+ {
+  "slug": "marcio-hum-sessao-de-autografos",
+  "marca": "Iron Studios",
+  "titulo": "Marcio Hum - Sessão de Autógrafos",
+  "tipos": [
+   "Sessão de Autógrafos"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "A Sessão de Autógrafos com Marcio Hum é uma oportunidade especial para os fãs e colecionadores conhecerem o artista e garantirem uma assinatura exclusiva em seus colecionáveis favoritos.\n\nDurante todos os dias da CCXP, os visitantes poderão participar da sessão de autógrafos, trazendo seu MiniCo favorito para ser autografado ou adquirindo um novo diretamente no estande da Iron Studios.",
+  "comoParticipar": "Fila por ordem de chegada\n\nDisponibilidade: Todos os dias da CCXP.\n\nParticipação: Por ordem de chegada, mediante formação de fila.\n\nOs visitantes poderão trazer seus próprios MiniCos ou adquirir um diretamente no estande da Iron Studios para receber o autógrafo.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "06-12-16-00-as-17-00-guilda-otaku-and-k-content",
+  "marca": "GUILDA CCXP",
+  "titulo": "06/12 | 16:00 às 17:00 | Guilda Otaku & K-Content",
+  "tipos": [
+   "Gincana interativa",
+   "Guilda Missões"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Explore a CCXP pelos universos do K-Content e da cultura otaku! Escolha 3 entre 6 desafios, registre sua jornada pelo evento e compete a missão para conquistar sua recompensa.",
+  "comoParticipar": "**Passo a passo:**\n\n**1.** No início do dia, os 6 desafios são divulgados:\n\n• Foto com cosplay de anime, game, manhwa, webtoon ou K-Content.\n\n• Encontrar uma arte relacionada a esses universos no Artists’ Valley.\n\n• Foto na ativação dos balões de One Piece.\n\n• Selfie com sua party na Árvore de Manlar.\n\n• Registrar um produto de alguma loja ou estandes relacionado a K-drama, K-pop, anime ou mangá encontrado pelo evento.\n\n• Encontrar outro participante do mesmo fandom.\n\n**2.** Registre pelo menos 3 desafios com fotos ou vídeos.\n\n**3.** Durante a janela de validação de 1 hora (16:00 às 17:00), vá ao ponto de encontro da Guilda CCXP K-Content no Magic Market e apresente os registros.\n\n**4.** Após a validação, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.\n\nA missão só pode ser realizada e validada no dia 06/12.",
+  "restricoes": "",
+  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
+ },
+ {
+  "slug": "tuzzy-battle-championship-a-batalha-dos-campeoes",
+  "marca": "TUZZYCARDS",
+  "titulo": "Tuzzy Battle Championship – A Batalha dos Campeões",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "A glória, a honra e prêmios incríveis aguardam os grandes treinadores na CCXP!\n\nPrepare seu deck de Pokémon TCG e entre em uma competição épica, onde estratégia, habilidade e determinação serão fundamentais para conquistar a vitória.\n\nAo longo do campeonato, os participantes enfrentarão adversários em batalhas eletrizantes, disputando uma vaga na grande final, que contará com transmissão ao vivo no palco, permitindo que o público acompanhe cada jogada e torça por seus favoritos.\n\nAo final da competição, os melhores jogadores serão recompensados com diversos prêmios especiais da Tuzzy, celebrando suas conquistas e seu desempenho no campeonato.\n\nGrandes batalhas. Prêmios incríveis. Glória eterna.\n\nVocê está pronto para escrever seu nome na história da Tuzzy e conquistar o título de campeão?",
+  "comoParticipar": "Fila física com distribuição de senha em horários pré-determinados. Venha nos visitar para se inscrever! VAGAS LIMITADAS!",
+  "restricoes": "Nenhuma",
+  "regras": ""
+ },
+ {
+  "slug": "mundo-seara",
+  "marca": "SEARA",
+  "titulo": "Mundo Seara",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "O Mundo Seara é uma ativação gamificada que conecta a marca ao universo geek. Por meio de um web app, o participante realiza um pré-cadastro e gera uma imagem personalizada, transformando-se em um personagem empanado inspirado nos universos de anime, cinema, música e cultura pop.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "dimensao-negocio-seu-multiverso-empreendedor",
+  "marca": "Sebrae Nacional",
+  "titulo": "Dimensão Negócio – Seu Multiverso Empreendedor",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Já imaginou visualizar seu futuro como empreendedor? Na Dimensão Negócio, a inteligência artificial transforma suas ideias e aspirações em um universo digital personalizado. Em uma experiência imersiva, os visitantes poderão visualizar seu próprio multiverso empreendedor e receber um vídeo exclusivo para compartilhar nas redes sociais.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "residiuum-role-o-dado",
+  "marca": "Iron Studios",
+  "titulo": "Residiuum - Role o Dado",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "O Residiuum – Role o Dado é uma atividade interativa que convida o público a testar a sorte e participar de uma experiência divertida e cheia de surpresas.\n\nDurante a dinâmica, cada participante terá a oportunidade de rolar o dado temático de Residiuum, que apresenta diferentes símbolos. Dependendo do símbolo sorteado, o participante poderá ganhar um prêmio, receber uma segunda chance para rolar o dado ou perder a vez.",
+  "comoParticipar": "Fila por ordem de chegada.\n\n\nInício da atividade: A partir das 14h. Com pausas de 1h: 14h, 16h, 18h e 20h.\n\nParticipação: Por ordem de chegada, mediante formação de fila.\n\nCada participante terá a oportunidade de rolar o dado e descobrir seu resultado.\n\nOs prêmios e as possibilidades de uma nova jogada serão determinados pelo símbolo sorteado.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "04-12-18-00-as-19-00-guilda-rpg-and-board-trilha-do-heroi-dia-2-heroi-encantado",
+  "marca": "GUILDA CCXP",
+  "titulo": "04/12 | 18:00 às 19:00 | Guilda RPG & Board | Trilha do Herói – Dia 2: Herói Encantado",
+  "tipos": [
+   "Guilda Missões",
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "A magia altera a realidade! Você consegue transformar o mundo com talento e força de vontade?",
+  "comoParticipar": "Complete a trilha do Herói Encantado: valide pelo menos 3 das 5 tarefas com um membro da Guilda CCXP RPG & Board.\n\n**Tarefas:**\n\n**1.** Fotografar você com um cosplay de alguém versado em magia.\n\n**2.** Recomendar a um membro da Guilda 3 séries ou animes em que a magia seja importante.\n\n**3.** Fotografar um artefato mágico que esteja no evento.\n\n**4.** Fotografar 3 encantamentos ou efeitos mágicos pelo evento (vale em desenho!).\n\n**5.** Trazer outro fã e fazer uma coreografia de invocação para um membro da Guilda.\n\n**Passo a passo:**\n\n**1.** Realize pelo menos 3 das 5 tarefas.\n\n**2.** No horário definido (18:00 às 19:00), apresente as tarefas a um membro da Guilda.\n\n**3.** Com 3 tarefas validadas, retire sua ribbon (insígnia).\n\nO estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.  A missão só pode ser realizada e validada no dia 04/12.",
+  "restricoes": "",
+  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
+ },
+ {
+  "slug": "bb-visa-emissao-de-cartao",
+  "marca": "BB | VISA",
+  "titulo": "BB | VISA - EMISSÃO DE CARTÃO",
+  "tipos": [
+   "Emissão de Cartão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "É apenas no estande de Banco do Brasil e Visa que você consegue garantir o seu cartão exclusivo da CCXP26! Venha conferir essa edição limitada que tem como protagonista o Caramelo da Silva, o nosso ídolo brasileiro!",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "instituto-ayrton-senna-na-corrida-pela-educacao",
+  "marca": "Instituto Ayrton Senna",
+  "titulo": "Instituto Ayrton Senna na corrida pela educação",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Conheça a história do Instituto Ayrton Senna e descubra como apoiar a educação pública de qualidade sem nenhum custo, por meio do cadastro do Instituto como entidade beneficiária na Nota Fiscal Paulista.\n\nPara participar, cada visitante deverá realizar o cadastro pelo próprio celular, seguindo o passo a passo disponível em https://institutoayrtonsenna.org.br/quero-apoiar/cpf-na-nota/. A equipe do estande estará disponível para ajudar quem precisar.\n\nApós concluir o cadastro e apresentar a confirmação à equipe, o visitante poderá girar a roleta e descobrir qual brinde irá receber!",
+  "comoParticipar": "Fila por ordem de chegada.\n\nA atividade requer acesso ao site da Nota Fiscal Paulista pelo celular, com login via gov.br, e é destinada a pessoas com CPF brasileiro. É especialmente relevante para residentes do estado de São Paulo, mas pessoas de outros estados também podem participar, solicitando a inclusão do CPF nas compras realizadas em estabelecimentos paulistas. A equipe do estande estará disponível para orientar os visitantes durante o cadastro e auxiliar em caso de dúvidas. Como o procedimento depende de uma plataforma externa, não é possível garantir suporte a todas as necessidades de acessibilidade.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "04-12-16-00-as-17-00-guilda-fantasia-fotos-para-todos-premiar",
+  "marca": "GUILDA CCXP",
+  "titulo": "04/12 | 16:00 às 17:00 | Guilda Fantasia | Fotos para Todos Premiar",
+  "tipos": [
+   "Guilda Missões",
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Tire 3 fotos para celebrar o Fellowship Forever e garanta um prêmio secreto e colecionável! \n\nPrepare sua melhor pose e viva o que a Terra-média tem de melhor da CCP26!",
+  "comoParticipar": "**Passo a passo:**\n\n**1.** Tire 3 fotos com cosplayers, artefatos e/ou espaços da CCXP relacionados a Tolkien e à Terra-média.\n\n**2.** Publique as fotos em uma rede social.\n\n**3.** Durante a janela de validação de 1 hora (16:00 às 17:00), vá ao ponto de encontro da Guilda CCXP Fantasia no Magic Market e mostre a publicação.\n\n**4.** Após a validação, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.\n\nO uso das hashtags #FellowshipForever e #CCXP26 é bem-vindo, mas não obrigatório. A missão só pode ser realizada e validada no dia 04/12.",
+  "restricoes": "",
+  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
+ },
+ {
+  "slug": "dan-da-dan-maquina-de-garras",
+  "marca": "DAN DA DAN",
+  "titulo": "DAN DA DAN - Máquina de garras",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Teste as suas habilidades na máquina de garras e ajude o Okarun a encontrar a bola dourada perdida. No final, você ainda ganha um brinde exclusivo de DAN DA DAN!",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Não recomendado para pessoas com deficiência visual.",
   "regras": ""
  },
  {
@@ -1466,47 +1191,160 @@
   "regras": ""
  },
  {
-  "slug": "prefeitura-de-sao-paulo-rede-ronaldo-games",
-  "marca": "PREFEITURA DE SÃO PAULO - REDE RONALDO GAMES",
-  "titulo": "PREFEITURA DE SÃO PAULO - REDE RONALDO GAMES",
+  "slug": "voltron-voltron",
+  "marca": "Amazon Prime",
+  "titulo": "Voltron - Voltron",
   "tipos": [
-   "Gincana interativa",
-   "Imersão",
-   "Trivia",
-   "Exposição",
-   "Foto Épica",
-   "Meet & Greet"
+   "Imersão"
   ],
   "agendamentoSite": "Não",
-  "descricao": "A Rede Ronaldo Games, em parceria com a Prefeitura de São Paulo, apresenta um espaço que conecta games, esports, futebol, cultura pop e entretenimento, proporcionando experiências interativas e imersivas ao público da CCXP.\nDurante os dias de evento, os visitantes poderão participar de diversas atividades, incluindo:\nFree Play: estações de computadores e consoles para experiências no GTA VI.\nArena Gamer: campeonatos, desafios, showmatches e partidas entre o público, influenciadores e jogadores profissionais.\nTrivia Gamer: quizzes interativos sobre personagens, trilhas sonoras, games e cultura pop.\nBoss Battle: desafios contra influenciadores ou de superação de pontuações, com possibilidade de conquistar brindes.\nExperiência Fenômeno: espaço expositivo e instagramável que conecta a trajetória de Ronaldo Fenômeno no futebol ao universo dos games.\nSão Paulo Game Hub: espaço de valorização dos desenvolvedores locais, jogos independentes e oportunidades na indústria gamer.\nMeet & Greet: encontros com influenciadores, criadores de conteúdo e jogadores profissionais.\nPainéis e bate-papos: conversas com convidados sobre esports, criação de conteúdo, desenvolvimento de jogos, futebol e oportunidades profissionais.\nA programação contará com temáticas diferentes a cada dia, incentivando o retorno dos visitantes ao estande e promovendo a interação entre o público, os convidados e a indústria de games.",
-  "comoParticipar": "Fila por ordem de chegada, Distribuição de senha em horários pré-determinados.",
-  "restricoes": "Nenhuma.",
-  "regras": ""
- },
- {
-  "slug": "harry-potter-chapeu-seletor",
-  "marca": "3 Corações",
-  "titulo": "Harry Potter - Chapéu Seletor",
-  "tipos": [
-   "Gincana interativa"
-  ],
-  "agendamentoSite": "Não",
-  "descricao": "Interaja com o icônico Chapéu Seletor para ser designado à Grifinória, Sonserina, Corvinal ou Lufa-Lufa. Ao final da seleção, garanta sua bebida temática personalizada de acordo com o resultado.",
+  "descricao": "Voltron: De Estranhos a Voltron\n\nCinco fãs entram. Um time sai.\n\nNa ativação de Voltron, você não assiste à história, você pilota. Ao entrar, a boca do Leão te escolhe: as luzes correm pelas cinco cores e param em uma, que define qual Leão é o seu. Daí em diante, você não está mais sozinho.\n\nDentro da sala do jogo, cinco pilotos que não se conheciam têm uma missão só: sincronizar. Cada um comanda o seu Leão, e nenhum vence sozinho. Quando a sintonia chega ao ponto, a tela se abre e vocês assistem à formação do Voltron, exatamente como no filme.\n\nNa saída, o corredor conta a história da franquia desde 1984, e o photo op coloca você diante da Face do Defensor, com a cabeça do Voltron à altura dos seus olhos.\n\nToda a experiência dura seis minutos. Você sai com um brinde e, se o time for bom o bastante, com algo a mais.",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
   "regras": ""
  },
  {
-  "slug": "uma-viagem-epica-pelo-universo-tokusatsu",
-  "marca": "Sato Company",
-  "titulo": "Uma viagem épica pelo universo Tokusatsu",
+  "slug": "sesi-80-anos",
+  "marca": "SESI",
+  "titulo": "Sesi 80 anos",
   "tipos": [
-   "Imersão",
-   "Foto Épica",
+   "Gincana interativa",
+   "Trivia"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Escape Room \nUma sala no qual um grupo de participantes terá o desafio de vencer o caos causado pelo custo Brasil através de enigmas e desafios de conhecimento e lógica enquanto correm contra o relógio.\n\n2x2 Pedal contra o Custo \nMini game inspirado no clássico Pac Man jogado em duplas, no qual uma pessoa da dupla controla a direção para qual o personagem principal andar enquanto a segunda pessoa controla a velocidade do personagem através da pedalada. Com isso o objetivo da duplar é pontuar mais que a dupla rival enquanto os monstros do custo brasil estão a solta no mapa. \nSimulador de VR\nSimulador de pilotagem de drone com desafios que ganham dificuldade conforme o custo Brasil traz mais complicações aos trajetos.\n\nMáquina de Garra;\nClássica máquina de garra com brindes personalizados e colecionáveis inspirados nos monstrinhos do custo Brasil.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Escape Room \nIdade mínima: N/A\nAltura mínima: N/A\nPeso máximo: N/A\nNão recomendado para pessoas com claustrofobia\n\nPedal Contra o Custo \nIdade mínima: N/A\nAltura mínima: N/A\nPeso máximo: 180kg\nNão recomendado para pessoas com mobilidade reduzida\nNão recomendado para pessoas com deficiência visual (Parcial)\n\nSimulador de VR\nIdade mínima: N/A\nAltura mínima: N/A\nPeso máximo: N/A\nNão recomendado para pessoas que sofrem de labirintite\nNão recomendado para pessoas com deficiência visual\n\nMáquina de Garra\nIdade mínima: N/A\nAltura mínima: N/A\nPeso máximo: N/A",
+  "regras": ""
+ },
+ {
+  "slug": "dimensao-talento-desafio-liga-jovem",
+  "marca": "Sebrae Nacional",
+  "titulo": "Dimensão Talento – Desafio Liga Jovem",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Descubra o seu potencial empreendedor na Dimensão Talento! Participe de um jogo interativo inspirado no universo dos games, combine elementos e avance pelas etapas de criação de uma ideia inovadora. Conheça o Desafio Liga Jovem, uma iniciativa do Sebrae que incentiva jovens a transformar ideias em soluções e oportunidades.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Atividade não recomendada para pessoas com deficiência visual, devido à utilização de recursos visuais e interfaces digitais interativas durante a experiência.",
+  "regras": ""
+ },
+ {
+  "slug": "bb-visa-desconto-ccxp-store",
+  "marca": "BB | VISA",
+  "titulo": "BB | VISA - DESCONTO CCXP STORE",
+  "tipos": [
+   "Descontos"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Clientes dos cartões do Banco do Brasil e Visa têm desconto de 10% na loja oficial da CCXP26. Essa vantagem é exclusiva para você!  \n\nNão perca a oportunidade de levar para casa o mimo que você merece. Compre com cartão Banco do Brasil e Visa e aproveite!",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "disney-apresenta-ambulancia-grey-s-anatomy",
+  "marca": "Disney+",
+  "titulo": "Disney+ Apresenta: Ambulância Grey's Anatomy",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "É um belo dia pra salvar colunas! O Disney+ apresenta uma experiência imersiva inspirada no universo de Grey's Anatomy, com uma ambulância cenográfica, que funciona como uma estação de relaxamento e quick massage para o fã exausto.",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "Proibido para menores de 18 anos.\n\nObrigatória a apresentação de documento oficial com foto.\n\nNão recomendado para gestantes.\n\nNão recomendado para pessoas que tenham passado por cirurgias recentemente.\n\nNão recomendado para pessoas com pressão alta ou problemas cardíacos.\n\nNão recomendado para pessoas com dores ou lesões no pescoço, ombros ou costas.\n\nNão recomendado para pessoas com histórico de trombose ou problemas circulatórios importantes.\n\nNão recomendado para pessoas com febre, infecções, feridas ou alterações de pele na região da massagem.\n\nNão recomendado para pessoas que estejam sentindo tontura, falta de ar ou qualquer outro tipo de mal-estar.\nA decisão final sobre a realização da massagem é sempre do profissional habilitado.",
+  "regras": ""
+ },
+ {
+  "slug": "faca-parte-dessa-mudanca",
+  "marca": "SOS Mata Atlântica",
+  "titulo": "Faça parte dessa mudança",
+  "tipos": [
    "Exposição"
   ],
   "agendamentoSite": "Não",
-  "descricao": "Uma viagem épica pelo universo Tokusatsu espera por você na CCXP26! \n\nA Sato Company preparou uma experiência inesquecível em seu estande. Venha ver de perto as armaduras originais, vindas diretamente do Japão, de lendas como Jaspion, Jiban, Jiraiya, Gavan Infinity e Kamen Rider Zeztz. Aproveite também para tirar fotos incríveis com o Godzilla Minus Zero!\n\nAlém disso, mergulhe nos bastidores da criação em uma exposição exclusiva com desenhos originais e inéditos do Jaspion, criados pelo lendário designer japonês Katsushi Murakami — o mestre visionário por trás do visual icônico do herói e de grandes clássicos como Jiraiya, Changeman e Os Cavaleiros do Zodíaco, que nos deixou em julho deste ano. \n\nNão fique de fora desse encontro histórico!",
+  "descricao": "Faça parte dessa mudança! Adicione seu nome à bandeira da SOS Mata Atlântica e acompanhe o Woodstock levando sua participação até o telão. Cada novo nome fortalece essa mobilização e ajuda a revelar conteúdos especiais da campanha.",
+  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "plutoke",
+  "marca": "Pluto TV",
+  "titulo": "Plutokê",
+  "tipos": [
+   "Gincana interativa",
+   "Karaokê"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "A caminho da CCXP, o show é por sua conta! 🎶 Embarque no Plutokê, o karaokê gratuito da Pluto TV que vai transformar seu trajeto em uma viagem cheia de música, nostalgia e diversão!\n\nSolte a voz com hits que marcaram gerações, temas de desenhos animados, filmes, séries e clássicos da cultura pop. Prepare o gogó, escolha seu hit favorito e venha cantar com a gente!\n\nPorque a diversão começa antes mesmo de chegar à CCXP! 🚀",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "03-12-16-00-as-17-00-guilda-filmes-and-series-a-senha-esta-na-cena",
+  "marca": "GUILDA CCXP",
+  "titulo": "03/12 | 16:00 às 17:00 | Guilda Filmes & Séries | A Senha Está na Cena",
+  "tipos": [
+   "Guilda Missões",
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Encontre cenas. tire fotos e teste sua memória de filmes e séries! \n\nExplore o Magic Market e complete o desafio: os 80 primeiros a acertar a etapa final ganham uma recompensa.",
+  "comoParticipar": "**Passo a passo:**\n\n**1.** Cinco imagens de filmes e séries estão espalhadas pelo Magic Market, identificadas com o símbolo da Guilda CCXP Filmes & Séries.\n**2.** Tire uma foto sua com pelo menos 2 delas.\n**3.** Vá ao ponto de encontro da Guilda e mostre as fotos a um membro da Guilda.\n**4.** Etapa final: observe uma carta com uma referência visual e descubra o nome do filme ou da série. Se não reconhecer, você recebe uma dica para tentar novamente.\n**5.** Acertando, com ou sem dica, retire sua recompensa.\n\nA recompensa é destinada às 80 primeiras pessoas que cumprirem as duas etapas. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação. A missão só pode ser realizada e validada no dia 03/12.",
+  "restricoes": "",
+  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
+ },
+ {
+  "slug": "teste-sua-forca-autobot",
+  "marca": "Hasbro",
+  "titulo": "Teste sua Força Autobot!",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Hora de testar sua força e atingir o topo do ranking! Cada participante terá uma chance de testar sua força com o Martelo Autobot no melhor estilo dos parques de diversão.",
+  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
+  "restricoes": "Não recomendado para pessoas com deficiência visual.",
+  "regras": ""
+ },
+ {
+  "slug": "estudio-de-dublagem",
+  "marca": "Crunchyroll",
+  "titulo": "Estúdio de Dublagem",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Sim, via APP",
+  "descricao": "O participante escolhe uma cena de anime enquanto aguarda na fila e entra em uma cabine para gravá-la com orientação ao vivo de um dublador. Ao final, recebe um QR Code para acessar o vídeo da própria participação.",
+  "comoParticipar": "Agendamento via App. Vamos disponibilizar um QR code no estande que direciona para o link de agendamento",
+  "restricoes": "Sem restrição de idade. A experiência envolve ouvir orientações e gravar a própria voz.",
+  "regras": ""
+ },
+ {
+  "slug": "avengers-doomsday-balde-kfc-doutor-destino",
+  "marca": "KFC",
+  "titulo": "Avengers: Doomsday - Balde KFC Doutor Destino",
+  "tipos": [
+   "Exposição"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Exposição do balde promocional KFC, fruto da parceria entre a marca e a Disney, promovendo o filme Avengers Doomsday.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "bb-visa-fandom-quest",
+  "marca": "BB | VISA",
+  "titulo": "BB | VISA - FANDOM QUEST",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Na CCXP, Banco do Brasil e Visa transformarão você no herói da sua própria aventura com o desafio Fandom Quest. Muito mais que um estande, um portal onde você e seu grupo percorrem diferentes universos, superam provas em equipe e vivem uma jornada épica! Você aceita essa missão?",
   "comoParticipar": "Fila por ordem de chegada.",
   "restricoes": "Nenhuma.",
   "regras": ""
@@ -1525,16 +1363,178 @@
   "regras": ""
  },
  {
-  "slug": "03-12-19-30-as-20-30-guilda-rpg-and-board-trilha-do-heroi-dia-1-heroi-guerreiro",
+  "slug": "sala-da-conquista",
+  "marca": "TUZZYCARDS",
+  "titulo": "Sala da Conquista",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Misto (Agendamento ou Chegada)",
+  "descricao": "Um cofre misterioso guarda um prêmio INCRÍVEL, e você pode ser o próximo a conquistá-lo!\n\nAo entrar no Salão da Conquista, acompanhado por um de nossos monitores, você deverá escolher três Pokébolas. Dentro de cada uma delas, uma senha que poderá abrir o cofre.\n\nVocê terá apenas 1 minuto e 3 chances para desvendar o segredo e conquistar um prêmio de tirar o fôlego!\n\nEscolha suas Pokébolas, confie na sua sorte e prepare-se para uma conquista épica!\n\nO prêmio está lá dentro. Será que você tem a sorte de um verdadeiro mestre Pokémon?",
+  "comoParticipar": "A fila será física e via app, a física tem espaço para 24 pessoas por rodada, a ativação dura no máximo 2 minutos. \n\nVamos disponibilizar um QR code no estande que direciona para o link de agendamento.",
+  "restricoes": "Nenhuma",
+  "regras": ""
+ },
+ {
+  "slug": "pokemon-go-celebracao-de-10-anos",
+  "marca": "Pokémon GO",
+  "titulo": "Pokémon GO - Celebração de 10 anos",
+  "tipos": [
+   "Gincana interativa",
+   "Exposição",
+   "Foto Épica"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Venham celebrar conosco o Aniversário de 10 anos do Pokémon GO! Façam uma viagem no tempo com a mini-exposição de artes de carregamento, tirem fotos com os líderes de Times e com o Professor Willow e gravem um vídeo com um Pokémon em realidade aumentada!",
+  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "black-clover",
+  "marca": "Crunchyroll",
+  "titulo": "Black Clover",
+  "tipos": [
+   "Gincana interativa",
+   "Imersão"
+  ],
+  "agendamentoSite": "Sim, via APP",
+  "descricao": "Dentro de um castelo gigante inspirado em Black Clover, os fãs formam equipes de três, recebem grimórios que revelam atributos mágicos atribuídos aleatoriamente para o jogo e escolhem secretamente a ordem em que cada magia será usada. Na batalha final, as escolhas dos dois grupos são comparadas em uma disputa melhor de três. O desafio não é escolher o poder perfeito, mas decidir o momento certo de usá-lo.",
+  "comoParticipar": "Agendamento via App.  Vamos disponibilizar um QR code no estande que direciona para o link de agendamento.",
+  "restricoes": "Esta experiência imersiva envolve estímulos visuais e sonoros e pode causar tontura, vertigem, náusea ou mal-estar em pessoas predispostas. A ativação não é recomendada para pessoas com condições de saúde que possam ser agravadas por estes estímulos, como problemas cardíacos, epilepsia, labirintite, foto sensibilidade ou outras condições que possam ser afetadas por estímulos visuais e sonoros. Em caso de desconforto, interrompa imediatamente a atividade.",
+  "regras": ""
+ },
+ {
+  "slug": "artista-presentes-no-stand-quarta-feira",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "Artistas Presentes no Stand - Quarta-feira",
+  "tipos": [
+   "Foto Épica",
+   "Sessão de Autógrafos",
+   "Meet & Greet"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Encontre os artistas da Chiaroscuro Studios no estande, conheça seus trabalhos e aproveite a oportunidade de conversar e interagir com os talentos do nosso time!\n\nNa quarta-feira, estarão presentes os seguintes artistas:\nAbel\nBruno Büll\nCris Bolson\nEdu Souza\nIvan Reis\nJonas Trindade\nMagenta\nManny Clark\nMarcio Abreu\nMauro Fodra\nRafael Loureiro\nRapha Lobosco\nRodrigo Ovelha\nWilton Santos",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "harry-potter-chapeu-seletor",
+  "marca": "3 Corações",
+  "titulo": "Harry Potter - Chapéu Seletor",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Interaja com o icônico Chapéu Seletor para ser designado à Grifinória, Sonserina, Corvinal ou Lufa-Lufa. Ao final da seleção, garanta sua bebida temática personalizada de acordo com o resultado.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "encontro-de-fas-kadu-nasmar-e-gab-vaccaro",
+  "marca": "Patties Burger",
+  "titulo": "Encontro de Fãs - Kadu Nasmar e Gab Vaccaro",
+  "tipos": [
+   "Meet & Greet"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Temos na nossa marca dois embaixadores, os influenciadores Kadu Nasmar e Gabriel Vaccaro, conhecidos pelos caras do TI e alguns outros personagens de humor. Eles estarão no nosso stand durante uma hora pra tirar foto com os fãs e conversar um pouco com eles.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "aprenda-a-jogar-magic-the-gathering",
+  "marca": "Hasbro",
+  "titulo": "Aprenda a Jogar Magic: The Gathering",
+  "tipos": [
+   "Card Games"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Aprenda a jogar Magic: The Gathering com os instrutores no estande da Hasbro. Receba um deck de boas vindas e aprenda jogando!",
+  "comoParticipar": "Distribuição de senha em horários pré-determinados.",
+  "restricoes": "Não recomendado para pessoas com deficiência visual.",
+  "regras": ""
+ },
+ {
+  "slug": "mpeg-by-chiaroscuro-studios",
+  "marca": "Chiaroscuro Studios",
+  "titulo": "MPEG by Chiaroscuro Studios",
+  "tipos": [
+   "Imersão"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Passe no espaço da Editora MPEG, dentro do estande da Chiaroscuro Studios, para garantir grandes lançamentos de mangás e edições especiais com acabamento editorial impecável. Histórias envolventes, arte e colecionismo em um só lugar!",
+  "comoParticipar": "Fila por ordem de chegada",
+  "restricoes": "",
+  "regras": ""
+ },
+ {
+  "slug": "sessao-de-autografos-chris-borges-ilustrador-grok-games",
+  "marca": "Grok Games",
+  "titulo": "SESSÃO DE AUTÓGRAFOS CHRIS BORGES - ILUSTRADOR GROK GAMES",
+  "tipos": [
+   "Sessão de Autógrafos"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "DIA 05/12 - SÁBADO - 16h às 17h\n\nDesde 2003, o ilustrador Chris Borges transforma ideias em arte, criando mundos e personagens que marcam presença em diferentes universos da ilustração.\nHoje, como parte do time criativo do Estúdio Grok Games, Chris dá vida às cartas, tabuleiros, caixas e histórias que fazem dos jogos experiências únicas.\nVenha conhecer um dos artistas por trás das artes da Grok, garantir sua cópia autografada e celebrar o talento que transforma jogos em obras de arte.\n\nSujeito à lotação.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "03-12-18-00-as-19-00-guilda-fantasia-do-trono-ao-anel",
   "marca": "GUILDA CCXP",
-  "titulo": "03/12 | 19:30 às 20:30 | Guilda RPG & Board | Trilha do Herói – Dia 1: Herói Guerreiro",
+  "titulo": "03/12 | 18:00 às 19:00 | Guilda Fantasia | Do Trono ao Anel",
   "tipos": [
    "Guilda Missões",
    "Gincana interativa"
   ],
   "agendamentoSite": "Não",
-  "descricao": "O Herói Guerreiro enfrenta injustiças na base da porrada! Mostre sua técnica e força bruta, cumpra as tarefas da trilha e conquiste a insíginia do Herói Guerreiro!",
-  "comoParticipar": "Complete a trilha do Herói Guerreiro: valide pelo menos 3 das 5 tarefas com um membro da Guilda CCXP RPG & Board.\n\n**Tarefas:**\n\n**1.** Fotografar você com um cosplay de alguém bom de porrada.\n\n**2.** Recomendar a um membro da Guilda 3 séries ou animes com uma porradaria de respeito.\n\n**3.** Fotografar a arma de sua escolha entre as que estão pelo evento.\n\n**4.** Fotografar 3 versões de um mesmo porradeiro de respeito pelo evento.\n\n**5.** Trazer outro fã e fazer uma pose de herói em dupla para um membro da Guilda.\n\n**Passo a passo:**\n\n**1.** Realize pelo menos 3 das 5 tarefas.\n\n**2**. No horário definido (19:30 às 20:30), apresente as tarefas a um membro da Guilda.\n\n**3.** Com 3 tarefas validadas, retire sua ribbon (insígnia).\n\nO estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação. A missão só pode ser realizada e validada no dia 03/12.",
+  "descricao": "Três fotos, diferentes mundos de fantasia e uma recompensa secreta e colecionável! \n\nDe Westeros à Terra Média, prepare sua melhor pose e explore a magia da CCXP26 com a Guilda CCXP Fantasia!",
+  "comoParticipar": "**Passo a passo:**\n\n**1.** Tire 3 fotos com cosplayers, artefatos e/ou espaços da CCXP relacionados a qualquer universo de fantasia: Game of Thrones, O Senhor dos Anéis, Nárnia, Harry Potter, The Witcher, Percy Jackson, Dungeons & Dragons, A Roda do Tempo e muitos outros. As fotos podem ser do mesmo universo ou de universos diferentes.\n\n**2.** Publique as fotos em uma rede social.\n\n**3.** Durante a janela de validação de 1 hora (18:00 às 19:00), vá ao ponto de encontro da Guilda CCXP Fantasia no Magic Market e mostre a publicação aos membros da Guilda.\n\n**4.** Após a validação, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação das duas etapas.\nO uso da hashtag #CCXP26 é bem-vindo, mas não obrigatório. A missão só pode ser realizada e validada no dia 03/12.",
+  "restricoes": "",
+  "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
+ },
+ {
+  "slug": "multiverso-do-empreendedorismo",
+  "marca": "SEBRAE",
+  "titulo": "Multiverso do Empreendedorismo",
+  "tipos": [
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "O estande recebe a ativação Multiverso do Empreendedorismo: seu negócio em outra dimensão. O espaço inteiro vira um labirinto inspirado no universo gamer, em que cada estação apresenta uma solução do Sebrae para quem quer empreender no mercado criativo e de games. O labirinto também camufla a fila e espalha o público pelo estande. Entrada | Portal. O acesso ao estande é feito por rampa, já que o piso tem 10 cm de altura. \n\nO visitante cruza um portal cenográfico e ouve a marca sonora do Sebrae. Ao lado, um totem explica a experiência e traz um QR Code para o cadastro no celular, que leva menos de um minuto. Dimensão Talento. Um totem touch traz um minigame de combinar peças que apresenta o Desafio Liga Jovem. O visitante joga direto na tela ou escaneia o QR Code e joga no próprio celular. Dimensão Renda. Um segundo totem touch, também com QR Code, traz um minigame de sobreviver a hordas que apresenta a Trilha Games PRO. Os pontos dos dois games vão para o Ranking do Dia, exibido em tempo real numa TV de 98\". Dimensão Projeto. Numa bancada com tablets, o visitante tira uma foto e monta o próprio paper toy: rosto, roupa e acessórios. Enquanto monta, conhece a Trilha Games Starter. No fim, o boneco vai para impressão. Dimensão Negócio. No fim do labirinto, o visitante responde três perguntas num tablet (quem é, o que quer criar e como se vê no futuro), e uma IA gera o multiverso dele. Na área instagramável, tela de LED e piso interativo criam uma experiência imersiva com esse cenário. Na saída, um QR Code leva ao endereço do vídeo.Saída | Dimensão Recap.\n\nÁrea de descompressão com puffs e carregadores de celular. Com o CPF, o visitante responde uma pesquisa rápida, retira o paper toy impresso e recebe os links das soluções. Circulação. O labirinto tem um sentido principal: a Dimensão Negócio fica no fim, e só se chega a ela depois de passar pelas estações. As estações Talento, Renda e Projeto podem ser feitas em qualquer ordem. Essa flexibilidade distribui o público e permite mais gente interagindo ao mesmo tempo. Atendimento. Promotores em todas as etapas (detalhe no item 3). Um creator convidado circula pelo labirinto, conversa com o público e grava conteúdo com os visitantes. Capacidade máxima: 30 pessoas ao mesmo tempo dentro do estande.",
+  "comoParticipar": "Fila por ordem de chegada.",
+  "restricoes": "Nenhuma.",
+  "regras": ""
+ },
+ {
+  "slug": "model-kit-bandai-workshop",
+  "marca": "Iron Studios",
+  "titulo": "Model Kit - Bandai Workshop",
+  "tipos": [
+   "Customização de itens"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "O Model Kit – Bandai Workshop é uma atividade interativa que oferece ao público a oportunidade de aprender a montar seus Model Kits, proporcionando uma experiência prática e imersiva no universo do colecionismo.\n\nDurante o workshop, os participantes poderão conhecer melhor o processo de montagem, explorar os detalhes das peças e desenvolver suas habilidades de maneira divertida e acessível.",
+  "comoParticipar": "Fila por ordem de chegada, com distribuição de senha em horários pré-determinados.\n\nDistribuição de senhas: das 11h às 13h.\n\nHorários dos workshops: 14h, 16h, 18h e 20h.\n\nOs participantes serão organizados em grupos conforme os horários disponíveis.\n\nCada pessoa poderá participar apenas uma vez por dia de feira, permitindo que mais visitantes tenham a oportunidade de aproveitar a experiência.",
+  "restricoes": "Cada pessoa poderá participar apenas uma vez por dia de feira, permitindo que mais visitantes tenham a oportunidade de aproveitar a experiência.",
+  "regras": ""
+ },
+ {
+  "slug": "05-12-16-00-as-17-00-guilda-quadrinhos-caca-as-artes-multiverso-dos-quadrinhos",
+  "marca": "GUILDA CCXP",
+  "titulo": "05/12 | 16:00 às 17:00 | Guilda Quadrinhos | Caça às Artes: Multiverso dos Quadrinhos",
+  "tipos": [
+   "Guilda Missões",
+   "Gincana interativa"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Explore o Artists' Valley e encontre 3 artes: uma de Senhor dos Anéis, uma do Universo Absoluto da DC e uma obra autoral. \n\nTire fotos das artes para validar a missão e garantir a sua recompensa!",
+  "comoParticipar": "**Passo a passo:**\n\n**1.** No início do dia, a missão é divulgada aos participantes.\n\n**2.** Encontre no Artists’ Valley 3 artes: 1 com tema de Senhor dos Anéis, 1 do Universo Absoluto da DC e 1 obra autoral de qualquer artista.\n\n**3.** Ao encontrar cada arte, tire uma foto que permita identificá-la e validá-la.\n\n**4.** Durante a janela de validação de 1 hora (16:00 às 17:00), vá ao ponto de encontro da Guilda CCXP Quadrinhos no Magic Market e apresente as 3 fotos.\n\n**5.** Se os requisitos forem cumpridos, retire sua recompensa. O estoque é limitado e a entrega é feita por ordem de chegada dentro da janela de validação.\n\nA missão só pode ser realizada e validada no dia 05/12.",
   "restricoes": "",
   "regras": "**1. ONDE** - Todas as missões serão validadas no Ponto de Encontro da Guilda CCXP que fica dentro do Magic Market, ao lado da área do RPG.\n\n**2. QUANDO** - Cada missão acontece em um dia da CCXP26 e você pode realizá-la durante todo o dia até o horário limite de validação da missão. Fique de olho na programação.\n\n**3. QUEM VALIDA SUA MISSÃO** - Cada missão é de uma Guilda diferente, confira os dias e horários para validar com os membros da Guilda escolhida.\n\n**4. HORÁRIO DE VALIDAÇÃO DA MISSÃO** - cada missão contará com a janela de 1 hora. Confira na programação os horários.\n\n**5. ENTREGA DA RECOMPENSA** - os membros da Guilda validam a missão e entregam a sua recompensa.\n\n**6. RECOMPENSA** - Ribbon (fitinha) da missão escolhida. Cada missão tem limite de recompensas e serão entregues dentro da janela de validação, conforme a disponibilidade."
  }

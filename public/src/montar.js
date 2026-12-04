@@ -54,7 +54,7 @@ export function outrosBrindes(ativacoes, dicas) {
 /** Quando o site não diz o brinde: o que os grupos ou o guia Jovvi relataram no mesmo estande.
  *  Se o relato cita o nome de uma ativação do estande (ex.: "Resident Evil"), vale só para ela; senão, para todas do estande. */
 const PALAVRA = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-const VAZIAS = new Set(['para', 'com', 'sua', 'seu', 'dos', 'das', 'que', 'uma', 'experience', 'experiencia', 'desafio', 'games', 'game', 'antes', 'lancamento']);
+const VAZIAS = new Set(['para', 'com', 'sua', 'seu', 'dos', 'das', 'que', 'uma', 'experience', 'experiencia', 'desafio', 'games', 'game', 'antes', 'lancamento', 'king']);
 const chaves = a => PALAVRA(a.titulo || '').split(/[^a-z0-9]+/).filter(w => w.length >= 4 && !VAZIAS.has(w));
 export function brindeNoEstande(a, dicas, ativacoes = [], curto = false) {
   if (a.brinde || typeof a.estande !== 'number') return null;

@@ -249,5 +249,36 @@
    "rotulo": "Saiu da lista do site em 03/12; continua no estande da Warner segundo os grupos",
    "url": "https://ccxp.com.br/experiencias"
   }
+ },
+ {
+  "slug": "extra-honda-kuromi",
+  "marca": "Honda",
+  "titulo": "Honda e Kuromi",
+  "tipos": [
+   "Brinde",
+   "Exposição"
+  ],
+  "agendamentoSite": "Não",
+  "descricao": "Estande da Honda com a collab Honda × Kuromi. Participantes relatam brinde da Kuromi no estande.",
+  "comoParticipar": "Passe no estande da Honda e pergunte pelo brinde da Kuromi.",
+  "restricoes": "",
+  "regras": "",
+  "brinde": "Brinde da Kuromi (relato de participante)",
+  "brinde_fonte": null,
+  "dias": [
+   "03",
+   "04",
+   "05",
+   "06"
+  ],
+  "dias_fonte": null,
+  "janela": null,
+  "janela_fonte": null,
+  "estande": 30,
+  "extra": true,
+  "fonte": {
+   "rotulo": "Relato de participante (grupos), não oficial",
+   "url": ""
+  }
  }
 ]

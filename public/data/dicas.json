@@ -1,6 +1,6 @@
 {
-  "atualizado": "03/12, 20h40",
-  "processadoAte": "2026-12-03T23:34:18Z",
+  "atualizado": "03/12, 22h30",
+  "processadoAte": "2026-12-04T01:26:00Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -19,7 +19,7 @@
       "marca": "Prime Video",
       "estande": 53,
       "url": "https://amazonprimenaccxp2026.com.br/tickets",
-      "obs": "O agendamento abre e esgota rápido (na quinta acabou por volta das 9h). Quem tem conta Prime valida o e-mail no estande e tira 2 fotos. Também há fila por ordem de chegada."
+      "obs": "O agendamento abre e esgota rápido (na quinta acabou por volta das 9h). Quem tem conta Prime valida o e-mail no estande e tira 2 fotos. Também há fila por ordem de chegada. Assinantes estão agendando para dias seguintes, com pouquíssimas vagas: a equipe indica ir direto para a fila normal."
     },
     {
       "marca": "Crunchyroll",
@@ -50,6 +50,12 @@
       "estande": 58,
       "url": "https://www.paramountplusnaccxp.com.br/home",
       "obs": "Fila virtual pelo site (chegou a 200 pessoas na frente; a internet do pavilhão trava). Na Montanha não precisou ser assinante, e quem agendou ganhou meia na fila."
+    },
+    {
+      "marca": "Pokémon GO (mural interativo)",
+      "estande": 39,
+      "url": "https://pokemongonaccxp.com.br/a/mural-interativo",
+      "obs": "Agendamento do mural interativo."
     }
   ],
   "dicas": [
@@ -230,6 +236,94 @@
       "tipo": "macete",
       "estande": null,
       "texto": "Power bank grande está sendo mandado para o locker na revista; leve uma pequena."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 85,
+      "texto": "Shopee: camiseta para quem tira foto com o mascote (acabou no fim da quinta).",
+      "marca": "Shopee",
+      "curto": "Camiseta (foto com o mascote)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 84,
+      "texto": "Shein: leque para quem tira foto no estande, sem precisar de fila. A fila é só para a foto no cenário de Friends e a loja.",
+      "marca": "Shein",
+      "curto": "Leque (foto no estande)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 58,
+      "texto": "Tulsa King: no bar dão pôster e guarda-pôster preto.",
+      "marca": "Paramount+",
+      "curto": "Pôster e guarda-pôster"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 58,
+      "texto": "Paramount+: tem meia de brinde no estande (onde fica o logo).",
+      "marca": "Paramount+",
+      "curto": "Meia"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 53,
+      "texto": "Parade Vought: ganha pin só por participar.",
+      "marca": "Amazon Prime",
+      "curto": "Pin (todo mundo leva)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 53,
+      "texto": "Jogo da roleta da Amazon: livro, garrafa ou cupom de desconto; quem ganha o jogo leva cartas de Invencível.",
+      "marca": "Amazon Prime",
+      "curto": "Livro, garrafa ou cupom (roleta)"
+    },
+    {
+      "tipo": "brinde",
+      "estande": 30,
+      "texto": "Honda e Kuromi: tem brinde da Kuromi no estande (relato de participante).",
+      "marca": "Honda",
+      "curto": "Brinde da Kuromi"
+    },
+    {
+      "tipo": "fila",
+      "estande": 38,
+      "texto": "Nintendo: a sacochila é tranquila, basta o QR code da conta. A retirada fica de frente para o Palco Omelete.",
+      "marca": "Nintendo"
+    },
+    {
+      "tipo": "fila",
+      "estande": 34,
+      "texto": "Jeep: o chaveiro sai mesmo, com cadastro e foto postada no feed, mas a fila levou cerca de 2 horas.",
+      "marca": "Jeep"
+    },
+    {
+      "tipo": "fila",
+      "estande": 57,
+      "texto": "Harry Potter: a fila geral pode fechar a partir das 17h/18h. Se diminuir, abrem cerca de 20 vagas; a espera para o último da fila chegou a 3–4 horas.",
+      "marca": "HBO Max"
+    },
+    {
+      "tipo": "fila",
+      "estande": 21,
+      "texto": "BB | Visa: à noite a fila estava em uns 10 minutos.",
+      "marca": "BB | Visa"
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "O banheiro do Magic Market costuma estar mais vazio e a fila anda rápido."
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Pôster oficial da CCXP no Artists' Valley é boato: segundo o balcão de informações, ele aparece em lugares aleatórios."
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "A retirada de credencial chegou a levar 1–2 horas na quinta: retire o quanto antes (na saída costuma estar vazia)."
     },
     {
       "tipo": "brinde",
@@ -417,7 +511,7 @@
     }
   ],
   "filas": {
-    "57": 120,
+    "57": 150,
     "34": 120,
     "60": 120,
     "28": 120
