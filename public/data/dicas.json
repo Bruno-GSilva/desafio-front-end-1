@@ -1,6 +1,6 @@
 {
-  "atualizado": "04/12, 20h40",
-  "processadoAte": "2026-12-04T23:33:37Z",
+  "atualizado": "05/12, 08h40",
+  "processadoAte": "2026-12-05T11:35:20Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -15,15 +15,15 @@
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
       "obs": "Cadastro no webapp é obrigatório para todos, até para a fila física (mostre o QR code). 1 agendamento por dia, com 1 acompanhante. Esgota em minutos e o site cai. Sem agendamento, a fila física chegou a 4–7 h na sexta.",
-      "abre": "Na abertura do dia (na sexta, ao meio-dia) e em mais 3 lotes: manhã, tarde e noite",
+      "abre": "Na abertura do dia (na sexta, às 11h; no sábado e domingo deve ser 1h antes) e em mais 3 lotes: manhã, tarde e noite",
       "abre_fonte": "FAQ do site da HBO"
     },
     {
       "marca": "Prime Video",
       "estande": 53,
       "url": "https://amazonprimenaccxp2026.com.br/tickets",
-      "obs": "Na sexta o agendamento do dia abriu à meia-noite e acabou de madrugada; só reabre com desistência. Quem tem conta Prime valida o e-mail no estande e tira 2 fotos. Sem horário, vá à fila por ordem de chegada (as ativações andam devagar).",
-      "abre": "Meia-noite (00h) do próprio dia; depois só por desistência"
+      "obs": "Abre à meia-noite (00h–00h01) e esgota em segundos; depois só por desistência. Para levar acompanhante, preencha nome, CPF e e-mail dele. Quem tem conta Prime valida o e-mail no estande. Sem horário, vá à fila por ordem de chegada.",
+      "abre": "Meia-noite (00h) do próprio dia; esgota em segundos"
     },
     {
       "marca": "Crunchyroll",
@@ -49,13 +49,13 @@
       "marca": "Jeep (chaveiros dos Vingadores)",
       "estande": 34,
       "url": "https://www.jeep.com.br/form-eventos/jeep-avenger-ccxp.html",
-      "obs": "Cadastro no site; no estande o chaveiro sai pela fila (1h30–2h na quinta)."
+      "obs": "Preencha o formulário e tire print; no estande, tire foto e poste no feed com #JeepAvenger. Também há QR code na hora. Fila de até 2h."
     },
     {
       "marca": "Paramount+ (fila virtual)",
       "estande": 58,
       "url": "https://www.paramountplusnaccxp.com.br/filas/espera",
-      "obs": "Fila virtual pelo site: abre e fecha ao longo do dia, sem horário fixo. Fique de olho quando o tempo baixar; quando chegar sua vez, há 15 min para ir à fila. Chegando uns 10 min antes, entra rápido.",
+      "obs": "Fila virtual pelo site: abre e fecha ao longo do dia, sem horário fixo. Fique de olho quando o tempo baixar; quando chegar sua vez, há 15 min para ir à fila. Chegando uns 10 min antes, entra rápido. Não precisa pôr dados dos acompanhantes (o QR code sai junto) e dá para entrar mais de uma vez por dia.",
       "abre": "Fila virtual o dia todo; quando chegar sua vez, 15 min para ir à fila"
     },
     {
@@ -90,15 +90,9 @@
       "curto": "Moeda de Doutor Destino (a cada R$ 199)"
     },
     {
-      "tipo": "brinde",
-      "estande": 88,
-      "texto": "Zona Criativa: máquina de brindes da Marvel (canecas, garrafas, almofadas).",
-      "curto": "Brindes da Marvel na máquina"
-    },
-    {
       "tipo": "fila",
       "estande": null,
-      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Na quinta lotou por volta das 9h. Na sexta à tarde deu para entrar fácil (15h–16h) e só encheu no fim do dia."
+      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Preferencial fica no térreo; a regular, em cima. Na véspera de sábado já tinha gente dormindo na fila. Sexta à tarde deu para entrar fácil."
     },
     {
       "tipo": "fila",
@@ -160,9 +154,9 @@
     {
       "tipo": "brinde",
       "estande": 58,
-      "texto": "Paramount+: escaneie o QR code e entre na fila virtual (não conferem assinatura). Na Montanha todos ganham meia (Dexter ou Avatar) e os 3 primeiros levam boné. Às vezes há quiz de 3 perguntas que dá meia.",
+      "texto": "Paramount+: fila virtual pelo QR code (não conferem assinatura). Na Montanha todos ganham meia, acompanhantes também (é aleatória: peça a sua antes de tirarem da sacola). Agora só o 1º leva boné; o 2º, nécessaire.",
       "marca": "Paramount+",
-      "curto": "Meia (fila virtual); boné no top 3"
+      "curto": "Meia (fila virtual); boné pro 1º"
     },
     {
       "tipo": "brinde",
@@ -199,7 +193,7 @@
     {
       "tipo": "brinde",
       "estande": 58,
-      "texto": "Fotos com o Bob Esponja e o Patrick dão um pôster.",
+      "texto": "Paramount+: foto com o Bob Esponja e o Patrick dá pôster; no bar de Tulsa King dão pôster e guarda-pôster.",
       "marca": "Paramount+",
       "curto": "Pôster (foto com Bob Esponja)"
     },
@@ -213,7 +207,7 @@
     {
       "tipo": "macete",
       "estande": null,
-      "texto": "Cuidado: quem vende chaveiro ou quadro na porta do evento não é da CCXP e vai cobrar."
+      "texto": "Cuidado: quem vende chaveiro ou quadro na porta, ou oferece \"brindes CCXP\" no estacionamento, não é da CCXP e vai cobrar."
     },
     {
       "tipo": "brinde",
@@ -245,13 +239,6 @@
       "texto": "Shopee: camiseta para quem tira foto com o mascote (acabou no fim da quinta).",
       "marca": "Shopee",
       "curto": "Camiseta (foto com o mascote)"
-    },
-    {
-      "tipo": "brinde",
-      "estande": 58,
-      "texto": "Tulsa King: no bar dão pôster e guarda-pôster preto.",
-      "marca": "Paramount+",
-      "curto": "Pôster e guarda-pôster"
     },
     {
       "tipo": "brinde",
@@ -294,9 +281,9 @@
     {
       "tipo": "brinde",
       "estande": 88,
-      "texto": "Zona Criativa: jogo de bolinhas de Harry Potter em dupla; o prêmio era balde de pipoca de Hogwarts, mas na sexta à noite davam copo e depois fecharam. Quem preencheu o formulário deles fura a fila.",
+      "texto": "Zona Criativa: máquina de brindes da Marvel (canecas, garrafas, almofadas). O jogo de bolinhas de Harry Potter (em dupla) deu copo na sexta à noite e depois fechou.",
       "marca": "Zona Criativa",
-      "curto": "Balde de pipoca de Hogwarts (quem vence)"
+      "curto": "Brindes da Marvel na máquina"
     },
     {
       "tipo": "brinde",
@@ -406,7 +393,7 @@
       "tipo": "brinde",
       "estande": 29,
       "marca": "Funko",
-      "texto": "7 Funko Pop exclusivos da CCXP. Comprou 1: adesivos, botton e pin; 2 ou mais: também tote bag.",
+      "texto": "7 Funko Pop exclusivos da CCXP. Comprou 1: adesivos, botton e pin; 2 ou mais: também pôster e ecobag.",
       "origem": "jovvi",
       "compra": true,
       "curto": "Adesivos, botton e pin (na compra)"
@@ -510,8 +497,8 @@
       "tipo": "brinde",
       "estande": 53,
       "marca": "Amazon Prime",
-      "texto": "Voltron: jogo estilo Guitar Hero em 3 salas de 6 pessoas (cada um numa cor); o grupo que pontua mais ganha. O 2º lugar levou pin.",
-      "curto": "Pin (jogo em grupo de Voltron)"
+      "texto": "Voltron: jogo estilo Guitar Hero em 3 salas de 6 pessoas (cada um numa cor). Quem perde ganha bottom; o grupo vencedor leva uma moeda de Voltron.",
+      "curto": "Bottom ou moeda de Voltron"
     },
     {
       "tipo": "macete",
@@ -534,7 +521,7 @@
       "tipo": "brinde",
       "estande": 53,
       "marca": "Amazon Prime",
-      "texto": "Prime: jogo rápido em dupla (chamam vários de uma vez); quem fica em 1º leva baralho personalizado. Assinatura é validada no estande e às vezes conferem se não é de pacote."
+      "texto": "Prime: jogo de tabuleiro rápido em dupla; quem perde ganha bottom e o 1º leva baralho personalizado. Assinatura é validada no estande."
     },
     {
       "tipo": "macete",
@@ -549,7 +536,15 @@
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Loja oficial de O Senhor dos Anéis: a fila chegou a 2h na sexta à tarde."
+      "texto": "O Senhor dos Anéis: o estande é só para foto (sem brinde). A loja oficial chegou a 2h de fila na sexta à tarde."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 21,
+      "marca": "BB Visa",
+      "compra": true,
+      "texto": "Pelúcia do Caramelo: exige compras com cartão BB dentro do evento (relatos de R$ 400 a R$ 800). No fim da sexta a pelúcia tinha acabado e davam nécessaire.",
+      "curto": "Pelúcia do Caramelo (compras no cartão BB)"
     }
   ],
   "filas": {
