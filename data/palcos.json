@@ -1258,16 +1258,7 @@
   "ini": "16:15",
   "titulo": "O Diabo Veste Prada, O Musical – Das telas aos palcos: a nova produção da Touché Entretenimento",
   "descricao": "Miranda Priestly vai ao teatro! A Touché Entretenimento apresenta no Palco Blast! a montagem brasileira de O Diabo Veste Prada, O Musical, com a produtora Renata Borges, o diretor José Possi Neto, o figurinista Bruno Oliveira e Bruna Guerin, Maurício Xavier, Myra Ruiz e Caio Mutai.",
-  "fim": "17:15"
- },
- {
-  "id": "blast-06-1715",
-  "palco": "blast",
-  "dia": "06",
-  "ini": "17:15",
-  "titulo": "Crunchyroll apresenta: Kagurabachi",
-  "descricao": "Kagurabachi chega ao Palco Blast! Nyvi Estephan apresenta uma exibição exclusiva da Crunchyroll para os fãs da história de Chihiro e das espadas encantadas.",
-  "fim": "18:00"
+  "fim": "17:45"
  },
  {
   "id": "blast-06-1800",
@@ -1783,6 +1774,15 @@
   "fim": "16:00"
  },
  {
+  "id": "creators-05-1530",
+  "palco": "creators",
+  "dia": "05",
+  "ini": "15:30",
+  "titulo": "Choque de Cultura: 10 anos na estrada",
+  "descricao": "",
+  "fim": "16:30"
+ },
+ {
   "id": "creators-05-1600",
   "palco": "creators",
   "dia": "05",
@@ -1808,15 +1808,6 @@
   "titulo": "Bento e Totó",
   "descricao": "",
   "fim": "19:00"
- },
- {
-  "id": "creators-05-1900",
-  "palco": "creators",
-  "dia": "05",
-  "ini": "19:00",
-  "titulo": "Choque de Cultura",
-  "descricao": "",
-  "fim": "20:00"
  },
  {
   "id": "creators-05-2000",
@@ -2229,15 +2220,6 @@
   "ini": "15:00",
   "titulo": "Musicaos - Hitster by Asmodee",
   "descricao": "O Palco Magic recebe o MusiCAOS Hitster! Comandado por Rafa Studart e Didi Braguinha, o divertido jogo ganha vida numa épica batalha de bardos valendo prêmios incríveis da Asmodee. Tente adivinhar as músicas, domine os feitiços sonoros e teste sua audição de elfo antes que o caos desperte!",
-  "fim": "15:45"
- },
- {
-  "id": "magic-05-1545",
-  "palco": "magic",
-  "dia": "05",
-  "ini": "15:45",
-  "titulo": "Corrida do Dragão by Sunny Geek",
-  "descricao": "A Sunny Geek traz a épica Corrida de Dragão para o Palco Magic! Com narração de Rafa Studart e Didi Braguinha, os participantes apostam no favorito e jogam cartas secretas. A cada carta virada, os dragões avançam, recuam ou voam da pista! Vence quem acertar o pódio e juntar o maior tesouro nessa corrida única. E o melhor: os participantes ganham prêmios!",
   "fim": "16:05"
  },
  {
@@ -2247,6 +2229,15 @@
   "ini": "16:05",
   "titulo": "Combates Medievais",
   "descricao": "A Companhia Espada de Prata chega com tudo ao Magic Market: espadas, armaduras e um torneio de combate digno das lendas medievais. Os competidores lutarão com a fúria das feras místicas em duelos que só terminam quando restar apenas um campeão de pé.",
+  "fim": "17:15"
+ },
+ {
+  "id": "magic-05-1715",
+  "palco": "magic",
+  "dia": "05",
+  "ini": "17:15",
+  "titulo": "Corrida do Dragão by Sunny Geek",
+  "descricao": "A Sunny Geek traz a épica Corrida de Dragão para o Palco Magic! Com narração de Rafa Studart e Didi Braguinha, os participantes apostam no favorito e jogam cartas secretas. A cada carta virada, os dragões avançam, recuam ou voam da pista! Vence quem acertar o pódio e juntar o maior tesouro nessa corrida única. E o melhor: os participantes ganham prêmios!",
   "fim": "17:30"
  },
  {
@@ -2538,12 +2529,21 @@
   "fim": "15:35"
  },
  {
-  "id": "omelete-05-1535",
+  "id": "omelete-05-1530",
   "palco": "omelete",
   "dia": "05",
-  "ini": "15:35",
+  "ini": "15:30",
   "titulo": "Choque de Cultura: 10 anos na estrada",
   "descricao": "Dez anos depois, os motoristas mais icônicos da cultura pop brasileira estão de volta! O elenco de Choque de Cultura se reúne no Palco Omelete by BB Visa para celebrar uma década de humor, histórias absurdas e opiniões que ninguém pediu. Prepare-se para muitas risadas, nostalgia e revelações sobre esse retorno tão aguardado. Porque, quando o assunto é cultura, eles continuam sendo os maiores especialistas do Brasil!",
+  "fim": "16:00"
+ },
+ {
+  "id": "omelete-05-1600",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "16:00",
+  "titulo": "DC Comics by Artists' Valley",
+  "descricao": "",
   "fim": "17:00"
  },
  {
@@ -2553,22 +2553,40 @@
   "ini": "17:00",
   "titulo": "Alok’s Free Fire Pop-Up Show",
   "descricao": "",
-  "fim": "18:25"
+  "fim": "18:00"
  },
  {
-  "id": "omelete-05-1825",
+  "id": "omelete-05-1800",
   "palco": "omelete",
   "dia": "05",
-  "ini": "18:25",
+  "ini": "18:00",
   "titulo": "T4F e Caradiboi apresentam: Hadestown – O fenômeno da Broadway chega ao Brasil",
-  "descricao": "Hadestown, vencedor do Tony de Melhor Musical, ganha montagem brasileira! T4F e Caradiboi apresentam a produção no Palco Blast!, com Francesca Brown Alterio, Almali Zraik, Bianca Tadini e Lucianno Andrey e revelações sobre o elenco.",
-  "fim": "18:40"
+  "descricao": "",
+  "fim": "18:15"
  },
  {
-  "id": "omelete-05-1840",
+  "id": "omelete-05-1815",
   "palco": "omelete",
   "dia": "05",
-  "ini": "18:40",
+  "ini": "18:15",
+  "titulo": "Globoplay apresenta o universo de Arcanjo Renegado",
+  "descricao": "",
+  "fim": "18:30"
+ },
+ {
+  "id": "omelete-05-1830",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "18:30",
+  "titulo": "Globoplay apresenta Paraíso Perdido",
+  "descricao": "",
+  "fim": "18:45"
+ },
+ {
+  "id": "omelete-05-1845",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "18:45",
   "titulo": "Estamos no Hype de: Road House e Vought Rising",
   "descricao": "",
   "fim": "19:00"
@@ -2580,14 +2598,32 @@
   "ini": "19:00",
   "titulo": "Amazon Prime apresenta: Road House 2",
   "descricao": "",
-  "fim": "19:20"
+  "fim": "19:30"
  },
  {
-  "id": "omelete-05-1920",
+  "id": "omelete-05-1930",
   "palco": "omelete",
   "dia": "05",
-  "ini": "19:20",
+  "ini": "19:30",
   "titulo": "Amazon Prime apresenta: Vought Rising",
+  "descricao": "",
+  "fim": "19:45"
+ },
+ {
+  "id": "omelete-05-1945",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "19:45",
+  "titulo": "VM Entretenimento apresenta: A Nova Era do Musical",
+  "descricao": "A VM Entretenimento apresenta seus espetáculos como novidade.",
+  "fim": "20:15"
+ },
+ {
+  "id": "omelete-05-2015",
+  "palco": "omelete",
+  "dia": "05",
+  "ini": "20:15",
+  "titulo": "FanFabulous High School Musical",
   "descricao": "",
   "fim": "20:30"
  },
@@ -3749,10 +3785,10 @@
   "fim": "12:15"
  },
  {
-  "id": "thunder-06-1415",
+  "id": "thunder-06-1345",
   "palco": "thunder",
   "dia": "06",
-  "ini": "14:15",
+  "ini": "13:45",
   "titulo": "Crunchyroll Show feat. Emicida",
   "descricao": "Crunchyroll leva Emicida ao Palco Thunder para uma apresentação inédita na CCXP26. O combo do show contará ainda com Katanas, espiões, Tarot e uma viagem ao submundo. Uma jornada que só a Crunchyroll pode proporcionar! Portanto, façam as suas apostas, e não percam as novidades da programação de 2027 que serão reveladas. Será um show cheio de música e magia, do jeito que os fãs adoram!",
   "fim": "15:15"

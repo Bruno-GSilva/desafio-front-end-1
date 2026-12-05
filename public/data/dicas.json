@@ -1,6 +1,6 @@
 {
-  "atualizado": "05/12, 08h40",
-  "processadoAte": "2026-12-05T11:35:20Z",
+  "atualizado": "05/12, 15h40",
+  "processadoAte": "2026-12-05T18:35:51Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -14,9 +14,8 @@
       "marca": "HBO Max (Harry Potter)",
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
-      "obs": "Cadastro no webapp é obrigatório para todos, até para a fila física (mostre o QR code). 1 agendamento por dia, com 1 acompanhante. Esgota em minutos e o site cai. Sem agendamento, a fila física chegou a 4–7 h na sexta.",
-      "abre": "Na abertura do dia (na sexta, às 11h; no sábado e domingo deve ser 1h antes) e em mais 3 lotes: manhã, tarde e noite",
-      "abre_fonte": "FAQ do site da HBO"
+      "obs": "Cadastro no webapp é obrigatório para todos, até para a fila física (mostre o QR code). 1 agendamento por dia, com 1 acompanhante. A página não atualiza sozinha nem tem fila: atualize você mesmo na hora. Esgota em minutos.",
+      "abre": "Em lotes ao longo do dia (no sábado, relatos de 10h30, 12h30 e 16h30)"
     },
     {
       "marca": "Prime Video",
@@ -62,7 +61,8 @@
       "marca": "Pokémon GO (mural interativo)",
       "estande": 39,
       "url": "https://pokemongonaccxp.com.br/a/mural-interativo",
-      "obs": "Agendamento do mural interativo."
+      "obs": "Agendamento do mural interativo.",
+      "abre": "No sábado liberou por volta das 10h20"
     }
   ],
   "dicas": [
@@ -92,7 +92,7 @@
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Preferencial fica no térreo; a regular, em cima. Na véspera de sábado já tinha gente dormindo na fila. Sexta à tarde deu para entrar fácil."
+      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Preferencial no térreo; regular em cima. Sábado: preferencial acabou antes das 9h; depois de Percy Jackson (14h) entrou sem fila. Vá ao banheiro antes."
     },
     {
       "tipo": "fila",
@@ -147,14 +147,14 @@
     {
       "tipo": "brinde",
       "estande": 34,
-      "texto": "Jeep: chaveiro dos Vingadores (2 modelos) com cadastro e foto no feed. Quando lota, fecha a fila: na sexta fechou antes das 13h30 e só voltou às 17h. Foto com o Doom imprime pôster.",
+      "texto": "Jeep: chaveiro dos Vingadores (2 modelos) com cadastro e foto no feed; foto com o Doom dá pôster. O chaveiro acaba cedo (sexta 15h30 só tinha pôster) e a fila fecha: sábado, perto do meio-dia, já tinha acabado.",
       "marca": "Jeep",
       "curto": "Chaveiro dos Vingadores (+ pôster na foto)"
     },
     {
       "tipo": "brinde",
       "estande": 58,
-      "texto": "Paramount+: fila virtual pelo QR code (não conferem assinatura). Na Montanha todos ganham meia, acompanhantes também (é aleatória: peça a sua antes de tirarem da sacola). Agora só o 1º leva boné; o 2º, nécessaire.",
+      "texto": "Paramount+: fila virtual pelo QR code (não conferem assinatura); dá para agendar as 3 atrações e pegar pouca fila. Na Montanha todos ganham meia, acompanhantes também (aleatória). No sábado, 1º e 2º lugar levaram boné.",
       "marca": "Paramount+",
       "curto": "Meia (fila virtual); boné pro 1º"
     },
@@ -186,7 +186,7 @@
     {
       "tipo": "brinde",
       "estande": 57,
-      "texto": "Harry Potter (HBO Max): brindes são pin de Harry Potter e tatuagem removível. Copo: na quinta à noite o estande disse que não tinha.",
+      "texto": "Harry Potter (HBO Max): pin no fim da ativação e tatuagem removível. Sem agendamento a fila física chegou a 4–7 h na sexta; no sábado relataram 2h. Pode fechar a partir das 17h/18h.",
       "marca": "HBO Max",
       "curto": "Pin de Harry Potter e tatuagem removível"
     },
@@ -200,7 +200,7 @@
     {
       "tipo": "brinde",
       "estande": 28,
-      "texto": "Fanta (escape room em grupo): dá tirante e copo com LED. Horários online abrem de tempo em tempo ao longo do dia e esgotam em segundos (fique de olho); presencial, 10 min antes no tablet. Fila ~2h.",
+      "texto": "Fanta (escape room em grupo): tirante e copo com LED. Horários online a cada 1h: deixe o site aberto uns 10 min antes (prioriza quem espera há mais tempo) e clique rápido. Chegue no começo do horário.",
       "marca": "Fanta",
       "curto": "Tirante e copo com LED"
     },
@@ -213,7 +213,7 @@
       "tipo": "brinde",
       "estande": 44,
       "marca": "Redragon",
-      "texto": "Redragon: 3 etapas (achar teclas, mira no PC e mais uma); quem vence vai para uma roleta que pode dar bolsa ou dragão de pelúcia. Ecobag também sai fora do estande. Fecha a fila quando lota.",
+      "texto": "Redragon: 3 etapas (achar teclas, mira no PC e mais uma); quem vence vai à roleta (bolsa ou dragão de pelúcia; de 6 que entram, 1 leva o dragão). Sábado ao meio-dia a equipe estimava mais de 5h de fila.",
       "curto": "Pelúcia (sorteio no fim)"
     },
     {
@@ -229,6 +229,12 @@
       "texto": "Magicarket: tente puxar a espada da pedra; se ela sair, você ganha um copo."
     },
     {
+      "tipo": "brinde",
+      "estande": null,
+      "marca": "Popeyes",
+      "texto": "Popeyes: tire foto com o frango (perto do Magic Market), poste marcando o perfil da Popeyes Brasil e retire o brinde no Magic Market, lá no fundo."
+    },
+    {
       "tipo": "macete",
       "estande": null,
       "texto": "Revista varia de fiscal: power bank grande e aerossol podem ser barrados ou ir pro locker; teve Pringles barrada, perfume passou. Na preferencial é quase só detector."
@@ -236,7 +242,7 @@
     {
       "tipo": "brinde",
       "estande": 85,
-      "texto": "Shopee: camiseta para quem tira foto com o mascote (acabou no fim da quinta).",
+      "texto": "Shopee: tire foto com o mascote Shopito e ganhe brinde na hora (no sábado de manhã estava dando; na quinta a camiseta acabou no fim do dia).",
       "marca": "Shopee",
       "curto": "Camiseta (foto com o mascote)"
     },
@@ -260,12 +266,6 @@
       "texto": "Honda e Kuromi: adesivo da Kuromi no estande (relato de participantes).",
       "marca": "Honda",
       "curto": "Adesivo da Kuromi"
-    },
-    {
-      "tipo": "fila",
-      "estande": 57,
-      "texto": "Harry Potter: sem agendamento, a fila física chegou a 4–7 h na sexta (entram ~5 da fila normal por vez); até agendado foram 1h30–2h. Pode fechar a partir das 17h/18h.",
-      "marca": "HBO Max"
     },
     {
       "tipo": "fila",
@@ -449,7 +449,7 @@
       "tipo": "brinde",
       "estande": 21,
       "marca": "BB Visa",
-      "texto": "Caça ao Caramelo: ache a pelúcia do Caramelo escondida nos corredores, escaneie o QR code, cadastre-se e retire um pin no estande do BB (cerca de 2.500 pins).",
+      "texto": "Caça ao Caramelo: ache a pelúcia do Caramelo escondida nos corredores (ou a moça com carrinho e o cachorro de pelúcia), escaneie o QR code, cadastre-se e retire um pin no estande do BB.",
       "origem": "imprensa",
       "curto": "Pin (achando o Caramelo nos corredores)"
     },
@@ -509,7 +509,7 @@
       "tipo": "fila",
       "estande": 18,
       "marca": "3 Corações",
-      "texto": "3 Corações: a fila do copo foi encerrada às 12h15 na sexta. Vá logo na abertura."
+      "texto": "3 Corações: o copo sai num quiz de Harry Potter (perguntas da saga). A fila foi encerrada às 12h15 na sexta: vá logo na abertura."
     },
     {
       "tipo": "brinde",
@@ -551,7 +551,8 @@
     "28": 120,
     "34": 120,
     "57": 150,
-    "60": 120
+    "60": 120,
+    "44": 240
   },
   "origens": {
     "jovvi": "Guia da CCXP 26 da Jovvi TCG (jovvitcg.com.br/ccxp2026), feito com notícias e posts das marcas. Não oficial.",
