@@ -1,6 +1,6 @@
 {
-  "atualizado": "05/12, 15h40",
-  "processadoAte": "2026-12-05T18:35:51Z",
+  "atualizado": "05/12, 20h40",
+  "processadoAte": "2026-12-05T23:34:00Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -92,7 +92,7 @@
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Preferencial no térreo; regular em cima. Sábado: preferencial acabou antes das 9h; depois de Percy Jackson (14h) entrou sem fila. Vá ao banheiro antes."
+      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Preferencial no térreo, regular em cima. Sábado o preferencial acabou antes das 9h; à tarde e na sexta às 16h entrava rápido."
     },
     {
       "tipo": "fila",
@@ -133,7 +133,7 @@
     {
       "tipo": "brinde",
       "estande": 22,
-      "texto": "Capcom: escape room de Resident Evil (em grupo de ~5, uns 5 min) dá ecobag. A fila do fliperama é tranquila e dá adesivos.",
+      "texto": "Capcom: escape room de Resident Evil (grupo de ~5, uns 5 min) dá ecobag; sem agendamento online, só fila (~20 min no sábado). Fliperama tem fila tranquila e dá adesivos.",
       "marca": "Capcom",
       "curto": "Ecobag"
     },
@@ -186,7 +186,7 @@
     {
       "tipo": "brinde",
       "estande": 57,
-      "texto": "Harry Potter (HBO Max): pin no fim da ativação e tatuagem removível. Sem agendamento a fila física chegou a 4–7 h na sexta; no sábado relataram 2h. Pode fechar a partir das 17h/18h.",
+      "texto": "Harry Potter (HBO Max): pin no fim e tatuagem removível. Sábado: só os primeiros do portão 3 entraram sem agendar, com 2–4h de fila; ~20 por rodada de 15 min (8 da fila normal). Fechou ~18h50.",
       "marca": "HBO Max",
       "curto": "Pin de Harry Potter e tatuagem removível"
     },
@@ -213,7 +213,7 @@
       "tipo": "brinde",
       "estande": 44,
       "marca": "Redragon",
-      "texto": "Redragon: 3 etapas (achar teclas, mira no PC e mais uma); quem vence vai à roleta (bolsa ou dragão de pelúcia; de 6 que entram, 1 leva o dragão). Sábado ao meio-dia a equipe estimava mais de 5h de fila.",
+      "texto": "Redragon: 3 etapas (achar teclas, mira no PC e mais uma); quem vence vai à roleta (bolsa ou dragão de pelúcia; ~1 em 6 leva). Também dá o dragão a quem disser a frase da vez. Fila passou de 5h no sábado.",
       "curto": "Pelúcia (sorteio no fim)"
     },
     {
@@ -242,7 +242,7 @@
     {
       "tipo": "brinde",
       "estande": 85,
-      "texto": "Shopee: tire foto com o mascote Shopito e ganhe brinde na hora (no sábado de manhã estava dando; na quinta a camiseta acabou no fim do dia).",
+      "texto": "Shopee: foto com o mascote Shopito dá brinde na hora (quinta a camiseta acabou no fim do dia); sábado às 17h30 passaram a dar Bory Splash.",
       "marca": "Shopee",
       "curto": "Camiseta (foto com o mascote)"
     },
@@ -329,7 +329,7 @@
       "tipo": "brinde",
       "estande": 87,
       "marca": "Topps",
-      "texto": "Mais de 30 mil cards grátis nos 4 dias (Disney, Marvel, Star Wars), enquanto durar o estoque. Também tem card personalizado.",
+      "texto": "Mais de 30 mil cards grátis nos 4 dias (Disney, Marvel, Star Wars), enquanto durar. Também card personalizado e foto com sabre de luz (fotógrafo do estande; foto física e digital).",
       "origem": "jovvi",
       "curto": "Cards de Disney, Marvel e Star Wars"
     },
@@ -509,13 +509,13 @@
       "tipo": "fila",
       "estande": 18,
       "marca": "3 Corações",
-      "texto": "3 Corações: o copo sai num quiz de Harry Potter (perguntas da saga). A fila foi encerrada às 12h15 na sexta: vá logo na abertura."
+      "texto": "3 Corações: o copo sai num quiz de Harry Potter (perguntas da saga). Fila encerrou 12h15 na sexta e o copo acabou ~17h30 no sábado: vá logo na abertura."
     },
     {
       "tipo": "brinde",
       "estande": 64,
       "marca": "Dark Lab",
-      "texto": "Dark Lab: desafio em dupla (soco) dá whey, garrafa e pin do Doom; quem acerta a chave ganha camiseta ou meia do Doom."
+      "texto": "Dark Lab: desafio em dupla (soco) dá sacola grande, amostra de whey e bottom; quem acerta a chave ganha camiseta ou meia do Doom. Nem todos levam tudo."
     },
     {
       "tipo": "brinde",
@@ -545,6 +545,16 @@
       "compra": true,
       "texto": "Pelúcia do Caramelo: exige compras com cartão BB dentro do evento (relatos de R$ 400 a R$ 800). No fim da sexta a pelúcia tinha acabado e davam nécessaire.",
       "curto": "Pelúcia do Caramelo (compras no cartão BB)"
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Domingo é o último dia: no fim da tarde muitas marcas costumam distribuir os brindes que sobraram. Vale passar de novo nos estandes que já tinham acabado."
+    },
+    {
+      "tipo": "fila",
+      "estande": null,
+      "texto": "Sábado à noite várias ativações fecharam antes do fim do evento (Harry Potter, Fanta, Resident Evil, Naruto por volta das 19h): no domingo, deixe as concorridas para cedo."
     }
   ],
   "filas": {

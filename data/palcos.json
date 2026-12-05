@@ -1,5 +1,14 @@
 [
  {
+  "id": "omelete-06-1200",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "12:00",
+  "titulo": "FanFabulous High School Musical",
+  "descricao": "",
+  "fim": "12:15"
+ },
+ {
   "id": "blast-03-1315",
   "palco": "blast",
   "dia": "03",
@@ -2642,7 +2651,7 @@
   "dia": "05",
   "ini": "20:45",
   "titulo": "A Corte do Rei",
-  "descricao": "O Paramount+ traz a estrela lendária Samuel L. Jackson ao Thunder Stage da CCXP para um painel exclusivo sobre Tulsa King e Frisco King!",
+  "descricao": "O Paramount+ traz a estrela lendária Samuel L. Jackson ao Palco Omelete by BB Visa da CCXP para um painel exclusivo sobre Tulsa King e Frisco King!",
   "fim": "21:45"
  },
  {
@@ -2695,7 +2704,7 @@
   "palco": "omelete",
   "dia": "06",
   "ini": "14:15",
-  "titulo": "Carolina de Jesus: O filme baseado no livro Quarto de Despejo",
+  "titulo": "Elo Studios apresenta \"Carolina de Jesus: O filme baseado no livro Quarto de Despejo\"",
   "descricao": "A vida de Carolina Maria de Jesus, autora de Quarto de Despejo, chega aos cinemas! Maria Gal, Jeferson De, Raphael Logam e Caio Manhente apresentam o filme no Palco Blast!, com participação especial de Vera Eunice, filha da escritora.",
   "fim": "14:30"
  },
@@ -2722,35 +2731,35 @@
   "palco": "omelete",
   "dia": "06",
   "ini": "15:15",
-  "titulo": "Resenha Crunchyroll com Emicida",
+  "titulo": "FanFabulous High School Musical",
   "descricao": "",
-  "fim": "15:55"
+  "fim": "15:30"
  },
  {
-  "id": "omelete-06-1555",
+  "id": "omelete-06-1530",
   "palco": "omelete",
   "dia": "06",
-  "ini": "15:55",
+  "ini": "15:30",
+  "titulo": "AGATHA CHRISTIE ENCONTRA JULIE ANDREWS – Celebrando 35 anos de Moeller & Botelho",
+  "descricao": "Do mistério de A Ratoeira ao brilho de Victor ou Victoria: Charles Moeller e Claudio Botelho celebram 35 anos de parceria no Palco Omelete by BB VIsa com cenas das novas montagens, um tributo musical a Julie Andrews e revelações de elenco.",
+  "fim": "15:45"
+ },
+ {
+  "id": "omelete-06-1545",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "15:45",
   "titulo": "Aly Muritiba apresenta: Nova Éden",
   "descricao": "O cineasta Aly Muritiba, de Deserto Particular e Cangaço Novo, chega ao Palco Omelete para apresentar Nova Éden, seu novo longa e um mergulho no terror folclórico brasileiro. Ao lado de Zahỳ Tentehar e Henrique dos Santos, ele conta os bastidores de uma história ambientada nos anos 1920: um padre chega a uma comunidade isolada e encontra muito mais do que hostilidade. No papo, os três falam do processo de criação, das filmagens no Paraná e de como o medo pode nascer das nossas próprias raízes. Prepare-se para conhecer um dos filmes de horror mais aguardados do cinema nacional.",
-  "fim": "16:20"
+  "fim": "16:15"
  },
  {
-  "id": "omelete-06-1620",
+  "id": "omelete-06-1615",
   "palco": "omelete",
   "dia": "06",
-  "ini": "16:20",
+  "ini": "16:15",
   "titulo": "Petrobras apresenta: \"Marta, O Filme\"",
   "descricao": "Alice Carvalho, Ieda Santana, o diretor Andrucha Waddington e Alessandra Teixeira, gerente de patrocínios da Petrobras, sobem ao Palco Omelete para falar de Marta, a cinebiografia da maior jogadora de futebol da história do Brasil. O painel traz bastidores da preparação das atrizes, o olhar do diretor sobre a trajetória da Rainha e o papel da Petrobras no cinema nacional e no futebol feminino. O filme estreia em 8 de abril de 2027.",
-  "fim": "16:30"
- },
- {
-  "id": "omelete-06-1630",
-  "palco": "omelete",
-  "dia": "06",
-  "ini": "16:30",
-  "titulo": "Globo | Avenida Brasil 2",
-  "descricao": "",
   "fim": "16:45"
  },
  {
@@ -2758,8 +2767,26 @@
   "palco": "omelete",
   "dia": "06",
   "ini": "16:45",
-  "titulo": "Globo | Marta",
+  "titulo": "Globo apresenta: \"Marta, O Filme\"",
   "descricao": "",
+  "fim": "17:00"
+ },
+ {
+  "id": "omelete-06-1700",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "17:00",
+  "titulo": "Globo apresenta Avenida Brasil 2",
+  "descricao": "",
+  "fim": "17:15"
+ },
+ {
+  "id": "omelete-06-1715",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "17:15",
+  "titulo": "Bruna Surfistinha 2",
+  "descricao": "Deborah Secco está de volta como Bruna Surfistinha!",
   "fim": "17:30"
  },
  {
@@ -2767,8 +2794,17 @@
   "palco": "omelete",
   "dia": "06",
   "ini": "17:30",
-  "titulo": "O Diabo Veste Prada, O Musical – Das telas aos palcos: a nova produção da Touché Entretenimento",
-  "descricao": "Miranda Priestly vai ao teatro! A Touché Entretenimento apresenta no Palco Blast! a montagem brasileira de O Diabo Veste Prada, O Musical, com a produtora Renata Borges, o diretor José Possi Neto, o figurinista Bruno Oliveira e Bruna Guerin, Maurício Xavier, Myra Ruiz e Caio Mutai.",
+  "titulo": "Touché Entretenimento apresenta \"O Diabo Veste Prada\"",
+  "descricao": "",
+  "fim": "17:45"
+ },
+ {
+  "id": "omelete-06-1745",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "17:45",
+  "titulo": "Estamos no Hype de Harry Potter e a Pedra Filosofal",
+  "descricao": "",
   "fim": "18:00"
  },
  {
@@ -2777,7 +2813,7 @@
   "dia": "06",
   "ini": "18:00",
   "titulo": "HBO Max apresenta: Harry Potter e a Pedra Filosofal",
-  "descricao": "A HBO Max traz a magia de Hogwarts pela primeira vez à CCXP! Um dos lançamentos mais aguardados do ano, a série Harry Potter e a Pedra Filosofal desembarca da plataforma 9 ¾ rumo ao Palco Omelete para oferecer aos fãs um olhar exclusivo sobre os bastidores da produção Original HBO. O painel recebe a showrunner Francesca Gardiner e os atores Nick Frost e Daniel Rigby para um encontro especial repleto de histórias inéditas, revelações e magia.",
+  "descricao": "A HBO Max traz a magia de Hogwarts pela primeira vez à CCXP! Um dos lançamentos mais aguardados do ano, a série Harry Potter e a Pedra Filosofal desembarca da plataforma 9 ¾ rumo ao Palco Omelete by BB Visa para oferecer aos fãs um olhar exclusivo sobre os bastidores da produção Original HBO. O painel recebe a showrunner Francesca Gardiner e os atores Nick Frost e Daniel Rigby para um encontro especial repleto de histórias inéditas, revelações e magia.",
   "fim": "18:30"
  },
  {
@@ -2787,7 +2823,16 @@
   "ini": "18:30",
   "titulo": "Amazon Prime apresenta: Bastidores Secretos do True Crime no Brasil",
   "descricao": "O True Crime é um fenômeno e, para destrinchar o sucesso do gênero no Brasil, o Amazon Prime abre uma conversa especial sobre o tema com Ullisses Campbell, jornalista, escritor, roteirista e autoridade no assunto, acompanhado por Isis Valverde e Fabio Assunção, que estrelam o ainda inédito filme, Tiros no Escuro. O painel também recebe Carol Garcia e Ícaro Silva, que vão falar tudo sobre a aguardada segunda temporada de Tremembé, além de Kelner Macêdo, que dá voz à audiossérie da Audible inspirada no mesmo cenário.",
-  "fim": "19:30"
+  "fim": "18:45"
+ },
+ {
+  "id": "omelete-06-1845",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "18:45",
+  "titulo": "Encerramento | Palco Omelete by BB Visa",
+  "descricao": "O gran finale! Depois de 4 dias históricos de anúncios, surpresas e muita emoção, a equipe do Palco Omelete by BB Visa sobe ao palco para celebrar e relembrar cada momento vivido nesta edição. Junte-se a João Jedi, Bruna Nobrega, Gio Pagano, Marcelo Hessel, Marcelo Forlani e Thiago Romariz para a despedida oficial do Palco Omelete by BB Visa de 2026 e preparando o terreno para o épico de 2027!",
+  "fim": "19:45"
  },
  {
   "id": "omni-04-1300",
@@ -3774,15 +3819,6 @@
   "titulo": "A Corte do Rei",
   "descricao": "O Paramount+ traz a estrela Samuel L. Jackson ao Thunder Stage da CCXP para um painel exclusivo sobre Tulsa King e Frisco King! 🔥 Não perca esse painel incrível! Tulsa King: Dwight enfrenta uma perda pessoal devastadora enquanto luta para legitimar seu império e proteger seus aliados de antigos e novos inimigos. Frisco King: Lee Washington chega a Frisco, no Texas, e descobre um território de trapaças e oportunismo escondido sob a fachada impecável de um subúrbio americano. Frisco ainda não sabe, mas seu novo rei acaba de chegar.",
   "fim": "21:00"
- },
- {
-  "id": "thunder-06-1045",
-  "palco": "thunder",
-  "dia": "06",
-  "ini": "10:45",
-  "titulo": "Em breve (a anunciar)",
-  "descricao": "",
-  "fim": "12:15"
  },
  {
   "id": "thunder-06-1345",
