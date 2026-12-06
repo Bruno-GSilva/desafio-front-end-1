@@ -1258,43 +1258,34 @@
   "ini": "16:00",
   "titulo": "Piano Blast! com Thales Cesar",
   "descricao": "Um respiro musical entre os painéis: no Piano Blast!, Thales Cesar senta ao piano para um pocket show de 15 minutos com canções da cultura pop, ao vivo no Palco Blast!",
-  "fim": "16:15"
+  "fim": "16:30"
  },
  {
-  "id": "blast-06-1615",
+  "id": "blast-06-1630",
   "palco": "blast",
   "dia": "06",
-  "ini": "16:15",
+  "ini": "16:30",
   "titulo": "O Diabo Veste Prada, O Musical – Das telas aos palcos: a nova produção da Touché Entretenimento",
   "descricao": "Miranda Priestly vai ao teatro! A Touché Entretenimento apresenta no Palco Blast! a montagem brasileira de O Diabo Veste Prada, O Musical, com a produtora Renata Borges, o diretor José Possi Neto, o figurinista Bruno Oliveira e Bruna Guerin, Maurício Xavier, Myra Ruiz e Caio Mutai.",
   "fim": "17:45"
  },
  {
-  "id": "blast-06-1800",
+  "id": "blast-06-1745",
   "palco": "blast",
   "dia": "06",
-  "ini": "18:00",
-  "titulo": "Piano Blast! com Bhener Carvalho",
-  "descricao": "Um respiro musical entre os painéis: no Piano Blast!, Bhener Carvalho senta ao piano para um pocket show de 15 minutos com canções da cultura pop, ao vivo no Palco Blast!",
-  "fim": "18:15"
- },
- {
-  "id": "blast-06-1815",
-  "palco": "blast",
-  "dia": "06",
-  "ini": "18:15",
+  "ini": "17:45",
   "titulo": "Bruna Surfistinha 2",
   "descricao": "Deborah Secco está de volta como Bruna Surfistinha! O público do Palco Blast! assiste a um trecho exclusivo do novo filme e acompanha um bate-papo com Deborah e o diretor Marcus Baldini.",
-  "fim": "19:10"
+  "fim": "18:45"
  },
  {
-  "id": "blast-06-1910",
+  "id": "blast-06-1845",
   "palco": "blast",
   "dia": "06",
-  "ini": "19:10",
+  "ini": "18:45",
   "titulo": "Rafael Bittencourt homenageia Raul Seixas: o protogeek brasileiro",
   "descricao": "Rafael Bittencourt, guitarrista do Angra, presta homenagem a Raul Seixas, o protogeek brasileiro, no Palco Blast! Música, histórias e o lado ficção científica e místico de um dos maiores nomes do rock nacional.",
-  "fim": "20:10"
+  "fim": "19:45"
  },
  {
   "id": "chiaroscuro-04-1200",
@@ -2758,7 +2749,7 @@
   "palco": "omelete",
   "dia": "06",
   "ini": "16:15",
-  "titulo": "Petrobras apresenta: \"Marta, O Filme\"",
+  "titulo": "Petrobras apresenta: Marta e o Futebol Feminino",
   "descricao": "Alice Carvalho, Ieda Santana, o diretor Andrucha Waddington e Alessandra Teixeira, gerente de patrocínios da Petrobras, sobem ao Palco Omelete para falar de Marta, a cinebiografia da maior jogadora de futebol da história do Brasil. O painel traz bastidores da preparação das atrizes, o olhar do diretor sobre a trajetória da Rainha e o papel da Petrobras no cinema nacional e no futebol feminino. O filme estreia em 8 de abril de 2027.",
   "fim": "16:45"
  },
@@ -2821,7 +2812,7 @@
   "palco": "omelete",
   "dia": "06",
   "ini": "18:30",
-  "titulo": "Amazon Prime apresenta: Bastidores Secretos do True Crime no Brasil",
+  "titulo": "Amazon Prime apresenta: Tremembé 2",
   "descricao": "O True Crime é um fenômeno e, para destrinchar o sucesso do gênero no Brasil, o Amazon Prime abre uma conversa especial sobre o tema com Ullisses Campbell, jornalista, escritor, roteirista e autoridade no assunto, acompanhado por Isis Valverde e Fabio Assunção, que estrelam o ainda inédito filme, Tiros no Escuro. O painel também recebe Carol Garcia e Ícaro Silva, que vão falar tudo sobre a aguardada segunda temporada de Tremembé, além de Kelner Macêdo, que dá voz à audiossérie da Audible inspirada no mesmo cenário.",
   "fim": "18:45"
  },
@@ -2830,9 +2821,18 @@
   "palco": "omelete",
   "dia": "06",
   "ini": "18:45",
+  "titulo": "Pablo e Luizão",
+  "descricao": "",
+  "fim": "19:00"
+ },
+ {
+  "id": "omelete-06-1900",
+  "palco": "omelete",
+  "dia": "06",
+  "ini": "19:00",
   "titulo": "Encerramento | Palco Omelete by BB Visa",
   "descricao": "O gran finale! Depois de 4 dias históricos de anúncios, surpresas e muita emoção, a equipe do Palco Omelete by BB Visa sobe ao palco para celebrar e relembrar cada momento vivido nesta edição. Junte-se a João Jedi, Bruna Nobrega, Gio Pagano, Marcelo Hessel, Marcelo Forlani e Thiago Romariz para a despedida oficial do Palco Omelete by BB Visa de 2026 e preparando o terreno para o épico de 2027!",
-  "fim": "19:45"
+  "fim": "20:00"
  },
  {
   "id": "omni-04-1300",

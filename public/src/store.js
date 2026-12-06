@@ -19,7 +19,8 @@ export const SESSOES_MOVIDAS = { 'omelete-06-1510': 'thunder-06-1345', 'omelete-
   'omelete-04-1805': 'omelete-04-1800', 'omelete-04-1935': 'omelete-04-1930',
   'omelete-05-1535': 'omelete-05-1530', 'omelete-05-1825': 'omelete-05-1800', 'omelete-05-1840': 'omelete-05-1845', 'omelete-05-1920': 'omelete-05-1930',
   'thunder-06-1415': 'thunder-06-1345', 'blast-06-1715': 'thunder-06-1345', 'magic-05-1545': 'magic-05-1715', 'creators-05-1900': 'creators-05-1530',
-  'omelete-06-1555': 'omelete-06-1545', 'omelete-06-1620': 'omelete-06-1615', 'omelete-06-1630': 'omelete-06-1700' };
+  'omelete-06-1555': 'omelete-06-1545', 'omelete-06-1620': 'omelete-06-1615', 'omelete-06-1630': 'omelete-06-1700',
+  'blast-06-1615': 'blast-06-1630', 'blast-06-1815': 'blast-06-1745', 'blast-06-1910': 'blast-06-1845' };
 function migrar(e) {
   for (const [velho, novo] of Object.entries(SESSOES_MOVIDAS)) if (velho in e.estrelas) { if (!(novo in e.estrelas)) e.estrelas[novo] = e.estrelas[velho]; delete e.estrelas[velho]; }
   for (const campo of ['status', 'notas']) for (const [velho, novo] of Object.entries(RENOMEADAS))

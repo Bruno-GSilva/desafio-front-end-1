@@ -1,6 +1,6 @@
 {
-  "atualizado": "06/12, 08h40",
-  "processadoAte": "2026-12-06T11:36:25Z",
+  "atualizado": "06/12, 15h40",
+  "processadoAte": "2026-12-06T18:31:29Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
@@ -14,8 +14,8 @@
       "marca": "HBO Max (Harry Potter)",
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
-      "obs": "Cadastro no webapp é obrigatório para todos, até para a fila física (mostre o QR code). 1 agendamento por dia, com 1 acompanhante. A página não atualiza sozinha nem tem fila: atualize você mesmo na hora. Esgota em minutos.",
-      "abre": "Em lotes ao longo do dia (no sábado, o 1º saiu entre 10h30 e 11h; depois 12h30 e 16h30)"
+      "obs": "Cadastro no webapp é obrigatório para todos, até para a fila física (mostre o QR code). 1 agendamento por dia, com 1 acompanhante. Esgota em minutos: deixe a página aberta perto do lote em vez de apertar F5 sem parar.",
+      "abre": "Em lotes ao longo do dia (domingo: ~10h15 para 11h30, 12h para 13h–14h e 15h13)"
     },
     {
       "marca": "Prime Video",
@@ -28,8 +28,8 @@
       "marca": "Crunchyroll",
       "estande": 55,
       "url": "https://www.crunchyrollnaccxp.com.br/agendamentos",
-      "obs": "Reserva antecipada só para assinantes, pelo Web App (QR code no estande). Horários abrem em lotes (na quinta, 12h30 e 14h30). Com agendamento, cerca de 30 min de fila.",
-      "abre": "Em lotes, sem horário fixo (na quinta: 12h30 e 14h30)"
+      "obs": "Reserva antecipada só para assinantes, pelo Web App (QR code no estande). Com agendamento, cerca de 30 min de fila.",
+      "abre": "Em lotes, sem horário fixo (quinta: 12h30 e 14h30; domingo: 14h)"
     },
     {
       "marca": "Seara",
@@ -92,7 +92,7 @@
     {
       "tipo": "fila",
       "estande": null,
-      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Preferencial no térreo, regular em cima. Sábado o preferencial acabou antes das 9h; à tarde e na sexta às 16h entrava rápido."
+      "texto": "Thunder: a pulseira é a contagem da fila e não garante entrada. Preferencial no térreo, regular em cima. Na hora da programação a fila fica fechada (nem para banheiro). Domingo às 14h30 a fila estava tranquila."
     },
     {
       "tipo": "fila",
@@ -147,7 +147,7 @@
     {
       "tipo": "brinde",
       "estande": 34,
-      "texto": "Jeep: chaveiro dos Vingadores (2 modelos) com cadastro e foto no feed; foto com o Doom dá pôster. O chaveiro acaba cedo (sexta 15h30 só tinha pôster) e a fila fecha: sábado, perto do meio-dia, já tinha acabado.",
+      "texto": "Jeep: chaveiro dos Vingadores com cadastro e foto no feed; foto com o Doom dá pôster. O chaveiro metálico esgota cedo (domingo, antes do meio-dia) e a fila fecha.",
       "marca": "Jeep",
       "curto": "Chaveiro dos Vingadores (+ pôster na foto)"
     },
@@ -186,7 +186,7 @@
     {
       "tipo": "brinde",
       "estande": 57,
-      "texto": "Harry Potter (HBO Max): pin no fim e tatuagem removível. Sábado: só os primeiros do portão 3 entraram sem agendar, com 2–4h de fila; ~20 por rodada de 15 min (8 da fila normal). Fechou ~18h50.",
+      "texto": "Harry Potter (HBO Max): tatuagem removível; o pin acabou no domingo às 14h. Domingo a fila sem agendar fechou às 11h08, com ~7h de espera. Loja HP: comprando camiseta, você escolhe uma caneca.",
       "marca": "HBO Max",
       "curto": "Pin de Harry Potter e tatuagem removível"
     },
@@ -200,7 +200,7 @@
     {
       "tipo": "brinde",
       "estande": 28,
-      "texto": "Fanta (escape room em grupo): tirante e copo com LED. Horários online a cada 1h: deixe o site aberto uns 10 min antes (prioriza quem espera há mais tempo) e clique rápido. Chegue no começo do horário.",
+      "texto": "Fanta (escape room em grupo): tirante e copo com LED. Poucas vagas por horário: deixe o site aberto uns 10 min antes e clique rápido. Domingo o lote das 10h30 já abriu esgotado; outro saiu às 14h30.",
       "marca": "Fanta",
       "curto": "Tirante e copo com LED"
     },
@@ -329,7 +329,7 @@
       "tipo": "brinde",
       "estande": 87,
       "marca": "Topps",
-      "texto": "Mais de 30 mil cards grátis nos 4 dias (Disney, Marvel, Star Wars), enquanto durar. Também card personalizado e foto com sabre de luz (fotógrafo do estande; foto física e digital).",
+      "texto": "Topps: cards grátis (Disney, Marvel, Star Wars) enquanto durar. Foto no cenário com sabre de luz, impressa na hora, mais 1 bottom e 3 cards de Star Wars.",
       "origem": "jovvi",
       "curto": "Cards de Disney, Marvel e Star Wars"
     },
@@ -379,7 +379,7 @@
       "tipo": "macete",
       "estande": 55,
       "marca": "Crunchyroll",
-      "texto": "Cada atividade dá 1 ficha; 2 fichas = 1 jogada na garra. A ficha também troca direto por chapéu de Witch Hat Atelier, pin de Black Clover, tote ou adesivo.",
+      "texto": "Cada atividade dá 1 ficha; 2 fichas = 1 jogada na garra. A ficha também troca por chapéu de Witch Hat Atelier, tote ou adesivo (o pin de Black Clover acabou e não volta no domingo).",
       "origem": "jovvi"
     },
     {
@@ -465,7 +465,7 @@
       "tipo": "brinde",
       "estande": 56,
       "marca": "Free Fire",
-      "texto": "Free Fire: cada ativação (tiro a laser, photocard etc.) dá adesivos; complete o percurso, troque por fichas e use na máquina de prêmios (pelúcias surpresa e ecobag grande).",
+      "texto": "Free Fire: cada ativação dá adesivos; complete o percurso, troque por fichas e use na máquina de prêmios. Domingo a fila para trocar fichas está longa; repuseram brindes às 14h30, mas está acabando.",
       "origem": "imprensa",
       "curto": "Pelúcia ou ecobag (máquina de prêmios)"
     },
@@ -481,7 +481,7 @@
       "tipo": "brinde",
       "estande": 37,
       "marca": "Mentos",
-      "texto": "Mentos: Plinko gigante e Fresh Dive (em dupla, 3 chances de acertar o alvo) dão brinde garantido, independentemente do resultado. Por ordem de chegada.",
+      "texto": "Mentos: 3 brincadeiras (Plinko gigante, Fresh Dive em dupla e outra); cada uma dá um tipo de Mentos, ganhando ou não. Só fila. A equipe às vezes faz perguntas a quem está perto e dá sacolinha.",
       "origem": "imprensa",
       "curto": "Brinde garantido (Plinko e Fresh Dive)"
     },
@@ -515,7 +515,7 @@
       "tipo": "brinde",
       "estande": 64,
       "marca": "Dark Lab",
-      "texto": "Dark Lab: desafio em dupla (soco) dá sacola grande, amostra de whey e bottom; quem acerta a chave ganha camiseta ou meia do Doom. Nem todos levam tudo."
+      "texto": "Dark Lab: só fila, sem agendamento (no domingo abriu às 13h). Fazer o desafio dá copo e amostra; quem abre o cofre com a chave certa ganha camiseta. Nem todos levam tudo."
     },
     {
       "tipo": "brinde",
@@ -560,6 +560,16 @@
       "tipo": "fila",
       "estande": null,
       "texto": "Sábado à noite várias ativações fecharam antes do fim do evento (Harry Potter, Fanta, Resident Evil, Naruto por volta das 19h): no domingo, deixe as concorridas para cedo."
+    },
+    {
+      "tipo": "brinde",
+      "estande": 80,
+      "texto": "Panini: comprando acima de R$ 160 no estande você leva uma sacola de brinde."
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Cuidado com os pertences: houve furtos de sacolas deixadas no canto durante ativações (ex.: Avatar) e de bolsos na grade do Omelete. Leve a sacola com você."
     }
   ],
   "filas": {
