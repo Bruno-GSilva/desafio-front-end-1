@@ -1,21 +1,21 @@
 {
-  "atualizado": "05/12, 20h40",
-  "processadoAte": "2026-12-05T23:34:00Z",
+  "atualizado": "06/12, 08h40",
+  "processadoAte": "2026-12-06T11:36:25Z",
   "fonte": "Grupos da CCXP no WhatsApp (VIVA O ÉPICO, LINKS E QR CODES e Caçadores de Brindes). Relatos de participantes, não oficiais.",
   "agendamentos": [
     {
       "marca": "Warner (Godzilla e Kong, Duna)",
       "estande": 60,
       "url": "https://warnernaccxp.com.br/",
-      "obs": "Abre às 8h30 e esgota em segundos; há mais lotes ao longo do dia (3 por dia). Se cair por desistência ou bug, volta: atualize de vez em quando. Também há QR code no estande.",
-      "abre": "8h30, com lotes extras ao longo do dia (relatos de 10h, 13h e 19h)"
+      "obs": "Abre às 8h30 e esgota em segundos (no domingo o site travou e voltou já esgotado). Há mais lotes no dia; próximo relatado às 12h30–13h. Vagas voltam por desistência: atualize de vez em quando. Também há QR code no estande.",
+      "abre": "8h30; no domingo, próximo lote relatado às 12h30–13h"
     },
     {
       "marca": "HBO Max (Harry Potter)",
       "estande": 57,
       "url": "https://hbomaxnaccxp.com.br/",
       "obs": "Cadastro no webapp é obrigatório para todos, até para a fila física (mostre o QR code). 1 agendamento por dia, com 1 acompanhante. A página não atualiza sozinha nem tem fila: atualize você mesmo na hora. Esgota em minutos.",
-      "abre": "Em lotes ao longo do dia (no sábado, relatos de 10h30, 12h30 e 16h30)"
+      "abre": "Em lotes ao longo do dia (no sábado, o 1º saiu entre 10h30 e 11h; depois 12h30 e 16h30)"
     },
     {
       "marca": "Prime Video",
@@ -69,7 +69,7 @@
     {
       "tipo": "agendamento",
       "estande": null,
-      "texto": "Agendamentos abrem em lotes e esgotam em segundos (a internet do pavilhão é ruim). Alguns abrem de madrugada ou quando o evento abre; vagas voltam com desistências, então atualize de vez em quando."
+      "texto": "Agendamentos abrem em lotes e esgotam em segundos (a internet do pavilhão é ruim). Vagas voltam com desistências: atualize de vez em quando. Conseguiu? Tire print do QR code, pois o agendamento pode sumir."
     },
     {
       "tipo": "brinde",
@@ -549,7 +549,12 @@
     {
       "tipo": "macete",
       "estande": null,
-      "texto": "Domingo é o último dia: no fim da tarde muitas marcas costumam distribuir os brindes que sobraram. Vale passar de novo nos estandes que já tinham acabado."
+      "texto": "Domingo, último dia: no fim da tarde muitas marcas distribuem o que sobrou na porta dos estandes (Warner e HBO costumam não fazer). Vale passar de novo nos que já tinham acabado."
+    },
+    {
+      "tipo": "macete",
+      "estande": null,
+      "texto": "Disney+ Grey's Anatomy (ambulância): no domingo abre às 11h e, segundo relatos, dá para participar mesmo antes de entrar na feira."
     },
     {
       "tipo": "fila",
@@ -560,9 +565,9 @@
   "filas": {
     "28": 120,
     "34": 120,
+    "44": 240,
     "57": 150,
-    "60": 120,
-    "44": 240
+    "60": 120
   },
   "origens": {
     "jovvi": "Guia da CCXP 26 da Jovvi TCG (jovvitcg.com.br/ccxp2026), feito com notícias e posts das marcas. Não oficial.",
