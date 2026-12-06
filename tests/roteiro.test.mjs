@@ -83,3 +83,10 @@ test('prioridade: Alta vem primeiro mesmo mais longe; Baixa fica por último e �
   assert.deepEqual(r.map(i => i.ref.slug), ['longe', 'perto', 'baixa']);
   assert.equal(r.at(-1).foraDoHorario, true);
 });
+
+test('evento acaba domingo 6/12 às 20h de São Paulo (aviso final)', async () => {
+  const { eventoAcabou } = await import('../public/src/tempo.js');
+  assert.equal(eventoAcabou(new Date('2026-12-06T19:59:00-03:00')), false);
+  assert.equal(eventoAcabou(new Date('2026-12-06T20:00:00-03:00')), true);
+  assert.equal(eventoAcabou(new Date('2026-12-05T23:00:00-03:00')), false);
+});

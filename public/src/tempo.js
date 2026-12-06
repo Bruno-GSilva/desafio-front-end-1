@@ -1,5 +1,8 @@
 // Horários oficiais (CCXP26): qui/sex 12h–21h, sáb 11h–21h, dom 11h–20h.
 export const HORARIOS = { '03': ['12:00', '21:00'], '04': ['12:00', '21:00'], '05': ['11:00', '21:00'], '06': ['11:00', '20:00'] };
+// Fim da CCXP26 (dom 6/12, 20h em São Paulo): depois disso o app mostra só o aviso de agradecimento.
+export const FIM_EVENTO = Date.parse('2026-12-06T20:00:00-03:00');
+export const eventoAcabou = (d = new Date()) => d.getTime() >= FIM_EVENTO;
 export const DIAS_BRUNO = ['03', '04', '05', '06'];
 export const NOME_DIA = { '03': 'Qui 3', '04': 'Sex 4', '05': 'Sáb 5', '06': 'Dom 6' };
 export const minutos = s => +s.slice(0, 2) * 60 + +s.slice(3, 5);

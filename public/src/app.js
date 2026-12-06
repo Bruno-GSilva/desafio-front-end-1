@@ -1,6 +1,6 @@
 import { abrirAjustes } from './views/ajustes.js';
 import { criarStore } from './store.js';
-import { diaPadrao } from './tempo.js';
+import { diaPadrao, eventoAcabou } from './tempo.js';
 import * as hoje from './views/hoje.js';
 import * as caca from './views/caca.js';
 import * as palcos from './views/palcos.js';
@@ -92,7 +92,22 @@ async function iniciar() {
   }
 }
 
-iniciar().catch(e => { app.innerHTML = `<p class="vazio">Erro ao abrir: ${esc(e.message)}</p>`; });
+// Depois do evento: só um aviso no meio da tela (testes de navegador pulam com a chave 'cacador-sem-fim').
+const semFim = () => { try { return localStorage.getItem('cacador-sem-fim') === '1'; } catch { return false; } };
+function avisoFinal() {
+  document.body.className = 'fim';
+  document.body.innerHTML = `<main class="fim-aviso" role="main"><div class="fim-card">
+    <p class="fim-marca">Caçador <span class="ed">CCXP26</span></p>
+    <h1>Obrigado por usar o meu site da CCXP!</h1>
+    <p>Se quiser que eu continue com o projeto, pode entrar em contato comigo:</p>
+    <a class="fim-tel" href="https://wa.me/5585997489130" target="_blank" rel="noopener">(85) 99748-9130</a>
+  </div></main>`;
+}
+if (eventoAcabou() && !semFim()) avisoFinal();
+else {
+  iniciar().catch(e => { app.innerHTML = `<p class="vazio">Erro ao abrir: ${esc(e.message)}</p>`; });
+  if (!semFim()) { const t = setInterval(() => { if (eventoAcabou()) { clearInterval(t); location.reload(); } }, 30000); }
+}
 
 // Onomatopeia de gibi ao marcar uma ativação como feita (some sozinha; nada para quem pediu menos movimento).
 const POWS = ['POW!', 'TCHAM!', 'ZAP!', 'BOOM!', 'KAPOW!'];

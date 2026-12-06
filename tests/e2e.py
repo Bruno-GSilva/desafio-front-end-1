@@ -15,7 +15,7 @@ def ok(c, msg):
 
 def fluxo_basico(p):
     b = p.chromium.launch(proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None)); ctx = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo')
-    ctx.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1')")
+    ctx.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1');localStorage.setItem('cacador-sem-fim','1')")
     pg = ctx.new_page(); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.on('console', lambda m: m.type == 'error' and erros.append(m.text))
@@ -58,7 +58,7 @@ def fluxo_basico(p):
 
 def offline(p):
     b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None)); ctx = b.new_context(viewport={'width': 390, 'height': 844})
-    ctx.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1')")
+    ctx.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1');localStorage.setItem('cacador-sem-fim','1')")
     pg = ctx.new_page()
     pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')
     pg.evaluate("navigator.serviceWorker.ready.then(() => true)"); pg.reload(); pg.wait_for_selector('[data-view=hoje]')
@@ -75,6 +75,7 @@ def offline(p):
 def tutorial(p):
     b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
     pg = b.new_page(viewport={'width': 390, 'height': 844}); erros = []
+    pg.add_init_script("localStorage.setItem('cacador-sem-fim','1')")
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.goto(URL); pg.wait_for_selector('.tutorial', timeout=8000)
     ok(pg.locator('.tutorial .balao').count() == 1, 'tutorial aparece na primeira visita')
@@ -106,7 +107,7 @@ def tutorial(p):
 def agora(p):
     import datetime
     b = p.chromium.launch(proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
-    c = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo'); c.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1')")
+    c = b.new_context(viewport={'width': 390, 'height': 844}, timezone_id='America/Sao_Paulo'); c.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1');localStorage.setItem('cacador-sem-fim','1')")
     pg = c.new_page()
     pg.clock.install(time=datetime.datetime(2026, 12, 5, 16, 30, tzinfo=datetime.timezone(datetime.timedelta(hours=-3))))
     pg.goto(URL); pg.wait_for_selector('[data-view=hoje]')
@@ -115,7 +116,24 @@ def agora(p):
     if SHOTS: pg.screenshot(path=f'{SHOTS}/agora.png')
     b.close()
 
+def fim(p):
+    b = p.chromium.launch(proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
+    c = b.new_context(viewport={'width': 360, 'height': 740}, timezone_id='America/Sao_Paulo'); pg = c.new_page(); erros = []
+    pg.on('pageerror', lambda e: erros.append(str(e)))
+    pg.clock.install(time=datetime.datetime(2026, 12, 6, 19, 59, 40, tzinfo=datetime.timezone(datetime.timedelta(hours=-3))))
+    pg.goto(URL); pg.wait_for_selector('[data-view=hoje]', timeout=8000)
+    ok(pg.locator('.fim-aviso').count() == 0, 'antes das 20h de domingo o app abre normal')
+    pg.clock.run_for(60000); pg.wait_for_selector('.fim-aviso', timeout=5000)
+    ok(pg.locator('.abas').count() == 0 and 'Obrigado por usar o meu site da CCXP' in pg.inner_text('body'), 'às 20h de domingo vira só o aviso de agradecimento')
+    pg.goto(URL + '#mapa'); pg.wait_for_selector('.fim-aviso', timeout=5000)
+    ok(pg.get_attribute('.fim-tel', 'href') == 'https://wa.me/5585997489130', 'aviso tem o contato (85) 99748-9130')
+    box = pg.locator('.fim-card').bounding_box(); ok(box and box['x'] >= 0 and box['x'] + box['width'] <= 360, 'aviso cabe em 360 px')
+    if SHOTS: pg.screenshot(path=f'{SHOTS}/fim.png')
+    ok(not erros, f'aviso sem erros {erros[:2]}')
+    b.close()
+
 with sync_playwright() as p:
+    fim(p)
     agora(p)
     tutorial(p)
     fluxo_basico(p)

@@ -1,7 +1,7 @@
 def rodar(p, URL, ok):
     import os
     import os; b = p.chromium.launch(args=['--use-gl=swiftshader', '--enable-unsafe-swiftshader'], proxy=({'server': os.environ['HTTPS_PROXY']} if URL.startswith('https') else None))
-    c = b.new_context(viewport={'width': 390, 'height': 844}); c.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1')"); pg = c.new_page(); erros = []
+    c = b.new_context(viewport={'width': 390, 'height': 844}); c.add_init_script("localStorage.setItem('cacador-tutorial-2','1');localStorage.setItem('cacador-teste','1');localStorage.setItem('cacador-sem-fim','1')"); pg = c.new_page(); erros = []
     pg.on('pageerror', lambda e: erros.append(str(e)))
     pg.goto(URL + '#mapa'); pg.wait_for_selector('[data-view=mapa] canvas'); pg.wait_for_timeout(2500)
     cor = pg.evaluate("""() => { const c = document.querySelector('[data-view=mapa] canvas'); const g = c.getContext('webgl2') || c.getContext('webgl');
